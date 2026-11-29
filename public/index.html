@@ -424,7 +424,7 @@ try{
 <script src="data/patho.js?v=20261031b"></script>
 <script src="data/surg.js?v=20261031b"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261129a"></script>
+<script src="data/para.js?v=20261129b"></script>
 </head>
 <body>
 
@@ -792,7 +792,7 @@ const toQ=r=>{
   if(tier[0]!=="L"&&tier[0]!=="H")BANK_ISSUES.push('unknown tier "'+(r&&r[0])+'" (treated as HOTS): '+String((r&&r[1])||"").slice(0,70));
   const q={t:tier[0]==="L"?"LOTS":"HOTS",q:r&&r[1],o:r&&r[2],a:r&&r[3],e:r&&r[4],img:(r&&r[5])||""};
   const x=r&&r[6];   /* optional 7th element → image-identification item (practicals): {pics, acc, rej} */
-  if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];}
+  if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];if(Array.isArray(x.caps))q.caps=x.caps;}
   return q;
 };
 function validateBank(){ /* logs problems; only structurally broken items (that would crash rendering) are removed */
@@ -898,10 +898,18 @@ const EXAMS={
     tags: ["pharmacology", "pharma", "psychopharma", "antidepressants", "ssri", "tca", "snri", "bipolar", "lithium", "schizophrenia", "antipsychotics", "benzodiazepines"],
     data: rawBank("PSYCHOPHARMACOLOGY_RAW").map(toQ)
   },
-  "para-prac2":{subject:"para",icon:"🔬",cls:"sec-violet",title:"2nd Practical Exam — Specimen Identification",short:"Para Practicals 2",
+  "para-prac2":{subject:"para",category:"para-pracs2",icon:"🔬",cls:"sec-violet",title:"Set 1 — Specimen Identification",short:"Pracs 2 · Set 1",
     desc:"Type what you see: species, stage, hosts, infective & diagnostic stages from the practical slide photos · cestodes, amoebae, flagellates, ciliates · 💡 Show clue gives 4 choices",
     tags:["practical","practicals","prac","identification","specimen","slides","cestodes","tapeworm","taenia","dipylidium","diphyllobothrium","hymenolepis","echinococcus","amoeba","entamoeba","iodamoeba","giardia","chilomastix","trichomonas","trypanosoma","balantidium","ova","cyst","trophozoite"],
     data:rawBank("PARA_PRAC2_RAW").map(toQ)},
+  "para-prac2-supp":{subject:"para",category:"para-pracs2",icon:"🩺",cls:"sec-rose",title:"Set 2 — Stations: Diseases & Key Points (Set 1 parasites)",short:"Pracs 2 · Set 2",
+    desc:"Supplement to Set 1 from the Lab Demo trans: new specimens of the same parasites plus diseases, clinical presentation, infective stages and treatment · 2 questions per station",
+    tags:["practical","practicals","prac","stations","identification","lab demo","diseases","clinical","neurocysticercosis","hydatid","megaloblastic","amebiasis","anchovy","flask","balantidiasis","giardiasis","trichomoniasis","chagas","taenia saginata","dipylidium","diphyllobothrium","hymenolepis","echinococcus","entamoeba","giardia","chilomastix","trichomonas","trypanosoma cruzi","balantidium"],
+    data:rawBank("PARA_PRAC2B_RAW").map(toQ)},
+  "para-prac2-others":{subject:"para",category:"para-pracs2",icon:"🩸",cls:"sec-amber",title:"Set 3 — Stations: Other Parasites (free-living amebae, coccidia, blood parasites)",short:"Pracs 2 · Set 3",
+    desc:"Parasites not in Set 1, from the Lab Demo trans: E. hartmanni, Endolimax, Naegleria, Acanthamoeba, Dientamoeba, Cryptosporidium, Toxoplasma, Cystoisospora, African trypanosomes, Leishmania, Plasmodium · 2 questions per station",
+    tags:["practical","practicals","prac","stations","identification","lab demo","malaria","plasmodium","falciparum","vivax","malariae","ovale","leishmania","kala-azar","trypanosoma brucei","sleeping sickness","toxoplasma","cryptosporidium","isospora","cystoisospora","naegleria","acanthamoeba","PAM","keratitis","dientamoeba","endolimax","hartmanni"],
+    data:rawBank("PARA_PRAC2C_RAW").map(toQ)},
 };
 validateBank();
 EXAMS["ane-mega"]={subject:"ane",icon:"🔥",cls:"sec-amber",title:"MEGA Exam — All ANE Topics",short:"ANE Mega",
@@ -913,6 +921,8 @@ EXAMS["ane-mega"]={subject:"ane",icon:"🔥",cls:"sec-amber",title:"MEGA Exam �
    Optional: an exam may carry `category:"<id>"` to be grouped under a folder.
    Exams without a category render directly on the subject page (backward compatible). */
 const CATEGORIES={
+  "para-pracs2":{subject:"para",icon:"🔬",color:"#7c3aed",cls:"sec-violet",title:"2nd Practicals",
+    desc:"Practical-exam stations from the slide photos: identify the parasite, then answer the side question"},
   "surg-2028":{subject:"surg",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
     desc:"Surgery samplex · A.Y. 2027–2028 — curated topic batches covering the surgery lectures"},
   "surg-sysresp":{subject:"surg",icon:"⚡",color:"#0d9488",cls:"sec-teal",title:"Systemic Response to Injury",
@@ -1102,7 +1112,7 @@ const LOCKED_CHOICE=/\b(all|none|both|any|neither)\b.*\b(above|these)\b|^\s*(bot
 const canShuffle=q=>!q.o.some(o=>LOCKED_CHOICE.test(String(o)));
 function mkItem(src,ref,perm){ /* display item from a bank question; perm[k] = original index of the option shown at position k */
   const q={t:src.t,q:src.q,o:src.o.slice(),a:src.a,e:src.e,img:src.img||"",_r:ref};
-  if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];}
+  if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];if(src.caps)q.caps=src.caps;}
   if(perm){q.o=perm.map(i=>src.o[i]);q.a=perm.indexOf(src.a);q._p=perm;}
   return q;
 }
@@ -2045,7 +2055,7 @@ const idTyped=i=>(E.typed&&typeof E.typed[i]==="string")?E.typed[i]:null;
 const idClue=i=>!!(E.clue&&E.clue[i]);
 function idPicsHTML(q,small){
   const n=q.pics.length;
-  return `<div class="idpics${small?" sm":""}${n===1?" one":""}">${q.pics.map((src,k)=>`<figure><img src="${esc(src)}" alt="Specimen photo ${k+1}" loading="${small?"lazy":"eager"}" onclick="openLightbox(this.src)"><figcaption>${n>1?(k===0?"🔬 Microscope field":"🔍 Close-up"):"🔍 Specimen"}</figcaption></figure>`).join("")}</div>`;
+  return `<div class="idpics${small?" sm":""}${n===1?" one":""}">${q.pics.map((src,k)=>`<figure><img src="${esc(src)}" alt="Specimen photo ${k+1}" loading="${small?"lazy":"eager"}" onclick="openLightbox(this.src)"><figcaption>${q.caps&&q.caps[k]!=null?esc(q.caps[k]):n>1?(k===0?"🔬 Microscope field":"🔍 Close-up"):"🔍 Specimen"}</figcaption></figure>`).join("")}</div>`;
 }
 function idAnswerLine(q,i){ /* "your answer" summary for feedback + review */
   const a=E.answers[i],t=idTyped(i);
