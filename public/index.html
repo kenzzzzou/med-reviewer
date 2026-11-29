@@ -542,7 +542,7 @@ function mergeVal(k,localStr,otherStr){
 async function syncApi(body,keepalive){
   const r=await fetch(SYNC_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),keepalive:!!keepalive,cache:"no-store"});
   let j=null;try{j=await r.json()}catch(e){}
-  if(!r.ok)throw new Error((j&&j.error)||("Sync server error ("+r.status+")"));
+  if(!r.ok)throw new Error(((j&&j.error)||("Sync server error ("+r.status+")"))+(j&&j.detail?" — "+String(j.detail).slice(0,180):""));
   if(!j||!Array.isArray(j.pull))throw new Error("Sync server isn't set up yet");
   return j;
 }
@@ -691,7 +691,7 @@ async function enableSync(code,mode){   /* mode "new": first device (code must b
 async function syncAction(body){   /* claim / check / snapshots (not part of the regular sync) */
   const r=await fetch(SYNC_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),cache:"no-store"});
   let j=null;try{j=await r.json()}catch(e){}
-  if(!r.ok){const e=new Error((j&&j.error)||("Sync server error ("+r.status+")"));e.status=r.status;throw e;}
+  if(!r.ok){const e=new Error(((j&&j.error)||("Sync server error ("+r.status+")"))+(j&&j.detail?" — "+String(j.detail).slice(0,180):""));e.status=r.status;throw e;}
   return j||{};
 }
 function disableSync(){

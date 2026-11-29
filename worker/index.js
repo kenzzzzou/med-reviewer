@@ -23,7 +23,8 @@ const USER_RE = /^[0-9a-f]{64}$/;
 const MAX_BODY = 2_000_000;       // bytes per request
 const MAX_ITEMS = 400;            // entries per push
 const MAX_VALUE = 300_000;        // chars per entry
-const ROWS_PER_INSERT = 20;       // 5 params per row -> 100 bound params (D1 maximum)
+const ROWS_PER_INSERT = 10;       // 5 params per row -> 50 bound params (D1 allows 100)
+const BYTES_PER_INSERT = 80_000;  // keep each statement's data well under D1's ~100 KB statement size
 
 const SNAP_DAYS = 14;
 const MAX_SNAP = 1_800_000;       // chars per daily copy (D1 rows max out at 2 MB)
@@ -31,10 +32,10 @@ const MAX_SNAP = 1_800_000;       // chars per daily copy (D1 rows max out at 2 
 let schemaReady = null;
 function ensureSchema(db) {
   if (!schemaReady) {
-    schemaReady = db.batch([
-      db.prepare("CREATE TABLE IF NOT EXISTS kv (u TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, d TEXT, PRIMARY KEY (u, k)) WITHOUT ROWID"),
-      db.prepare("CREATE TABLE IF NOT EXISTS snaps (u TEXT NOT NULL, day TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (u, day)) WITHOUT ROWID")
-    ]).catch(err => { schemaReady = null; throw err; });
+    schemaReady = (async () => {
+      await db.prepare("CREATE TABLE IF NOT EXISTS kv (u TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, d TEXT, PRIMARY KEY (u, k))").run();
+      await db.prepare("CREATE TABLE IF NOT EXISTS snaps (u TEXT NOT NULL, day TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (u, day))").run();
+    })().catch(err => { schemaReady = null; throw err; });
   }
   return schemaReady;
 }
@@ -109,9 +110,16 @@ async function handleSync(request, env) {
   const now = Date.now();
 
   if (rows.length) {
+    const chunks = [];   /* small statements: few rows each and limited total size */
+    let cur = [], size = 0;
+    for (const r of rows) {
+      const n = (r[1] || "").length + r[0].length + 200;
+      if (cur.length && (cur.length >= ROWS_PER_INSERT || size + n > BYTES_PER_INSERT)) { chunks.push(cur); cur = []; size = 0; }
+      cur.push(r); size += n;
+    }
+    if (cur.length) chunks.push(cur);
     const stmts = [];
-    for (let i = 0; i < rows.length; i += ROWS_PER_INSERT) {
-      const chunk = rows.slice(i, i + ROWS_PER_INSERT);
+    for (const chunk of chunks) {
       const sql = "INSERT INTO kv (u, k, v, t, d) VALUES " + chunk.map(() => "(?, ?, ?, ?, ?)").join(", ") +
         " ON CONFLICT (u, k) DO UPDATE SET v = excluded.v, t = excluded.t, d = excluded.d";
       const params = [];
@@ -133,6 +141,7 @@ export default {
       try { return await handleSync(request, env); }
       catch (err) {
         const msg = String(err && err.message || err);
+        console.error("sync failed:", msg, err && err.cause ? String(err.cause) : "");
         const quota = /limit/i.test(msg);
         return json({ error: quota ? "Daily free sync limit reached — try again tomorrow" : "Server error", detail: msg.slice(0, 200) }, quota ? 429 : 500);
       }
