@@ -431,7 +431,7 @@ try{
 <script src="data/patho.js?v=20261031b"></script>
 <script src="data/surg.js?v=20261031b"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261129d"></script>
+<script src="data/para.js?v=20261130a"></script>
 </head>
 <body>
 
@@ -905,18 +905,14 @@ const EXAMS={
     tags: ["pharmacology", "pharma", "psychopharma", "antidepressants", "ssri", "tca", "snri", "bipolar", "lithium", "schizophrenia", "antipsychotics", "benzodiazepines"],
     data: rawBank("PSYCHOPHARMACOLOGY_RAW").map(toQ)
   },
-  "para-prac2":{subject:"para",category:"para-pracs2",rev:2,icon:"🔬",cls:"sec-violet",title:"Set 1 — Specimen Identification",short:"Pracs 2 · Set 1",
-    desc:"Type what you see: species, stage, hosts, infective & diagnostic stages from the practical slide photos · cestodes, amoebae, flagellates, ciliates · 💡 Show clue gives 4 choices",
-    tags:["practical","practicals","prac","identification","specimen","slides","cestodes","tapeworm","taenia","dipylidium","diphyllobothrium","hymenolepis","echinococcus","amoeba","entamoeba","iodamoeba","giardia","chilomastix","trichomonas","trypanosoma","balantidium","ova","cyst","trophozoite"],
+  "para-prac2":{subject:"para",category:"para-pracs2",rev:3,icon:"🔬",cls:"sec-violet",title:"Deck 1 — Identification & Core Facts",short:"Pracs 2 · Deck 1",
+    desc:"Every parasite from both practicals PDFs (no Schistosoma), photo stations: identify the parasite + stage, then common name, habitat, infective & diagnostic stages, hosts, diseases, lab diagnosis, treatment · type it · 💡 clue gives 4 choices",
+    tags:["practical","practicals","prac","identification","specimen","slides","stations","core facts","common name","habitat","infective stage","diagnostic stage","hosts","disease","lab diagnosis","treatment","cestodes","tapeworm","taenia","dipylidium","diphyllobothrium","hymenolepis","echinococcus","amoeba","entamoeba","endolimax","iodamoeba","naegleria","acanthamoeba","giardia","chilomastix","trichomonas","dientamoeba","balantidium","cryptosporidium","toxoplasma","cystoisospora","trypanosoma","leishmania","plasmodium","malaria"],
     data:rawBank("PARA_PRAC2_RAW").map(toQ)},
-  "para-prac2-supp":{subject:"para",category:"para-pracs2",rev:2,icon:"🩺",cls:"sec-rose",title:"Set 2 — Stations: Diseases & Key Points (Set 1 parasites)",short:"Pracs 2 · Set 2",
-    desc:"Supplement to Set 1 from the Lab Demo trans: new specimens of the same parasites plus diseases, clinical presentation, infective stages and treatment · 2 questions per station",
-    tags:["practical","practicals","prac","stations","identification","lab demo","diseases","clinical","neurocysticercosis","hydatid","megaloblastic","amebiasis","anchovy","flask","balantidiasis","giardiasis","trichomoniasis","chagas","taenia saginata","dipylidium","diphyllobothrium","hymenolepis","echinococcus","entamoeba","giardia","chilomastix","trichomonas","trypanosoma cruzi","balantidium"],
+  "para-prac2-supp":{subject:"para",category:"para-pracs2",rev:3,icon:"🩺",cls:"sec-rose",title:"Deck 2 — Key Points & High-Yield",short:"Pracs 2 · Deck 2",
+    desc:"Everything not in Deck 1, for all parasites: morphology, distinguishing features, clinical signs, complications, pathogenesis, modes of transmission, life-cycle details, malaria stippling & merozoites · specimen named, photo shown",
+    tags:["practical","practicals","prac","stations","key points","high yield","lab demo","morphology","clinical","signs","romaña","winterbottom","chagoma","anchovy","flask","hydatid sand","schüffner","maurer","ziemann","hypnozoite","merozoites","karyosome","chromatoidal","motility","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","entamoeba","iodamoeba","naegleria","balantidium","giardia","trichomonas","chilomastix","cryptosporidium","toxoplasma","trypanosoma","leishmania","plasmodium","qbc","blood smear"],
     data:rawBank("PARA_PRAC2B_RAW").map(toQ)},
-  "para-prac2-others":{subject:"para",category:"para-pracs2",rev:2,icon:"🩸",cls:"sec-amber",title:"Set 3 — Stations: Other Parasites (free-living amebae, coccidia, blood parasites)",short:"Pracs 2 · Set 3",
-    desc:"Parasites not in Set 1, from the Lab Demo trans: E. hartmanni, Endolimax, Naegleria, Acanthamoeba, Dientamoeba, Cryptosporidium, Toxoplasma, Cystoisospora, African trypanosomes, Leishmania, Plasmodium · 2 questions per station",
-    tags:["practical","practicals","prac","stations","identification","lab demo","malaria","plasmodium","falciparum","vivax","malariae","ovale","leishmania","kala-azar","trypanosoma brucei","sleeping sickness","toxoplasma","cryptosporidium","isospora","cystoisospora","naegleria","acanthamoeba","PAM","keratitis","dientamoeba","endolimax","hartmanni"],
-    data:rawBank("PARA_PRAC2C_RAW").map(toQ)},
 };
 validateBank();
 EXAMS["ane-mega"]={subject:"ane",icon:"🔥",cls:"sec-amber",title:"MEGA Exam — All ANE Topics",short:"ANE Mega",
