@@ -85,6 +85,25 @@
   .resumebox{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin:18px 0 14px}
   .resumeitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
   .resumeitem:last-child{border-bottom:0}
+  .resume-sec{margin-top:18px}
+  .resume-sec .resumebox{margin:0 0 18px;padding:4px 18px}
+  .cont-more{display:block;width:100%;background:none;border:0;border-top:1px solid var(--border);padding:10px 0;color:var(--blue);font-weight:600;font-size:13.5px;cursor:pointer}
+  .home-side{display:none}
+  .side-item{padding:10px 0;border-bottom:1px solid var(--border)}
+  .side-item:last-child{border-bottom:0}
+  .side-title{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;display:block;line-height:1.35}
+  .side-title:hover{color:var(--blue)}
+  .side-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .side-btns{display:flex;gap:6px;margin-top:8px}
+  .side-btns .btn{padding:6px 10px;font-size:12.5px;min-width:0}
+  @media(min-width:1100px){
+    .wrap.wide{max-width:1290px}
+    .home-grid.has-side{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+    .home-grid.has-side .home-side{display:block;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain}
+    .home-grid.has-side .home-side .resume-sec{margin-top:0}
+    .home-grid.has-side .home-side .resumebox{margin:0;padding:4px 14px}
+    .home-grid.has-side .cont-compact{display:none}
+  }
   .resume-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
   .resume-btns{display:flex;gap:8px;align-items:center}
   .resume-x{color:var(--muted);border-color:var(--border)}
@@ -309,6 +328,23 @@
   .qs-opt{padding:5px 0}.qs-opt.ok{color:var(--green);font-weight:700}
   .muted{color:var(--muted)}
   .soon-list{display:flex;flex-wrap:wrap;gap:8px}
+  .sync-nag{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--amber-l);border:1px solid var(--amber-b);font-size:13.5px}
+  .nag-btns{display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:flex-end}
+  .nag-btns .btn{padding:8px 14px;font-size:13px}
+  .undo-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:310;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--card);padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px;max-width:calc(100vw - 24px)}
+  .undo-bar .btn{padding:7px 14px;font-size:13.5px;min-width:0}
+  .sync-err{color:var(--red);font-size:13px;margin-top:8px;font-weight:600}
+  .code-row{font-size:13.5px;margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .code-row code{background:var(--grey);padding:3px 8px;border-radius:6px;font-size:13.5px;letter-spacing:.5px}
+  .snap-box{margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
+  .snap-rows{margin-top:8px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .snap-row{display:flex;gap:10px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--border);font-size:13.5px}
+  .snap-row:last-child{border-bottom:0}
+  .snap-row span:first-child{flex:1}
+  .snap-row .btn{padding:5px 10px;font-size:12.5px;min-width:0}
+  .sync-chip [data-state="stale"],.sync-chip [data-state="error"]{color:#fff;font-weight:700}
+  .sync-chip:has([data-state="stale"]),.sync-chip:has([data-state="error"]){background:#d2322d;border-color:#fff}
+  .sync-state[data-state="stale"]{color:var(--red);font-weight:600}
   .sync-chip{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:12.5px;color:#fff;opacity:.9;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px}
   .sync-chip [data-state="error"]{font-weight:700}
   .sync-state[data-state="error"]{color:var(--red);font-weight:600}
@@ -328,6 +364,8 @@
     .qnav{position:sticky;bottom:0;z-index:5;background:linear-gradient(to bottom,transparent,var(--bg) 28%);padding:14px 0 8px;margin-bottom:-6px}
     .qnav .btn{min-width:0;padding:12px 8px;font-size:14px}
     .kbd{display:none}
+    .resumeitem{padding:8px 0;gap:6px}
+    .resume-btns .btn{padding:7px 12px;font-size:13px;min-width:0}
   }
 </style>
 <script>
@@ -564,6 +602,7 @@ function syncNow(opts){
       await pushDirty(c,opts.keepalive);
       if(!opts.pushOnly){delete c.initial;}
       c.last=Date.now();saveSyncCfg(c);SYNC.err="";setSyncStatus("ok");
+      if(!opts.pushOnly)dailyBackup(c);
     }catch(err){SYNC.err=String(err&&err.message||err);setSyncStatus(navigator.onLine?"error":"offline");}
     return changed;
   })();
@@ -573,6 +612,15 @@ function syncNow(opts){
     if(changed&&changed.size&&SYNC.booted)onRemoteChange(changed);
   });
   return job;
+}
+const manilaToday=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+function dailyBackup(c){   /* one full copy per day, kept 14 days in the cloud (Settings → Daily backups) */
+  if(c.snapDay===manilaToday()||Date.now()-(c.snapTry||0)<3*3600000)return;
+  const data=aggAllData();
+  if(!Object.keys(data).some(k=>/^medrev-(best|att|hist|last|weak|stats)/.test(k)))return;   /* nothing worth keeping yet */
+  c.snapTry=Date.now();saveSyncCfg(c);
+  syncAction({user:c.user,dev:c.dev,action:"snap-save",data:JSON.stringify(data)})
+    .then(r=>{const cc=syncCfg();if(cc&&r.day){cc.snapDay=r.day;saveSyncCfg(cc);}}).catch(()=>{});
 }
 function scheduleSync(delay){   /* at most one sync every 10 s while studying */
   if(!syncCfg()||SYNC.timer)return;
@@ -602,29 +650,47 @@ function syncAgo(t){if(!t)return "";const s=Math.round((Date.now()-t)/1000);
   return s<45?"just now":s<3600?Math.round(s/60)+" min ago":s<86400?Math.round(s/3600)+" h ago":new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"});}
 function syncStatusText(){
   const c=syncCfg();if(!c)return "Off";
-  return {syncing:"Syncing…",offline:"Offline — will sync when you're back online",error:"Couldn't sync: "+SYNC.err}[SYNC.status]||("Synced "+(syncAgo(c.last)||"—"));
+  const fixed={syncing:"Syncing…",offline:"Offline — will sync when you're back online",error:"Couldn't sync: "+SYNC.err}[SYNC.status];
+  if(fixed)return fixed;
+  return syncStale()?"Not synced since "+(syncAgo(c.last)||"setup")+" — tap to check":"Synced "+(syncAgo(c.last)||"—");
 }
+const syncStale=()=>{const c=syncCfg();return !!c&&SYNC.status!=="syncing"&&(!c.last||Date.now()-c.last>86400000);};
+const syncState=()=>SYNC.status==="ok"&&syncStale()?"stale":SYNC.status;
 function setSyncStatus(st){
   SYNC.status=st;
-  document.querySelectorAll("[data-sync-status]").forEach(el=>{el.textContent=syncStatusText();el.dataset.state=st;});
+  document.querySelectorAll("[data-sync-status]").forEach(el=>{el.textContent=syncStatusText();el.dataset.state=syncState();});
 }
 async function syncUserId(code){
   const bytes=new TextEncoder().encode("medrev-sync-v1:"+code);
   const h=await crypto.subtle.digest("SHA-256",bytes);
   return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-async function enableSync(code){
+async function enableSync(code,mode){   /* mode "new": first device (code must be unused) · "join": another device */
   code=String(code||"").trim();
-  if(code.length<8){showToast("🔑 Use at least 8 characters for your sync code.");return;}
-  if(!(window.crypto&&crypto.subtle)){showToast("⚠️ This browser can't sync (needs a secure https page).");return;}
+  const err=m=>{const el=document.getElementById("syncErr");if(el){el.textContent=m;el.hidden=!m;}else if(m)showToast(m);};
+  err("");
+  if(code.length<8){err("Use at least 8 characters for your sync code.");return;}
+  if(!(window.crypto&&crypto.subtle)){err("This browser can't sync (it needs the secure https site).");return;}
+  const user=await syncUserId(code);
   const dev=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).slice(0,36);
-  saveSyncCfg({user:await syncUserId(code),dev,since:0,initial:true});
+  try{
+    if(mode==="new")await syncAction({user,dev,action:"claim"});
+    else{const r=await syncAction({user,dev,action:"check"});
+      if(!r.exists){err("No synced progress uses this code. Check the spelling, or tap “Create new code” if this is your first device.");return;}}
+  }catch(e){err(e.status===409?"This code is already in use. Try another one.":"Couldn't reach the sync server. Check your connection and try again.");return;}
+  saveSyncCfg({user,dev,code,since:0,initial:true});
   const d={};for(let i=0;i<_store.length;i++){const k=_store.key(i);if(isSyncKey(k))d[k]=1;}   /* upload what this device already has */
   rawSet(SYNC_DIRTY,JSON.stringify(d));
   showToast("☁️ Turning on sync…");
   await syncNow();
-  if(SYNC.status==="ok")showToast("✅ Sync is on. Use the same code on your other devices.");
+  if(SYNC.status==="ok")showToast(mode==="new"?"✅ Sync is on. Enter the same code on your other devices.":"✅ Connected — your progress is now synced.");
   if(location.hash.match(/^#\/(settings|guide)/i))renderGuide();
+}
+async function syncAction(body){   /* claim / check / snapshots (not part of the regular sync) */
+  const r=await fetch(SYNC_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),cache:"no-store"});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error((j&&j.error)||("Sync server error ("+r.status+")"));e.status=r.status;throw e;}
+  return j||{};
 }
 function disableSync(){
   saveSyncCfg(false);rawDel(SYNC_DIRTY);clearTimeout(SYNC.timer);SYNC.timer=null;setSyncStatus("off");
@@ -828,7 +894,7 @@ const fmt=t=>{const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60;return
 const ATT=id=>"medrev-att-"+id, BESTK=id=>"medrev-best-"+id;
 const getBest=id=>{try{return JSON.parse(localStorage.getItem(BESTK(id)))}catch(e){return null}};
 const getAtt=id=>{try{const d=JSON.parse(localStorage.getItem(ATT(id)));if(d&&Array.isArray(d.answers))return d}catch(e){}return null};
-const saveAtt=()=>{if(!E.id)return;try{localStorage.setItem(ATT(E.id),JSON.stringify({id:E.id,cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,items:compactItems(E.items)}))}catch(e){storageWarn();}};
+const saveAtt=()=>{if(!E.id)return;try{localStorage.setItem(ATT(E.id),JSON.stringify({id:E.id,ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,items:compactItems(E.items)}))}catch(e){storageWarn();}};
 const clearAtt=id=>{try{localStorage.removeItem(ATT(id))}catch(e){}};
 /* last finished attempt, kept so a refresh / revisit can still show the results + review */
 const LASTK=id=>"medrev-last-"+id;
@@ -1134,7 +1200,7 @@ function updateProgress(){
 
 /* ---------- ROUTER ---------- */
 function route(){
-  stopTimer();hideOverlays();
+  stopTimer();hideOverlays();app.classList.remove("wide");
   if(E.id&&!E.done)saveAtt();
   document.getElementById("topbar").hidden=true;
   const h=location.hash||"#/";
@@ -1335,6 +1401,7 @@ function openResetOverlay(){ /* feature-2 · confirm modal for wiping all progre
 }
 
 function resetAllProgress(){ /* feature-2 · actually erase all medrev-* (theme survives) */
+  keepForUndo("All progress was reset",backupKeys().filter(k=>!KEEP_ON_RESET.includes(k)));
   for(const k of backupKeys()){if(KEEP_ON_RESET.includes(k))continue;try{localStorage.removeItem(k);}catch(e){}}
   const ovl=document.getElementById("resetOverlay");if(ovl)ovl.hidden=true;
   showToast(syncCfg()?"🗑 All progress cleared on every synced device.":"🗑 All progress cleared.");
@@ -1379,6 +1446,7 @@ function applyImport(mode){
   const data=PENDING_IMPORT;PENDING_IMPORT=null;
   document.getElementById("importOverlay").hidden=true;if(!data)return;
   let n=0;
+  keepForUndo("Backup "+(mode==="replace"?"replaced":"merged into")+" your progress",[...new Set([...backupKeys(),...Object.keys(data)])]);
   if(mode==="replace"){   /* make this browser match the file: drop progress the file doesn't have (theme + session settings stay) */
     for(const k of backupKeys()){if(KEEP_ON_RESET.includes(k)||k in data)continue;try{localStorage.removeItem(k);}catch(e){}}
   }
@@ -1415,7 +1483,8 @@ function renderHome(){
   const allBests=officialExams.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
   const overallAvg=totalEx?Math.round(allBests.reduce((s,b)=>s+b.pct,0)/totalEx):0;   /* same definition as the subject bars: not-yet-taken exams count as 0 */
   const weakCount=weakList().length;
-  const prog=Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>x.att&&x.att.answers.some(a=>a!==null));
+  const prog=Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>x.att&&x.att.answers.some(a=>a!==null))
+    .sort((x,y)=>(y.att.ts||0)-(x.att.ts||0));   /* most recently touched first */
   const hasExams=k=>Object.values(EXAMS).some(e=>e.subject===k&&!e.mixed);
   const subCard=([k,s])=>{
     const exsAll=Object.entries(EXAMS).filter(([,e])=>e.subject===k);
@@ -1444,7 +1513,9 @@ function renderHome(){
       <h3 class="sect-h" style="margin:22px 0 10px">🕒 Coming soon</h3>
       <div class="soon-list">${soon.map(([k,s])=>`<a class="soon-chip" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}"><span class="soon-ic" style="background:${s.color}">${s.icon}</span>${s.name}</a>`).join("")}</div>
     </div>`:"";
+  app.classList.toggle("wide",prog.length>0);
   app.innerHTML=`
+  <div class="home-grid ${prog.length?"has-side":""}"><div class="home-main">
   <div class="sitehero">
     <div class="hero-top"><h1>🩺 Med Reviewer Hub</h1>${themeBtnHTML("","margin-left:auto")}</div>
     <p>2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027 — pick a subject, choose a topic exam, answer one question at a time with instant feedback.</p>
@@ -1459,21 +1530,11 @@ function renderHome(){
       ${weakCount?`<button class="btn hero-cta" onclick="launchWeak(25)">🔥 Drill my weak spots (${weakCount})</button>`:""}
       <a class="btn hero-cta" href="#/progress">📊 My Progress</a>
     </div>
-    ${syncCfg()?`<a class="sync-chip" href="#/settings">☁️ <span data-sync-status data-state="${SYNC.status}">${esc(syncStatusText())}</span></a>`:""}
+    ${syncCfg()?`<a class="sync-chip" href="#/settings">☁️ <span data-sync-status data-state="${syncState()}">${esc(syncStatusText())}</span></a>`:""}
   </div>
   ${dataWarnHTML()}
-  ${prog.length?`
-    <div class="resume-sec" style="margin-top:18px">
-      <div class="resume-head">
-        <h3 class="sect-h" style="margin:0">⏳ Continue where you left off</h3>
-        <button class="btn-flag" data-clear-all title="Discard every unfinished exam in this list">🧹 Clear all${prog.length>1?` (${prog.length})`:""}</button>
-      </div>
-      <div class="resumebox" style="margin:0 0 18px;padding:4px 18px">
-        ${prog.map(x=>{const ex=EXAMS[x.id];const d=x.att.answers.filter(a=>a!==null).length;
-          return `<div class="resumeitem"><div><b>${ex.icon} ${ex.title}</b> <span class="chip skipc">${d}/${x.att.answers.length} answered</span></div>
-          <div class="resume-btns"><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Discard ${esc(ex.title)}">✕ Clear</button><a class="btn ghost" href="#/exam/${x.id}">Resume →</a></div></div>`;}).join("")}
-      </div>
-    </div>`:""}
+  ${syncNagHTML()}
+  ${prog.length?`<div class="cont-compact">${continueHTML(prog,"compact")}</div>`:""}
   <div class="search-area">
     <input type="search" class="search-input" placeholder="🔍 Search exams, subjects, or any question text…" aria-label="Search subjects and exams">
     <div class="search-sec">
@@ -1485,10 +1546,31 @@ function renderHome(){
     <div class="qsearch" hidden></div>
   </div>
   <div style="margin-top:18px;text-align:center"><a class="btn ghost" href="#/settings">⚙️ Settings & Backup</a></div>
-  <p class="foot">Built as a personal reviewer · progress & best scores are saved locally in this browser.<br>Last updated: Nov 29, 2026</p>`;
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br>Last updated: Nov 29, 2026</p>
+  </div>${prog.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(prog,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
+  bindSyncNag();
   syncThemeBtns();
+}
+let CONT_ALL=false;   /* phone/iPad list: show only the 2 most recent until "Show all" */
+function continueHTML(prog,variant){
+  const side=variant==="side",shown=(side||CONT_ALL)?prog:prog.slice(0,2);
+  const item=x=>{const ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length,ago=x.att.ts?syncAgo(x.att.ts):"";
+    return side
+      ?`<div class="side-item"><a class="side-title" href="#/exam/${x.id}">${ex.icon} ${esc(ex.short||ex.title)}</a>
+          <div class="side-meta">${d}/${x.att.answers.length} answered${ago?" · "+ago:""}</div>
+          <div class="side-btns"><a class="btn side-resume" href="#/exam/${x.id}">Resume →</a><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button></div></div>`
+      :`<div class="resumeitem"><div><b>${ex.icon} ${ex.title}</b> <span class="chip skipc">${d}/${x.att.answers.length} answered${ago?" · "+ago:""}</span></div>
+          <div class="resume-btns"><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button><a class="btn ghost" href="#/exam/${x.id}">Resume →</a></div></div>`;};
+  return `<div class="resume-sec ${side?"side":""}">
+    <div class="resume-head">
+      <h3 class="sect-h" style="margin:0">⏳ ${side?"Continue":"Continue where you left off"}${prog.length>1?` <span class="muted">(${prog.length})</span>`:""}</h3>
+      <button class="btn-flag" data-clear-all title="Discard every unfinished exam in this list">🧹 Clear all</button>
+    </div>
+    <div class="resumebox">${shown.map(item).join("")}
+      ${!side&&prog.length>2?`<button class="cont-more" data-cont-more>${CONT_ALL?"Show less ▲":`Show all ${prog.length} ▼`}</button>`:""}
+    </div></div>`;
 }
 /* "Continue where you left off": discard one or all unfinished attempts (tap once to arm, again to confirm).
    Only the unfinished attempt goes; best scores, history and weak spots stay. With sync on, it clears on every device. */
@@ -1498,15 +1580,55 @@ function armTap(btn,label,fn){
   btn.dataset.armed="1";const old=btn.textContent;btn.textContent=label;btn.classList.add("armed");
   setTimeout(()=>{if(btn.isConnected){btn.dataset.armed="";btn.textContent=old;btn.classList.remove("armed");}},4000);
 }
+const NAGK="medrevlocal-syncnag";   /* not synced, not backed up: just this browser */
+function syncNagHTML(){
+  if(syncCfg())return "";
+  const has=backupKeys().some(k=>/^medrev-(best|att|hist|weak)/.test(k));
+  let until=0;try{until=+_ls.get.call(_store,NAGK)||0}catch(e){}
+  if(!has||Date.now()<until)return "";
+  return `<div class="sync-nag" role="note">⚠️ <div style="flex:1"><b>Your progress is only saved in this browser.</b> Clearing browser data, switching browsers, or not opening the site for a while can erase it. Turn on sync to keep it safe and use it on your other devices.</div>
+    <div class="nag-btns"><a class="btn" href="#/settings">☁️ Turn on sync</a><button class="btn ghost" data-nag-later>Not now</button></div></div>`;
+}
+function bindSyncNag(){
+  const b=app.querySelector("[data-nag-later]");
+  if(b)b.onclick=()=>{try{_ls.set.call(_store,NAGK,String(Date.now()+7*86400000))}catch(e){}renderHome();};   /* ask again in a week */
+}
+/* ---------- Undo for Clear / Clear all / Reset / Import / Restore ----------
+   The previous values are kept in this browser for a short time (and survive the reload that Reset/Import do). */
+const UNDOK="medrevlocal-undo",UNDO_MS=12000;
+function keepForUndo(label,keys){
+  const data={};for(const k of keys)data[k]=rawGet(k);
+  try{_ls.set.call(_store,UNDOK,JSON.stringify({label,data,exp:Date.now()+UNDO_MS}))}catch(e){}
+}
+function getUndo(){try{const u=JSON.parse(_ls.get.call(_store,UNDOK));return(u&&u.exp>Date.now())?u:null}catch(e){return null}}
+function showUndoBar(){
+  const u=getUndo();let bar=document.getElementById("undoBar");
+  if(!u){if(bar)bar.remove();return;}
+  if(!bar){bar=document.createElement("div");bar.id="undoBar";bar.className="undo-bar";bar.setAttribute("role","status");document.body.appendChild(bar);}
+  bar.innerHTML=`<span>${esc(u.label)}</span><button class="btn" id="undoBtn">↶ Undo</button>`;
+  document.getElementById("undoBtn").onclick=doUndo;
+  clearTimeout(showUndoBar.t);showUndoBar.t=setTimeout(()=>{const b=document.getElementById("undoBar");if(b)b.remove();},u.exp-Date.now());
+}
+function doUndo(){
+  const u=getUndo();try{_ls.del.call(_store,UNDOK)}catch(e){}
+  const bar=document.getElementById("undoBar");if(bar)bar.remove();
+  if(!u)return;
+  for(const [k,v] of Object.entries(u.data)){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){storageWarn();}}
+  for(const sid of Object.keys(SCRATCH))if(k_in(u.data,ATT(sid)))delete EXAMS[sid];
+  loadLaunch();showToast("↶ Undone");
+  syncThen(()=>{E.id=null;route();});
+}
+const k_in=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function bindResumeClear(){
   app.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>armTap(b,"Tap again to clear",()=>{
-    const ex=EXAMS[b.dataset.clear];discardAttempt(b.dataset.clear);
-    showToast("🧹 Cleared "+(ex?ex.short||ex.title:"attempt")+" — best scores stay.");renderHome();}));
-  const all=app.querySelector("[data-clear-all]");
-  if(all)all.onclick=()=>armTap(all,"⚠️ Tap again to clear all",()=>{
+    const ex=EXAMS[b.dataset.clear];
+    keepForUndo("Cleared "+(ex?ex.short||ex.title:"attempt"),[ATT(b.dataset.clear)]);
+    discardAttempt(b.dataset.clear);renderHome();showUndoBar();}));
+  app.querySelectorAll("[data-clear-all]").forEach(all=>all.onclick=()=>armTap(all,"⚠️ Tap again",()=>{
     const ids=Object.keys(EXAMS).filter(id=>{const a=getAtt(id);return a&&a.answers.some(x=>x!==null);});
-    ids.forEach(discardAttempt);
-    showToast("🧹 Cleared "+ids.length+" unfinished exam"+(ids.length===1?"":"s")+" — best scores stay.");renderHome();});
+    keepForUndo("Cleared "+ids.length+" unfinished exam"+(ids.length===1?"":"s"),ids.map(ATT));
+    ids.forEach(discardAttempt);renderHome();showUndoBar();}));
+  app.querySelectorAll("[data-cont-more]").forEach(b=>b.onclick=()=>{CONT_ALL=!CONT_ALL;const y=window.scrollY;renderHome();window.scrollTo({top:y});});
 }
 
 /* ---------- PROGRESS ---------- */
@@ -1555,8 +1677,9 @@ function renderGuide(){
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>⚙️ Settings & Backup</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="card howto" style="margin-top:6px">
-    <div class="backupcard">
-      <h3 style="font-size:15px;margin-bottom:8px">💾 Data & Progress Backup</h3>
+    ${syncCardHTML().replace('style="margin-top:14px"','')}
+    <div class="backupcard" style="margin-top:14px">
+      <h3 style="font-size:15px;margin-bottom:8px">💾 Backup to a file</h3>
       <p style="font-size:13px;color:var(--muted)">Your progress, scores, history and weak spots live in this browser's local storage. Export a backup before clearing browser data, or to move to another device (Import offers Merge or Replace).</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="btn" onclick="exportBackup()">📤 Export Backup (.json)</button>
@@ -1565,7 +1688,6 @@ function renderGuide(){
         <input type="file" id="importBackupFile" accept="application/json,.json" hidden onchange="importBackup(this)">
       </div>
     </div>
-    ${syncCardHTML()}
     <h3 style="font-size:15px;margin-top:18px">🛠 Session settings</h3>
     <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Tutor/Exam mode and the shuffle switches on each exam card are remembered. Exams you haven't set yet start with your most recent choice${LAUNCH._last?` (now: <b>${s.mode==="exam"?"📝 Exam":"📖 Tutor"}</b>${s.shuffleQ?" · shuffle questions":""}${s.shuffleO?" · shuffle choices":""})`:""}.</p>
     <h3 style="font-size:15px;margin-top:18px">⌨️ Shortcuts</h3>
@@ -1603,31 +1725,72 @@ function syncCardHTML(){
   const c=syncCfg();
   return `<div class="backupcard" id="syncCard" style="margin-top:14px">
     <h3 style="font-size:15px;margin-bottom:8px">☁️ Sync across devices</h3>
-    ${c?`<p style="font-size:13.5px">Sync is <b>on</b> for this device · <span class="sync-state" data-sync-status data-state="${SYNC.status}">${esc(syncStatusText())}</span></p>
-      <p style="font-size:13px;color:var(--muted);margin-top:6px">Your scores, weak spots, history and unfinished exams follow you. On another device, open Settings & Backup and enter the <b>same sync code</b>. Changes upload within about 10 seconds and when you switch away from the site.</p>
+    ${c?`<p style="font-size:13.5px">Sync is <b>on</b> for this device · <span class="sync-state" data-sync-status data-state="${syncState()}">${esc(syncStatusText())}</span></p>
+      <p style="font-size:13px;color:var(--muted);margin-top:6px">It runs by itself: your scores, weak spots, history and unfinished exams upload about every 10 seconds while you study and whenever you switch away, and download when you open the site.</p>
+      <div class="code-row">🔑 Your sync code: ${c.code?`<code id="codeShow" data-code="${esc(c.code)}">••••••••</code> <button class="btn-flag" id="codeToggle">Show</button>`:`<span class="muted">not stored on this device (turn sync off and back on with “Use my existing code” to store it here)</span>`}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="btn" id="syncNowBtn">🔄 Sync now</button>
         <button class="btn ghost" id="syncOffBtn">Turn off on this device</button>
+      </div>
+      <div class="snap-box">
+        <h4 style="font-size:14px;margin:0 0 4px">🗂 Daily cloud backups</h4>
+        <p style="font-size:12.5px;color:var(--muted)">A full copy of your progress is saved once a day and kept for 14 days, so a mistake found later can still be undone.</p>
+        <button class="btn ghost" id="snapListBtn" style="margin-top:8px">Show backups</button>
+        <div id="snapList"></div>
       </div>`
-    :`<p style="font-size:13px;color:var(--muted)">Make up a private <b>sync code</b> (at least 8 characters, like a password) and enter the same code on each of your devices. Your progress will then follow you: stop on your iPad, continue on your phone.</p>
-      <form onsubmit="return false" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
+    :`<p style="font-size:13px;color:var(--muted)">Pick a private <b>sync code</b> (at least 8 characters, like a password). On your <b>first device</b>, tap <b>Create new code</b>. On your <b>other devices</b>, enter the same code and tap <b>Use my existing code</b>. After that, syncing is automatic.</p>
+      <form onsubmit="return false" style="margin-top:12px">
         <input type="text" name="username" value="Med Reviewer sync" autocomplete="username" hidden>
-        <input type="password" id="syncCodeIn" class="search-input" style="flex:1;min-width:200px;margin:0" placeholder="Your sync code" autocomplete="new-password" autocapitalize="off" spellcheck="false" aria-label="Sync code">
-        <button class="btn" id="syncOnBtn" type="button">☁️ Turn on sync</button>
+        <input type="password" id="syncCodeIn" class="search-input" style="width:100%;margin:0" placeholder="Your sync code" autocomplete="new-password" autocapitalize="off" spellcheck="false" aria-label="Sync code">
+        <p id="syncErr" class="sync-err" role="alert" hidden></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn" id="syncNewBtn" type="button">✨ Create new code</button>
+          <button class="btn ghost" id="syncJoinBtn" type="button">🔗 Use my existing code</button>
+        </div>
       </form>
       <label class="sw" style="margin-top:8px;font-size:12.5px"><input type="checkbox" id="syncShow"> Show code</label>
-      <p style="font-size:12px;color:var(--muted);margin-top:8px">Keep the code to yourself: anyone with it could see and change your progress. Only a scrambled form of the code is sent; it can't be recovered, so remember it.</p>`}
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">Keep the code to yourself: anyone with it could see and change your progress. It's stored only on your devices (you can view it later in this card) and only a scrambled form is sent online.</p>`}
   </div>`;
 }
 function bindSyncCard(){
-  const on=document.getElementById("syncOnBtn"),inp=document.getElementById("syncCodeIn");
-  if(on&&inp){
-    on.onclick=()=>enableSync(inp.value);
-    inp.addEventListener("keydown",e=>{if(e.key==="Enter")enableSync(inp.value);});
+  const inp=document.getElementById("syncCodeIn");
+  if(inp){
+    const nb=document.getElementById("syncNewBtn"),jb=document.getElementById("syncJoinBtn");
+    const busy=on=>{nb.disabled=jb.disabled=on;};
+    nb.onclick=async()=>{busy(true);await enableSync(inp.value,"new");busy(false);};
+    jb.onclick=async()=>{busy(true);await enableSync(inp.value,"join");busy(false);};
+    inp.addEventListener("input",()=>{const e=document.getElementById("syncErr");if(e)e.hidden=true;});
     const sh=document.getElementById("syncShow");if(sh)sh.onchange=()=>{inp.type=sh.checked?"text":"password";};
   }
+  const tg=document.getElementById("codeToggle");
+  if(tg)tg.onclick=()=>{const c=document.getElementById("codeShow"),on=tg.textContent==="Show";c.textContent=on?c.dataset.code:"••••••••";tg.textContent=on?"Hide":"Show";};
   const now=document.getElementById("syncNowBtn");if(now)now.onclick=()=>syncNow();
-  const off=document.getElementById("syncOffBtn");if(off)off.onclick=disableSync;
+  const off=document.getElementById("syncOffBtn");if(off)off.onclick=()=>armTap(off,"Tap again to turn off",disableSync);
+  const sl=document.getElementById("snapListBtn");if(sl)sl.onclick=listBackups;
+}
+async function listBackups(){
+  const c=syncCfg(),box=document.getElementById("snapList");if(!c||!box)return;
+  box.innerHTML=`<p class="muted" style="font-size:13px;margin-top:8px">Loading…</p>`;
+  try{
+    const r=await syncAction({user:c.user,dev:c.dev,action:"snap-list"});
+    const fmtDay=d=>new Date(d+"T12:00:00+08:00").toLocaleDateString("en-PH",{weekday:"short",month:"short",day:"numeric"});
+    box.innerHTML=(r.snaps||[]).length?`<div class="snap-rows">${r.snaps.map(x=>`<div class="snap-row"><span>${fmtDay(x.day)}${x.day===manilaToday()?" (today)":""}</span><span class="muted">${Math.max(1,Math.round(x.size/1024))} KB</span><button class="btn ghost" data-restore="${x.day}">Restore</button></div>`).join("")}</div>
+      <p class="muted" style="font-size:12px;margin-top:6px">Restoring replaces your current progress on every synced device with that day's copy. You can undo it right after.</p>`
+      :`<p class="muted" style="font-size:13px;margin-top:8px">No backups yet — the first one is saved after today's first sync.</p>`;
+    box.querySelectorAll("[data-restore]").forEach(b=>b.onclick=()=>armTap(b,"Tap again",()=>restoreBackup(b.dataset.restore)));
+  }catch(e){box.innerHTML=`<p class="sync-err" style="margin-top:8px">Couldn't load backups: ${esc(e.message)}</p>`;}
+}
+async function restoreBackup(day){
+  const c=syncCfg();if(!c)return;
+  try{
+    const r=await syncAction({user:c.user,dev:c.dev,action:"snap-get",day});
+    const data=JSON.parse(r.data);
+    keepForUndo("Restored the backup from "+day,[...new Set([...backupKeys(),...Object.keys(data)])]);
+    for(const k of backupKeys()){if(KEEP_ON_RESET.includes(k)||k_in(data,k))continue;localStorage.removeItem(k);}
+    for(const [k,v] of Object.entries(data))if(/^medrev-[\w-]+$/.test(k)&&typeof v==="string"&&!k.startsWith("medrev-sync-"))localStorage.setItem(k,v);
+    showToast("🗂 Restored "+day+" — syncing to your other devices…");
+    syncThen(()=>{location.hash="#/";location.reload();},400);
+  }catch(e){showToast("❌ Couldn't restore: "+e.message);}
 }
 
 /* ---------- SUBJECT PAGE ---------- */
@@ -2284,6 +2447,8 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
 }
 if(!location.hash)location.hash="#/";
 initSyncListeners();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)return navigator.storage.persist();}).catch(()=>{});}catch(e){}
+setTimeout(showUndoBar,300);
 if(syncCfg()){   /* get the latest progress from other devices before the first screen (max 4 s) */
   app.innerHTML=`<div class="emptybox" style="margin-top:40px"><div class="big">☁️</div><b>Syncing your progress…</b></div>`;
   Promise.race([syncNow(),new Promise(r=>setTimeout(r,4000))]).then(()=>{SYNC.booted=true;route();},()=>{SYNC.booted=true;route();});

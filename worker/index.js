@@ -7,6 +7,13 @@
  *   push  : changed localStorage entries; v === null means "deleted on that device"
  * Response {now, pull:[{k, v, t}]}
  *
+ * Other actions (same endpoint, body.action):
+ *   "claim"     first device creates a code → 409 if that code is already in use
+ *   "check"     another device joins → {exists} so a mistyped code is caught
+ *   "snap-save" {data} once a day: a full copy of the progress (first copy of the day wins)
+ *   "snap-list" → {snaps:[{day, t, size}]} (last 14 days kept)
+ *   "snap-get"  {day} → {day, data}
+ *
  * One row per (user, key). Writes are last-writer-wins per key; the browser merges
  * best scores / history / weak spots / stats before pushing, so nothing is lost.
  */
@@ -18,14 +25,51 @@ const MAX_ITEMS = 400;            // entries per push
 const MAX_VALUE = 300_000;        // chars per entry
 const ROWS_PER_INSERT = 20;       // 5 params per row -> 100 bound params (D1 maximum)
 
+const SNAP_DAYS = 14;
+const MAX_SNAP = 1_800_000;       // chars per daily copy (D1 rows max out at 2 MB)
+
 let schemaReady = null;
 function ensureSchema(db) {
   if (!schemaReady) {
-    schemaReady = db.prepare(
-      "CREATE TABLE IF NOT EXISTS kv (u TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, d TEXT, PRIMARY KEY (u, k)) WITHOUT ROWID"
-    ).run().catch(err => { schemaReady = null; throw err; });
+    schemaReady = db.batch([
+      db.prepare("CREATE TABLE IF NOT EXISTS kv (u TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, d TEXT, PRIMARY KEY (u, k)) WITHOUT ROWID"),
+      db.prepare("CREATE TABLE IF NOT EXISTS snaps (u TEXT NOT NULL, day TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (u, day)) WITHOUT ROWID")
+    ]).catch(err => { schemaReady = null; throw err; });
   }
   return schemaReady;
+}
+const manilaDay = (ms) => new Date(ms + 8 * 3600_000).toISOString().slice(0, 10);   // the user's calendar day (UTC+8)
+const codeInUse = async (db, user) => !!(await db.prepare("SELECT 1 AS x FROM kv WHERE u = ? LIMIT 1").bind(user).first());
+
+async function handleAction(action, body, user, dev, env) {
+  const db = env.DB, now = Date.now();
+  if (action === "check") return json({ exists: await codeInUse(db, user) });
+  if (action === "claim") {
+    if (await codeInUse(db, user)) return json({ error: "This code is already in use. Try another one." }, 409);
+    await db.prepare("INSERT INTO kv (u, k, v, t, d) VALUES (?, '_claimed', NULL, ?, ?) ON CONFLICT (u, k) DO NOTHING").bind(user, now, dev).run();
+    return json({ ok: true, now });
+  }
+  if (action === "snap-save") {
+    const data = typeof body.data === "string" ? body.data : "";
+    if (!data || data.length > MAX_SNAP) return json({ error: "Backup too large" }, 413);
+    const day = manilaDay(now), cutoff = manilaDay(now - SNAP_DAYS * 86400_000);
+    await db.batch([
+      db.prepare("INSERT INTO snaps (u, day, v, t) VALUES (?, ?, ?, ?) ON CONFLICT (u, day) DO NOTHING").bind(user, day, data, now),
+      db.prepare("DELETE FROM snaps WHERE u = ? AND day <= ?").bind(user, cutoff)
+    ]);
+    return json({ ok: true, day });
+  }
+  if (action === "snap-list") {
+    const r = await db.prepare("SELECT day, t, length(v) AS size FROM snaps WHERE u = ? ORDER BY day DESC").bind(user).all();
+    return json({ snaps: r.results || [] });
+  }
+  if (action === "snap-get") {
+    const day = String(body.day || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return json({ error: "Bad day" }, 400);
+    const row = await db.prepare("SELECT v FROM snaps WHERE u = ? AND day = ?").bind(user, day).first();
+    return row ? json({ day, data: row.v }) : json({ error: "No backup for that day" }, 404);
+  }
+  return json({ error: "Unknown action" }, 400);
 }
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
@@ -44,6 +88,11 @@ async function handleSync(request, env) {
   const dev = String(body.dev || "").slice(0, 40);
   const since = Number.isFinite(body.since) ? Math.max(0, body.since) : 0;
   if (!USER_RE.test(user)) return json({ error: "Bad sync code" }, 400);
+
+  if (body.action) {
+    await ensureSchema(env.DB);
+    return handleAction(String(body.action), body, user, dev, env);
+  }
 
   const push = Array.isArray(body.push) ? body.push : [];
   if (push.length > MAX_ITEMS) return json({ error: "Too many items" }, 413);
