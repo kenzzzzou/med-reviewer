@@ -424,7 +424,7 @@ try{
 <script src="data/patho.js?v=20261031b"></script>
 <script src="data/surg.js?v=20261031b"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261129c"></script>
+<script src="data/para.js?v=20261129d"></script>
 </head>
 <body>
 
@@ -2487,6 +2487,12 @@ const srsDayEnd=t=>srsDayAt(t,1);
 const getSrs=id=>{const v=lsGet(SRSK(id),{});return(v&&typeof v==="object"&&!Array.isArray(v))?v:{}};
 const srsCfg=()=>{const c=lsGet(SRSCFGK,{});return(c&&typeof c==="object"&&!Array.isArray(c))?c:{}};
 const cardKeyOf=r=>r[1]+"|"+r[2];
+function srsFind(cards,ref){ /* → [key, card]; falls back to the same question text at an older position */
+  const k=cardKeyOf(ref);if(cards[k])return [k,cards[k]];
+  const suf="|"+ref[2];for(const kk in cards)if(kk.slice(-suf.length)===suf&&cards[kk]&&cards[kk].s)return [kk,cards[kk]];
+  return [k,null];
+}
+function srsSet(cards,ref,c){const [old]=srsFind(cards,ref),k=cardKeyOf(ref);if(old!==k&&cards[old])cards[old]={s:0,u:c.u||Date.now()};cards[k]=c;}
 const srsRefOf=(id,q,i)=>q._r||[id,i,qHash(q.q)];
 function srsSchedule(c0,g,now,preview){ /* g: 1 Again · 2 Hard · 3 Good · 4 Easy → the card's next state */
   const P=SRS_P,c=(c0&&c0.s)?{...c0}:{s:0,i:0,e:P.ease0,st:0,l:0,r:(c0&&c0.r)||0};
@@ -2529,10 +2535,10 @@ function srsFromExam(items,answers){ /* a finished exam also counts as a review 
   items.forEach((q,i)=>{
     const a=answers[i];if(a===null||a===undefined||!q._r)return;
     const id=q._r[0];if(!EXAMS[id]||isScratch(id))return;
-    const all=byEx[id]||(byEx[id]=getSrs(id)),k=cardKeyOf(q._r),c=all[k],ok=a===q.a;
-    if(!ok)all[k]=srsSchedule(c,1,now);                                     /* missed → relearn it soon */
-    else if(!c||!c.s)all[k]=srsSchedule(srsSchedule(null,3,now),3,now);     /* first time, right → review tomorrow */
-    else if((c.s===2&&c.d<end)||(c.s!==2&&c.d<=now))all[k]=srsSchedule(c,3,now);   /* right and due → Good */
+    const all=byEx[id]||(byEx[id]=getSrs(id)),c=srsFind(all,q._r)[1],ok=a===q.a;
+    if(!ok)srsSet(all,q._r,srsSchedule(c,1,now));                                     /* missed → relearn it soon */
+    else if(!c||!c.s)srsSet(all,q._r,srsSchedule(srsSchedule(null,3,now),3,now));     /* first time, right → review tomorrow */
+    else if((c.s===2&&c.d<end)||(c.s!==2&&c.d<=now))srsSet(all,q._r,srsSchedule(c,3,now));   /* right and due → Good */
   });
   for(const id in byEx)lsSet(SRSK(id),byEx[id]);
 }
@@ -2542,7 +2548,7 @@ function srsMigrateWeak(){ /* once: existing weak spots become learning cards du
   for(const w of weakList()){
     const id=w.ref[0];if(!EXAMS[id])continue;
     const all=byEx[id]||(byEx[id]=getSrs(id)),k=cardKeyOf(w.ref);
-    if(!all[k]||!all[k].s)all[k]={s:1,st:0,d:now,i:0,e:SRS_P.ease0,l:0,r:0,u:now};
+    if(!srsFind(all,w.ref)[1])all[k]={s:1,st:0,d:now,i:0,e:SRS_P.ease0,l:0,r:0,u:now};
   }
   for(const id in byEx)lsSet(SRSK(id),byEx[id]);
   cfg.mig=1;lsSet(SRSCFGK,cfg);
@@ -2568,9 +2574,10 @@ function srsNewLeft(now){
 function deckScan(deck,now){
   const end=srsDayEnd(now),o={nw:[],lrn:[],rev:[],seen:0,total:0,leech:0,next:null};
   for(const [id,e] of deckExams(deck)){
-    const cards=getSrs(id);
+    const cards=getSrs(id),bySuf={};
+    for(const kk in cards){const c=cards[kk];if(c&&c.s){const h=kk.slice(kk.indexOf("|")+1);if(!bySuf[h])bySuf[h]=c;}}
     e.data.forEach((q,i)=>{
-      const ref=srsRefOf(id,q,i),c=cards[cardKeyOf(ref)];o.total++;
+      const ref=srsRefOf(id,q,i),k=cardKeyOf(ref),c=(cards[k]&&cards[k].s)?cards[k]:(cards[k]?null:(bySuf[ref[2]]||null));o.total++;
       if(!c||!c.s){o.nw.push({ref,q,c:null});return;}
       o.seen++;if((c.l||0)>=SRS_P.leech)o.leech++;
       if(c.d<end){(c.s===2?o.rev:o.lrn).push({ref,q,c});}
@@ -2759,9 +2766,10 @@ function ankiRate(g){
   const q=cur.item,ok=ANKI.ans===q.a;if(!ok)g=1;
   const now=Date.now(),id=cur.ref[0],k=cardKeyOf(cur.ref),wk=weakKey(cur.ref);
   const cards=getSrs(id),weak=getWeak(),stats=getStats(),cfg=srsCfg();
-  ANKI.undo={cur,ans:ANKI.ans,typed:ANKI.typed,clue:ANKI.clue,card:cards[k]||null,weak:weak[wk]?JSON.parse(JSON.stringify(weak[wk])):null,
+  const [oldK,oldC]=srsFind(cards,cur.ref);
+  ANKI.undo={cur,ans:ANKI.ans,typed:ANKI.typed,clue:ANKI.clue,card:oldC||null,oldK,weak:weak[wk]?JSON.parse(JSON.stringify(weak[wk])):null,
     stat:stats[id]?stats[id].slice():null,cfg:{nd:cfg.nd,nn:cfg.nn},done:ANKI.done,right:ANKI.right};
-  cards[k]=srsSchedule(cur.c,g,now);lsSet(SRSK(id),cards);
+  srsSet(cards,cur.ref,srsSchedule(cur.c,g,now));lsSet(SRSK(id),cards);
   noteAnswer(weak,stats,q,ok);lsSet(WEAKK,weak);lsSet(STATSK,stats);
   if(!cur.c||!cur.c.s){const day=srsDayStart(now);cfg.nn=(cfg.nd===day?(cfg.nn||0):0)+1;cfg.nd=day;lsSet(SRSCFGK,cfg);}
   ANKI.done++;if(ok)ANKI.right++;
@@ -2770,7 +2778,7 @@ function ankiRate(g){
 function ankiUndo(){
   const u=ANKI.undo;if(!u)return;
   const id=u.cur.ref[0],k=cardKeyOf(u.cur.ref),wk=weakKey(u.cur.ref),now=Date.now();
-  const cards=getSrs(id);cards[k]=u.card?{...u.card,u:now}:{s:0,u:now};lsSet(SRSK(id),cards);   /* stamped "now" so sync keeps the undone version */
+  const cards=getSrs(id);cards[k]=u.card?{...u.card,u:now}:{s:0,u:now};if(u.oldK&&u.oldK!==k&&u.card){cards[u.oldK]={...u.card,u:now};cards[k]={s:0,u:now};}lsSet(SRSK(id),cards);   /* stamped "now" so sync keeps the undone version */
   const weak=getWeak();if(u.weak)weak[wk]={...u.weak,u:now};else delete weak[wk];lsSet(WEAKK,weak);
   const stats=getStats();if(u.stat)stats[id]=u.stat;else delete stats[id];lsSet(STATSK,stats);
   const cfg=srsCfg();cfg.nd=u.cfg.nd;cfg.nn=u.cfg.nn;lsSet(SRSCFGK,cfg);
