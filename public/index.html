@@ -272,6 +272,24 @@
 
   /* explanation artwork & tables (feature: images, diagrams, Markdown tables in rationalizations) */
   .explain-img-wrap{margin:10px 0 2px}
+  /* image identification (practicals) */
+  .idpics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 4px}
+  .idpics.one{grid-template-columns:minmax(0,520px);justify-content:center}
+  .idpics figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+  .idpics img{width:100%;height:320px;object-fit:contain;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:zoom-in}
+  [data-theme="dark"] .idpics img{background:#0d1422}
+  .idpics figcaption{font-size:12px;color:var(--muted)}
+  .idpics.sm img{height:190px}
+  .idbox{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:4px}
+  .idrow{display:flex;gap:10px}
+  .idinput{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--border);border-radius:12px;background:var(--card);color:var(--ink)}
+  .idinput:focus{outline:none;border-color:var(--blue)}
+  .idinput:disabled{opacity:.8}
+  .idcluebtn{justify-self:start}
+  .idsaved{font-size:13px;color:var(--muted)}
+  .idclue-h{font-size:13.5px;font-weight:700;margin:14px 0 8px;color:var(--muted)}
+  .idyour,.idkey{font-size:14.5px;margin:4px 0 8px}
+  @media(max-width:600px){.idpics{gap:8px}.idpics img{height:210px}.idpics.sm img{height:140px}.idrow .btn{padding-left:14px;padding-right:14px}}
   .explain-img{max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--border);display:block;margin:0 auto;object-fit:contain;cursor:zoom-in;background:#fff}
   [data-theme="dark"] .explain-img{background:#0d1422}
   .explain table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
@@ -383,6 +401,7 @@ try{
 <script src="data/patho.js?v=20261031b"></script>
 <script src="data/surg.js?v=20261031b"></script>
 <script src="data/pharma.js?v=20261031b"></script>
+<script src="data/para.js?v=20261129a"></script>
 </head>
 <body>
 
@@ -745,7 +764,10 @@ const rawBank=name=>{
 const toQ=r=>{
   const tier=String((r&&r[0])||"").trim().toUpperCase();
   if(tier[0]!=="L"&&tier[0]!=="H")BANK_ISSUES.push('unknown tier "'+(r&&r[0])+'" (treated as HOTS): '+String((r&&r[1])||"").slice(0,70));
-  return {t:tier[0]==="L"?"LOTS":"HOTS",q:r&&r[1],o:r&&r[2],a:r&&r[3],e:r&&r[4],img:(r&&r[5])||""};
+  const q={t:tier[0]==="L"?"LOTS":"HOTS",q:r&&r[1],o:r&&r[2],a:r&&r[3],e:r&&r[4],img:(r&&r[5])||""};
+  const x=r&&r[6];   /* optional 7th element → image-identification item (practicals): {pics, acc, rej} */
+  if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];}
+  return q;
 };
 function validateBank(){ /* logs problems; only structurally broken items (that would crash rendering) are removed */
   for(const [id,e] of Object.entries(EXAMS)){
@@ -755,6 +777,7 @@ function validateBank(){ /* logs problems; only structurally broken items (that 
       if(!Number.isInteger(q.a)||q.a<0||q.a>=q.o.length)BANK_ISSUES.push(at+": answer index "+q.a+" is out of range (0–"+(q.o.length-1)+")");
       if(new Set(q.o.map(o=>String(o).trim().toLowerCase())).size!==q.o.length)BANK_ISSUES.push(at+": duplicate answer choices");
       if(!q.e||!String(q.e).trim())BANK_ISSUES.push(at+": missing rationalization");
+      if(q.kind==="id"&&(!q.pics.length||!q.acc.length))BANK_ISSUES.push(at+": identification item needs pictures and accepted answers");
       return true;
     });
   }
@@ -849,6 +872,10 @@ const EXAMS={
     tags: ["pharmacology", "pharma", "psychopharma", "antidepressants", "ssri", "tca", "snri", "bipolar", "lithium", "schizophrenia", "antipsychotics", "benzodiazepines"],
     data: rawBank("PSYCHOPHARMACOLOGY_RAW").map(toQ)
   },
+  "para-prac2":{subject:"para",icon:"🔬",cls:"sec-violet",title:"2nd Practical Exam — Specimen Identification",short:"Para Practicals 2",
+    desc:"Type what you see: species, stage, hosts, infective & diagnostic stages from the practical slide photos · cestodes, amoebae, flagellates, ciliates · 💡 Show clue gives 4 choices",
+    tags:["practical","practicals","prac","identification","specimen","slides","cestodes","tapeworm","taenia","dipylidium","diphyllobothrium","hymenolepis","echinococcus","amoeba","entamoeba","iodamoeba","giardia","chilomastix","trichomonas","trypanosoma","balantidium","ova","cyst","trophozoite"],
+    data:rawBank("PARA_PRAC2_RAW").map(toQ)},
 };
 validateBank();
 EXAMS["ane-mega"]={subject:"ane",icon:"🔥",cls:"sec-amber",title:"MEGA Exam — All ANE Topics",short:"ANE Mega",
@@ -896,20 +923,21 @@ const fmt=t=>{const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60;return
 const ATT=id=>"medrev-att-"+id, BESTK=id=>"medrev-best-"+id;
 const getBest=id=>{try{return JSON.parse(localStorage.getItem(BESTK(id)))}catch(e){return null}};
 const getAtt=id=>{try{const d=JSON.parse(localStorage.getItem(ATT(id)));if(d&&Array.isArray(d.answers))return d}catch(e){}return null};
-const saveAtt=()=>{if(!E.id)return;try{localStorage.setItem(ATT(E.id),JSON.stringify({id:E.id,ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,items:compactItems(E.items)}))}catch(e){storageWarn();}};
+const saveAtt=()=>{if(!E.id)return;try{localStorage.setItem(ATT(E.id),JSON.stringify({id:E.id,ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items)}))}catch(e){storageWarn();}};
 const clearAtt=id=>{try{localStorage.removeItem(ATT(id))}catch(e){}};
 /* last finished attempt, kept so a refresh / revisit can still show the results + review */
 const LASTK=id=>"medrev-last-"+id;
 const getLast=id=>{try{const d=JSON.parse(localStorage.getItem(LASTK(id)));if(d&&Array.isArray(d.answers)&&d.last)return d}catch(e){}return null};
-function saveLast(){try{localStorage.setItem(LASTK(E.id),JSON.stringify({id:E.id,answers:E.answers,flags:E.flags,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,items:compactItems(E.items),last:E.last,best:E.best||null,date:Date.now()}))}catch(e){storageWarn();}}
+function saveLast(){try{localStorage.setItem(LASTK(E.id),JSON.stringify({id:E.id,answers:E.answers,flags:E.flags,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),last:E.last,best:E.best||null,date:Date.now()}))}catch(e){storageWarn();}}
 function restoreLast(id,sv){
   const items=restoreItems(sv.items);if(!items)throw new Error("empty");
   let answers=Array.isArray(sv.answers)?sv.answers.slice(0,items.length):[];while(answers.length<items.length)answers.push(null);
   const correct=answers.reduce((n,a,i)=>n+(a===items[i].a?1:0),0);   /* re-scored against the current answer key */
   return {id,cur:0,answers,flags:(sv.flags&&sv.flags.length===items.length)?sv.flags:new Array(items.length).fill(false),elim:{},elimMode:false,
-    mode:sv.mode||"tutor",shuffleQ:!!sv.shuffleQ,shuffleO:!!sv.shuffleO,isMissedRun:!!sv.isMissedRun,items,elapsed:(sv.last&&sv.last.time)||0,tid:null,done:true,filter:"all",
+    mode:sv.mode||"tutor",shuffleQ:!!sv.shuffleQ,shuffleO:!!sv.shuffleO,isMissedRun:!!sv.isMissedRun,typed:objOr(sv.typed),clue:objOr(sv.clue),items,elapsed:(sv.last&&sv.last.time)||0,tid:null,done:true,filter:"all",
     last:{correct,pct:Math.round(correct/items.length*100),time:(sv.last&&sv.last.time)||0},best:sv.best||null};
 }
+const objOr=o=>(o&&typeof o==="object"&&!Array.isArray(o))?o:{};
 const setReviewURL=(id,on)=>{try{history.replaceState(null,"",(on?"#/exam/"+id+"/review":"#/exam/"+id));}catch(e){}};
 
 /* ---------- long-term study data: attempt history, weak spots, cumulative accuracy ---------- */
@@ -964,8 +992,10 @@ const ankiField=s=>'"'+String(s).replace(/"/g,'""')+'"';
 function exportAnki(entries,fileBase){ /* entries: [{q: display item, ex: exam}] → Anki "Import File" (tab-separated, HTML on) */
   if(!entries.length){showToast("Nothing to export.");return;}
   const rows=entries.map(({q,ex})=>{
-    const front=esc(q.q)+"<br><br>"+q.o.map((o,i)=>letter(i)+". "+esc(o)).join("<br>");
-    const back="<b>"+letter(q.a)+". "+esc(q.o[q.a])+"</b><br><br>"+(q.e||"");
+    const abs=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
+    const front=q.kind==="id"?(q.pics||[]).map(u=>'<img src="'+esc(abs(u))+'" style="max-width:48%">').join(" ")+"<br>"+esc(q.q)
+      :esc(q.q)+"<br><br>"+q.o.map((o,i)=>letter(i)+". "+esc(o)).join("<br>");
+    const back=q.kind==="id"?"<b>"+esc(q.o[q.a])+"</b><br><br>"+(q.e||""):"<b>"+letter(q.a)+". "+esc(q.o[q.a])+"</b><br><br>"+(q.e||"");
     const tag=((SUBJECTS[ex.subject]?SUBJECTS[ex.subject].name:"Misc")+"::"+(ex.short||ex.title)).replace(/[^\w:]+/g,"_");
     return [ankiField(front),ankiField(back),tag].join("\t");
   });
@@ -984,6 +1014,7 @@ function reportQuestion(i){
   const body=["**What is wrong:** ","","---",
     "**Exam:** "+ex.title+" (`"+where+"`"+(q._r?", hash `"+q._r[2]+"`":"")+")","",
     "**Question:** "+q.q,"",
+    ...(q.kind==="id"?["**Pictures:** "+(q.pics||[]).join(", "),"**Typed answer:** "+(idTyped(i)!==null?idTyped(i):"(none)")+(a===q.a?" ✅ accepted":(a!=null?" ❌ not accepted":"")),""]:[]),
     ...q.o.map((o,k)=>"- "+letter(k)+". "+o+(k===q.a?" ✅ *(answer key)*":"")+(k===a&&k!==q.a?" ❌ *(my answer)*":"")),"",
     "**Rationalization:** "+plain(q.e)].join("\n");
   const title="Question report: "+(ex.short||ex.title)+" — "+String(q.q).slice(0,60)+(String(q.q).length>60?"…":"");
@@ -1024,7 +1055,7 @@ const setBest=(id,pct,time)=>{const b=getBest(id)||{pct:0,attempts:0};
   const nb={pct:Math.max(pct,b.pct),last:pct,time,attempts:b.attempts+1,date:new Date().toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric"})};
   try{localStorage.setItem(BESTK(id),JSON.stringify(nb))}catch(e){storageWarn();}return nb;};
 
-let E={id:null,cur:0,answers:[],flags:[],elim:{},elimMode:false,mode:"tutor",shuffleQ:false,shuffleO:false,isMissedRun:false,items:[],elapsed:0,tid:null,done:false,filter:"all",last:null,best:null};
+let E={id:null,cur:0,answers:[],flags:[],elim:{},typed:{},clue:{},elimMode:false,mode:"tutor",shuffleQ:false,shuffleO:false,isMissedRun:false,items:[],elapsed:0,tid:null,done:false,filter:"all",last:null,best:null};
 /* per-exam launch settings (Tutor/Exam, shuffles) — remembered across visits in medrev-launch.
    "_last" holds the most recently chosen settings and becomes the default for exams you haven't set yet. */
 const LAUNCH={};
@@ -1049,6 +1080,7 @@ const LOCKED_CHOICE=/\b(all|none|both|any|neither)\b.*\b(above|these)\b|^\s*(bot
 const canShuffle=q=>!q.o.some(o=>LOCKED_CHOICE.test(String(o)));
 function mkItem(src,ref,perm){ /* display item from a bank question; perm[k] = original index of the option shown at position k */
   const q={t:src.t,q:src.q,o:src.o.slice(),a:src.a,e:src.e,img:src.img||"",_r:ref};
+  if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];}
   if(perm){q.o=perm.map(i=>src.o[i]);q.a=perm.indexOf(src.a);q._p=perm;}
   return q;
 }
@@ -1093,7 +1125,7 @@ function fresh(id,opts){
   if(opts.shuffleO===undefined)opts=Object.assign({},opts,{shuffleO:true});
   const items=buildItems(id,opts);
   return {id,cur:0,answers:new Array(items.length).fill(null),flags:new Array(items.length).fill(false),
-    elim:{},elimMode:false,mode:opts.mode||"tutor",shuffleQ:!!opts.shuffleQ,shuffleO:!!opts.shuffleO,isMissedRun:false,items,
+    elim:{},typed:{},clue:{},elimMode:false,mode:opts.mode||"tutor",shuffleQ:!!opts.shuffleQ,shuffleO:!!opts.shuffleO,isMissedRun:false,items,
     elapsed:0,tid:null,done:false,filter:"all",last:null,best:null};
 }
 function restoreSession(id, sv){
@@ -1115,6 +1147,8 @@ function restoreSession(id, sv){
     answers,
     flags: (sv.flags && sv.flags.length === items.length) ? sv.flags : new Array(items.length).fill(false),
     elim: (sv.elim && typeof sv.elim === "object" && !Array.isArray(sv.elim)) ? sv.elim : {},
+    typed: objOr(sv.typed),
+    clue: objOr(sv.clue),
     mode: m,
     shuffleQ: !!sv.shuffleQ,
     shuffleO: !!sv.shuffleO,
@@ -1813,6 +1847,7 @@ function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
         <span class="chip ${e.cls||"sec-blue"}">${e.data.length} items</span>
         <span class="chip lot">🧠 ${lots} LOTS</span>
         <span class="chip hot">🔥 ${hots} HOTS</span>
+        ${e.data.some(q=>q.kind==="id")?`<span class="chip sec-violet">✏️ Type-the-answer · 🖼 photos</span>`:""}
         ${b?`<span class="best">🏆 Best ${b.pct}%</span><span class="chip skipc">${b.attempts} attempt${b.attempts>1?"s":""}</span>`:""}
         ${hist.length>=2?`<span class="chip skipc" title="Your last ${Math.min(5,hist.length)} scores">📈 ${hist.slice(-5).map(h=>h.pct).join("→")}%</span>`:""}
       </div>
@@ -1955,6 +1990,75 @@ const examBack=e=>{ /* back-link from an exam → its category (or plain subject
   return {href:cat?`#/s/${e.subject}/${e.category}`:`#/s/${e.subject}`,label:SUBJECTS[e.subject].name+(cat?` · ${cat.title}`:"")};
 };
 
+/* ---------- IMAGE IDENTIFICATION ITEMS (practicals): type the answer, or open a 4-choice clue ---------- */
+const idNorm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").replace(/^(the|a|an) /,"").trim();
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function idVariants(list){ /* normalized answers + "T. solium"-style abbreviations of two-word names */
+  const out=new Set();
+  for(const raw of list){const v=idNorm(raw);if(!v)continue;out.add(v);out.add(v.replace(/ /g,""));
+    const w=v.split(" ");if(w.length>=2&&w[0].length>=4&&/^[a-z]+$/.test(w[0]))out.add(w[0][0]+" "+w.slice(1).join(" "));}
+  return [...out];
+}
+const idTol=n=>n<5?0:n<9?1:n<16?2:3;   /* typos forgiven, by answer length */
+function idGrade(q,text){ /* → {ok, exact} · a typed answer is right if it is (nearly) an accepted answer and not closer to a wrong one */
+  const t=idNorm(text);if(!t)return {ok:false,exact:false};
+  const acc=idVariants([q.o[q.a],...(q.acc||[])]);
+  const bad=idVariants([...q.o.filter((_,i)=>i!==q.a),...(q.rej||[])]).filter(b=>acc.indexOf(b)<0);
+  const dist=v=>Math.min(lev(t,v),lev(t.replace(/ /g,""),v.replace(/ /g,"")));
+  let best=99;for(const v of acc)best=Math.min(best,dist(v));
+  if(best===0)return {ok:true,exact:true};
+  let bestBad=99;for(const v of bad)bestBad=Math.min(bestBad,dist(v));
+  const ok=best<=idTol(t.length)&&best<bestBad;
+  return {ok,exact:false};
+}
+const idTyped=i=>(E.typed&&typeof E.typed[i]==="string")?E.typed[i]:null;
+const idClue=i=>!!(E.clue&&E.clue[i]);
+function idPicsHTML(q,small){
+  const n=q.pics.length;
+  return `<div class="idpics${small?" sm":""}${n===1?" one":""}">${q.pics.map((src,k)=>`<figure><img src="${esc(src)}" alt="Specimen photo ${k+1}" loading="${small?"lazy":"eager"}" onclick="openLightbox(this.src)"><figcaption>${n>1?(k===0?"🔬 Microscope field":"🔍 Close-up"):"🔍 Specimen"}</figcaption></figure>`).join("")}</div>`;
+}
+function idAnswerLine(q,i){ /* "your answer" summary for feedback + review */
+  const a=E.answers[i],t=idTyped(i);
+  if(a===null||a===undefined)return "";
+  if(t!==null){
+    const g=idGrade(q,t);
+    return `<div class="idyour">Your answer: <b>${esc(t)}</b> ${a===q.a?(g.exact?"✓":`✓ <span class="muted">— accepted; check spelling: <b>${esc(q.o[q.a])}</b></span>`):"✗"}</div>`;
+  }
+  return `<div class="idyour">Your answer (from clue): <b>${esc(q.o[a]||"")}</b> ${a===q.a?"✓":"✗"}</div>`;
+}
+function idBoxHTML(q,idx){ /* answer area for an identification item */
+  const a=E.answers[idx],locked=E.mode==="tutor"&&a!==null,t=idTyped(idx),clue=idClue(idx);
+  const saved=E.mode==="exam"&&a!==null;
+  return `<div class="idbox">
+    <div class="idrow">
+      <input type="text" id="idInput" class="idinput" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(t!==null?t:"")}" ${locked?"disabled":""} aria-label="Your answer">
+      ${locked?"":`<button class="btn" id="idCheck">${E.mode==="exam"?"Save":"Check"}</button>`}
+    </div>
+    ${saved?`<div class="idsaved">✓ Saved${t!==null?"":` — clue choice <b>${letter(a)}</b>`} · you can still change it</div>`:""}
+    ${!locked&&!clue?`<button class="btn ghost idcluebtn" id="idClue">💡 Show clue (4 choices)</button>`:""}
+  </div>
+  ${clue?`<div class="idclue-h">💡 Clue — pick one:</div><div class="opts" id="opts" role="group" aria-label="Clue choices">${optHTML(q,idx)}</div>`:""}`;
+}
+function idSubmit(){
+  const q=E.items[E.cur],inp=document.getElementById("idInput");if(!q||q.kind!=="id"||!inp)return;
+  if(E.mode==="tutor"&&isAnswered(E.cur))return;
+  const text=inp.value.trim();
+  if(!text){showToast(E.mode==="exam"?"✏️ Type an answer first (or open the clue).":"✏️ Type an answer first — or tap 💡 Show clue.");inp.focus();return;}
+  E.typed[E.cur]=text;E.answers[E.cur]=idGrade(q,text).ok?q.a:-1;   /* -1 = typed answer, not accepted */
+  saveAtt();renderExam();
+  if(E.mode==="tutor")scrollToExplain();
+  else showToast("💾 Answer saved");
+}
+function idShowClue(){E.clue[E.cur]=true;saveAtt();renderExam();const o=document.getElementById("opts");if(o)o.scrollIntoView({block:"nearest",behavior:"smooth"});}
+function scrollToExplain(){
+  const ex=document.getElementById("explainBox");if(!ex)return;
+  const tb=document.getElementById("topbar");
+  const topbarH=(tb&&tb.offsetHeight)||56;
+  const targetPos=ex.getBoundingClientRect().top+window.pageYOffset-(topbarH+16);
+  window.scrollTo({top:targetPos,behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")});
+}
+
 function optHTML(q,idx){
   const a=E.answers[idx];
   if(a===null){ /* unanswered → clickable + strikeable */
@@ -1973,6 +2077,11 @@ function optHTML(q,idx){
 }
 function explainHTML(q){ /* 💡 rationalization box (tutor review) */
   const ok=E.answers[E.cur]===q.a;
+  if(q.kind==="id")return `<div class="explain" id="explainBox">
+    <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect</span>`}${idClue(E.cur)?` <span class="chip skipc">💡 clue used</span>`:""}</div>
+    ${idAnswerLine(q,E.cur)}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>
+    <b>💡 Rationalization:</b> ${q.e}
+  </div>`;
   return `<div class="explain" id="explainBox">
     <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect — correct answer: ${letter(q.a)}</span>`}</div>
     ${imgHTML(q)}
@@ -2007,6 +2116,7 @@ function renderExam(){
       <span class="chip ${ex.cls||"sec-blue"}">${ex.icon} ${ex.short}</span>
       <span class="chip ${E.mode==="exam"?"skipc":"lot"}">${E.mode==="exam"?"📝 Exam Mode":"📖 Tutor Mode"}</span>
       <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>
+      ${q.kind==="id"?`<span class="chip sec-violet">✏️ Identification</span>`:""}
       ${answeredQ?(E.mode==="tutor"?`<span class="chip ${E.answers[E.cur]===q.a?"lot":"wrongc"}">${E.answers[E.cur]===q.a?"✓ Correct":"✗ Wrong"}</span>`:`<span class="chip sec-blue">✓ Answered</span>`):""}
       ${flagged?`<span class="chip flag">🚩 Flagged</span>`:""}
       ${E.shuffleO?`<span class="chip skipc" title="Option order is randomized for this session">🔀 Choices Shuffled</span>`:""}
@@ -2018,8 +2128,9 @@ function renderExam(){
     </div>
   </div>
   <div class="qcard">
-    <p class="qtext">${esc(q.q)}</p>
-    <div class="opts" id="opts" role="group" aria-label="Answer choices">${optHTML(q,E.cur)}</div>
+    ${q.kind==="id"?`${idPicsHTML(q)}<p class="qtext">${esc(q.q)}</p>${idBoxHTML(q,E.cur)}`:
+    `<p class="qtext">${esc(q.q)}</p>
+    <div class="opts" id="opts" role="group" aria-label="Answer choices">${optHTML(q,E.cur)}</div>`}
     ${(E.mode==="tutor"&&answeredQ)?explainHTML(q):""}
   </div>
   <div class="qnav">
@@ -2029,7 +2140,16 @@ function renderExam(){
       ?`<button class="btn warn" id="btnSummary" ${E.mode==="tutor"&&!answeredQ?"disabled":""} title="${E.mode==="tutor"&&!answeredQ?"Answer this question to unlock the summary":""}">🏁 View Summary →</button>`
       :`<button class="btn" id="btnNext">Next →</button>`}
   </div>
-  <p class="kbd">⌨︎ 1–4 / A–D select (${E.mode==="tutor"?"answers lock immediately":"answers stay editable until summary"}) · ← → or N / P move · Enter / Space next · F flag · X strike-out mode · right-click / ⊘ strikes a choice</p>`;
+  ${q.kind==="id"?`<p class="kbd">⌨︎ Type, then Enter to ${E.mode==="tutor"?"check":"save"} · tap a photo to enlarge · after the clue opens, 1–4 / A–D pick a choice · ← → or N / P move</p>`:`<p class="kbd">⌨︎ 1–4 / A–D select (${E.mode==="tutor"?"answers lock immediately":"answers stay editable until summary"}) · ← → or N / P move · Enter / Space next · F flag · X strike-out mode · right-click / ⊘ strikes a choice</p>`}`;
+  if(q.kind==="id"){
+    const inp=document.getElementById("idInput"),chk=document.getElementById("idCheck"),cl=document.getElementById("idClue");
+    if(chk)chk.onclick=idSubmit;
+    if(cl)cl.onclick=idShowClue;
+    if(inp&&!inp.disabled){
+      inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();idSubmit();}else if(ev.key==="Escape")inp.blur();});
+      if(!answeredQ&&window.matchMedia&&matchMedia("(pointer:fine)").matches)setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},0);
+    }
+  }
   app.querySelectorAll(".opt[data-i]").forEach(el=>{
     el.onclick=()=>select(+el.dataset.i);
     el.addEventListener("contextmenu",ev=>{ev.preventDefault();toggleElim(+el.dataset.i);});
@@ -2056,20 +2176,14 @@ function a11yOpts(){ /* screen-reader state for the choices */
 }
 function select(i){
   if(E.mode==="tutor"&&isAnswered(E.cur))return;   /* tutor locks after answering */
+  const cq=E.items[E.cur];
+  if(cq&&cq.kind==="id"){if(!idClue(E.cur))return;delete E.typed[E.cur];}   /* identification: choices only exist once the clue is open */
   E.answers[E.cur]=i;
   const arr=E.elim[E.cur];
   if(arr){const j=arr.indexOf(i);if(j>=0){arr.splice(j,1);if(!arr.length)delete E.elim[E.cur];}}
   saveAtt();
   renderExam();                                    /* re-render reveals feedback (tutor) / mutable selection (exam) */
-  if(E.mode==="tutor"){
-    const ex=document.getElementById("explainBox");
-    if(ex){
-      const tb=document.getElementById("topbar");
-      const topbarH=(tb&&tb.offsetHeight)||56;
-      const targetPos=ex.getBoundingClientRect().top+window.pageYOffset-(topbarH+16);
-      window.scrollTo({top:targetPos,behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")});
-    }
-  }
+  if(E.mode==="tutor")scrollToExplain();
 }
 function goRel(d){ /* move by d questions (used by keyboard + swipe) */
   const n=E.cur+d;if(n<0||n>=E.items.length)return;
@@ -2077,6 +2191,7 @@ function goRel(d){ /* move by d questions (used by keyboard + swipe) */
 }
 function isElim(idx,i){const arr=E.elim[idx];return !!arr&&arr.indexOf(i)!==-1;}
 function toggleElim(i){
+  const cq=E.items[E.cur];if(cq&&cq.kind==="id"&&!idClue(E.cur))return;
   const arr=E.elim[E.cur]||[];
   const j=arr.indexOf(i);
   if(j>=0)arr.splice(j,1);else arr.push(i);
@@ -2211,6 +2326,7 @@ function renderResults(){
     ${E.best?`<div class="bestline">🏆 Personal best: <b>${E.best.pct}%</b> · ${E.best.attempts} attempt${E.best.attempts>1?"s":""} · ${EXAMS[E.id].short}${E.isMissedRun?` <span class="chip skipc">missed-run drill — not scored</span>`:""}</div>`:""}
     ${(!E.isMissedRun&&getHist(E.id).length>=2)?`<div class="trendline">📈 ${sparkSVG(getHist(E.id).map(h=>h.pct))} Last ${Math.min(5,getHist(E.id).length)}: ${getHist(E.id).slice(-5).map(h=>h.pct+"%").join(" → ")}</div>`:""}
     ${E.weakNote&&(E.weakNote.added||E.weakNote.cleared)?`<div class="weaknote">🎯 ${E.weakNote.added?E.weakNote.added+" question"+(E.weakNote.added===1?"":"s")+" added to your weak spots":""}${E.weakNote.added&&E.weakNote.cleared?" · ":""}${E.weakNote.cleared?E.weakNote.cleared+" mastered and removed":""} (${E.weakNote.total} total)</div>`:""}
+    ${data.some(q=>q.kind==="id")?`<div class="trendline">✏️ Typed correctly without a clue: <b>${data.filter((q,i)=>E.answers[i]===q.a&&!idClue(i)).length}</b> · 💡 clues opened: <b>${data.filter((q,i)=>q.kind==="id"&&idClue(i)).length}</b></div>`:""}
     <div class="statgrid">
       <div class="stat ok"><b>${r.correct}</b><span>Correct</span></div>
       <div class="stat bad"><b>${wrong}</b><span>Incorrect</span></div>
@@ -2240,7 +2356,7 @@ function renderResults(){
     const keep=[];E.answers.forEach((a,i)=>{if(a===null||a!==E.items[i].a)keep.push(i);});
     const items=keep.map(i=>E.items[i]);
     clearAtt(E.id);setReviewURL(E.id,false);
-    E={...E,isMissedRun:true,items,cur:0,answers:new Array(items.length).fill(null),flags:new Array(items.length).fill(false),elim:{},elapsed:0,tid:null,done:false,filter:"all",last:null};
+    E={...E,isMissedRun:true,items,cur:0,answers:new Array(items.length).fill(null),flags:new Array(items.length).fill(false),elim:{},typed:{},clue:{},elapsed:0,tid:null,done:false,filter:"all",last:null};
     renderExam();if(E.items.length>0)startTimer();window.scrollTo({top:0});
   };
   const ba=document.getElementById("btnAnki");
@@ -2254,12 +2370,13 @@ function reviewCard(i){
   return `<div class="qcard rev">
     <div class="chips"><span class="chip ${EXAMS[E.id].cls||"sec-blue"}">Item ${i+1} · ${EXAMS[E.id].short}</span>
     <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>${st}${E.flags[i]?`<span class="chip flag">🚩 Flagged</span>`:""}</div>
-    <p class="qtext">${esc(q.q)}</p>
-    <div class="opts">${q.o.map((o,oi)=>{
+    ${q.kind==="id"?`${idPicsHTML(q,true)}<p class="qtext">${esc(q.q)}</p>
+    ${idAnswerLine(q,i)||`<div class="idyour muted">No answer given.</div>`}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b>${idClue(i)?` <span class="chip skipc">💡 clue used</span>`:""}</div>`:`<p class="qtext">${esc(q.q)}</p>`}
+    ${q.kind==="id"&&!idClue(i)?"":`<div class="opts">${q.o.map((o,oi)=>{
       let cls="opt",mk="";
       if(oi===q.a){cls+=" correct";mk="✓";}else if(oi===a){cls+=" wrong";mk="✗";}
       return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(oi)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${oi===a&&oi!==q.a?"omx":""}">${mk}</span>`:""}</div>`;}).join("")}
-    </div>
+    </div>`}
     <div class="explain">${imgHTML(q)}<b>💡 Rationalization:</b> ${q.e}</div>
     <div style="margin-top:10px;text-align:right"><button class="btn-flag" data-report="${i}" title="Report a problem with this question (opens GitHub)">🛠 Report this question</button></div>
   </div>`;
