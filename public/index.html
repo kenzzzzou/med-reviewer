@@ -85,6 +85,10 @@
   .resumebox{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin:18px 0 14px}
   .resumeitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
   .resumeitem:last-child{border-bottom:0}
+  .resume-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+  .resume-btns{display:flex;gap:8px;align-items:center}
+  .resume-x{color:var(--muted);border-color:var(--border)}
+  .btn.ghost.resume-x.armed,.btn-flag[data-clear-all].armed{color:var(--red);border-color:var(--red-b);background:var(--red-l)}
 
   /* subject page */
   .crumbs{display:flex;align-items:center;gap:8px;margin:4px 0 14px;font-size:13.5px;color:var(--muted)}
@@ -1460,11 +1464,14 @@ function renderHome(){
   ${dataWarnHTML()}
   ${prog.length?`
     <div class="resume-sec" style="margin-top:18px">
-      <h3 class="sect-h" style="margin:0 0 10px">⏳ Continue where you left off</h3>
+      <div class="resume-head">
+        <h3 class="sect-h" style="margin:0">⏳ Continue where you left off</h3>
+        <button class="btn-flag" data-clear-all title="Discard every unfinished exam in this list">🧹 Clear all${prog.length>1?` (${prog.length})`:""}</button>
+      </div>
       <div class="resumebox" style="margin:0 0 18px;padding:4px 18px">
         ${prog.map(x=>{const ex=EXAMS[x.id];const d=x.att.answers.filter(a=>a!==null).length;
           return `<div class="resumeitem"><div><b>${ex.icon} ${ex.title}</b> <span class="chip skipc">${d}/${x.att.answers.length} answered</span></div>
-          <a class="btn ghost" href="#/exam/${x.id}">Resume →</a></div>`;}).join("")}
+          <div class="resume-btns"><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Discard ${esc(ex.title)}">✕ Clear</button><a class="btn ghost" href="#/exam/${x.id}">Resume →</a></div></div>`;}).join("")}
       </div>
     </div>`:""}
   <div class="search-area">
@@ -1480,7 +1487,26 @@ function renderHome(){
   <div style="margin-top:18px;text-align:center"><a class="btn ghost" href="#/settings">⚙️ Settings & Backup</a></div>
   <p class="foot">Built as a personal reviewer · progress & best scores are saved locally in this browser.<br>Last updated: Nov 29, 2026</p>`;
   bindPageSearch();
+  bindResumeClear();
   syncThemeBtns();
+}
+/* "Continue where you left off": discard one or all unfinished attempts (tap once to arm, again to confirm).
+   Only the unfinished attempt goes; best scores, history and weak spots stay. With sync on, it clears on every device. */
+function discardAttempt(id){clearAtt(id);if(isScratch(id))delete EXAMS[id];}
+function armTap(btn,label,fn){
+  if(btn.dataset.armed==="1"){fn();return;}
+  btn.dataset.armed="1";const old=btn.textContent;btn.textContent=label;btn.classList.add("armed");
+  setTimeout(()=>{if(btn.isConnected){btn.dataset.armed="";btn.textContent=old;btn.classList.remove("armed");}},4000);
+}
+function bindResumeClear(){
+  app.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>armTap(b,"Tap again to clear",()=>{
+    const ex=EXAMS[b.dataset.clear];discardAttempt(b.dataset.clear);
+    showToast("🧹 Cleared "+(ex?ex.short||ex.title:"attempt")+" — best scores stay.");renderHome();}));
+  const all=app.querySelector("[data-clear-all]");
+  if(all)all.onclick=()=>armTap(all,"⚠️ Tap again to clear all",()=>{
+    const ids=Object.keys(EXAMS).filter(id=>{const a=getAtt(id);return a&&a.answers.some(x=>x!==null);});
+    ids.forEach(discardAttempt);
+    showToast("🧹 Cleared "+ids.length+" unfinished exam"+(ids.length===1?"":"s")+" — best scores stay.");renderHome();});
 }
 
 /* ---------- PROGRESS ---------- */
