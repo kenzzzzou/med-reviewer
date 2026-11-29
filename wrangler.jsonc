@@ -1,0 +1,20 @@
+// Cloudflare Worker config for Med Reviewer Hub.
+// - The site itself is the static files in ./public (served directly, free and fast).
+// - Only /api/* runs the Worker (worker/index.js), which stores synced progress in D1.
+// - The D1 database has no database_id on purpose: Wrangler creates it automatically
+//   on the first deploy and keeps it linked on later deploys.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "med-yl2-practice-exams",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "med-reviewer-sync" }
+  ],
+  "observability": { "enabled": true }
+}
