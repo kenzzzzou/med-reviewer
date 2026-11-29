@@ -424,7 +424,7 @@ try{
 <script src="data/patho.js?v=20261031b"></script>
 <script src="data/surg.js?v=20261031b"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261129b"></script>
+<script src="data/para.js?v=20261129c"></script>
 </head>
 <body>
 
@@ -792,7 +792,7 @@ const toQ=r=>{
   if(tier[0]!=="L"&&tier[0]!=="H")BANK_ISSUES.push('unknown tier "'+(r&&r[0])+'" (treated as HOTS): '+String((r&&r[1])||"").slice(0,70));
   const q={t:tier[0]==="L"?"LOTS":"HOTS",q:r&&r[1],o:r&&r[2],a:r&&r[3],e:r&&r[4],img:(r&&r[5])||""};
   const x=r&&r[6];   /* optional 7th element → image-identification item (practicals): {pics, acc, rej} */
-  if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];if(Array.isArray(x.caps))q.caps=x.caps;}
+  if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];if(Array.isArray(x.caps))q.caps=x.caps;if(Array.isArray(x.parts))q.parts=x.parts;}
   return q;
 };
 function validateBank(){ /* logs problems; only structurally broken items (that would crash rendering) are removed */
@@ -803,7 +803,7 @@ function validateBank(){ /* logs problems; only structurally broken items (that 
       if(!Number.isInteger(q.a)||q.a<0||q.a>=q.o.length)BANK_ISSUES.push(at+": answer index "+q.a+" is out of range (0–"+(q.o.length-1)+")");
       if(new Set(q.o.map(o=>String(o).trim().toLowerCase())).size!==q.o.length)BANK_ISSUES.push(at+": duplicate answer choices");
       if(!q.e||!String(q.e).trim())BANK_ISSUES.push(at+": missing rationalization");
-      if(q.kind==="id"&&(!q.pics.length||!q.acc.length))BANK_ISSUES.push(at+": identification item needs pictures and accepted answers");
+      if(q.kind==="id"&&(!q.pics.length||!(q.acc.length||(q.parts&&q.parts.length&&q.parts.every(pt=>pt.acc&&pt.acc.length)))))BANK_ISSUES.push(at+": identification item needs pictures and accepted answers");
       return true;
     });
   }
@@ -898,15 +898,15 @@ const EXAMS={
     tags: ["pharmacology", "pharma", "psychopharma", "antidepressants", "ssri", "tca", "snri", "bipolar", "lithium", "schizophrenia", "antipsychotics", "benzodiazepines"],
     data: rawBank("PSYCHOPHARMACOLOGY_RAW").map(toQ)
   },
-  "para-prac2":{subject:"para",category:"para-pracs2",icon:"🔬",cls:"sec-violet",title:"Set 1 — Specimen Identification",short:"Pracs 2 · Set 1",
+  "para-prac2":{subject:"para",category:"para-pracs2",rev:2,icon:"🔬",cls:"sec-violet",title:"Set 1 — Specimen Identification",short:"Pracs 2 · Set 1",
     desc:"Type what you see: species, stage, hosts, infective & diagnostic stages from the practical slide photos · cestodes, amoebae, flagellates, ciliates · 💡 Show clue gives 4 choices",
     tags:["practical","practicals","prac","identification","specimen","slides","cestodes","tapeworm","taenia","dipylidium","diphyllobothrium","hymenolepis","echinococcus","amoeba","entamoeba","iodamoeba","giardia","chilomastix","trichomonas","trypanosoma","balantidium","ova","cyst","trophozoite"],
     data:rawBank("PARA_PRAC2_RAW").map(toQ)},
-  "para-prac2-supp":{subject:"para",category:"para-pracs2",icon:"🩺",cls:"sec-rose",title:"Set 2 — Stations: Diseases & Key Points (Set 1 parasites)",short:"Pracs 2 · Set 2",
+  "para-prac2-supp":{subject:"para",category:"para-pracs2",rev:2,icon:"🩺",cls:"sec-rose",title:"Set 2 — Stations: Diseases & Key Points (Set 1 parasites)",short:"Pracs 2 · Set 2",
     desc:"Supplement to Set 1 from the Lab Demo trans: new specimens of the same parasites plus diseases, clinical presentation, infective stages and treatment · 2 questions per station",
     tags:["practical","practicals","prac","stations","identification","lab demo","diseases","clinical","neurocysticercosis","hydatid","megaloblastic","amebiasis","anchovy","flask","balantidiasis","giardiasis","trichomoniasis","chagas","taenia saginata","dipylidium","diphyllobothrium","hymenolepis","echinococcus","entamoeba","giardia","chilomastix","trichomonas","trypanosoma cruzi","balantidium"],
     data:rawBank("PARA_PRAC2B_RAW").map(toQ)},
-  "para-prac2-others":{subject:"para",category:"para-pracs2",icon:"🩸",cls:"sec-amber",title:"Set 3 — Stations: Other Parasites (free-living amebae, coccidia, blood parasites)",short:"Pracs 2 · Set 3",
+  "para-prac2-others":{subject:"para",category:"para-pracs2",rev:2,icon:"🩸",cls:"sec-amber",title:"Set 3 — Stations: Other Parasites (free-living amebae, coccidia, blood parasites)",short:"Pracs 2 · Set 3",
     desc:"Parasites not in Set 1, from the Lab Demo trans: E. hartmanni, Endolimax, Naegleria, Acanthamoeba, Dientamoeba, Cryptosporidium, Toxoplasma, Cystoisospora, African trypanosomes, Leishmania, Plasmodium · 2 questions per station",
     tags:["practical","practicals","prac","stations","identification","lab demo","malaria","plasmodium","falciparum","vivax","malariae","ovale","leishmania","kala-azar","trypanosoma brucei","sleeping sickness","toxoplasma","cryptosporidium","isospora","cystoisospora","naegleria","acanthamoeba","PAM","keratitis","dientamoeba","endolimax","hartmanni"],
     data:rawBank("PARA_PRAC2C_RAW").map(toQ)},
@@ -958,13 +958,15 @@ const fmt=t=>{const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60;return
 
 const ATT=id=>"medrev-att-"+id, BESTK=id=>"medrev-best-"+id;
 const getBest=id=>{try{return JSON.parse(localStorage.getItem(BESTK(id)))}catch(e){return null}};
-const getAtt=id=>{try{const d=JSON.parse(localStorage.getItem(ATT(id)));if(d&&Array.isArray(d.answers))return d}catch(e){}return null};
-const saveAtt=()=>{if(!E.id)return;try{localStorage.setItem(ATT(E.id),JSON.stringify({id:E.id,ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items)}))}catch(e){storageWarn();}};
+const revOK=(id,d)=>{const e=EXAMS[id];return !e||!e.rev||d.rev===e.rev};   /* EXAMS[id].rev bumps when a bank is restructured */
+const curRev=id=>(EXAMS[id]&&EXAMS[id].rev)||undefined;
+const getAtt=id=>{try{const d=JSON.parse(localStorage.getItem(ATT(id)));if(d&&Array.isArray(d.answers)&&revOK(id,d))return d}catch(e){}return null};
+const saveAtt=()=>{if(!E.id)return;try{localStorage.setItem(ATT(E.id),JSON.stringify({id:E.id,rev:curRev(E.id),ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items)}))}catch(e){storageWarn();}};
 const clearAtt=id=>{try{localStorage.removeItem(ATT(id))}catch(e){}};
 /* last finished attempt, kept so a refresh / revisit can still show the results + review */
 const LASTK=id=>"medrev-last-"+id;
-const getLast=id=>{try{const d=JSON.parse(localStorage.getItem(LASTK(id)));if(d&&Array.isArray(d.answers)&&d.last)return d}catch(e){}return null};
-function saveLast(){try{localStorage.setItem(LASTK(E.id),JSON.stringify({id:E.id,answers:E.answers,flags:E.flags,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),last:E.last,best:E.best||null,date:Date.now()}))}catch(e){storageWarn();}}
+const getLast=id=>{try{const d=JSON.parse(localStorage.getItem(LASTK(id)));if(d&&Array.isArray(d.answers)&&d.last&&revOK(id,d))return d}catch(e){}return null};
+function saveLast(){try{localStorage.setItem(LASTK(E.id),JSON.stringify({id:E.id,rev:curRev(E.id),answers:E.answers,flags:E.flags,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),last:E.last,best:E.best||null,date:Date.now()}))}catch(e){storageWarn();}}
 function restoreLast(id,sv){
   const items=restoreItems(sv.items);if(!items)throw new Error("empty");
   let answers=Array.isArray(sv.answers)?sv.answers.slice(0,items.length):[];while(answers.length<items.length)answers.push(null);
@@ -1112,7 +1114,7 @@ const LOCKED_CHOICE=/\b(all|none|both|any|neither)\b.*\b(above|these)\b|^\s*(bot
 const canShuffle=q=>!q.o.some(o=>LOCKED_CHOICE.test(String(o)));
 function mkItem(src,ref,perm){ /* display item from a bank question; perm[k] = original index of the option shown at position k */
   const q={t:src.t,q:src.q,o:src.o.slice(),a:src.a,e:src.e,img:src.img||"",_r:ref};
-  if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];if(src.caps)q.caps=src.caps;}
+  if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];if(src.caps)q.caps=src.caps;if(src.parts)q.parts=src.parts;}
   if(perm){q.o=perm.map(i=>src.o[i]);q.a=perm.indexOf(src.a);q._p=perm;}
   return q;
 }
@@ -1122,6 +1124,7 @@ function resolveRef(ref){ /* [examId, idx, hash] → bank question, tolerant of 
   if(d[i]&&qHash(d[i].q)===ref[2])return d[i];
   const j=d.findIndex(x=>qHash(x.q)===ref[2]);
   if(j>=0)return d[j];
+  if(ex.rev)return null;                   /* restructured bank: positions moved, so only an exact text match counts */
   return d[i]||null;                       /* text was edited in place → trust the index */
 }
 function restoreItems(raw){ /* saved items → display items; legacy full-item saves still load. Throws if unresolvable. */
@@ -2040,8 +2043,31 @@ function idVariants(list){ /* normalized answers + "T. solium"-style abbreviatio
   return [...out];
 }
 const idTol=n=>n<5?0:n<9?1:n<16?2:3;   /* typos forgiven, by answer length */
-function idGrade(q,text){ /* → {ok, exact} · a typed answer is right if it is (nearly) an accepted answer and not closer to a wrong one */
+function idBestWin(tk,variants){ /* closest match of any variant to a run of the typed words */
+  let best={d:99,len:1};
+  for(const v of variants){
+    const vt=v.split(" "),n=vt.length;
+    for(let w=Math.max(1,n-1);w<=n+1;w++)for(let i=0;i+w<=tk.length;i++){
+      const win=tk.slice(i,i+w);
+      if(vt[0].length===1&&win[0]!==vt[0])continue;   /* "e coli" must really start with "e" */
+      const ws=win.join(" "),d=Math.min(lev(ws,v),lev(ws.replace(/ /g,""),v.replace(/ /g,"")));
+      if(d<best.d)best={d,len:v.length};
+    }
+  }
+  return best;
+}
+function idGrade(q,text){ /* → {ok, exact[, parts]} · a typed answer is right if it is (nearly) an accepted answer and not closer to a wrong one */
   const t=idNorm(text);if(!t)return {ok:false,exact:false};
+  if(Array.isArray(q.parts)&&q.parts.length){   /* "parasite + stage": every part must appear somewhere in the answer */
+    if(t===idNorm(q.o[q.a]))return {ok:true,exact:true,parts:q.parts.map(()=>true)};
+    const tk=t.split(" ");
+    const res=q.parts.map(pt=>{
+      const acc=idVariants(pt.acc||[]),bad=idVariants(pt.rej||[]).filter(b=>acc.indexOf(b)<0);
+      const a=idBestWin(tk,acc),b=idBestWin(tk,bad);
+      return {ok:a.d<=idTol(a.len)&&a.d<b.d,exact:a.d===0};
+    });
+    return {ok:res.every(r=>r.ok),exact:res.every(r=>r.ok&&r.exact),parts:res.map(r=>r.ok)};
+  }
   const acc=idVariants([q.o[q.a],...(q.acc||[])]);
   const bad=idVariants([...q.o.filter((_,i)=>i!==q.a),...(q.rej||[])]).filter(b=>acc.indexOf(b)<0);
   const dist=v=>Math.min(lev(t,v),lev(t.replace(/ /g,""),v.replace(/ /g,"")));
@@ -2050,6 +2076,10 @@ function idGrade(q,text){ /* → {ok, exact} · a typed answer is right if it is
   let bestBad=99;for(const v of bad)bestBad=Math.min(bestBad,dist(v));
   const ok=best<=idTol(t.length)&&best<bestBad;
   return {ok,exact:false};
+}
+function idPartsNote(q,g){ /* " (parasite ✓ · stage ✗)" when only part of a two-part answer was right */
+  if(!g||!g.parts||!q.parts)return "";
+  return ` <span class="muted">(${q.parts.map((pt,i)=>`${esc(pt.label||("part "+(i+1)))} ${g.parts[i]?"✓":"✗"}`).join(" · ")})</span>`;
 }
 const idTyped=i=>(E.typed&&typeof E.typed[i]==="string")?E.typed[i]:null;
 const idClue=i=>!!(E.clue&&E.clue[i]);
@@ -2062,7 +2092,7 @@ function idAnswerLine(q,i){ /* "your answer" summary for feedback + review */
   if(a===null||a===undefined)return "";
   if(t!==null){
     const g=idGrade(q,t);
-    return `<div class="idyour">Your answer: <b>${esc(t)}</b> ${a===q.a?(g.exact?"✓":`✓ <span class="muted">— accepted; check spelling: <b>${esc(q.o[q.a])}</b></span>`):"✗"}</div>`;
+    return `<div class="idyour">Your answer: <b>${esc(t)}</b> ${a===q.a?(g.exact?"✓":`✓ <span class="muted">— accepted; check spelling: <b>${esc(q.o[q.a])}</b></span>`):"✗"+idPartsNote(q,g)}</div>`;
   }
   return `<div class="idyour">Your answer (from clue): <b>${esc(q.o[a]||"")}</b> ${a===q.a?"✓":"✗"}</div>`;
 }
@@ -2662,7 +2692,7 @@ function renderAnkiCard(){
       ${!answered&&!ANKI.clue?`<button class="btn ghost idcluebtn" id="aClue">💡 Show clue (4 choices)</button>`:""}</div>
     ${ANKI.clue||(answered&&t===null)?`<div class="idclue-h">💡 Clue${answered?"":" — pick one:"}</div><div class="opts" id="aopts">${ankiOptsHTML(q)}</div>`:""}`;
   }else body=`<p class="qtext">${esc(q.q)}</p><div class="opts" id="aopts">${ankiOptsHTML(q)}</div>`;
-  const yours=isId&&answered?(ANKI.typed!==null?`<div class="idyour">Your answer: <b>${esc(ANKI.typed)}</b> ${ok?(idGrade(q,ANKI.typed).exact?"✓":`✓ <span class="muted">— accepted; check spelling: <b>${esc(q.o[q.a])}</b></span>`):"✗"}</div>`:"")+`<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>`:"";
+  const yours=isId&&answered?(ANKI.typed!==null?`<div class="idyour">Your answer: <b>${esc(ANKI.typed)}</b> ${ok?(idGrade(q,ANKI.typed).exact?"✓":`✓ <span class="muted">— accepted; check spelling: <b>${esc(q.o[q.a])}</b></span>`):"✗"+idPartsNote(q,idGrade(q,ANKI.typed))}</div>`:"")+`<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>`:"";
   const mins=Math.max(1,Math.round((now-ANKI.t0)/60e3));
   app.innerHTML=`
   <div class="crumbs"><a href="#/anki">← Anki Mode</a> <span>›</span> <b>${deckTitle(ANKI.deck)}</b>${themeBtnHTML("","margin-left:auto")}</div>
