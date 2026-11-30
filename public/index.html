@@ -1911,7 +1911,7 @@ function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
       <button class="btn" data-new="${id}">▶ Start New</button>`:
       `<button class="btn" data-new="${id}">▶ Start Exam</button>`}
       ${lastSv?`<a class="btn ghost" href="#/exam/${id}/review" title="Reopen your last results and review">📋 Last result (${lastSv.last.pct}%)</a>`:""}
-      ${e.mixed||isScratch(id)?"":(()=>{const d=srsDueTotal("e-"+id);return `<a class="btn ghost" href="#/anki/e-${id}" title="Spaced-repetition review of this exam">🧠 Anki${d?` · ${d} due`:""}</a>`;})()}
+      ${e.mixed||isScratch(id)?"":(()=>{const d=srsDueTotal("e-"+id);return `<a class="btn ghost" href="#/anki/e-${id}" title="Spaced-repetition review of this exam">Anki mode${d?` · ${d} due`:""}</a>`;})()}
     </div>
     <div class="settings-row">
       <span class="slab">⚙️ Session</span>
