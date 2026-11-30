@@ -310,6 +310,10 @@
   [data-theme="dark"] .idpics img{background:#0d1422}
   .idpics figcaption{font-size:12px;color:var(--muted)}
   .idpics.sm img{height:190px}
+  .idafter{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}
+  .idafter-h{font-weight:700;font-size:13px;margin-bottom:4px}
+  .idafter .idpics{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .idafter .idpics.one{grid-template-columns:minmax(0,320px);justify-content:start}
   .idbox{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:4px}
   .idrow{display:flex;gap:10px}
   .idinput{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--border);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -432,7 +436,7 @@ try{
 <script src="data/patho.js?v=20261031b"></script>
 <script src="data/surg.js?v=20261031b"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261130c"></script>
+<script src="data/para.js?v=20261130d"></script>
 </head>
 <body>
 
@@ -800,7 +804,7 @@ const toQ=r=>{
   if(tier[0]!=="L"&&tier[0]!=="H")BANK_ISSUES.push('unknown tier "'+(r&&r[0])+'" (treated as HOTS): '+String((r&&r[1])||"").slice(0,70));
   const q={t:tier[0]==="L"?"LOTS":"HOTS",q:r&&r[1],o:r&&r[2],a:r&&r[3],e:r&&r[4],img:(r&&r[5])||""};
   const x=r&&r[6];   /* optional 7th element → image-identification item (practicals): {pics, acc, rej} */
-  if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];if(Array.isArray(x.caps))q.caps=x.caps;if(Array.isArray(x.parts))q.parts=x.parts;}
+  if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];if(Array.isArray(x.caps))q.caps=x.caps;if(Array.isArray(x.parts))q.parts=x.parts;if(x.after)q.after=true;}
   return q;
 };
 function validateBank(){ /* logs problems; only structurally broken items (that would crash rendering) are removed */
@@ -906,7 +910,7 @@ const EXAMS={
     tags: ["pharmacology", "pharma", "psychopharma", "antidepressants", "ssri", "tca", "snri", "bipolar", "lithium", "schizophrenia", "antipsychotics", "benzodiazepines"],
     data: rawBank("PSYCHOPHARMACOLOGY_RAW").map(toQ)
   },
-  "para-prac2-master":{subject:"para",category:"para-pracs2",rev:2,icon:"📋",cls:"sec-teal",title:"Deck 1 — Master Table",short:"Pracs 2 · Deck 1",
+  "para-prac2-master":{subject:"para",category:"para-pracs2",rev:3,icon:"📋",cls:"sec-teal",title:"Deck 1 — Master Table",short:"Pracs 2 · Deck 1",
     desc:"Common name, infective stage, diagnostic stage, mode of transmission, and treatment of cestodes, intestinal and free-living amoebae, flagellates, Balantidium, coccidia, hemoflagellates, and Plasmodium",
     tags:["practical","practicals","prac","master table","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","cestodes","tapeworm","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","amoeba","entamoeba","iodamoeba","endolimax","naegleria","acanthamoeba","giardia","chilomastix","trichomonas","dientamoeba","balantidium","toxoplasma","cryptosporidium","cystoisospora","leishmania","trypanosoma","plasmodium","malaria","knowlesi"],
     data:rawBank("PARA_PRAC2M_RAW").map(toQ)},
@@ -914,7 +918,7 @@ const EXAMS={
     desc:"Specimen identification (parasite and stage) · pathogenicity · stains · vectors and hosts · diseases and clinical signs · distinguishing morphology · malaria RBC preference and stippling · thick/thin smears and QBC",
     tags:["practical","practicals","prac","identification","specimen","slides","stations","habitat","hosts","definitive host","intermediate host","vector","disease","pathogenic","lab diagnosis","stain","trichrome","culture","cestodes","tapeworm","taenia","dipylidium","diphyllobothrium","hymenolepis","echinococcus","amoeba","entamoeba","endolimax","iodamoeba","naegleria","acanthamoeba","giardia","chilomastix","trichomonas","dientamoeba","balantidium","cryptosporidium","toxoplasma","cystoisospora","trypanosoma","leishmania","plasmodium","malaria","qbc"],
     data:rawBank("PARA_PRAC2_RAW").map(toQ)},
-  "para-prac2-supp":{subject:"para",category:"para-pracs2",rev:5,icon:"🩺",cls:"sec-rose",title:"Deck 3 — Low-Yield Details",short:"Pracs 2 · Deck 3",
+  "para-prac2-supp":{subject:"para",category:"para-pracs2",rev:6,icon:"🩺",cls:"sec-rose",title:"Deck 3 — Low-Yield Details",short:"Pracs 2 · Deck 3",
     desc:"Habitats · reservoir and intermediate hosts · special tests and culture media · scolex, proglottid, and egg details · amoeba nuclei and karyosomes · pathogenesis · life-cycle stages · merozoite counts · smear and QBC technique · P. knowlesi",
     tags:["practical","practicals","prac","stations","key points","high yield","lab demo","morphology","clinical","signs","romaña","winterbottom","chagoma","anchovy","flask","hydatid sand","schüffner","maurer","ziemann","hypnozoite","merozoites","karyosome","chromatoidal","motility","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","entamoeba","iodamoeba","naegleria","balantidium","giardia","trichomonas","chilomastix","cryptosporidium","toxoplasma","trypanosoma","leishmania","plasmodium","qbc","blood smear"],
     data:rawBank("PARA_PRAC2B_RAW").map(toQ)},
@@ -1035,9 +1039,10 @@ function exportAnki(entries,fileBase){ /* entries: [{q: display item, ex: exam}]
   if(!entries.length){showToast("Nothing to export.");return;}
   const rows=entries.map(({q,ex})=>{
     const abs=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
-    const front=q.kind==="id"?(q.pics||[]).map(u=>'<img src="'+esc(abs(u))+'" style="max-width:48%">').join(" ")+"<br>"+esc(q.q)
+    const picsH=(q.pics||[]).map(u=>'<img src="'+esc(abs(u))+'" style="max-width:48%">').join(" ");
+    const front=q.kind==="id"?(q.after?"":picsH+"<br>")+esc(q.q)
       :esc(q.q)+"<br><br>"+q.o.map((o,i)=>letter(i)+". "+esc(o)).join("<br>");
-    const back=q.kind==="id"?"<b>"+esc(q.o[q.a])+"</b><br><br>"+(q.e||""):"<b>"+letter(q.a)+". "+esc(q.o[q.a])+"</b><br><br>"+(q.e||"");
+    const back=q.kind==="id"?"<b>"+esc(q.o[q.a])+"</b><br><br>"+(q.e||"")+(q.after?"<br><br>"+picsH:""):"<b>"+letter(q.a)+". "+esc(q.o[q.a])+"</b><br><br>"+(q.e||"");
     const tag=((SUBJECTS[ex.subject]?SUBJECTS[ex.subject].name:"Misc")+"::"+(ex.short||ex.title)).replace(/[^\w:]+/g,"_");
     return [ankiField(front),ankiField(back),tag].join("\t");
   });
@@ -1122,7 +1127,7 @@ const LOCKED_CHOICE=/\b(all|none|both|any|neither)\b.*\b(above|these)\b|^\s*(bot
 const canShuffle=q=>!q.o.some(o=>LOCKED_CHOICE.test(String(o)));
 function mkItem(src,ref,perm){ /* display item from a bank question; perm[k] = original index of the option shown at position k */
   const q={t:src.t,q:src.q,o:src.o.slice(),a:src.a,e:src.e,img:src.img||"",_r:ref};
-  if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];if(src.caps)q.caps=src.caps;if(src.parts)q.parts=src.parts;}
+  if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];if(src.caps)q.caps=src.caps;if(src.parts)q.parts=src.parts;if(src.after)q.after=true;}
   if(perm){q.o=perm.map(i=>src.o[i]);q.a=perm.indexOf(src.a);q._p=perm;}
   return q;
 }
@@ -2096,6 +2101,8 @@ function idPicsHTML(q,small){
   const n=q.pics.length;
   return `<div class="idpics${small?" sm":""}${n===1?" one":""}">${q.pics.map((src,k)=>`<figure><img src="${esc(src)}" alt="Specimen photo ${k+1}" loading="${small?"lazy":"eager"}" onclick="openLightbox(this.src)"><figcaption>${q.caps&&q.caps[k]!=null?esc(q.caps[k]):n>1?(k===0?"🔬 Microscope field":"🔍 Close-up"):"🔍 Specimen"}</figcaption></figure>`).join("")}</div>`;
 }
+function idPicsTop(q,small){return q.after?"":idPicsHTML(q,small);} /* q.after = photos are part of the answer, shown only after answering */
+function idPicsAfter(q){return q.after?`<div class="idafter"><div class="idafter-h">🔬 Specimen photos</div>${idPicsHTML(q,true)}</div>`:"";}
 function idAnswerLine(q,i){ /* "your answer" summary for feedback + review */
   const a=E.answers[i],t=idTyped(i);
   if(a===null||a===undefined)return "";
@@ -2158,7 +2165,7 @@ function explainHTML(q){ /* 💡 rationalization box (tutor review) */
   if(q.kind==="id")return `<div class="explain" id="explainBox">
     <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect</span>`}${idClue(E.cur)?` <span class="chip skipc">💡 clue used</span>`:""}</div>
     ${idAnswerLine(q,E.cur)}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>
-    <b>💡 Rationalization:</b> ${q.e}
+    <b>💡 Rationalization:</b> ${q.e}${idPicsAfter(q)}
   </div>`;
   return `<div class="explain" id="explainBox">
     <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect — correct answer: ${letter(q.a)}</span>`}</div>
@@ -2206,7 +2213,7 @@ function renderExam(){
     </div>
   </div>
   <div class="qcard">
-    ${q.kind==="id"?`${idPicsHTML(q)}<p class="qtext">${esc(q.q)}</p>${idBoxHTML(q,E.cur)}`:
+    ${q.kind==="id"?`${idPicsTop(q)}<p class="qtext">${esc(q.q)}</p>${idBoxHTML(q,E.cur)}`:
     `<p class="qtext">${esc(q.q)}</p>
     <div class="opts" id="opts" role="group" aria-label="Answer choices">${optHTML(q,E.cur)}</div>`}
     ${(E.mode==="tutor"&&answeredQ)?explainHTML(q):""}
@@ -2218,7 +2225,7 @@ function renderExam(){
       ?`<button class="btn warn" id="btnSummary" ${E.mode==="tutor"&&!answeredQ?"disabled":""} title="${E.mode==="tutor"&&!answeredQ?"Answer this question to unlock the summary":""}">🏁 View Summary →</button>`
       :`<button class="btn" id="btnNext">Next →</button>`}
   </div>
-  ${q.kind==="id"?`<p class="kbd">⌨︎ Type, then Enter to ${E.mode==="tutor"?"check":"save"} · tap a photo to enlarge · after the clue opens, 1–4 / A–D pick a choice · ← → or N / P move</p>`:`<p class="kbd">⌨︎ 1–4 / A–D select (${E.mode==="tutor"?"answers lock immediately":"answers stay editable until summary"}) · ← → or N / P move · Enter / Space next · F flag · X strike-out mode · right-click / ⊘ strikes a choice</p>`}`;
+  ${q.kind==="id"?`<p class="kbd">⌨︎ Type, then Enter to ${E.mode==="tutor"?"check":"save"}${q.after?"":" · tap a photo to enlarge"} · after the clue opens, 1–4 / A–D pick a choice · ← → or N / P move</p>`:`<p class="kbd">⌨︎ 1–4 / A–D select (${E.mode==="tutor"?"answers lock immediately":"answers stay editable until summary"}) · ← → or N / P move · Enter / Space next · F flag · X strike-out mode · right-click / ⊘ strikes a choice</p>`}`;
   if(q.kind==="id"){
     const inp=document.getElementById("idInput"),chk=document.getElementById("idCheck"),cl=document.getElementById("idClue");
     if(chk)chk.onclick=idSubmit;
@@ -2448,14 +2455,14 @@ function reviewCard(i){
   return `<div class="qcard rev">
     <div class="chips"><span class="chip ${EXAMS[E.id].cls||"sec-blue"}">Item ${i+1} · ${EXAMS[E.id].short}</span>
     <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>${st}${E.flags[i]?`<span class="chip flag">🚩 Flagged</span>`:""}</div>
-    ${q.kind==="id"?`${idPicsHTML(q,true)}<p class="qtext">${esc(q.q)}</p>
+    ${q.kind==="id"?`${idPicsTop(q,true)}<p class="qtext">${esc(q.q)}</p>
     ${idAnswerLine(q,i)||`<div class="idyour muted">No answer given.</div>`}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b>${idClue(i)?` <span class="chip skipc">💡 clue used</span>`:""}</div>`:`<p class="qtext">${esc(q.q)}</p>`}
     ${q.kind==="id"&&!idClue(i)?"":`<div class="opts">${q.o.map((o,oi)=>{
       let cls="opt",mk="";
       if(oi===q.a){cls+=" correct";mk="✓";}else if(oi===a){cls+=" wrong";mk="✗";}
       return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(oi)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${oi===a&&oi!==q.a?"omx":""}">${mk}</span>`:""}</div>`;}).join("")}
     </div>`}
-    <div class="explain">${imgHTML(q)}<b>💡 Rationalization:</b> ${q.e}</div>
+    <div class="explain">${imgHTML(q)}<b>💡 Rationalization:</b> ${q.e}${q.kind==="id"?idPicsAfter(q):""}</div>
     <div style="margin-top:10px;text-align:right"><button class="btn-flag" data-report="${i}" title="Report a problem with this question (opens GitHub)">🛠 Report this question</button></div>
   </div>`;
 }
@@ -2740,7 +2747,7 @@ function renderAnkiCard(){
   let body;
   if(isId){
     const t=ANKI.typed;
-    body=`${idPicsHTML(q)}<p class="qtext">${esc(q.q)}</p>
+    body=`${idPicsTop(q)}<p class="qtext">${esc(q.q)}</p>
     <div class="idbox"><div class="idrow">
       <input type="text" id="aInput" class="idinput" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(t||"")}" ${answered?"disabled":""} aria-label="Your answer">
       ${answered?"":`<button class="btn" id="aCheck">Check</button>`}</div>
@@ -2764,7 +2771,7 @@ function renderAnkiCard(){
     ${body}
     ${answered?`<div class="explain" id="explainBox">
       <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect${isId?"":` — correct answer: ${letter(q.a)}`}</span>`}${isId&&ANKI.clue?` <span class="chip skipc">💡 clue used</span>`:""}</div>
-      ${yours}${imgHTML(q)}<b>💡 Rationalization:</b> ${q.e}</div>
+      ${yours}${imgHTML(q)}<b>💡 Rationalization:</b> ${q.e}${isId?idPicsAfter(q):""}</div>
       ${ankiRateBar()}`:""}
   </div>
   <div class="asession">
