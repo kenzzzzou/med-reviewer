@@ -432,7 +432,7 @@ try{
 <script src="data/patho.js?v=20261031b"></script>
 <script src="data/surg.js?v=20261031b"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261130b"></script>
+<script src="data/para.js?v=20261130c"></script>
 </head>
 <body>
 
@@ -906,16 +906,16 @@ const EXAMS={
     tags: ["pharmacology", "pharma", "psychopharma", "antidepressants", "ssri", "tca", "snri", "bipolar", "lithium", "schizophrenia", "antipsychotics", "benzodiazepines"],
     data: rawBank("PSYCHOPHARMACOLOGY_RAW").map(toQ)
   },
-  "para-prac2-master":{subject:"para",category:"para-pracs2",rev:1,icon:"📋",cls:"sec-teal",title:"Deck 1 — Master Table",short:"Pracs 2 · Deck 1",
-    desc:"The reviewer's master table for every parasite (no Schistosoma): common name, infective stage, diagnostic stage, mode of transmission, treatment · parasite named, photo shown · type it · 💡 clue gives 4 choices",
+  "para-prac2-master":{subject:"para",category:"para-pracs2",rev:2,icon:"📋",cls:"sec-teal",title:"Deck 1 — Master Table",short:"Pracs 2 · Deck 1",
+    desc:"The reviewer's master table for every parasite (no Schistosoma): common name, infective stage, diagnostic stage, mode of transmission, treatment · photo stations, parasite not named (identify it first) · type it · 💡 clue gives 4 choices",
     tags:["practical","practicals","prac","master table","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","cestodes","tapeworm","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","amoeba","entamoeba","iodamoeba","endolimax","naegleria","acanthamoeba","giardia","chilomastix","trichomonas","dientamoeba","balantidium","toxoplasma","cryptosporidium","cystoisospora","leishmania","trypanosoma","plasmodium","malaria","knowlesi"],
     data:rawBank("PARA_PRAC2M_RAW").map(toQ)},
   "para-prac2":{subject:"para",category:"para-pracs2",rev:4,icon:"🔬",cls:"sec-violet",title:"Deck 2 — Identification & High-Yield Side Questions",short:"Pracs 2 · Deck 2",
     desc:"Photo stations for every parasite, like the real practicals: identify the parasite + stage, then the side questions most likely to be asked — pathogenic?, stain, vector & hosts, diseases & signature signs, ID clues (nuclei, chromatoid bars, motility, stippling, RBC preference) · parasite not named · type it · 💡 clue",
     tags:["practical","practicals","prac","identification","specimen","slides","stations","habitat","hosts","definitive host","intermediate host","vector","disease","pathogenic","lab diagnosis","stain","trichrome","culture","cestodes","tapeworm","taenia","dipylidium","diphyllobothrium","hymenolepis","echinococcus","amoeba","entamoeba","endolimax","iodamoeba","naegleria","acanthamoeba","giardia","chilomastix","trichomonas","dientamoeba","balantidium","cryptosporidium","toxoplasma","cystoisospora","trypanosoma","leishmania","plasmodium","malaria","qbc"],
     data:rawBank("PARA_PRAC2_RAW").map(toQ)},
-  "para-prac2-supp":{subject:"para",category:"para-pracs2",rev:4,icon:"🩺",cls:"sec-rose",title:"Deck 3 — Low-Yield Details",short:"Pracs 2 · Deck 3",
-    desc:"The extras you can skip and still pass: habitats, secondary hosts, special lab tests and culture media, hook and merozoite counts, pathogenesis molecules, life-cycle details, QBC/smear technique, P. knowlesi · specimen named, photo shown",
+  "para-prac2-supp":{subject:"para",category:"para-pracs2",rev:5,icon:"🩺",cls:"sec-rose",title:"Deck 3 — Low-Yield Details",short:"Pracs 2 · Deck 3",
+    desc:"The extras you can skip and still pass: habitats, secondary hosts, special lab tests and culture media, hook and merozoite counts, pathogenesis molecules, life-cycle details, QBC/smear technique, P. knowlesi · photo stations, parasite not named (except P. knowlesi, which can't be told apart on a smear)",
     tags:["practical","practicals","prac","stations","key points","high yield","lab demo","morphology","clinical","signs","romaña","winterbottom","chagoma","anchovy","flask","hydatid sand","schüffner","maurer","ziemann","hypnozoite","merozoites","karyosome","chromatoidal","motility","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","entamoeba","iodamoeba","naegleria","balantidium","giardia","trichomonas","chilomastix","cryptosporidium","toxoplasma","trypanosoma","leishmania","plasmodium","qbc","blood smear"],
     data:rawBank("PARA_PRAC2B_RAW").map(toQ)},
 };
