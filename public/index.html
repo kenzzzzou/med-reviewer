@@ -906,7 +906,7 @@ const EXAMS={
     data: rawBank("PSYCHOPHARMACOLOGY_RAW").map(toQ)
   },
   "para-prac2":{subject:"para",category:"para-pracs2",rev:3,icon:"🔬",cls:"sec-violet",title:"Deck 1 — Identification & Core Facts",short:"Pracs 2 · Deck 1",
-    desc:"Every parasite from both practicals PDFs (no Schistosoma), photo stations: identify the parasite + stage, then common name, habitat, infective & diagnostic stages, hosts, diseases, lab diagnosis, treatment · type it · 💡 clue gives 4 choices",
+    desc:"",
     tags:["practical","practicals","prac","identification","specimen","slides","stations","core facts","common name","habitat","infective stage","diagnostic stage","hosts","disease","lab diagnosis","treatment","cestodes","tapeworm","taenia","dipylidium","diphyllobothrium","hymenolepis","echinococcus","amoeba","entamoeba","endolimax","iodamoeba","naegleria","acanthamoeba","giardia","chilomastix","trichomonas","dientamoeba","balantidium","cryptosporidium","toxoplasma","cystoisospora","trypanosoma","leishmania","plasmodium","malaria"],
     data:rawBank("PARA_PRAC2_RAW").map(toQ)},
   "para-prac2-supp":{subject:"para",category:"para-pracs2",rev:3,icon:"🩺",cls:"sec-rose",title:"Deck 2 — Key Points & High-Yield",short:"Pracs 2 · Deck 2",
@@ -1885,7 +1885,7 @@ function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
   return `<div class="ecard" data-search="${esc(hay)}">
     <div class="einfo">
       <div class="etitle">${e.icon} ${e.title} ${e.mixed?`<span class="chip hot">MEGA</span>`:""}</div>
-      <div class="edesc">${e.desc}</div>
+      ${e.desc?`<div class="edesc">${e.desc}</div>`:""}
       <div class="echips">
         <span class="chip ${e.cls||"sec-blue"}">${e.data.length} items</span>
         <span class="chip lot">🧠 ${lots} LOTS</span>
