@@ -378,6 +378,7 @@
   .qs-opt{padding:5px 0}.qs-opt.ok{color:var(--green);font-weight:700}
   .muted{color:var(--muted)}
   .soon-list{display:flex;flex-wrap:wrap;gap:8px}
+  .crumbs .crumb-side{font-size:13px;font-weight:600;margin-right:8px;white-space:nowrap}
   .sync-nag{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--amber-l);border:1px solid var(--amber-b);font-size:13.5px}
   .nag-btns{display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:flex-end}
   .nag-btns .btn{padding:8px 14px;font-size:13px}
@@ -1320,7 +1321,8 @@ function route(){
   else renderHome();
   window.scrollTo({top:0});
 }
-window.addEventListener("hashchange",route);
+let PREV_HASH="";   /* the page you were on before this one (used for Anki mode's Back link) */
+window.addEventListener("hashchange",e=>{try{PREV_HASH=new URL(e.oldURL).hash||"#/";}catch(_){PREV_HASH="";}route();});
 
 /* ================================================================
    FEATURE 2 · JSON BACKUP / RESTORE / RESET
@@ -2661,9 +2663,32 @@ function renderAnkiHome(){
 }
 
 /* ---------- study session ---------- */
-const ANKI={active:false,deck:"all",cur:null,ans:null,typed:null,clue:false,elim:[],done:0,right:0,t0:0,seed:0,undo:null};
+const ANKI={from:"",active:false,deck:"all",cur:null,ans:null,typed:null,clue:false,elim:[],done:0,right:0,t0:0,seed:0,undo:null};
+/* where Anki mode's Back goes: the page you opened the deck from, or the deck's own page after a refresh */
+function deckHome(deck){
+  if(deck.indexOf("e-")===0)return examBack(EXAMS[deck.slice(2)]).href;
+  if(deck.indexOf("s-")===0)return "#/s/"+deck.slice(2);
+  return "#/anki";
+}
+function pageLabel(h){
+  let m;
+  if(!h||h==="#/"||h==="#")return "Home";
+  if(/^#\/anki/i.test(h))return "Anki Mode";
+  if(/^#\/progress/i.test(h))return "My Progress";
+  if(/^#\/(settings|guide)/i.test(h))return "Settings";
+  if(m=h.match(/^#\/s\/([a-z0-9-]+)\/([a-z0-9-]+)/i))return CATEGORIES[m[2]]?CATEGORIES[m[2]].title:(SUBJECTS[m[1]]?SUBJECTS[m[1]].name:"Back");
+  if(m=h.match(/^#\/s\/([a-z0-9-]+)/i))return SUBJECTS[m[1]]?SUBJECTS[m[1]].name:"Back";
+  if(m=h.match(/^#\/exam\/([a-z0-9-]+)/i))return EXAMS[m[1]]?(EXAMS[m[1]].short||EXAMS[m[1]].title):"Back";
+  return "Back";
+}
+function ankiCrumbs(){
+  const from=ANKI.from||deckHome(ANKI.deck),toList=!/^#\/anki/i.test(from);
+  return `<div class="crumbs"><a href="${from}">← ${esc(pageLabel(from))}</a> <span>›</span> <b>🧠 ${deckTitle(ANKI.deck)}</b>
+    ${toList?`<a href="#/anki" class="crumb-side" style="margin-left:auto">All Anki decks</a>`:""}${themeBtnHTML("",toList?"":"margin-left:auto")}</div>`;
+}
 function startAnki(deck){
   if(deck!=="all"&&!deckExams(deck).length){location.hash="#/anki";return;}
+  if(!/^#\/anki\//i.test(PREV_HASH))ANKI.from=PREV_HASH||deckHome(deck);   /* opened from a subject/exam page, the deck list, or a fresh load */
   srsMigrateWeak();
   if(ANKI.deck!==deck||!ANKI.t0){Object.assign(ANKI,{deck,done:0,right:0,t0:Date.now(),seed:Math.random(),undo:null});}
   ANKI.active=true;ANKI.cur=null;ankiNext();
@@ -2721,7 +2746,7 @@ function renderAnkiCard(){
   const yours=isId&&answered?(ANKI.typed!==null?`<div class="idyour">Your answer: <b>${esc(ANKI.typed)}</b> ${ok?(idGrade(q,ANKI.typed).exact?"✓":`✓ <span class="muted">— accepted; check spelling: <b>${esc(q.o[q.a])}</b></span>`):"✗"+idPartsNote(q,idGrade(q,ANKI.typed))}</div>`:"")+`<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>`:"";
   const mins=Math.max(1,Math.round((now-ANKI.t0)/60e3));
   app.innerHTML=`
-  <div class="crumbs"><a href="#/anki">← Anki Mode</a> <span>›</span> <b>${deckTitle(ANKI.deck)}</b>${themeBtnHTML("","margin-left:auto")}</div>
+  ${ankiCrumbs()}
   <div class="qhead">
     <div class="chips">
       <span class="chip ${ex.cls||"sec-blue"}">${ex.icon||""} ${esc(ex.short||"")}</span>
@@ -2810,7 +2835,7 @@ function renderAnkiDone(){
   const nextLearn=c.l?Math.min(...deckScan(ANKI.deck,now).lrn.map(x=>x.c.d)):null;
   const mins=Math.max(1,Math.round((now-ANKI.t0)/60e3));
   app.innerHTML=`
-  <div class="crumbs"><a href="#/anki">← Anki Mode</a> <span>›</span> <b>${deckTitle(ANKI.deck)}</b>${themeBtnHTML("","margin-left:auto")}</div>
+  ${ankiCrumbs()}
   <div class="emptybox" style="margin-top:10px"><div class="big">🎉</div>
     <b>Congratulations! You've finished this deck for now.</b>
     ${ANKI.done?`<p style="font-size:14px;margin-top:6px">${ANKI.done} card${ANKI.done===1?"":"s"} studied in ${mins} min · ${Math.round(ANKI.right/ANKI.done*100)}% right</p>`:""}
@@ -2820,7 +2845,8 @@ function renderAnkiDone(){
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
       ${ANKI.undo?`<button class="btn ghost" id="aUndo">↶ Undo last</button>`:""}
       ${nextLearn?`<button class="btn ghost" id="aAgain">↻ Check again</button>`:""}
-      <a class="btn" href="#/anki">← Back to decks</a>
+      <a class="btn" href="${ANKI.from||deckHome(ANKI.deck)}">← Back to ${esc(pageLabel(ANKI.from||deckHome(ANKI.deck)))}</a>
+      ${/^#\/anki/i.test(ANKI.from||deckHome(ANKI.deck))?"":`<a class="btn ghost" href="#/anki">🧠 All Anki decks</a>`}
     </div>
   </div>`;
   const u=document.getElementById("aUndo");if(u)u.onclick=ankiUndo;
