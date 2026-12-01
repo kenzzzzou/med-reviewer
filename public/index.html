@@ -3057,5 +3057,6 @@ if(syncCfg()){   /* get the latest progress from other devices before the first 
   Promise.race([syncNow(),new Promise(r=>setTimeout(r,4000))]).then(()=>{SYNC.booted=true;route();},()=>{SYNC.booted=true;route();});
 }else{SYNC.booted=true;route();}
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a5824675be384da184fce242c667f211"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
