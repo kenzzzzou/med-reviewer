@@ -433,7 +433,7 @@ try{
 
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261031b"></script>
-<script src="data/patho.js?v=20261203c"></script>
+<script src="data/patho.js?v=20261203d"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261201a"></script>
@@ -922,10 +922,14 @@ const EXAMS={
     tags: ["pharmacology", "pharma", "psychopharma", "antidepressants", "ssri", "tca", "snri", "bipolar", "lithium", "schizophrenia", "antipsychotics", "benzodiazepines"],
     data: rawBank("PSYCHOPHARMACOLOGY_RAW").map(toQ)
   },
-  "patho-prac2-id":{subject:"patho",category:"patho-prac2",icon:"🔬",cls:"sec-teal",title:"Slide Identification",short:"Pracs 2 · Slide ID",
-    desc:"Name the slide or gross specimen · head & neck tumors · infections · CNS & nerve sheath tumors · lung · heart and vessels · SGD and prof-pointer slides",
-    tags:["practical","practicals","prac","pracs 2","identification","slides","stations","specimen","gross","nasal polyp","nasopharyngeal carcinoma","squamous cell carcinoma","ameloblastoma","pleomorphic adenoma","warthin","mucoepidermoid","adenoid cystic","inverted papilloma","tuberculosis","granuloma","molluscum","verruca","condyloma","schistosomiasis","lymphogranuloma venereum","glioblastoma","meningioma","metastasis","oligodendroglioma","ependymoma","schwannoma","neurofibroma","mpnst","alzheimer","anthracosis","chronic passive congestion","pneumonia","diffuse alveolar damage","adenosquamous","emphysema","asthma","bronchiectasis","lead poisoning","rheumatic heart disease","endocarditis","myocardial infarction","rupture","hypertrophic cardiomyopathy","dilated cardiomyopathy","myocarditis","atherosclerosis","recanalization","tetralogy of fallot","vsd","asd","pda"],
+  "patho-prac2-id":{subject:"patho",category:"patho-prac2",icon:"⭐",cls:"sec-teal",title:"Slide Identification 1 — Prof's High-Yield",short:"Pracs 2 · Slide ID 1 (HY)",rev:2,
+    desc:"Salivary gland & jaw tumors · inverted papilloma · verruca · molluscum · condyloma · schistosomiasis · gliomas · meningioma · metastasis · nerve sheath tumors · pneumonia · asthma · emphysema · bronchiectasis · adenosquamous · left heart failure lung · lead poisoning · RHD · MI by timeframe",
+    tags:["practical","practicals","prac","pracs 2","identification","slides","stations","high-yield","pointers","inverted papilloma","ameloblastoma","pleomorphic adenoma","warthin","mucoepidermoid","adenoid cystic","molluscum","verruca","condyloma","schistosomiasis","pipe stem","glioblastoma","meningioma","metastasis","oligodendroglioma","ependymoma","schwannoma","neurofibroma","chronic passive congestion","heart failure","pneumonia","adenosquamous","emphysema","asthma","bronchiectasis","lead poisoning","rheumatic heart disease","myocardial infarction","rupture"],
     data:rawBank("PATHO_PRAC2_ID_RAW").map(toQ)},
+  "patho-prac2-id2":{subject:"patho",category:"patho-prac2",icon:"🔬",cls:"sec-teal",title:"Slide Identification 2 — Other Slides",short:"Pracs 2 · Slide ID 2",
+    desc:"Nasal polyp · nasopharyngeal carcinoma · squamous cell carcinoma · tuberculosis · LGV · MPNST · Alzheimer · anthracosis · ARDS · endocarditis · cardiomyopathies · myocarditis · LVH · atherosclerosis & its complications · coronary thrombosis · congenital heart defects",
+    tags:["practical","practicals","prac","pracs 2","identification","slides","stations","nasal polyp","nasopharyngeal carcinoma","squamous cell carcinoma","tuberculosis","granuloma","lymphogranuloma venereum","mpnst","alzheimer","anthracosis","diffuse alveolar damage","ards","endocarditis","lvh","coronary thrombosis","hypertrophic cardiomyopathy","dilated cardiomyopathy","myocarditis","atherosclerosis","recanalization","calcification","tetralogy of fallot","vsd","asd","pda"],
+    data:rawBank("PATHO_PRAC2_ID2_RAW").map(toQ)},
   "para-prac2-master":{subject:"para",category:"para-pracs2",rev:3,icon:"📋",cls:"sec-teal",title:"Deck 1 — Master Table",short:"Pracs 2 · Deck 1",
     desc:"Common name, infective stage, diagnostic stage, mode of transmission, and treatment of cestodes, intestinal and free-living amoebae, flagellates, Balantidium, coccidia, hemoflagellates, and Plasmodium",
     tags:["practical","practicals","prac","master table","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","cestodes","tapeworm","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","amoeba","entamoeba","iodamoeba","endolimax","naegleria","acanthamoeba","giardia","chilomastix","trichomonas","dientamoeba","balantidium","toxoplasma","cryptosporidium","cystoisospora","leishmania","trypanosoma","plasmodium","malaria","knowlesi"],
