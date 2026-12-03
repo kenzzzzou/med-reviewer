@@ -433,7 +433,7 @@ try{
 
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261031b"></script>
-<script src="data/patho.js?v=20261031b"></script>
+<script src="data/patho.js?v=20261203a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261201a"></script>
@@ -867,6 +867,10 @@ const EXAMS={
     desc:"Hypersensitivity reactions (I–IV) · autoimmunity & tolerance · SLE, systemic sclerosis, Sjögren, RA · primary immunodeficiencies & complement · HIV/AIDS opportunistic infections",
     tags:["immune","hypersensitivity","autoimmune","SLE","lupus","Sjogren","immunodeficiency","HIV","AIDS","complement","antibody"],
     data:rawBank("IMMUNE_RAW").map(toQ)},
+  "patho-ce6-hy":{subject:"patho",icon:"🫀",cls:"sec-amber",title:"Cluster Exam 6: Cardiovascular & Environmental Pathology — High-Yield Samplex",short:"CE6 High-Yield Samplex",
+    desc:"Cardiomyopathies · myxoma · heart failure · congenital heart disease & Eisenmenger · MI timeline & cardiac markers · rheumatic & infective endocarditis · Takayasu · air pollutants · metals & chemicals · ionizing radiation · alcohol & drugs · malnutrition · burns · noise · climate change & emerging infections",
+    tags:["cluster exam 6","CE6","samplex","cardiovascular","heart","cardiomyopathy","myocardial infarction","MI","endocarditis","rheumatic","congenital heart disease","environmental","pollution","carbon monoxide","lead","mercury","cadmium","radiation","alcohol","smoking","burns"],
+    data:rawBank("CE6_HY_RAW").map(toQ)},
   "surg-wound":{subject:"surg",category:"surg-2028",icon:"🩹",cls:"sec-teal",title:"Wound Healing",short:"Wound Healing",
     desc:"Phases of wound healing, biology of repair, complications, and management",
     tags:["wound healing","phases","fibroblast","collagen","contraction","dehiscence","closure","inflammation","granulation"],
