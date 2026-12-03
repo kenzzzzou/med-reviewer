@@ -859,19 +859,19 @@ const EXAMS={
     desc:"Uptake & distribution · FA/FI & equilibration · MAC, MAC-awake, MAC-BAR · blood:gas vs oil:gas coefficients · organ effects & MH",
     tags:["inhaled","volatile","MAC","sevoflurane","isoflurane","desflurane","nitrous oxide","malignant hyperthermia","uptake"],
     data:rawBank("INH_RAW").map(toQ)},
-  "patho-inflam":{subject:"patho",icon:"🩹",cls:"sec-rose",title:"Inflammation & Repair",short:"Inflammation & Repair",
+  "patho-inflam":{subject:"patho",category:"patho-practice",icon:"🩹",cls:"sec-rose",title:"Inflammation & Repair",short:"Inflammation & Repair",
     desc:"Acute & chronic inflammation · vascular & cellular events · leukocyte recruitment · chemical mediators · morphologic patterns · repair, healing & fibrosis",
     tags:["inflammation","acute","chronic","leukocytes","mediators","repair","healing","fibrosis","granuloma","exudate"],
     data:rawBank("INFLAM_RAW").map(toQ)},
-  "patho-immune":{subject:"patho",icon:"🧬",cls:"sec-teal",title:"Diseases of the Immune System",short:"Immune System Diseases",
+  "patho-immune":{subject:"patho",category:"patho-practice",icon:"🧬",cls:"sec-teal",title:"Diseases of the Immune System",short:"Immune System Diseases",
     desc:"Hypersensitivity reactions (I–IV) · autoimmunity & tolerance · SLE, systemic sclerosis, Sjögren, RA · primary immunodeficiencies & complement · HIV/AIDS opportunistic infections",
     tags:["immune","hypersensitivity","autoimmune","SLE","lupus","Sjogren","immunodeficiency","HIV","AIDS","complement","antibody"],
     data:rawBank("IMMUNE_RAW").map(toQ)},
-  "patho-ce6-hy":{subject:"patho",category:"patho-ce6",icon:"⭐",cls:"sec-amber",title:"High-Yield Samplex — 50 Most-Repeated Items",short:"CE6 High-Yield Samplex",
+  "patho-ce6-hy":{subject:"patho",category:"patho-samplex",icon:"⭐",cls:"sec-amber",title:"CE6 · High-Yield Samplex — 50 Most-Repeated Items",short:"CE6 High-Yield Samplex",
     desc:"Cardiomyopathies · myxoma · heart failure · congenital heart disease & Eisenmenger · MI timeline & cardiac markers · rheumatic & infective endocarditis · Takayasu · air pollutants · metals & chemicals · ionizing radiation · alcohol & drugs · malnutrition · burns · noise · climate change & emerging infections",
     tags:["cluster exam 6","CE6","samplex","cardiovascular","heart","cardiomyopathy","myocardial infarction","MI","endocarditis","rheumatic","congenital heart disease","environmental","pollution","carbon monoxide","lead","mercury","cadmium","radiation","alcohol","smoking","burns"],
     data:rawBank("CE6_HY_RAW").map(toQ)},
-  "patho-ce6-b2028":{subject:"patho",category:"patho-ce6",icon:"📝",cls:"sec-teal",title:"Batch 2028 Samplex",short:"CE6 Batch 2028",
+  "patho-ce6-b2028":{subject:"patho",category:"patho-samplex",icon:"📝",cls:"sec-teal",title:"CE6 · Batch 2028 Samplex",short:"CE6 Batch 2028",
     desc:"Cluster Exam 6 (40) · Shifting Exam 2 extracted questions (43) · cardiomyopathies · congenital heart disease · MI & cardiac markers · valvular & rheumatic disease · vasculitis · smoking & alcohol · air pollutants · metals & chemicals · radiation · drugs & hormones · climate change · infections & bioterrorism",
     tags:["batch 2028","2028","samplex","cluster exam 6","CE6","shifting exam 2","cardiovascular","heart","cardiomyopathy","myocardial infarction","congenital heart disease","environmental","pollution","lead","mercury","alcohol","smoking","radiation","anthrax","polio"],
     data:rawBank("CE6_B2028_RAW").map(toQ)},
@@ -945,8 +945,12 @@ EXAMS["ane-mega"]={subject:"ane",icon:"🔥",cls:"sec-amber",title:"MEGA Exam �
    Optional: an exam may carry `category:"<id>"` to be grouped under a folder.
    Exams without a category render directly on the subject page (backward compatible). */
 const CATEGORIES={
-  "patho-ce6":{subject:"patho",icon:"🫀",color:"#b45309",cls:"sec-amber",title:"Cluster Exam 6: Cardiovascular & Environmental",
-    desc:"Cardiovascular & Environmental Pathology samplexes — high-yield set and past batches"},
+  "patho-practice":{subject:"patho",icon:"📝",color:"#be123c",cls:"sec-rose",title:"Practice Exams",
+    desc:"Lecture-based practice exams · Inflammation & Repair · Diseases of the Immune System"},
+  "patho-samplex":{subject:"patho",icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes · Cluster Exam 6 (Cardiovascular & Environmental): high-yield set and Batch 2028"},
+  "patho-practicals":{subject:"patho",icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
+    desc:"Pathology practical-exam reviewers"},
   "para-pracs2":{subject:"para",icon:"🔬",color:"#7c3aed",cls:"sec-violet",title:"2nd Practicals",
     desc:"Practical-exam stations from the slide photos: identify the parasite, then answer the side question"},
   "surg-2028":{subject:"surg",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
@@ -1966,7 +1970,7 @@ function renderSubject(k){
   const exs=Object.entries(EXAMS).filter(([,e])=>e.subject===k);
   const real=exs.filter(([,e])=>!e.mixed);
   const items=real.reduce((a,[,e])=>a+e.data.length,0);
-  const cats=Object.entries(CATEGORIES).filter(([id,c])=>c.subject===k&&catSize(id)>1);   /* a folder holding one exam is skipped: its exam shows here directly */
+  const cats=Object.entries(CATEGORIES).filter(([id,c])=>c.subject===k&&catSize(id)!==1);   /* a folder holding one exam is skipped (its exam shows here directly); empty folders show as "Empty" */
   const uncat=exs.filter(([,e])=>!catOf(e));
   const records=real.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
   const avgScore=records.length?Math.round(records.reduce((a,b)=>a+b.pct,0)/records.length):0;
