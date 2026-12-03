@@ -433,7 +433,7 @@ try{
 
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261031b"></script>
-<script src="data/patho.js?v=20261203b"></script>
+<script src="data/patho.js?v=20261203c"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261201a"></script>
@@ -922,6 +922,10 @@ const EXAMS={
     tags: ["pharmacology", "pharma", "psychopharma", "antidepressants", "ssri", "tca", "snri", "bipolar", "lithium", "schizophrenia", "antipsychotics", "benzodiazepines"],
     data: rawBank("PSYCHOPHARMACOLOGY_RAW").map(toQ)
   },
+  "patho-prac2-id":{subject:"patho",category:"patho-prac2",icon:"🔬",cls:"sec-teal",title:"Slide Identification",short:"Pracs 2 · Slide ID",
+    desc:"Name the slide or gross specimen · head & neck tumors · infections · CNS & nerve sheath tumors · lung · heart and vessels · SGD and prof-pointer slides",
+    tags:["practical","practicals","prac","pracs 2","identification","slides","stations","specimen","gross","nasal polyp","nasopharyngeal carcinoma","squamous cell carcinoma","ameloblastoma","pleomorphic adenoma","warthin","mucoepidermoid","adenoid cystic","inverted papilloma","tuberculosis","granuloma","molluscum","verruca","condyloma","schistosomiasis","lymphogranuloma venereum","glioblastoma","meningioma","metastasis","oligodendroglioma","ependymoma","schwannoma","neurofibroma","mpnst","alzheimer","anthracosis","chronic passive congestion","pneumonia","diffuse alveolar damage","adenosquamous","emphysema","asthma","bronchiectasis","lead poisoning","rheumatic heart disease","endocarditis","myocardial infarction","rupture","hypertrophic cardiomyopathy","dilated cardiomyopathy","myocarditis","atherosclerosis","recanalization","tetralogy of fallot","vsd","asd","pda"],
+    data:rawBank("PATHO_PRAC2_ID_RAW").map(toQ)},
   "para-prac2-master":{subject:"para",category:"para-pracs2",rev:3,icon:"📋",cls:"sec-teal",title:"Deck 1 — Master Table",short:"Pracs 2 · Deck 1",
     desc:"Common name, infective stage, diagnostic stage, mode of transmission, and treatment of cestodes, intestinal and free-living amoebae, flagellates, Balantidium, coccidia, hemoflagellates, and Plasmodium",
     tags:["practical","practicals","prac","master table","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","cestodes","tapeworm","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","amoeba","entamoeba","iodamoeba","endolimax","naegleria","acanthamoeba","giardia","chilomastix","trichomonas","dientamoeba","balantidium","toxoplasma","cryptosporidium","cystoisospora","leishmania","trypanosoma","plasmodium","malaria","knowlesi"],
@@ -951,6 +955,8 @@ const CATEGORIES={
     desc:"Past-exam samplexes · Cluster Exam 6 (Cardiovascular & Environmental): high-yield set and Batch 2028"},
   "patho-practicals":{subject:"patho",icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
     desc:"Pathology practical-exam reviewers"},
+  "patho-prac2":{subject:"patho",parent:"patho-practicals",icon:"🧫",color:"#0f766e",cls:"sec-teal",title:"Practicals 2",
+    desc:"PTL 07–11 · head & neck · infectious · CNS & PNS · pulmonary · cardiovascular"},
   "para-pracs2":{subject:"para",icon:"🔬",color:"#7c3aed",cls:"sec-violet",title:"2nd Practicals",
     desc:"Practical-exam stations from the slide photos: identify the parasite, then answer the side question"},
   "surg-2028":{subject:"surg",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
@@ -975,7 +981,11 @@ const CATEGORIES={
 
 /* folders only appear once they hold 2+ exams; a one-exam folder is skipped so its exam is one tap closer */
 const catSize=c=>Object.values(EXAMS).filter(x=>x.category===c&&!x.mixed).length;
-function catOf(e){const c=e&&e.category;return(c&&CATEGORIES[c]&&catSize(c)>1)?c:null;}
+/* sub-folders: a CATEGORIES entry with parent:"<folder id>" sits inside that folder; it always shows (even with one exam) */
+const subCats=c=>Object.keys(CATEGORIES).filter(id=>CATEGORIES[id].parent===c);
+const catTree=c=>[c,...subCats(c).flatMap(catTree)];
+const catExams=c=>{const t=catTree(c);return Object.entries(EXAMS).filter(([,x])=>t.includes(x.category));};
+function catOf(e){const c=e&&e.category;return(c&&CATEGORIES[c]&&(CATEGORIES[c].parent||catSize(c)>1))?c:null;}
 
 /* ================================================================
    4) ENGINE — router, storage, exam UI (INSTANT FEEDBACK MODE),
@@ -1965,26 +1975,29 @@ function bindStartNew(){
   });
 }
 
+function catCardHTML(k,id,c){ /* folder card · counts include the exams in its sub-folders */
+  const s=SUBJECTS[k];
+  const cex=catExams(id).filter(([,e])=>e.subject===k&&!e.mixed);
+  const n=cex.length,it=cex.reduce((a,[,e])=>a+e.data.length,0),nsub=subCats(id).length;
+  const hay=searchHay(s.name,c.title,c.desc,...subCats(id).map(x=>CATEGORIES[x].title+" "+CATEGORIES[x].desc),cex.map(([eid,e])=>[e.title,e.desc,(e.tags||[]).join(" "),eid]).flat().join(" "));
+  return `<a class="scard" href="#/s/${k}/${id}" data-search="${esc(hay)}">
+      <div class="sicon" style="background:${c.color||s.color}">${c.icon}</div>
+      <div style="flex:1"><b>${c.title}</b><div class="sd">${c.desc}</div>
+      <div class="smeta">${nsub?`<span class="chip sec-violet">📁 ${nsub} folder${nsub>1?"s":""}</span>`:""}${n?`<span class="chip ${c.cls||"sec-blue"}">${n} exam${n>1?"s":""}</span><span class="chip skipc">${it} items</span>`:`<span class="chip skipc">Empty</span>`}</div></div>
+    </a>`;
+}
+
 function renderSubject(k){
   const s=SUBJECTS[k];if(!s){renderHome();return;}
   const exs=Object.entries(EXAMS).filter(([,e])=>e.subject===k);
   const real=exs.filter(([,e])=>!e.mixed);
   const items=real.reduce((a,[,e])=>a+e.data.length,0);
-  const cats=Object.entries(CATEGORIES).filter(([id,c])=>c.subject===k&&catSize(id)!==1);   /* a folder holding one exam is skipped (its exam shows here directly); empty folders show as "Empty" */
+  const cats=Object.entries(CATEGORIES).filter(([id,c])=>c.subject===k&&!c.parent&&(subCats(id).length||catSize(id)!==1));   /* a folder holding one exam is skipped (its exam shows here directly); empty folders show as "Empty"; sub-folders show inside their parent */
   const uncat=exs.filter(([,e])=>!catOf(e));
   const records=real.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
   const avgScore=records.length?Math.round(records.reduce((a,b)=>a+b.pct,0)/records.length):0;
   const subjectMasteryPct=real.length>0?Math.round(records.reduce((a,b)=>a+b.pct,0)/real.length):0;
-  const catCards=cats.map(([id,c])=>{
-    const cex=exs.filter(([,e])=>e.category===id);
-    const n=cex.length,it=cex.reduce((a,[,e])=>a+e.data.length,0);
-    const hay=searchHay(s.name,c.title,c.desc,cex.map(([eid,e])=>[e.title,e.desc,(e.tags||[]).join(" "),eid]).flat().join(" "));
-    return `<a class="scard" href="#/s/${k}/${id}" data-search="${esc(hay)}">
-      <div class="sicon" style="background:${c.color||s.color}">${c.icon}</div>
-      <div style="flex:1"><b>${c.title}</b><div class="sd">${c.desc}</div>
-      <div class="smeta">${n?`<span class="chip ${c.cls||"sec-blue"}">${n} exam${n>1?"s":""}</span><span class="chip skipc">${it} items</span>`:`<span class="chip skipc">Empty</span>`}</div></div>
-    </a>`;
-  }).join("");
+  const catCards=cats.map(([id,c])=>catCardHTML(k,id,c)).join("");
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>${s.name}</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="subjhead">
@@ -2025,29 +2038,35 @@ function renderCategory(k,catKey){
   if(!s){renderHome();return;}
   if(!c||c.subject!==k){renderSubject(k);return;}
   const exs=Object.entries(EXAMS).filter(([,e])=>e.subject===k&&e.category===catKey);
-  const items=exs.reduce((a,[,e])=>a+e.data.length,0);
-  const catRecords=exs.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
+  const subs=subCats(catKey).filter(id=>CATEGORIES[id].subject===k);
+  const all=catExams(catKey).filter(([,e])=>e.subject===k&&!e.mixed);   /* this folder + its sub-folders */
+  const items=all.reduce((a,[,e])=>a+e.data.length,0);
+  const catRecords=all.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
   const catAvg=catRecords.length?Math.round(catRecords.reduce((a,b)=>a+b.pct,0)/catRecords.length):0;
-  const catMasteryPct=exs.length>0?Math.round(catRecords.reduce((a,b)=>a+b.pct,0)/exs.length):0;
+  const catMasteryPct=all.length>0?Math.round(catRecords.reduce((a,b)=>a+b.pct,0)/all.length):0;
+  const chain=[];for(let p=c.parent;p&&CATEGORIES[p];p=CATEGORIES[p].parent)chain.unshift(p);
+  const crumbs=chain.map(p=>`<a href="#/s/${k}/${p}">${CATEGORIES[p].title}</a> <span>›</span> `).join("");
+  const up=c.parent&&CATEGORIES[c.parent]?{href:`#/s/${k}/${c.parent}`,label:CATEGORIES[c.parent].title}:{href:`#/s/${k}`,label:s.name};
   app.innerHTML=`
-  <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <a href="#/s/${k}">${s.name}</a> <span>›</span> <b>${c.title}</b>${themeBtnHTML("","margin-left:auto")}</div>
+  <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <a href="#/s/${k}">${s.name}</a> <span>›</span> ${crumbs}<b>${c.title}</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="subjhead">
     <div class="sicon" style="background:${c.color||s.color}">${c.icon}</div>
     <div><h2>${c.title}</h2><div class="sd">${c.desc}</div>
-      ${exs.length?`<div class="smeta"><span class="chip ${c.cls||"sec-blue"}">${exs.length} exam${exs.length>1?"s":""}</span><span class="chip skipc">${items} items total</span></div>`:""}
-      ${exs.length?`
+      ${all.length||subs.length?`<div class="smeta">${subs.length?`<span class="chip sec-violet">📁 ${subs.length} folder${subs.length>1?"s":""}</span>`:""}${all.length?`<span class="chip ${c.cls||"sec-blue"}">${all.length} exam${all.length>1?"s":""}</span><span class="chip skipc">${items} items total</span>`:""}</div>`:""}
+      ${all.length?`
       <div style="margin-top:12px;max-width:320px">
         <div class="s-mtrack"><div class="s-mfill" style="width:${catMasteryPct}%;background:${c.color||s.color}"></div></div>
-        <span class="s-mval">${catRecords.length>0?`🏆 ${catAvg}% avg score · ${catRecords.length}/${exs.length} completed`:`⚪ 0% · 0/${exs.length} completed`}</span>
+        <span class="s-mval">${catRecords.length>0?`🏆 ${catAvg}% avg score · ${catRecords.length}/${all.length} completed`:`⚪ 0% · 0/${all.length} completed`}</span>
       </div>`:""}
     </div>
   </div>
   <div class="search-area">
     <input type="search" class="search-input" placeholder="🔍 Search exams in ${c.title}…" aria-label="Search exams in ${c.title}">
+    ${subs.length?`<div class="search-sec"><h3 class="sect-h">📁 Folders</h3><div class="sgrid">${subs.map(id=>catCardHTML(k,id,CATEGORIES[id])).join("")}</div></div>`:""}
     ${exs.length?`<div class="search-sec"><h3 class="sect-h">📄 Exams</h3><div class="ecards">${exs.map(([id,e])=>examCardHTML(id,e)).join("")}</div></div>`:
-    `<div class="emptybox"><div class="big">📭</div><b>No exams in this category yet</b>
+    subs.length?"":`<div class="emptybox"><div class="big">📭</div><b>No exams in this category yet</b>
       <p style="font-size:13.5px;margin-top:4px">Exams in the <b>${c.title}</b> folder will appear here.</p>
-      <a class="btn ghost" style="margin-top:14px" href="#/s/${k}">← Back to ${s.name}</a></div>`}
+      <a class="btn ghost" style="margin-top:14px" href="${up.href}">← Back to ${up.label}</a></div>`}
     <div class="emptybox search-empty" hidden>🔍 No matching exams found in ${c.title} — try another keyword.</div>
     <div class="qsearch" data-subject="${k}" hidden></div>
   </div>`;
