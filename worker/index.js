@@ -29,15 +29,18 @@ const BYTES_PER_INSERT = 80_000;  // keep each statement's data well under D1's 
 const SNAP_DAYS = 14;
 const MAX_SNAP = 1_800_000;       // chars per daily copy (D1 rows max out at 2 MB)
 
-let schemaReady = null;
-function ensureSchema(db) {
-  if (!schemaReady) {
-    schemaReady = (async () => {
-      await db.prepare("CREATE TABLE IF NOT EXISTS kv (u TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, d TEXT, PRIMARY KEY (u, k))").run();
-      await db.prepare("CREATE TABLE IF NOT EXISTS snaps (u TEXT NOT NULL, day TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (u, day))").run();
-    })().catch(err => { schemaReady = null; throw err; });
-  }
-  return schemaReady;
+/* Only a plain flag is shared between requests. A promise must never be shared: if the request that
+   created it ends first (e.g. a keepalive push when the tab closes), Workers refuses to settle it for
+   any other request ("This promise was created by a request that has since ended…"). Until one
+   request has finished the setup, each request runs its own (idempotent) CREATE TABLE IF NOT EXISTS. */
+let schemaDone = false;
+async function ensureSchema(db) {
+  if (schemaDone) return;
+  await db.batch([
+    db.prepare("CREATE TABLE IF NOT EXISTS kv (u TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, d TEXT, PRIMARY KEY (u, k))"),
+    db.prepare("CREATE TABLE IF NOT EXISTS snaps (u TEXT NOT NULL, day TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (u, day))"),
+  ]);
+  schemaDone = true;
 }
 const manilaDay = (ms) => new Date(ms + 8 * 3600_000).toISOString().slice(0, 10);   // the user's calendar day (UTC+8)
 const codeInUse = async (db, user) => !!(await db.prepare("SELECT 1 AS x FROM kv WHERE u = ? LIMIT 1").bind(user).first());
