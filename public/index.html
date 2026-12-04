@@ -304,6 +304,15 @@
   @media(max-width:600px){.atotals{gap:22px}.adecks tr.aex td:first-child{padding-left:16px}.ratebar{gap:6px}.rate-b{padding:10px 2px}}
   /* image identification (practicals) */
   .idpics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 4px}
+  @media(min-width:1100px){
+    .wrap.wide-q{max-width:1320px}
+    .qsplit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+    .qmedia{position:sticky;top:calc(var(--tbh,0px) + 14px);max-height:calc(100vh - var(--tbh,0px) - 28px);overflow:auto;overscroll-behavior:contain}
+    .qmedia .idpics{grid-template-columns:1fr;margin:0;gap:10px}
+    .qmedia .idpics img{height:auto;max-height:calc((100vh - var(--tbh,0px) - 110px)/2);min-height:180px}
+    .qmedia .idpics.one img,.qmedia .idpics figure:only-child img{max-height:calc(100vh - var(--tbh,0px) - 80px)}
+    .qbody>.qtext:first-child{margin-top:0}
+  }
   .idpics.one{grid-template-columns:minmax(0,520px);justify-content:center}
   .idpics figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
   .idpics img{width:100%;height:320px;object-fit:contain;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:zoom-in}
@@ -1348,7 +1357,7 @@ function updateProgress(){
 
 /* ---------- ROUTER ---------- */
 function route(){
-  stopTimer();hideOverlays();app.classList.remove("wide");ANKI.active=false;
+  stopTimer();hideOverlays();app.classList.remove("wide","wide-q");ANKI.active=false;
   if(E.id&&!E.done)saveAtt();
   document.getElementById("topbar").hidden=true;
   const h=location.hash||"#/";
@@ -2174,6 +2183,13 @@ function idPicsHTML(q,small){
   const n=q.pics.length;
   return `<div class="idpics${small?" sm":""}${n===1?" one":""}">${q.pics.map((src,k)=>`<figure><img src="${esc(src)}" alt="Specimen photo ${k+1}" loading="${small?"lazy":"eager"}" onclick="openLightbox(this.src)"><figcaption>${q.caps&&q.caps[k]!=null?esc(q.caps[k]):n>1?(k===0?"🔬 Microscope field":"🔍 Close-up"):"🔍 Specimen"}</figcaption></figure>`).join("")}</div>`;
 }
+/* laptop-width screens: photos in a sticky left column, question + answer + rationalization on the right (no scrolling back up to the picture) */
+function qSplit(media,body){return media?`<div class="qsplit"><div class="qmedia">${media}</div><div class="qbody">${body}</div></div>`:body;}
+function setSplitPage(on){
+  app.classList.toggle("wide-q",!!on);
+  const tb=document.getElementById("topbar");
+  document.documentElement.style.setProperty("--tbh",(tb&&!tb.hidden?tb.offsetHeight:0)+"px");
+}
 function idPicsTop(q,small){return q.after?"":idPicsHTML(q,small);} /* q.after = photos are part of the answer, shown only after answering */
 function idPicsAfter(q){return q.after?`<div class="idafter"><div class="idafter-h">🔬 Specimen photos</div>${idPicsHTML(q,true)}</div>`:"";}
 function idAnswerLine(q,i){ /* "your answer" summary for feedback + review */
@@ -2267,6 +2283,8 @@ function renderExam(){
   const a=E.answers.filter(x=>x!==null).length;
   const flagged=E.flags[E.cur]===true;
   document.getElementById("tbTitle").textContent=ex.icon+" "+ex.short;
+  const media=q.kind==="id"?idPicsTop(q):(q.pics?idPicsHTML(q):"");
+  setSplitPage(!!media);
   app.innerHTML=`
   <div class="crumbs"><a href="${back.href}">← ${back.label}</a></div>
   <div class="qhead">
@@ -2286,10 +2304,10 @@ function renderExam(){
     </div>
   </div>
   <div class="qcard">
-    ${q.kind==="id"?`${idPicsTop(q)}<p class="qtext">${esc(q.q)}</p>${idBoxHTML(q,E.cur)}`:
-    `${q.pics?idPicsHTML(q):""}<p class="qtext">${esc(q.q)}</p>
-    <div class="opts" id="opts" role="group" aria-label="Answer choices">${optHTML(q,E.cur)}</div>`}
-    ${(E.mode==="tutor"&&answeredQ)?explainHTML(q):""}
+    ${qSplit(media,(q.kind==="id"?`<p class="qtext">${esc(q.q)}</p>${idBoxHTML(q,E.cur)}`:
+    `<p class="qtext">${esc(q.q)}</p>
+    <div class="opts" id="opts" role="group" aria-label="Answer choices">${optHTML(q,E.cur)}</div>`)+
+    ((E.mode==="tutor"&&answeredQ)?explainHTML(q):""))}
   </div>
   <div class="qnav">
     <button class="btn ghost" id="btnPrev" ${E.cur===0?"disabled":""}>← Previous</button>
@@ -2820,13 +2838,15 @@ function renderAnkiCard(){
   let body;
   if(isId){
     const t=ANKI.typed;
-    body=`${idPicsTop(q)}<p class="qtext">${esc(q.q)}</p>
+    body=`<p class="qtext">${esc(q.q)}</p>
     <div class="idbox"><div class="idrow">
       <input type="text" id="aInput" class="idinput" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(t||"")}" ${answered?"disabled":""} aria-label="Your answer">
       ${answered?"":`<button class="btn" id="aCheck">Check</button>`}</div>
       ${!answered&&!ANKI.clue?`<button class="btn ghost idcluebtn" id="aClue">💡 Show clue (4 choices)</button>`:""}</div>
     ${ANKI.clue||(answered&&t===null)?`<div class="idclue-h">💡 Clue${answered?"":" — pick one:"}</div><div class="opts" id="aopts">${ankiOptsHTML(q)}</div>`:""}`;
-  }else body=`${q.pics?idPicsHTML(q):""}<p class="qtext">${esc(q.q)}</p><div class="opts" id="aopts">${ankiOptsHTML(q)}</div>`;
+  }else body=`<p class="qtext">${esc(q.q)}</p><div class="opts" id="aopts">${ankiOptsHTML(q)}</div>`;
+  const media=isId?idPicsTop(q):(q.pics?idPicsHTML(q):"");
+  setSplitPage(!!media);
   const yours=isId&&answered?(ANKI.typed!==null?`<div class="idyour">Your answer: <b>${esc(ANKI.typed)}</b> ${ok?(idGrade(q,ANKI.typed).exact?"✓":`✓ <span class="muted">— accepted; check spelling: <b>${esc(q.o[q.a])}</b></span>`):"✗"+idPartsNote(q,idGrade(q,ANKI.typed))}</div>`:"")+`<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>`:"";
   const mins=Math.max(1,Math.round((now-ANKI.t0)/60e3));
   app.innerHTML=`
@@ -2841,11 +2861,10 @@ function renderAnkiCard(){
     ${cntHTML(counts,cur.kind)}
   </div>
   <div class="qcard">
-    ${body}
-    ${answered?`<div class="explain" id="explainBox">
+    ${qSplit(media,body+(answered?`<div class="explain" id="explainBox">
       <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect${isId?"":` — correct answer: ${letter(q.a)}`}</span>`}${isId&&ANKI.clue?` <span class="chip skipc">💡 clue used</span>`:""}</div>
       ${yours}${imgHTML(q)}<b>💡 Rationalization:</b> ${q.e}${isId?idPicsAfter(q):""}</div>
-      ${ankiRateBar()}`:""}
+      ${ankiRateBar()}`:""))}
   </div>
   <div class="asession">
     <span>📚 ${ANKI.done} studied${ANKI.done?` · ${Math.round(ANKI.right/ANKI.done*100)}% right`:""} · ⏱ ${mins} min</span>
