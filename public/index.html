@@ -173,8 +173,11 @@
   .ot{flex:1}
   .om{margin-left:auto;font-weight:800;color:var(--green);font-size:16px}
   .omx{color:var(--red)}
-  .qnav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-  .qnav .btn{flex:1;min-width:130px}
+  /* Previous / Navigator / Next stay pinned to the bottom of the screen, in the same spot on every question */
+  .qnav{display:flex;gap:10px;position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:40;width:calc(min(100vw,940px) - 32px);
+    padding:14px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 32%)}
+  .qnav .btn{flex:1;min-width:0}
+  .wrap:has(.qnav){padding-bottom:130px}
   .kbd{color:var(--muted);font-size:12.5px;text-align:center;margin-top:14px}
 
   /* buttons */
@@ -437,7 +440,7 @@
     .hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .hstat{min-width:0}
     .subjhead{flex-direction:column;align-items:flex-start}
-    .qnav{position:sticky;bottom:0;z-index:5;background:linear-gradient(to bottom,transparent,var(--bg) 28%);padding:14px 0 8px;margin-bottom:-6px}
+    .qnav{gap:8px;padding:12px 0 calc(8px + env(safe-area-inset-bottom))}
     .qnav .btn{min-width:0;padding:12px 8px;font-size:14px}
     .kbd{display:none}
     .resumeitem{padding:8px 0;gap:6px}
