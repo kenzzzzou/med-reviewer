@@ -336,6 +336,18 @@
   .explain-img{max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--border);display:block;margin:0 auto;object-fit:contain;cursor:zoom-in;background:#fff}
   [data-theme="dark"] .explain-img{background:#0d1422}
   .explain table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  /* rationalization text: document-style spacing, indented bullets, headings on their own line */
+  .explain{line-height:1.6}
+  .explain .ex-h{font-weight:700;font-size:13px;letter-spacing:.2px;text-transform:uppercase;color:var(--blue);margin:12px 0 6px;padding-top:10px;border-top:1px solid rgba(37,99,235,.18)}
+  .explain .ex-h:first-child{margin-top:0;padding-top:0;border-top:0}
+  .explain .ex-body{font-size:14.5px}
+  .explain ul,.explain ol{margin:4px 0 10px;padding-left:1.5em}
+  .explain li{margin:3px 0;padding-left:.2em}
+  .explain li::marker{color:var(--blue)}
+  .explain ul ul,.explain ol ul{margin:2px 0 4px}
+  .explain b:has(+ul),.explain b:has(+ol),.explain strong:has(+ul){display:block;margin:12px 0 2px;font-size:14px}
+  .explain .ex-body>span[style*="font-size:12px"],.explain ul+span,.explain ol+span{display:block;margin-top:8px}
+  .explain .idkey{margin:2px 0 4px}
   .explain th,.explain td{border:1px solid var(--border);padding:6px 9px;text-align:left;vertical-align:top}
   .explain thead th{background:var(--grey);font-weight:700}
   [data-theme="dark"] .explain thead th{background:var(--grey-d)}
@@ -1164,7 +1176,7 @@ function runQSearch(area,qstr){
   const card=r=>{const e=EXAMS[r.id],q=e.data[r.i];
     return `<details class="qs-item"><summary><span class="chip ${e.cls||"sec-blue"}">${esc(e.short||e.title)}</span>${esc(q.q)}</summary>
       <div class="qs-body">${q.o.map((o,k)=>`<div class="qs-opt ${k===q.a?"ok":""}">${letter(k)}. ${esc(o)}${k===q.a?" ✓":""}</div>`).join("")}
-      <div class="explain" style="margin-top:8px"><b>💡 Rationalization:</b> ${q.e}</div></div></details>`;};
+      <div class="explain" style="margin-top:8px"><div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div></div></div></details>`;};
   box.hidden=false;
   box.innerHTML=`<h3 class="sect-h">❓ Matching questions ${hits.length?"("+(hits.length>=60?"60+":hits.length)+")":""}</h3>`+
     (hits.length?hits.slice(0,30).map(card).join("")+(hits.length>30?`<p class="foot">Showing the first 30 — add more words to narrow it down.</p>`:""):`<p class="muted" style="font-size:14px">No question text matched.</p>`);
@@ -2254,12 +2266,12 @@ function explainHTML(q){ /* 💡 rationalization box (tutor review) */
   if(q.kind==="id")return `<div class="explain" id="explainBox">
     <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect</span>`}${idClue(E.cur)?` <span class="chip skipc">💡 clue used</span>`:""}</div>
     ${idAnswerLine(q,E.cur)}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>
-    <b>💡 Rationalization:</b> ${q.e}${idPicsAfter(q)}
+    <div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div>${idPicsAfter(q)}
   </div>`;
   return `<div class="explain" id="explainBox">
     <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect — correct answer: ${letter(q.a)}</span>`}</div>
     ${imgHTML(q)}
-    <b>💡 Rationalization:</b> ${q.e}
+    <div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div>
   </div>`;
 }
 
@@ -2553,7 +2565,7 @@ function reviewCard(i){
       if(oi===q.a){cls+=" correct";mk="✓";}else if(oi===a){cls+=" wrong";mk="✗";}
       return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(oi)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${oi===a&&oi!==q.a?"omx":""}">${mk}</span>`:""}</div>`;}).join("")}
     </div>`}
-    <div class="explain">${imgHTML(q)}<b>💡 Rationalization:</b> ${q.e}${q.kind==="id"?idPicsAfter(q):""}</div>
+    <div class="explain">${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div>${q.kind==="id"?idPicsAfter(q):""}</div>
     <div style="margin-top:10px;text-align:right"><button class="btn-flag" data-report="${i}" title="Report a problem with this question (opens GitHub)">🛠 Report this question</button></div>
   </div>`;
 }
@@ -2863,7 +2875,7 @@ function renderAnkiCard(){
   <div class="qcard">
     ${qSplit(media,body+(answered?`<div class="explain" id="explainBox">
       <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect${isId?"":` — correct answer: ${letter(q.a)}`}</span>`}${isId&&ANKI.clue?` <span class="chip skipc">💡 clue used</span>`:""}</div>
-      ${yours}${imgHTML(q)}<b>💡 Rationalization:</b> ${q.e}${isId?idPicsAfter(q):""}</div>
+      ${yours}${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div>${isId?idPicsAfter(q):""}</div>
       ${ankiRateBar()}`:""))}
   </div>
   <div class="asession">
