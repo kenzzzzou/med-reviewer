@@ -1,0 +1,6 @@
+# Cloudflare static-asset headers: let browsers keep photos and icons for a week
+# (refreshed in the background after that), so they don't re-download every visit.
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800
+/icons/*
+  Cache-Control: public, max-age=604800

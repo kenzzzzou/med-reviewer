@@ -2202,6 +2202,12 @@ function setSplitPage(on){
   const tb=document.getElementById("topbar");
   document.documentElement.style.setProperty("--tbh",(tb&&!tb.hidden?tb.offsetHeight:0)+"px");
 }
+/* load the next questions' photos in the background, so they're ready when you get there */
+const PREFETCHED=new Set();
+function prefetchPics(...qs){
+  for(const q of qs){if(!q||!q.pics)continue;
+    for(const src of q.pics){if(PREFETCHED.has(src))continue;PREFETCHED.add(src);const im=new Image();im.decoding="async";im.src=src;}}
+}
 function idPicsTop(q,small){return q.after?"":idPicsHTML(q,small);} /* q.after = photos are part of the answer, shown only after answering */
 function idPicsAfter(q){return q.after?`<div class="idafter"><div class="idafter-h">🔬 Specimen photos</div>${idPicsHTML(q,true)}</div>`:"";}
 function idAnswerLine(q,i){ /* "your answer" summary for feedback + review */
@@ -2352,6 +2358,7 @@ function renderExam(){
   a11yOpts();
   updateProgress();
   syncThemeBtns();
+  setTimeout(()=>prefetchPics(E.items[E.cur+1],E.items[E.cur+2],E.items[E.cur+3],E.items[E.cur-1]),150);
 }
 function a11yOpts(){ /* screen-reader state for the choices */
   app.querySelectorAll("#opts .opt").forEach((el,i)=>{
