@@ -966,6 +966,12 @@ const CATEGORIES={
     desc:"Pathology practical-exam reviewers"},
   "patho-prac2":{subject:"patho",parent:"patho-practicals",icon:"🧫",color:"#0f766e",cls:"sec-teal",title:"Practicals 2",
     desc:"PTL 07–11 · head & neck · infectious · CNS & PNS · pulmonary · cardiovascular"},
+  "epi-practice":{subject:"epi",icon:"📝",color:"#0369a1",cls:"sec-blue",title:"Practice Exams",
+    desc:"Lecture-based practice exams"},
+  "epi-samplex":{subject:"epi",icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes"},
+  "epi-practicals":{subject:"epi",icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
+    desc:"Clinical Epidemiology practical-exam reviewers"},
   "para-pracs2":{subject:"para",icon:"🔬",color:"#7c3aed",cls:"sec-violet",title:"2nd Practicals",
     desc:"Practical-exam stations from the slide photos: identify the parasite, then answer the side question"},
   "surg-2028":{subject:"surg",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
@@ -2030,7 +2036,7 @@ function renderSubject(k){
     <input type="search" class="search-input" placeholder="🔍 Search exams in ${s.name}…" aria-label="Search exams in ${s.name}">
     <div class="search-sec">${cats.length?`<h3 class="sect-h">📁 Categories</h3><div class="sgrid">${catCards}</div>`:""}</div>
     <div class="search-sec">${uncat.length?`${cats.length?`<h3 class="sect-h">📄 Exams</h3>`:""}<div class="ecards">${uncat.map(([id,e])=>examCardHTML(id,e)).join("")}</div>`:""}</div>
-    ${exs.length?"":
+    ${exs.length||cats.length?"":
     `<div class="emptybox" style="margin-top:18px"><div class="big">📭</div><b>No exams here yet</b>
       <p style="font-size:13.5px;margin-top:4px">Questions for this subject haven't been added yet.</p>
       <a class="btn ghost" style="margin-top:14px" href="#/">← Back to Subjects</a></div>`}
