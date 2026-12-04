@@ -848,15 +848,15 @@ document.getElementById("imgLightbox")?.addEventListener("click",function(){this
 ================================================================ */
 
 const EXAMS={
-  "ane-preop":{subject:"ane",icon:"📋",cls:"sec-blue",title:"Preoperative Evaluation & Preparation",short:"Preop Evaluation",
+  "ane-preop":{subject:"ane",category:"ane-practice",icon:"📋",cls:"sec-blue",title:"Preoperative Evaluation & Preparation",short:"Preop Evaluation",
     desc:"Purpose of preop evaluation · focused history & METs · airway assessment & Mallampati · ASA classification · fasting & preop medications",
     tags:["preoperative","preop","anesthesia","ASA","Mallampati","METs","airway","fasting","evaluation","clearance"],
     data:rawBank("PREOP_RAW").map(toQ)},
-  "ane-ga":{subject:"ane",icon:"💉",cls:"sec-violet",title:"General Anesthesia & IV Anesthetics",short:"GA & IV Anesthetics",
+  "ane-ga":{subject:"ane",category:"ane-practice",icon:"💉",cls:"sec-violet",title:"General Anesthesia & IV Anesthetics",short:"GA & IV Anesthetics",
     desc:"Continuum of sedation · EEG/BIS monitoring · thiopental, propofol, etomidate, benzodiazepines, ketamine · alpha-2 agonists",
     tags:["general anesthesia","IV","propofol","thiopental","etomidate","ketamine","benzodiazepines","BIS","sedation"],
     data:rawBank("GAV_RAW").map(toQ)},
-  "ane-inh":{subject:"ane",icon:"🌬️",cls:"sec-teal",title:"Pharmacology of Inhaled Anesthetics",short:"Inhaled Anesthetics",
+  "ane-inh":{subject:"ane",category:"ane-practice",icon:"🌬️",cls:"sec-teal",title:"Pharmacology of Inhaled Anesthetics",short:"Inhaled Anesthetics",
     desc:"Uptake & distribution · FA/FI & equilibration · MAC, MAC-awake, MAC-BAR · blood:gas vs oil:gas coefficients · organ effects & MH",
     tags:["inhaled","volatile","MAC","sevoflurane","isoflurane","desflurane","nitrous oxide","malignant hyperthermia","uptake"],
     data:rawBank("INH_RAW").map(toQ)},
@@ -896,25 +896,24 @@ const EXAMS={
     desc:"Cholinesterase inhibitors (donepezil, rivastigmine, galantamine) and NMDA receptor antagonists (memantine)",
     tags:["pharmacology","dementia","alzheimer","memantine","donepezil","rivastigmine","galantamine","lecanemab","donanemab","ginkgo"],
     data:rawBank("DEMENTIA_RAW").map(toQ)},
-  "pharma-autacoids":{subject:"pharma",category:"pharma-autacoids",icon:"🧪",cls:"sec-violet",title:"Autacoids & Related Drugs",short:"Autacoids",
+  "pharma-autacoids":{subject:"pharma",category:"pharma-practice",icon:"🧪",cls:"sec-violet",title:"Autacoids & Related Drugs",short:"Autacoids",
     desc:"Histamine, H1/H2 blockers, serotonin receptor modulators, eicosanoids, and NSAIDs",
     tags:["pharmacology","pharma","autacoids","histamine","serotonin","prostaglandins","nsaids","leukotrienes","ergot"],
     data:rawBank("AUTACOIDS_RAW").map(toQ)},
-  "surg-sysresp-exam":{subject:"surg",category:"surg-sysresp",icon:"⚡",cls:"sec-teal",title:"Systemic Response to Injury",short:"Sys Resp to Injury",
+  "surg-sysresp-exam":{subject:"surg",category:"surg-practice",icon:"⚡",cls:"sec-teal",title:"Systemic Response to Injury",short:"Sys Resp to Injury",
     desc:"Neuroendocrine axis, cytokine activation, ebb and flow phases, hypermetabolism, and acute phase response",
     tags:["surgery","surg","systemic response","injury","trauma","ebb and flow","cortisol","cytokines","SIRS","hypermetabolism"],
     data:rawBank("SURG_SYSRESP_RAW").map(toQ)},
-  "surg-fluids-exam":{subject:"surg",category:"surg-fluids",icon:"💧",cls:"sec-teal",title:"Fluids & Electrolytes",short:"Fluids & Lytes",
+  "surg-fluids-exam":{subject:"surg",category:"surg-practice",icon:"💧",cls:"sec-teal",title:"Fluids & Electrolytes",short:"Fluids & Lytes",
     desc:"Fluid compartments, maintenance and deficit calculations, crystalloids vs colloids, and electrolyte imbalances",
     tags:["surgery","surg","fluids","electrolytes","potassium","sodium","resuscitation","acid-base","osmolarity"],
     data:rawBank("SURG_FLUIDS_RAW").map(toQ)},
-  "surg-pms":{subject:"surg",icon:"🔪",cls:"sec-teal",title:"Practical Minor Surgery (PMS)",short:"PMS Practicals",
+  "surg-pms":{subject:"surg",category:"surg-practicals",icon:"🔪",cls:"sec-teal",title:"Practical Minor Surgery (PMS)",short:"PMS Practicals",
     desc:"Instrument identification (UST kit and reviewer photos) · drains and tubes · urinary catheterization · suture materials, needles, and techniques · biopsy techniques · bandaging and splinting",
     tags:["surgery","surg","pms","practical","practicals","minor surgery","instruments","identification","clamps","forceps","kelly","mosquito","kocher","allis","babcock","backhaus","foerster","needle holder","scissors","metzenbaum","mayo","iris","retractor","army-navy","richardson","deaver","weitlaner","scalpel","blade","yankauer","drains","jackson-pratt","penrose","pigtail","redivac","t-tube","chest tube","ngt","ett","foley","urinary catheterization","suture","suturing","knots","needles","biopsy","fna","core needle","incisional","excisional","bandaging","bandage","splint","cast"],
     data:rawBank("SURG_PMS_RAW").map(toQ)},
   "pharma-psychopharmacology": {
-    subject: "pharma",
-    category: "pharma-psychopharma",
+    subject: "pharma",category:"pharma-practice",
     icon: "💊",
     cls: "sec-violet",
     title: "Psychopharmacology",
@@ -949,7 +948,7 @@ const EXAMS={
     data:rawBank("PARA_PRAC2B_RAW").map(toQ)},
 };
 validateBank();
-EXAMS["ane-mega"]={subject:"ane",icon:"🔥",cls:"sec-amber",title:"MEGA Exam — All ANE Topics",short:"ANE Mega",
+EXAMS["ane-mega"]={subject:"ane",category:"ane-practice",icon:"🔥",cls:"sec-amber",title:"MEGA Exam — All ANE Topics",short:"ANE Mega",
   desc:"Every item from all three Anesthesiology lectures in one comprehensive sitting",mixed:true,
   tags:["mega","all","comprehensive","mix","anesthesia","combined"],
   data:[...EXAMS["ane-preop"].data,...EXAMS["ane-ga"].data,...EXAMS["ane-inh"].data]};
@@ -958,38 +957,61 @@ EXAMS["ane-mega"]={subject:"ane",icon:"🔥",cls:"sec-amber",title:"MEGA Exam �
    Optional: an exam may carry `category:"<id>"` to be grouped under a folder.
    Exams without a category render directly on the subject page (backward compatible). */
 const CATEGORIES={
-  "patho-practice":{subject:"patho",icon:"📝",color:"#be123c",cls:"sec-rose",title:"Practice Exams",
+  /* every subject: Practice Exams · Samplex · (Practicals for subjects with practical exams). fixed:true = always shown */
+  "med1-practice":{subject:"med1",fixed:true,icon:"📝",color:"#dc2626",cls:"sec-rose",title:"Practice Exams",
+    desc:"Lecture-based practice exams"},
+  "med1-samplex":{subject:"med1",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes"},
+  "med1-practicals":{subject:"med1",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
+    desc:"Medicine 1 practical-exam reviewers"},
+  "pharma-practice":{subject:"pharma",fixed:true,icon:"📝",color:"#7c3aed",cls:"sec-rose",title:"Practice Exams",
+    desc:"Lecture-based practice exams · Antiseizures, Parkinson & Dementia · Autacoids · Psychopharmacology"},
+  "pharma-samplex":{subject:"pharma",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes"},
+  "surg-practice":{subject:"surg",fixed:true,icon:"📝",color:"#0d9488",cls:"sec-rose",title:"Practice Exams",
+    desc:"Lecture-based practice exams · Systemic Response to Injury · Fluids & Electrolytes"},
+  "surg-samplex":{subject:"surg",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes · 2028 Samplex (Wound Healing, Surgical Infections)"},
+  "surg-practicals":{subject:"surg",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
+    desc:"Practical-exam reviewers · Practical Minor Surgery (PMS)"},
+  "patho-practice":{subject:"patho",fixed:true,icon:"📝",color:"#be123c",cls:"sec-rose",title:"Practice Exams",
     desc:"Lecture-based practice exams · Inflammation & Repair · Diseases of the Immune System"},
-  "patho-samplex":{subject:"patho",icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+  "patho-samplex":{subject:"patho",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past-exam samplexes · Cluster Exam 6 (Cardiovascular & Environmental): high-yield set and Batch 2028"},
-  "patho-practicals":{subject:"patho",icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
+  "patho-practicals":{subject:"patho",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
     desc:"Pathology practical-exam reviewers"},
+  "ane-practice":{subject:"ane",fixed:true,icon:"📝",color:"#2563eb",cls:"sec-rose",title:"Practice Exams",
+    desc:"Lecture-based practice exams · Preoperative Evaluation · General & IV Anesthesia · Inhaled Anesthetics · MEGA exam"},
+  "ane-samplex":{subject:"ane",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes"},
+  "epi-practice":{subject:"epi",fixed:true,icon:"📝",color:"#0369a1",cls:"sec-rose",title:"Practice Exams",
+    desc:"Lecture-based practice exams"},
+  "epi-samplex":{subject:"epi",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes"},
+  "ethics-practice":{subject:"ethics",fixed:true,icon:"📝",color:"#475569",cls:"sec-rose",title:"Practice Exams",
+    desc:"Lecture-based practice exams"},
+  "ethics-samplex":{subject:"ethics",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes"},
+  "micro-practice":{subject:"micro",fixed:true,icon:"📝",color:"#16a34a",cls:"sec-rose",title:"Practice Exams",
+    desc:"Lecture-based practice exams"},
+  "micro-samplex":{subject:"micro",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes"},
+  "micro-practicals":{subject:"micro",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
+    desc:"Microbiology practical-exam reviewers"},
+  "para-practice":{subject:"para",fixed:true,icon:"📝",color:"#7c3aed",cls:"sec-rose",title:"Practice Exams",
+    desc:"Lecture-based practice exams"},
+  "para-samplex":{subject:"para",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes"},
+  "para-practicals":{subject:"para",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
+    desc:"Practical-exam reviewers · 2nd Practicals"},
   "patho-prac2":{subject:"patho",parent:"patho-practicals",icon:"🧫",color:"#0f766e",cls:"sec-teal",title:"Practicals 2",
     desc:"PTL 07–11 · head & neck · infectious · CNS & PNS · pulmonary · cardiovascular"},
-  "epi-practice":{subject:"epi",icon:"📝",color:"#0369a1",cls:"sec-blue",title:"Practice Exams",
-    desc:"Lecture-based practice exams"},
-  "epi-samplex":{subject:"epi",icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
-    desc:"Past-exam samplexes"},
-  "para-pracs2":{subject:"para",icon:"🔬",color:"#7c3aed",cls:"sec-violet",title:"2nd Practicals",
+  "para-pracs2":{subject:"para",parent:"para-practicals",icon:"🔬",color:"#7c3aed",cls:"sec-violet",title:"2nd Practicals",
     desc:"Practical-exam stations from the slide photos: identify the parasite, then answer the side question"},
-  "surg-2028":{subject:"surg",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
+  "surg-2028":{subject:"surg",parent:"surg-samplex",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
     desc:"Surgery samplex · A.Y. 2027–2028 — curated topic batches covering the surgery lectures"},
-  "surg-sysresp":{subject:"surg",icon:"⚡",color:"#0d9488",cls:"sec-teal",title:"Systemic Response to Injury",
-    desc:"Neuroendocrine reflexes, cytokine cascades, metabolic phases of trauma, and SIRS/CARS response"},
-  "pharma-anticonvulsants":{subject:"pharma",icon:"🧠",color:"#7c3aed",cls:"sec-violet",title:"Drugs: Antiseizures, Parkinson & Dementia",
+  "pharma-anticonvulsants":{subject:"pharma",parent:"pharma-practice",icon:"🧠",color:"#7c3aed",cls:"sec-violet",title:"Drugs: Antiseizures, Parkinson & Dementia",
     desc:"Antiseizure agents, anti-Parkinson medications, and drugs for dementia"},
-  "pharma-autacoids":{subject:"pharma",icon:"🧪",color:"#7c3aed",cls:"sec-violet",title:"Autacoids & Related Drugs",
-    desc:"Histamine, serotonin, prostaglandins, leukotrienes, NSAIDs, and related antagonists"},
-  "surg-fluids":{subject:"surg",icon:"💧",color:"#0d9488",cls:"sec-teal",title:"Fluids & Electrolytes",
-    desc:"Body fluid compartments, fluid resuscitation, acid-base balance, and electrolyte derangements"},
-  "pharma-psychopharma": {
-    subject: "pharma",
-    icon: "💊",
-    color: "#7c3aed",
-    cls: "sec-violet",
-    title: "Psychopharma",
-    desc: "Antidepressants, antipsychotics, mood stabilizers, anxiolytics, and sedatives"
-  },
 };
 
 /* folders only appear once they hold 2+ exams; a one-exam folder is skipped so its exam is one tap closer */
@@ -998,7 +1020,7 @@ const catSize=c=>Object.values(EXAMS).filter(x=>x.category===c&&!x.mixed).length
 const subCats=c=>Object.keys(CATEGORIES).filter(id=>CATEGORIES[id].parent===c);
 const catTree=c=>[c,...subCats(c).flatMap(catTree)];
 const catExams=c=>{const t=catTree(c);return Object.entries(EXAMS).filter(([,x])=>t.includes(x.category));};
-function catOf(e){const c=e&&e.category;return(c&&CATEGORIES[c]&&(CATEGORIES[c].parent||catSize(c)>1))?c:null;}
+function catOf(e){const c=e&&e.category;return(c&&CATEGORIES[c]&&(CATEGORIES[c].parent||CATEGORIES[c].fixed||catSize(c)>1))?c:null;}
 
 /* ================================================================
    4) ENGINE — router, storage, exam UI (INSTANT FEEDBACK MODE),
@@ -2006,7 +2028,7 @@ function renderSubject(k){
   const exs=Object.entries(EXAMS).filter(([,e])=>e.subject===k);
   const real=exs.filter(([,e])=>!e.mixed);
   const items=real.reduce((a,[,e])=>a+e.data.length,0);
-  const cats=Object.entries(CATEGORIES).filter(([id,c])=>c.subject===k&&!c.parent&&(subCats(id).length||catSize(id)!==1));   /* a folder holding one exam is skipped (its exam shows here directly); empty folders show as "Empty"; sub-folders show inside their parent */
+  const cats=Object.entries(CATEGORIES).filter(([id,c])=>c.subject===k&&!c.parent&&(c.fixed||subCats(id).length||catSize(id)!==1));   /* a folder holding one exam is skipped (its exam shows here directly); empty folders show as "Empty"; sub-folders show inside their parent */
   const uncat=exs.filter(([,e])=>!catOf(e));
   const records=real.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
   const avgScore=records.length?Math.round(records.reduce((a,b)=>a+b.pct,0)/records.length):0;
