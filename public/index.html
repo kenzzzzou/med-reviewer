@@ -465,6 +465,7 @@ try{
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261201a"></script>
+<script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
 
@@ -974,6 +975,38 @@ const EXAMS={
     desc:"Habitats · reservoir and intermediate hosts · special tests and culture media · scolex, proglottid, and egg details · amoeba nuclei and karyosomes · pathogenesis · life-cycle stages · merozoite counts · smear and QBC technique · P. knowlesi",
     tags:["practical","practicals","prac","stations","key points","high yield","lab demo","morphology","clinical","signs","romaña","winterbottom","chagoma","anchovy","flask","hydatid sand","schüffner","maurer","ziemann","hypnozoite","merozoites","karyosome","chromatoidal","motility","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","entamoeba","iodamoeba","naegleria","balantidium","giardia","trichomonas","chilomastix","cryptosporidium","toxoplasma","trypanosoma","leishmania","plasmodium","qbc","blood smear"],
     data:rawBank("PARA_PRAC2B_RAW").map(toQ)},
+  "epi-ce2-harm-hy":{subject:"epi",category:"epi-ce2-harm",icon:"⭐",cls:"sec-amber",title:"Studies on Harm — High-Yield (Repeated Questions)",short:"CE2 Harm · High-Yield",
+    desc:"17 items asked in 2 or more past exam sets, most repeated first · Study designs for harm (RCT, cohort, case-control, cross-sectional) · relative risk vs odds ratio · harm questions and PICO · design for rare or late outcomes",
+    tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship","high-yield","repeated"],
+    data:rawBank("EPI_HARM_HY_RAW").map(toQ)},
+  "epi-ce2-harm-once":{subject:"epi",category:"epi-ce2-harm",icon:"📝",cls:"sec-teal",title:"Studies on Harm — Asked Once",short:"CE2 Harm · Asked Once",
+    desc:"31 items asked in one past exam set · Choosing designs for scenarios · RR, NNH and NNT · validity guides · surveillance bias · temporal relationship · mRNA-vaccine anaphylaxis case (PEO, risk computation)",
+    tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship"],
+    data:rawBank("EPI_HARM_ONCE_RAW").map(toQ)},
+  "epi-ce2-prog-hy":{subject:"epi",category:"epi-ce2-prog",icon:"⭐",cls:"sec-amber",title:"Studies on Prognosis — High-Yield (Repeated Questions)",short:"CE2 Prognosis · High-Yield",
+    desc:"11 items asked in 2 or more past exam sets, most repeated first · Cohort as the prognosis design · survival curves · hard vs soft outcomes · stratification and sensitivity analysis · sampling bias · prognostic factors · inception vs false cohort · follow-up length",
+    tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","prognosis","cohort","inception cohort","false cohort","survival curve","zero time","hard outcome","soft outcome","sampling bias","migration bias","measurement bias","susceptibility bias","stratification","multivariate","hazard ratio","prognostic factor","high-yield","repeated"],
+    data:rawBank("EPI_PROG_HY_RAW").map(toQ)},
+  "epi-ce2-prog-once":{subject:"epi",category:"epi-ce2-prog",icon:"📝",cls:"sec-teal",title:"Studies on Prognosis — Asked Once",short:"CE2 Prognosis · Asked Once",
+    desc:"55 items asked in one past exam set · Event, event-free and response rates · measurement, migration and susceptibility bias · multivariate analysis · zero time · validity guides · risk vs prognostic factors · T/F items · survival-curve figures",
+    tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","prognosis","cohort","inception cohort","false cohort","survival curve","zero time","hard outcome","soft outcome","sampling bias","migration bias","measurement bias","susceptibility bias","stratification","multivariate","hazard ratio","prognostic factor"],
+    data:rawBank("EPI_PROG_ONCE_RAW").map(toQ)},
+  "epi-ce2-econ-hy":{subject:"epi",category:"epi-ce2-econ",icon:"⭐",cls:"sec-amber",title:"Economic Analysis — High-Yield (Repeated Questions)",short:"CE2 Econ · High-Yield",
+    desc:"19 items asked in 2 or more past exam sets, most repeated first · Perspectives (societal, hospital, payer, insurance) · discounting and inflation · cost-minimization, cost-effectiveness, cost-utility, cost-benefit · direct vs indirect costs · decision and sensitivity analysis · ICER",
+    tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","economic analysis","cost-effectiveness","cost-utility","cost-benefit","cost-minimization","qaly","daly","icer","perspective","societal","discounting","inflation","direct cost","indirect cost","sensitivity analysis","decision analysis","high-yield","repeated"],
+    data:rawBank("EPI_ECON_HY_RAW").map(toQ)},
+  "epi-ce2-econ-once":{subject:"epi",category:"epi-ce2-econ",icon:"📝",cls:"sec-teal",title:"Economic Analysis — Asked Once",short:"CE2 Econ · Asked Once",
+    desc:"23 items asked in one past exam set · Perspective scenarios · direct non-medical costs · time horizon · steps and order of cost-effectiveness analysis · dominance · structural uncertainty · microcosting · cost-per-unit computations",
+    tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","economic analysis","cost-effectiveness","cost-utility","cost-benefit","cost-minimization","qaly","daly","icer","perspective","societal","discounting","inflation","direct cost","indirect cost","sensitivity analysis","decision analysis"],
+    data:rawBank("EPI_ECON_ONCE_RAW").map(toQ)},
+  "epi-ce2-srma-hy":{subject:"epi",category:"epi-ce2-srma",icon:"⭐",cls:"sec-amber",title:"Systematic Reviews & Meta-analysis — High-Yield (Repeated Questions)",short:"CE2 SR & MA · High-Yield",
+    desc:"19 items asked in 2 or more past exam sets, most repeated first · Publication bias · literature search · individual patient data · forest-plot squares and weights · combining dissimilar studies · integrative studies · quality assessment and independent reviewers",
+    tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","systematic review","meta-analysis","forest plot","funnel plot","publication bias","heterogeneity","i2","chi-squared","prisma","pooling","weight","integrative study","individual patient data","high-yield","repeated"],
+    data:rawBank("EPI_SRMA_HY_RAW").map(toQ)},
+  "epi-ce2-srma-once":{subject:"epi",category:"epi-ce2-srma",icon:"📝",cls:"sec-teal",title:"Systematic Reviews & Meta-analysis — Asked Once",short:"CE2 SR & MA · Asked Once",
+    desc:"63 items asked in one past exam set · Forest-plot reading (pooled estimate, weight, precision, line of no effect) · heterogeneity (Q, chi², I²) · funnel plot and PRISMA · narrative vs systematic review · validity criteria · T/F items",
+    tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","systematic review","meta-analysis","forest plot","funnel plot","publication bias","heterogeneity","i2","chi-squared","prisma","pooling","weight","integrative study","individual patient data"],
+    data:rawBank("EPI_SRMA_ONCE_RAW").map(toQ)},
 };
 validateBank();
 EXAMS["ane-mega"]={subject:"ane",category:"ane-practice",icon:"🔥",cls:"sec-amber",title:"MEGA Exam — All ANE Topics",short:"ANE Mega",
@@ -1015,7 +1048,7 @@ const CATEGORIES={
   "epi-practice":{subject:"epi",fixed:true,icon:"📝",color:"#0369a1",cls:"sec-rose",title:"Practice Exams",
     desc:"Lecture-based practice exams"},
   "epi-samplex":{subject:"epi",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
-    desc:"Past-exam samplexes"},
+    desc:"Past-exam samplexes · CE2 pooled question bank: Studies on Harm, Studies on Prognosis, Economic Analysis, Systematic Reviews & Meta-analysis"},
   "ethics-practice":{subject:"ethics",fixed:true,icon:"📝",color:"#475569",cls:"sec-rose",title:"Practice Exams",
     desc:"Lecture-based practice exams"},
   "ethics-samplex":{subject:"ethics",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
@@ -1038,6 +1071,14 @@ const CATEGORIES={
     desc:"Practical-exam stations from the slide photos: identify the parasite, then answer the side question"},
   "surg-2028":{subject:"surg",parent:"surg-samplex",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
     desc:"Surgery samplex · A.Y. 2027–2028 — curated topic batches covering the surgery lectures"},
+  "epi-ce2-harm":{subject:"epi",parent:"epi-samplex",icon:"⚠️",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Harm",
+    desc:"Lec 05 · CE2 pooled question bank · High-Yield (repeated questions) and Asked Once"},
+  "epi-ce2-prog":{subject:"epi",parent:"epi-samplex",icon:"📈",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Prognosis",
+    desc:"Lec 06 · CE2 pooled question bank · High-Yield (repeated questions) and Asked Once"},
+  "epi-ce2-econ":{subject:"epi",parent:"epi-samplex",icon:"💰",color:"#0369a1",cls:"sec-blue",title:"CE2 · Economic Analysis",
+    desc:"Lec 07 · CE2 pooled question bank · High-Yield (repeated questions) and Asked Once"},
+  "epi-ce2-srma":{subject:"epi",parent:"epi-samplex",icon:"🧮",color:"#0369a1",cls:"sec-blue",title:"CE2 · Systematic Reviews & Meta-analysis",
+    desc:"Lec 08 · CE2 pooled question bank · High-Yield (repeated questions) and Asked Once"},
   "pharma-anticonvulsants":{subject:"pharma",parent:"pharma-practice",icon:"🧠",color:"#7c3aed",cls:"sec-violet",title:"Drugs: Antiseizures, Parkinson & Dementia",
     desc:"Antiseizure agents, anti-Parkinson medications, and drugs for dementia"},
 };
@@ -1726,7 +1767,7 @@ function renderHome(){
     <div class="qsearch" hidden></div>
   </div>
   <div style="margin-top:18px;text-align:center"><a class="btn ghost" href="#/settings">⚙️ Settings & Backup</a></div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br>Last updated: Dec 3, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br>Last updated: Dec 4, 2026</p>
   </div>${prog.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(prog,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
