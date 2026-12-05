@@ -82,9 +82,17 @@
   .tday .tlink{color:#fff;opacity:.9;font-size:13px;font-weight:600}
   .btn.hero-sub{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:8px 14px;border-radius:10px;font-size:13.5px}
   .btn.hero-sub:hover{background:rgba(255,255,255,.24);color:#fff}
-  .sfacts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;font-size:13px;color:var(--muted)}
-  .sfacts .sf b{display:inline;font-size:inherit;color:var(--ink);font-variant-numeric:tabular-nums}
-  .sfacts .sf-due b{color:var(--red)}
+  .sstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .sstats .ss{padding:7px 10px;min-width:0}
+  .sstats .ss+.ss{border-left:1px solid var(--border)}
+  .sstats .ss b{display:block;font-size:16px;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sstats .ss span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .sstats .ss-due b{color:var(--red)}
+  .scount{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .scard.scard-home{flex-wrap:wrap;align-items:center;row-gap:0}
+  .scard-home .sname{flex:1;min-width:0}
+  .scard-home .sstats,.scard-home .scount{flex:0 0 100%}
+  .scard-home .sstats{margin-top:14px}
   .pstats-sub{margin-top:12px}
   .pstats-sub .pstat b{font-size:20px}
   .hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 16px;text-align:center;min-width:86px}
@@ -1878,18 +1886,20 @@ function renderHome(){
     let metaHTML='';
     if(n>0){
       const due=srsDueTotal("s-"+k),last=lastStudied(exs.map(([id])=>id));
-      metaHTML=`<div class="sfacts">
-        <span class="sf ${due?"sf-due":""}"><b>${due}</b> due</span>
-        <span class="sf">${records.length?`<b>${avgScore}%</b> avg score`:"No scores yet"}</span>
-        <span class="sf">${last?"Studied "+agoText(last):"Not started"}</span>
+      const short=t=>{const d=Math.floor((srsDayStart(Date.now())-srsDayStart(t))/DAYMS);
+        return d<=0?"Today":d<7?d+"d ago":d<30?Math.round(d/7)+"w ago":new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"});};
+      metaHTML=`<div class="sstats">
+        <div class="ss ${due?"ss-due":""}"><b>${due}</b><span>due</span></div>
+        <div class="ss"><b>${records.length?avgScore+"%":"—"}</b><span>avg score</span></div>
+        <div class="ss"><b>${last?short(last):"—"}</b><span>studied</span></div>
       </div>
-      <div class="smeta"><span class="chip sec-blue">${n} exam${n>1?"s":""}</span><span class="chip skipc">${items} items</span></div>`;
+      <div class="scount">${n} exam${n>1?"s":""} · ${items.toLocaleString("en-PH")} items</div>`;
     }else{
       metaHTML=`<span class="chip skipc">Coming soon</span>`;
     }
-    return `<a class="scard" href="#/s/${k}" data-search="${esc(hay)}">
+    return `<a class="scard scard-home" href="#/s/${k}" data-search="${esc(hay)}">
       <div class="sicon" style="background:${s.color}">${s.icon}</div>
-      <div style="flex:1"><b>${s.name}</b>${metaHTML}</div></a>`;   /* description kept for search only */
+      <div class="sname"><b>${s.name}</b></div>${metaHTML}</a>`;   /* description kept for search only */
   };
   /* subjects with exams first; empty ones wait at the bottom under "Coming soon" */
   const subs=Object.entries(SUBJECTS).filter(([k])=>hasExams(k)).map(subCard).join("");
