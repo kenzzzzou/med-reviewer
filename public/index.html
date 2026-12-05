@@ -478,7 +478,7 @@ try{
 <script src="data/patho.js?v=20261204a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261205o"></script>
+<script src="data/para.js?v=20261205p"></script>
 <script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
@@ -1033,6 +1033,10 @@ const EXAMS={
     desc:"Common (other) name, infective stage, diagnostic stage, mode of transmission, and treatment of Plasmodium falciparum, P. malariae, P. vivax, P. ovale, and P. knowlesi",
     tags:["lecture","lecture exam","par 12","plasmodium","malaria","falciparum","malariae","vivax","ovale","knowlesi","malignant tertian","benign tertian","quartan","quotidian","tertian","simian malaria","identification","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","sporozoite","anopheles","chloroquine","primaquine","artemether"],
     data:rawBank("PARA_L12_ID_RAW").map(toQ)},
+  "para-l12-rev":{subject:"para",category:"para-l12",icon:"📚",cls:"sec-violet",title:"Exam 2 — Full Reviewer",short:"Plasmodium · Exam 2",
+    desc:"Epidemiology (WHO 2024, Palawan) · species distribution · Anopheles vectors · life cycle (hypnozoites, relapse vs recrudescence) · cycle times & paroxysm stages · pathogenesis (hemozoin, cytokines, PfEMP1) · complications (blackwater, algid, cerebral) · species morphology & stippling dots · P. knowlesi · smears, QBC, RDT, LAMP · prevention & protective host factors",
+    tags:["lecture","lecture exam","reviewer","par 12","plasmodium","malaria","identification","falciparum","vivax","malariae","ovale","knowlesi","anopheles","flavirostris","hypnozoite","relapse","recrudescence","paroxysm","hemozoin","pfemp1","blackwater","cerebral malaria","maurer","schuffner","ziemann","james","band form","rosette","applique","thick smear","thin smear","qbc","acridine orange","rdt","pfhrp2","lamp","g6pd","duffy"],
+    data:rawBank("PARA_L12_REV_RAW").map(toQ)},
   "epi-ce2-harm-hy":{subject:"epi",category:"epi-ce2-harm",icon:"⭐",cls:"sec-amber",title:"Studies on Harm — High-Yield (Repeated Questions)",short:"CE2 Harm · High-Yield",
     desc:"17 items asked in 2 or more past exam sets, most repeated first · Study designs for harm (RCT, cohort, case-control, cross-sectional) · relative risk vs odds ratio · harm questions and PICO · design for rare or late outcomes",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship","high-yield","repeated"],
