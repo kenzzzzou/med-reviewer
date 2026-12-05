@@ -335,6 +335,7 @@
   .reftbl tr.on th{color:#2563eb}
   .reftbl td.hit{background:rgba(22,163,74,.16);font-weight:600;outline:2px solid rgba(22,163,74,.55);outline-offset:-2px}
   [data-theme="dark"] .reftbl tbody th{background:#1a2335}
+  .reftbl td.merged{text-align:center;vertical-align:middle}
   .reftbl-note{font-size:11.5px;color:var(--muted);margin-top:4px}
   .idafter .idpics{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
   .idafter .idpics.one{grid-template-columns:minmax(0,320px);justify-content:start}
@@ -474,7 +475,7 @@ try{
 <script src="data/patho.js?v=20261204a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261205c"></script>
+<script src="data/para.js?v=20261205d"></script>
 <script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
@@ -2278,7 +2279,10 @@ function refTableHTML(q,plain){ /* q.tbl = {id, col, row} → a summary table (w
   const T=q&&q.tbl&&window.REF_TABLES&&window.REF_TABLES[q.tbl.id];if(!T)return "";
   const c=q.tbl.col,rk=q.tbl.row;
   const hd=T.cols.map((h,j)=>`<th${j===c?' class="on"':""}>${h}</th>`).join("");
-  const body=T.rows.map(r=>`<tr${r.k===rk?' class="on"':""}><th>${esc(r.h)}</th>${r.v.map((v,j)=>`<td class="${j===c?"on":""}${j===c&&r.k===rk?" hit":""}">${v}</td>`).join("")}</tr>`).join("");
+  const body=T.rows.map(r=>{ /* identical neighbouring cells merge into one (colspan) — easier to memorize the table's shape */
+    let cells="";for(let j=0;j<r.v.length;){let n=1;while(j+n<r.v.length&&r.v[j+n]===r.v[j])n++;
+      const mine=c>=j&&c<j+n;cells+=`<td${n>1?` colspan="${n}"`:""} class="${n>1?"merged ":""}${mine?"on":""}${mine&&r.k===rk?" hit":""}">${r.v[j]}</td>`;j+=n;}
+    return `<tr${r.k===rk?' class="on"':""}><th>${esc(r.h)}</th>${cells}</tr>`;}).join("");
   const tbl=`<table class="reftbl"><thead><tr><th></th>${hd}</tr></thead><tbody>${body}</tbody></table>`;
   if(plain)return `<br><br><b>${esc(T.title)}</b><br>${tbl}`;
   return `<div class="idafter"><div class="idafter-h">📋 ${esc(T.title)}</div><div class="reftbl-wrap">${tbl}</div>${T.note?`<div class="reftbl-note">${T.note}</div>`:""}</div>`;
