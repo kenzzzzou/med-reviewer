@@ -478,7 +478,7 @@ try{
 <script src="data/patho.js?v=20261204a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261205h"></script>
+<script src="data/para.js?v=20261205i"></script>
 <script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
@@ -1009,6 +1009,10 @@ const EXAMS={
     desc:"Infective stage, diagnostic stage, mode of transmission, and treatment of Leishmania spp., Trypanosoma cruzi, T. b. gambiense, and T. b. rhodesiense",
     tags:["lecture","lecture exam","par 11","hemoflagellates","leishmania","leishmaniasis","kala-azar","trypanosoma","trypanosomiasis","cruzi","chagas","brucei","gambiense","rhodesiense","sleeping sickness","identification","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","promastigote","amastigote","trypomastigote","tsetse","sandfly","kissing bug"],
     data:rawBank("PARA_L11_ID_RAW").map(toQ)},
+  "para-l12-id":{subject:"para",category:"para-l12",icon:"📋",cls:"sec-teal",title:"Exam 1 — Common Name, Stages, MOT & Treatment",short:"Plasmodium · Exam 1",
+    desc:"Common (other) name, infective stage, diagnostic stage, mode of transmission, and treatment of Plasmodium falciparum, P. malariae, P. vivax, P. ovale, and P. knowlesi",
+    tags:["lecture","lecture exam","par 12","plasmodium","malaria","falciparum","malariae","vivax","ovale","knowlesi","malignant tertian","benign tertian","quartan","quotidian","tertian","simian malaria","identification","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","sporozoite","anopheles","chloroquine","primaquine","artemether"],
+    data:rawBank("PARA_L12_ID_RAW").map(toQ)},
   "epi-ce2-harm-hy":{subject:"epi",category:"epi-ce2-harm",icon:"⭐",cls:"sec-amber",title:"Studies on Harm — High-Yield (Repeated Questions)",short:"CE2 Harm · High-Yield",
     desc:"17 items asked in 2 or more past exam sets, most repeated first · Study designs for harm (RCT, cohort, case-control, cross-sectional) · relative risk vs odds ratio · harm questions and PICO · design for rare or late outcomes",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship","high-yield","repeated"],
@@ -1094,7 +1098,7 @@ const CATEGORIES={
   "micro-practicals":{subject:"micro",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
     desc:"Microbiology practical-exam reviewers"},
   "para-practice":{subject:"para",fixed:true,icon:"📝",color:"#7c3aed",cls:"sec-rose",title:"Practice Exams",
-    desc:"Lecture-based practice exams · 07 Intestinal Cestodes · 08 Intestinal Amoeba · 09 Ciliates and Flagellates · 10 Coccidian Parasites · 11 Leishmania & Trypanosoma"},
+    desc:"Lecture-based practice exams · 07 Intestinal Cestodes · 08 Intestinal Amoeba · 09 Ciliates and Flagellates · 10 Coccidian Parasites · 11 Leishmania & Trypanosoma · 12 Plasmodium"},
   "para-samplex":{subject:"para",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past-exam samplexes"},
   "para-practicals":{subject:"para",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
@@ -1113,6 +1117,8 @@ const CATEGORIES={
     desc:"PAR 10 · Dr. Navarro · Toxoplasma gondii · Cryptosporidium spp. · Cystoisospora belli"},
   "para-l11":{subject:"para",parent:"para-practice",icon:"🩸",color:"#7c3aed",cls:"sec-violet",title:"11_Leishmania & Trypanosoma",
     desc:"PAR 11 · Dr. Dela Cruz · Leishmania spp. · Trypanosoma cruzi · T. b. gambiense · T. b. rhodesiense"},
+  "para-l12":{subject:"para",parent:"para-practice",icon:"🦟",color:"#7c3aed",cls:"sec-violet",title:"12_Plasmodium",
+    desc:"PAR 12 · Dr. Dominguez · Plasmodium falciparum · P. malariae · P. vivax · P. ovale · P. knowlesi"},
   "surg-2028":{subject:"surg",parent:"surg-samplex",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
     desc:"Surgery samplex · A.Y. 2027–2028 — curated topic batches covering the surgery lectures"},
   "epi-ce2-harm":{subject:"epi",parent:"epi-samplex",icon:"⚠️",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Harm",
