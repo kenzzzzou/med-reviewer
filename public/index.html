@@ -464,7 +464,7 @@ try{
 <script src="data/patho.js?v=20261204a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261201a"></script>
+<script src="data/para.js?v=20261205a"></script>
 <script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
@@ -975,6 +975,10 @@ const EXAMS={
     desc:"Habitats · reservoir and intermediate hosts · special tests and culture media · scolex, proglottid, and egg details · amoeba nuclei and karyosomes · pathogenesis · life-cycle stages · merozoite counts · smear and QBC technique · P. knowlesi",
     tags:["practical","practicals","prac","stations","key points","high yield","lab demo","morphology","clinical","signs","romaña","winterbottom","chagoma","anchovy","flask","hydatid sand","schüffner","maurer","ziemann","hypnozoite","merozoites","karyosome","chromatoidal","motility","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","entamoeba","iodamoeba","naegleria","balantidium","giardia","trichomonas","chilomastix","cryptosporidium","toxoplasma","trypanosoma","leishmania","plasmodium","qbc","blood smear"],
     data:rawBank("PARA_PRAC2B_RAW").map(toQ)},
+  "para-l07-id":{subject:"para",category:"para-l07",icon:"📋",cls:"sec-teal",title:"Exam 1 — Common Name, Stages, MOT & Treatment",short:"Cestodes · Exam 1",
+    desc:"Common name, infective stage, diagnostic stage, mode of transmission, and treatment of Taenia solium (taeniasis and cysticercosis), T. saginata, Echinococcus granulosus, Hymenolepis nana, H. diminuta, Dipylidium caninum, and Diphyllobothrium latum",
+    tags:["lecture","lecture exam","par 07","intestinal cestodes","cestodes","tapeworm","identification","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","taenia","solium","saginata","cysticercosis","echinococcus","hydatid","hymenolepis","nana","diminuta","dipylidium","diphyllobothrium","latum"],
+    data:rawBank("PARA_L07_ID_RAW").map(toQ)},
   "epi-ce2-harm-hy":{subject:"epi",category:"epi-ce2-harm",icon:"⭐",cls:"sec-amber",title:"Studies on Harm — High-Yield (Repeated Questions)",short:"CE2 Harm · High-Yield",
     desc:"17 items asked in 2 or more past exam sets, most repeated first · Study designs for harm (RCT, cohort, case-control, cross-sectional) · relative risk vs odds ratio · harm questions and PICO · design for rare or late outcomes",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship","high-yield","repeated"],
@@ -1060,7 +1064,7 @@ const CATEGORIES={
   "micro-practicals":{subject:"micro",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
     desc:"Microbiology practical-exam reviewers"},
   "para-practice":{subject:"para",fixed:true,icon:"📝",color:"#7c3aed",cls:"sec-rose",title:"Practice Exams",
-    desc:"Lecture-based practice exams"},
+    desc:"Lecture-based practice exams · 07 Intestinal Cestodes"},
   "para-samplex":{subject:"para",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past-exam samplexes"},
   "para-practicals":{subject:"para",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
@@ -1069,6 +1073,8 @@ const CATEGORIES={
     desc:"PTL 07–11 · head & neck · infectious · CNS & PNS · pulmonary · cardiovascular"},
   "para-pracs2":{subject:"para",parent:"para-practicals",icon:"🔬",color:"#7c3aed",cls:"sec-violet",title:"2nd Practicals",
     desc:"Practical-exam stations from the slide photos: identify the parasite, then answer the side question"},
+  "para-l07":{subject:"para",parent:"para-practice",icon:"🪱",color:"#7c3aed",cls:"sec-violet",title:"07_Intestinal Cestodes",
+    desc:"PAR 07 · Dr. Ordenes · Taenia solium & saginata · Echinococcus granulosus · Hymenolepis nana & diminuta · Dipylidium caninum · Diphyllobothrium latum"},
   "surg-2028":{subject:"surg",parent:"surg-samplex",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
     desc:"Surgery samplex · A.Y. 2027–2028 — curated topic batches covering the surgery lectures"},
   "epi-ce2-harm":{subject:"epi",parent:"epi-samplex",icon:"⚠️",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Harm",
@@ -1767,7 +1773,7 @@ function renderHome(){
     <div class="qsearch" hidden></div>
   </div>
   <div style="margin-top:18px;text-align:center"><a class="btn ghost" href="#/settings">⚙️ Settings & Backup</a></div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br>Last updated: Dec 4, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br>Last updated: Dec 5, 2026</p>
   </div>${prog.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(prog,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
