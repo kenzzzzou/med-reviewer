@@ -82,7 +82,7 @@
   .tday .tlink{color:#fff;opacity:.9;font-size:13px;font-weight:600}
   .btn.hero-sub{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:8px 14px;border-radius:10px;font-size:13.5px}
   .btn.hero-sub:hover{background:rgba(255,255,255,.24);color:#fff}
-  .sfacts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 2px;font-size:13px;color:var(--muted)}
+  .sfacts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;font-size:13px;color:var(--muted)}
   .sfacts .sf b{display:inline;font-size:inherit;color:var(--ink);font-variant-numeric:tabular-nums}
   .sfacts .sf-due b{color:var(--red)}
   .pstats-sub{margin-top:12px}
@@ -1889,7 +1889,7 @@ function renderHome(){
     }
     return `<a class="scard" href="#/s/${k}" data-search="${esc(hay)}">
       <div class="sicon" style="background:${s.color}">${s.icon}</div>
-      <div style="flex:1"><b>${s.name}</b><div class="sd">${s.desc}</div>${metaHTML}</div></a>`;
+      <div style="flex:1"><b>${s.name}</b>${metaHTML}</div></a>`;   /* description kept for search only */
   };
   /* subjects with exams first; empty ones wait at the bottom under "Coming soon" */
   const subs=Object.entries(SUBJECTS).filter(([k])=>hasExams(k)).map(subCard).join("");
