@@ -476,7 +476,7 @@ try{
 <script src="data/patho.js?v=20261204a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261205d"></script>
+<script src="data/para.js?v=20261205e"></script>
 <script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
@@ -991,6 +991,10 @@ const EXAMS={
     desc:"Common name, infective stage, diagnostic stage, mode of transmission, and treatment of Taenia solium (taeniasis and cysticercosis), T. saginata, Echinococcus granulosus, Hymenolepis nana, H. diminuta, Dipylidium caninum, and Diphyllobothrium latum",
     tags:["lecture","lecture exam","par 07","intestinal cestodes","cestodes","tapeworm","identification","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","taenia","solium","saginata","cysticercosis","echinococcus","hydatid","hymenolepis","nana","diminuta","dipylidium","diphyllobothrium","latum"],
     data:rawBank("PARA_L07_ID_RAW").map(toQ)},
+  "para-l08-id":{subject:"para",category:"para-l08",icon:"📋",cls:"sec-teal",title:"Exam 1 — Common Name, Stages, MOT & Treatment",short:"Amoeba · Exam 1",
+    desc:"Common name, infective stage, diagnostic stage, mode of transmission, and treatment of Entamoeba histolytica, E. dispar, E. coli, E. hartmanni, Endolimax nana, Iodamoeba butschlii, Naegleria fowleri, and Acanthamoeba",
+    tags:["lecture","lecture exam","par 08","intestinal amoeba","amoeba","ameba","amebiasis","free-living amoeba","identification","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","entamoeba","histolytica","dispar","coli","hartmanni","endolimax","iodamoeba","butschlii","naegleria","fowleri","acanthamoeba","pam","gae","keratitis"],
+    data:rawBank("PARA_L08_ID_RAW").map(toQ)},
   "epi-ce2-harm-hy":{subject:"epi",category:"epi-ce2-harm",icon:"⭐",cls:"sec-amber",title:"Studies on Harm — High-Yield (Repeated Questions)",short:"CE2 Harm · High-Yield",
     desc:"17 items asked in 2 or more past exam sets, most repeated first · Study designs for harm (RCT, cohort, case-control, cross-sectional) · relative risk vs odds ratio · harm questions and PICO · design for rare or late outcomes",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship","high-yield","repeated"],
@@ -1076,7 +1080,7 @@ const CATEGORIES={
   "micro-practicals":{subject:"micro",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
     desc:"Microbiology practical-exam reviewers"},
   "para-practice":{subject:"para",fixed:true,icon:"📝",color:"#7c3aed",cls:"sec-rose",title:"Practice Exams",
-    desc:"Lecture-based practice exams · 07 Intestinal Cestodes"},
+    desc:"Lecture-based practice exams · 07 Intestinal Cestodes · 08 Intestinal Amoeba"},
   "para-samplex":{subject:"para",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past-exam samplexes"},
   "para-practicals":{subject:"para",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
@@ -1087,6 +1091,8 @@ const CATEGORIES={
     desc:"Practical-exam stations from the slide photos: identify the parasite, then answer the side question"},
   "para-l07":{subject:"para",parent:"para-practice",icon:"🪱",color:"#7c3aed",cls:"sec-violet",title:"07_Intestinal Cestodes",
     desc:"PAR 07 · Dr. Ordenes · Taenia solium & saginata · Echinococcus granulosus · Hymenolepis nana & diminuta · Dipylidium caninum · Diphyllobothrium latum"},
+  "para-l08":{subject:"para",parent:"para-practice",icon:"🦠",color:"#7c3aed",cls:"sec-violet",title:"08_Intestinal Amoeba",
+    desc:"PAR 08 · Dr. Mesina · Entamoeba histolytica, E. dispar, E. coli & E. hartmanni · Endolimax nana · Iodamoeba butschlii · Naegleria fowleri · Acanthamoeba"},
   "surg-2028":{subject:"surg",parent:"surg-samplex",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
     desc:"Surgery samplex · A.Y. 2027–2028 — curated topic batches covering the surgery lectures"},
   "epi-ce2-harm":{subject:"epi",parent:"epi-samplex",icon:"⚠️",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Harm",
