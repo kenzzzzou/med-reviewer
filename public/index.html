@@ -326,6 +326,16 @@
   .idpics.sm img{height:190px}
   .idafter{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}
   .idafter-h{font-weight:700;font-size:13px;margin-bottom:4px}
+  .reftbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:10px;background:var(--card,#fff)}
+  .reftbl{border-collapse:collapse;font-size:12px;line-height:1.35;min-width:760px;width:100%}
+  .reftbl th,.reftbl td{border:1px solid var(--border);padding:6px 8px;vertical-align:top;text-align:left}
+  .reftbl thead th{background:rgba(124,58,237,.08);font-weight:700}
+  .reftbl tbody th{width:96px;font-weight:700;background:#f5f1fe;position:sticky;left:0;z-index:1}
+  .reftbl .on{background:rgba(37,99,235,.08)}
+  .reftbl tr.on th{color:#2563eb}
+  .reftbl td.hit{background:rgba(22,163,74,.16);font-weight:600;outline:2px solid rgba(22,163,74,.55);outline-offset:-2px}
+  [data-theme="dark"] .reftbl tbody th{background:#1a2335}
+  .reftbl-note{font-size:11.5px;color:var(--muted);margin-top:4px}
   .idafter .idpics{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
   .idafter .idpics.one{grid-template-columns:minmax(0,320px);justify-content:start}
   .idbox{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:4px}
@@ -464,7 +474,7 @@ try{
 <script src="data/patho.js?v=20261204a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261205b"></script>
+<script src="data/para.js?v=20261205c"></script>
 <script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
@@ -834,7 +844,7 @@ const toQ=r=>{
   const q={t:tier[0]==="L"?"LOTS":"HOTS",q:r&&r[1],o:r&&r[2],a:r&&r[3],e:r&&r[4],img:(r&&r[5])||""};
   const x=r&&r[6];   /* optional 7th element → image-identification item (practicals): {pics, acc, rej} */
   if(x&&Array.isArray(x.pics)&&x.mc){q.pics=x.pics;if(Array.isArray(x.caps))q.caps=x.caps;}   /* photo MCQ: {pics, caps, mc:true} → photo on the question, normal multiple choice */
-  else if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];if(Array.isArray(x.caps))q.caps=x.caps;if(Array.isArray(x.parts))q.parts=x.parts;if(x.after)q.after=true;}
+  else if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];if(Array.isArray(x.caps))q.caps=x.caps;if(Array.isArray(x.parts))q.parts=x.parts;if(x.after)q.after=true;if(x.tbl)q.tbl=x.tbl;}
   return q;
 };
 function validateBank(){ /* logs problems; only structurally broken items (that would crash rendering) are removed */
@@ -1180,7 +1190,7 @@ function exportAnki(entries,fileBase){ /* entries: [{q: display item, ex: exam}]
     const picsH=(q.pics||[]).map(u=>'<img src="'+esc(abs(u))+'" style="max-width:48%">').join(" ");
     const front=q.kind==="id"?(q.after||!picsH?"":picsH+"<br>")+esc(q.q)
       :(q.pics&&q.pics.length?picsH+"<br>":"")+esc(q.q)+"<br><br>"+q.o.map((o,i)=>letter(i)+". "+esc(o)).join("<br>");
-    const back=q.kind==="id"?"<b>"+esc(q.o[q.a])+"</b><br><br>"+(q.e||"")+(q.after&&picsH?"<br><br>"+picsH:""):"<b>"+letter(q.a)+". "+esc(q.o[q.a])+"</b><br><br>"+(q.e||"");
+    const back=q.kind==="id"?"<b>"+esc(q.o[q.a])+"</b><br><br>"+(q.e||"")+(q.after&&picsH?"<br><br>"+picsH:"")+refTableHTML(q,true):"<b>"+letter(q.a)+". "+esc(q.o[q.a])+"</b><br><br>"+(q.e||"");
     const tag=((SUBJECTS[ex.subject]?SUBJECTS[ex.subject].name:"Misc")+"::"+(ex.short||ex.title)).replace(/[^\w:]+/g,"_");
     return [ankiField(front),ankiField(back),tag].join("\t");
   });
@@ -1265,7 +1275,7 @@ const LOCKED_CHOICE=/\b(all|none|both|any|neither)\b.*\b(above|these)\b|^\s*(bot
 const canShuffle=q=>!q.o.some(o=>LOCKED_CHOICE.test(String(o)));
 function mkItem(src,ref,perm){ /* display item from a bank question; perm[k] = original index of the option shown at position k */
   const q={t:src.t,q:src.q,o:src.o.slice(),a:src.a,e:src.e,img:src.img||"",_r:ref};
-  if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];if(src.caps)q.caps=src.caps;if(src.parts)q.parts=src.parts;if(src.after)q.after=true;}
+  if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];if(src.caps)q.caps=src.caps;if(src.parts)q.parts=src.parts;if(src.after)q.after=true;if(src.tbl)q.tbl=src.tbl;}
   else if(src.pics){q.pics=src.pics;if(src.caps)q.caps=src.caps;}   /* photo MCQ */
   if(perm){q.o=perm.map(i=>src.o[i]);q.a=perm.indexOf(src.a);q._p=perm;}
   return q;
@@ -2263,7 +2273,16 @@ function prefetchPics(...qs){
     for(const src of q.pics){if(PREFETCHED.has(src))continue;PREFETCHED.add(src);const im=new Image();im.decoding="async";im.src=src;}}
 }
 function idPicsTop(q,small){return q.after?"":idPicsHTML(q,small);} /* q.after = photos are part of the answer, shown only after answering */
-function idPicsAfter(q){return q.after&&q.pics&&q.pics.length?`<div class="idafter"><div class="idafter-h">🔬 Specimen photos</div>${idPicsHTML(q,true)}</div>`:"";}
+function idPicsAfter(q){return (q.after&&q.pics&&q.pics.length?`<div class="idafter"><div class="idafter-h">🔬 Specimen photos</div>${idPicsHTML(q,true)}</div>`:"")+refTableHTML(q);}
+function refTableHTML(q,plain){ /* q.tbl = {id, col, row} → a summary table (window.REF_TABLES[id]) under the rationalization; this item's parasite column and cell highlighted */
+  const T=q&&q.tbl&&window.REF_TABLES&&window.REF_TABLES[q.tbl.id];if(!T)return "";
+  const c=q.tbl.col,rk=q.tbl.row;
+  const hd=T.cols.map((h,j)=>`<th${j===c?' class="on"':""}>${h}</th>`).join("");
+  const body=T.rows.map(r=>`<tr${r.k===rk?' class="on"':""}><th>${esc(r.h)}</th>${r.v.map((v,j)=>`<td class="${j===c?"on":""}${j===c&&r.k===rk?" hit":""}">${v}</td>`).join("")}</tr>`).join("");
+  const tbl=`<table class="reftbl"><thead><tr><th></th>${hd}</tr></thead><tbody>${body}</tbody></table>`;
+  if(plain)return `<br><br><b>${esc(T.title)}</b><br>${tbl}`;
+  return `<div class="idafter"><div class="idafter-h">📋 ${esc(T.title)}</div><div class="reftbl-wrap">${tbl}</div>${T.note?`<div class="reftbl-note">${T.note}</div>`:""}</div>`;
+}
 function idAnswerLine(q,i){ /* "your answer" summary for feedback + review */
   const a=E.answers[i],t=idTyped(i);
   if(a===null||a===undefined)return "";
