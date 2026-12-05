@@ -72,6 +72,21 @@
   .sitehero h1{font-size:28px}
   .sitehero p{opacity:.92;font-size:14.5px;margin-top:4px}
   .hstats{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .today{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+  .tday{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:14px 16px;min-width:0}
+  .tday .tl{font-size:12.5px;opacity:.85}
+  .tday .tt{font-size:18px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .tday .ts{font-size:13px;opacity:.9}
+  .tday .tbtns{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:12px}
+  .tday .btn.hero-cta{padding:8px 14px;font-size:14px}
+  .tday .tlink{color:#fff;opacity:.9;font-size:13px;font-weight:600}
+  .btn.hero-sub{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:8px 14px;border-radius:10px;font-size:13.5px}
+  .btn.hero-sub:hover{background:rgba(255,255,255,.24);color:#fff}
+  .sfacts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 2px;font-size:13px;color:var(--muted)}
+  .sfacts .sf b{display:inline;font-size:inherit;color:var(--ink);font-variant-numeric:tabular-nums}
+  .sfacts .sf-due b{color:var(--red)}
+  .pstats-sub{margin-top:12px}
+  .pstats-sub .pstat b{font-size:20px}
   .hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 16px;text-align:center;min-width:86px}
   .hstat b{display:block;font-size:20px}
   .hstat span{font-size:11.5px;opacity:.9}
@@ -446,7 +461,11 @@
   .muted{color:var(--muted)}
   .soon-list{display:flex;flex-wrap:wrap;gap:8px}
   .crumbs .crumb-side{font-size:13px;font-weight:600;margin-right:8px;white-space:nowrap}
-  .sync-nag{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--amber-l);border:1px solid var(--amber-b);font-size:13.5px}
+  .sync-nag{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:8px 14px;border-radius:10px;background:var(--amber-l);border:1px solid var(--amber-b);font-size:13.5px}
+  .sync-nag>span{flex:1;min-width:200px}
+  .sync-nag a{font-weight:700;color:var(--blue-d);text-decoration:none}
+  .sync-nag a:hover{text-decoration:underline}
+  .sync-nag .nag-later{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:2px 0}
   .nag-btns{display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:flex-end}
   .nag-btns .btn{padding:8px 14px;font-size:13px}
   .undo-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:310;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--card);padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px;max-width:calc(100vw - 24px)}
@@ -476,6 +495,16 @@
     .brow{grid-template-columns:1fr 56px}
     .brow .blabel{grid-column:1/-1}
     .sitehero h1{font-size:22px}
+    .sitehero{padding:22px 18px}
+    .today{gap:8px;margin-top:14px}
+    .tday{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:10px 12px}
+    .tday .tl,.tday .tt,.tday .ts{grid-column:1}
+    .tday .tt{font-size:15.5px;-webkit-line-clamp:1}
+    .tday .ts{font-size:12px}
+    .tday .tbtns{grid-column:2;grid-row:1/4;flex-direction:column;align-items:flex-end;gap:4px;margin:0;padding:0}
+    .tday .btn.hero-cta{padding:7px 12px;font-size:13px}
+    .tday .tlink{font-size:12px}
+    .hero-links{margin-top:12px}
     .hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .hstat{min-width:0}
     .subjhead{flex-direction:column;align-items:flex-start}
@@ -1180,6 +1209,8 @@ const CATEGORIES={
   "pharma-anticonvulsants":{subject:"pharma",parent:"pharma-practice",icon:"🧠",color:"#7c3aed",cls:"sec-violet",title:"Drugs: Antiseizures, Parkinson & Dementia",
     desc:"Antiseizure agents, anti-Parkinson medications, and drugs for dementia"},
 };
+/* folder names are kept as the user gives them ("07_Intestinal Cestodes"); on screen the "07_" reads "07 · " */
+for(const c of Object.values(CATEGORIES))if(c&&typeof c.title==="string")c.title=c.title.replace(/^(\d+)_\s*/,"$1 · ");
 
 /* folders only appear once they hold 2+ exams; a one-exam folder is skipped so its exam is one tap closer */
 const catSize=c=>Object.values(EXAMS).filter(x=>x.category===c&&!x.mixed).length;
@@ -1793,14 +1824,47 @@ function applyImport(mode){
 
 
 /* ---------- HOME ---------- */
+/* when you last did anything in these exams: an answer saved, a finished attempt, or an Anki review */
+function lastStudied(ids){
+  let t=0;
+  for(const id of ids){
+    const a=getAtt(id);if(a&&a.ts>t)t=a.ts;
+    const h=getHist(id);if(h.length&&h[h.length-1].t>t)t=h[h.length-1].t;
+    const b=getBest(id),bd=b&&b.date?Date.parse(b.date):0;if(bd>t)t=bd;   /* older results only kept a date */
+    const c=getSrs(id);for(const k in c){const u=c[k]&&c[k].u;if(u>t)t=u;}
+  }
+  return t;
+}
+function agoText(t){
+  if(!t)return "";const d=Math.floor((srsDayStart(Date.now())-srsDayStart(t))/DAYMS);
+  return d<=0?"today":d===1?"yesterday":d<7?d+" days ago":d<30?Math.round(d/7)+" wk ago":new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"});
+}
+/* the exam with the lowest all-time accuracy (at least 10 answers), for "Weakest topic" */
+function weakestExam(){
+  const st=getStats();let best=null;
+  for(const [id,e] of Object.entries(EXAMS)){
+    if(isScratch(id)||e.mixed)continue;const x=st[id];if(!x||x[1]<10)continue;
+    const pct=Math.round(x[0]/x[1]*100);if(!best||pct<best.pct)best={id,e,pct,n:x[1]};
+  }
+  return best&&best.pct<90?best:null;
+}
+function todayHTML(prog){
+  const now=Date.now(),all=deckCounts("all",now),due=all.l+all.r,newN=all.n===Infinity?"":all.n;
+  const tile=(label,title,sub,btn,href,extra)=>`<div class="tday"><span class="tl">${label}</span><b class="tt">${title}</b><span class="ts">${sub}</span>
+    <div class="tbtns"><a class="btn hero-cta" href="${href}">${btn}</a>${extra||""}</div></div>`;
+  const tiles=[];
+  tiles.push(due
+    ?tile("Anki",`${due} card${due===1?"":"s"} due`,"Ready for review now","Study now","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`)
+    :tile("Anki","Nothing due",newN?`${newN} new cards when you want them`:"You're all caught up","Learn new cards","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`));
+  if(prog.length){const x=prog[0],ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length;
+    tiles.push(tile("Pick up where you left off",`${ex.icon} ${esc(ex.short||ex.title)}`,`${d}/${x.att.answers.length} answered${x.att.ts?" · "+agoText(x.att.ts):""}`,"Resume","#/exam/"+x.id));}
+  const w=weakestExam();
+  if(w)tiles.push(tile("Weakest topic",`${w.e.icon} ${esc(w.e.short||w.e.title)}`,`${w.pct}% correct over ${w.n} answers`,"Review in Anki","#/anki/e-"+w.id));
+  return `<div class="today">${tiles.join("")}</div>`;
+}
 function renderHome(){
   const officialExams=Object.entries(EXAMS).filter(([id,e])=>!isScratch(id)&&!e.mixed);
-  const totalEx=officialExams.length;
-  const totalItems=officialExams.reduce((s,[,e])=>s+e.data.length,0);
-  const completed=officialExams.filter(([id])=>getBest(id)).length;
-  const allBests=officialExams.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
-  const overallAvg=totalEx?Math.round(allBests.reduce((s,b)=>s+b.pct,0)/totalEx):0;   /* same definition as the subject bars: not-yet-taken exams count as 0 */
-  const weakCount=weakList().length,ankiDue=srsDueTotal("all");
+  const weakCount=weakList().length;
   const prog=Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>x.att&&x.att.answers.some(a=>a!==null))
     .sort((x,y)=>(y.att.ts||0)-(x.att.ts||0));   /* most recently touched first */
   const hasExams=k=>Object.values(EXAMS).some(e=>e.subject===k&&!e.mixed);
@@ -1810,12 +1874,15 @@ function renderHome(){
     const n=exs.length,items=exs.reduce((a,[,e])=>a+e.data.length,0);
     const records=exs.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
     const avgScore=records.length?Math.round(records.reduce((a,b)=>a+b.pct,0)/records.length):0;
-    const subjectMasteryPct=n>0?Math.round(records.reduce((a,b)=>a+b.pct,0)/n):0;
     const hay=searchHay(s.name,s.desc,exsAll.map(([id,e])=>[e.title,e.desc,(e.tags||[]).join(" "),id]).flat().join(" "));
     let metaHTML='';
     if(n>0){
-      const fillLabel=records.length>0?`🏆 ${avgScore}% avg score · ${records.length}/${n} completed`:`⚪ 0% · 0/${n} completed`;
-      metaHTML=`<div class="s-mastery"><div class="s-mtrack"><div class="s-mfill" style="width:${subjectMasteryPct}%;background:${s.color}"></div></div><span class="s-mval">${fillLabel}</span></div>
+      const due=srsDueTotal("s-"+k),last=lastStudied(exs.map(([id])=>id));
+      metaHTML=`<div class="sfacts">
+        <span class="sf ${due?"sf-due":""}"><b>${due}</b> due</span>
+        <span class="sf">${records.length?`<b>${avgScore}%</b> avg score`:"No scores yet"}</span>
+        <span class="sf">${last?"Studied "+agoText(last):"Not started"}</span>
+      </div>
       <div class="smeta"><span class="chip sec-blue">${n} exam${n>1?"s":""}</span><span class="chip skipc">${items} items</span></div>`;
     }else{
       metaHTML=`<span class="chip skipc">Coming soon</span>`;
@@ -1836,18 +1903,12 @@ function renderHome(){
   <div class="home-grid ${prog.length?"has-side":""}"><div class="home-main">
   <div class="sitehero">
     <div class="hero-top"><h1>🩺 Med Reviewer Hub</h1>${themeBtnHTML("","margin-left:auto")}</div>
-    <p>2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027 — pick a subject, choose a topic exam, answer one question at a time with instant feedback.</p>
-    <div class="hstats">
-      <div class="hstat"><b>${totalEx}</b><span>Exams</span></div>
-      <div class="hstat"><b>${totalItems}</b><span>Total items</span></div>
-      <div class="hstat"><b>${completed}</b><span>Completed</span></div>
-      <div class="hstat"><b>${overallAvg}%</b><span>Overall Mastery</span></div>
-    </div>
+    <p>2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027</p>
+    ${todayHTML(prog)}
     <div class="hero-links">
-      <button class="btn hero-cta" onclick="openCustomBlock()">🎯 Build a Custom Review Block</button>
-      <a class="btn hero-cta" href="#/anki">🧠 Anki Mode${ankiDue?` · ${ankiDue} due`:""}</a>
-      ${weakCount?`<button class="btn hero-cta" onclick="launchWeak(25)">🔥 Drill my weak spots (${weakCount})</button>`:""}
-      <a class="btn hero-cta" href="#/progress">📊 My Progress</a>
+      <button class="btn hero-sub" onclick="openCustomBlock()">🎯 Build a custom review block</button>
+      ${weakCount?`<button class="btn hero-sub" onclick="launchWeak(25)">🔥 Drill my weak spots (${weakCount})</button>`:""}
+      <a class="btn hero-sub" href="#/progress">📊 My progress</a>
     </div>
     ${syncCfg()?`<a class="sync-chip" href="#/settings">☁️ <span data-sync-status data-state="${syncState()}">${esc(syncStatusText())}</span></a>`:""}
   </div>
@@ -1905,8 +1966,8 @@ function syncNagHTML(){
   const has=backupKeys().some(k=>/^medrev-(best|att|hist|weak)/.test(k));
   let until=0;try{until=+_ls.get.call(_store,NAGK)||0}catch(e){}
   if(!has||Date.now()<until)return "";
-  return `<div class="sync-nag" role="note">⚠️ <div style="flex:1"><b>Your progress is only saved in this browser.</b> Clearing browser data, switching browsers, or not opening the site for a while can erase it. Turn on sync to keep it safe and use it on your other devices.</div>
-    <div class="nag-btns"><a class="btn" href="#/settings">☁️ Turn on sync</a><button class="btn ghost" data-nag-later>Not now</button></div></div>`;
+  return `<div class="sync-nag" role="note"><span>⚠️ Your progress is only saved in this browser.</span>
+    <a href="#/settings">Turn on sync</a><button class="nag-later" data-nag-later>Not now</button></div>`;
 }
 function bindSyncNag(){
   const b=app.querySelector("[data-nag-later]");
@@ -1978,6 +2039,14 @@ function renderProgress(){
     <div class="pstat"><b>${acc===null?"—":acc+"%"}</b><span>All-time accuracy</span></div>
     <div class="pstat"><b>${weak.length}</b><span>Weak spots</span></div>
   </div>
+  ${(()=>{const n=real.length,items=real.reduce((a,[,e])=>a+e.data.length,0),done=real.filter(([id])=>getBest(id)).length,
+     m=n?Math.round(real.reduce((a,[id])=>a+((getBest(id)||{}).pct||0),0)/n):0;
+   return `<div class="pstats pstats-sub">
+    <div class="pstat"><b>${n}</b><span>Exams on the site</span></div>
+    <div class="pstat"><b>${items}</b><span>Questions on the site</span></div>
+    <div class="pstat"><b>${done}</b><span>Exams finished at least once</span></div>
+    <div class="pstat"><b>${m}%</b><span>Overall mastery (best scores, untaken = 0)</span></div>
+  </div>`;})()}
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
     <button class="btn" id="pgWeak" ${weak.length?"":"disabled"}>🔥 Drill my weak spots</button>
     <button class="btn ghost" id="pgAnki" ${weak.length?"":"disabled"}>🧠 Export weak spots to Anki</button>
