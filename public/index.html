@@ -478,7 +478,7 @@ try{
 <script src="data/patho.js?v=20261204a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261205i"></script>
+<script src="data/para.js?v=20261205j"></script>
 <script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
@@ -993,6 +993,10 @@ const EXAMS={
     desc:"Common name, infective stage, diagnostic stage, mode of transmission, and treatment of Taenia solium (taeniasis and cysticercosis), T. saginata, Echinococcus granulosus, Hymenolepis nana, H. diminuta, Dipylidium caninum, and Diphyllobothrium latum",
     tags:["lecture","lecture exam","par 07","intestinal cestodes","cestodes","tapeworm","identification","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","taenia","solium","saginata","cysticercosis","echinococcus","hydatid","hymenolepis","nana","diminuta","dipylidium","diphyllobothrium","latum"],
     data:rawBank("PARA_L07_ID_RAW").map(toQ)},
+  "para-l07-rev":{subject:"para",category:"para-l07",icon:"📚",cls:"sec-violet",title:"Exam 2 — Full Reviewer (MCQ & True/False)",short:"Cestodes · Exam 2",
+    desc:"Generalities · Taenia solium & saginata (morphology, species differentiation, cysticercosis modes, neurocysticercosis) · Echinococcus granulosus (hydatid cyst, hydatid sand, PAIR) · Hymenolepis nana & diminuta · Dipylidium caninum · Diphyllobothrium latum (larval stages, B12 anemia)",
+    tags:["lecture","lecture exam","reviewer","par 07","intestinal cestodes","cestodes","tapeworm","true or false","morphology","scolex","proglottid","egg","life cycle","pathology","diagnosis","prevention","taenia","solium","saginata","cysticercosis","neurocysticercosis","echinococcus","hydatid","hymenolepis","nana","diminuta","dipylidium","diphyllobothrium","latum","bothria","coracidium","procercoid","plerocercoid"],
+    data:rawBank("PARA_L07_REV_RAW").map(toQ)},
   "para-l08-id":{subject:"para",category:"para-l08",icon:"📋",cls:"sec-teal",title:"Exam 1 — Common Name, Stages, MOT & Treatment",short:"Amoeba · Exam 1",
     desc:"Common name, infective stage, diagnostic stage, mode of transmission, and treatment of Entamoeba histolytica, E. dispar, E. coli, E. hartmanni, Endolimax nana, Iodamoeba butschlii, Naegleria fowleri, and Acanthamoeba",
     tags:["lecture","lecture exam","par 08","intestinal amoeba","amoeba","ameba","amebiasis","free-living amoeba","identification","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","entamoeba","histolytica","dispar","coli","hartmanni","endolimax","iodamoeba","butschlii","naegleria","fowleri","acanthamoeba","pam","gae","keratitis"],
@@ -1306,7 +1310,7 @@ const qHash=t=>{let h=5381;t=String(t||"");for(let i=0;i<t.length;i++)h=((h<<5)+
 for(const [id,e] of Object.entries(EXAMS)){if(e.mixed)continue;e.data.forEach((q,i)=>{if(!q._r)q._r=[id,i,qHash(q.q)];});}
 /* choices that refer to each other must keep their order when "Shuffle Choices" is on */
 const LOCKED_CHOICE=/\b(all|none|both|any|neither)\b.*\b(above|these)\b|^\s*(both\s+)?([a-e]|i{1,3}|iv|v|\d)\s*(,|and|&|\+)\s*([a-e]|i{1,3}|iv|v|\d)\b/i;
-const canShuffle=q=>!q.o.some(o=>LOCKED_CHOICE.test(String(o)));
+const canShuffle=q=>!(q.o.length===2&&/^true$/i.test(String(q.o[0]).trim())&&/^false$/i.test(String(q.o[1]).trim()))&&!q.o.some(o=>LOCKED_CHOICE.test(String(o)));   /* True/False items keep True first */
 function mkItem(src,ref,perm){ /* display item from a bank question; perm[k] = original index of the option shown at position k */
   const q={t:src.t,q:src.q,o:src.o.slice(),a:src.a,e:src.e,img:src.img||"",_r:ref};
   if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];if(src.caps)q.caps=src.caps;if(src.parts)q.parts=src.parts;if(src.after)q.after=true;if(src.tbl)q.tbl=src.tbl;}
