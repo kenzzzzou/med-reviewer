@@ -334,6 +334,17 @@
   .afold:hover{background:var(--blue-l);color:var(--blue)}
   .afold-ic{display:inline-block;transition:transform .15s}
   .cs-tree{padding:10px 14px}
+  .pt-sub+.pt-sub{border-top:1px solid var(--border)}
+  .pt-row{display:flex;align-items:center;gap:8px;padding:7px 2px 7px calc(var(--d,0) * 22px + 2px);min-width:0}
+  .pt-ex{padding-left:calc(var(--d,0) * 22px + 12px);font-size:13.5px;cursor:pointer;border-radius:8px}
+  .pt-ex:hover,.pt-folder:hover{background:var(--blue-l)}.pt-folder{border-radius:8px}
+  .pt-row input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--blue);margin:0;cursor:pointer}
+  .pt-lab{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer}
+  .pt-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pt-ex .pt-t{flex:1}
+  .pt-folder{font-size:13.5px}.pt-folder .pt-t{font-weight:700}
+  .pt-subrow b{font-size:14.5px}
+  @media(max-width:600px){.pt-row{padding-left:calc(var(--d,0) * 16px + 2px)}.pt-ex{padding-left:calc(var(--d,0) * 16px + 8px)}.pt-ex .cs-n{font-size:11px}}
   .modal.cb-modal{max-width:880px;height:min(640px,88vh);display:flex;flex-direction:column;overflow:hidden;padding:18px 20px 16px}
   .cb-modal .mhead{margin-bottom:10px}.cb-modal .mhead h3{font-size:18px}
   .cb-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}
@@ -2032,8 +2043,8 @@ function bindCustomBlockOverlay(){ /* wire feature-4 modal controls once */
     customMode=b.dataset.m;syncCustomSegs("customModeSeg",customMode);syncCbSummary();});
   document.getElementById("cbOptBtn")?.addEventListener("click",e=>{const b=e.currentTarget,o=document.getElementById("cbOpts"),on=!o.classList.contains("show");
     o.classList.toggle("show",on);b.setAttribute("aria-expanded",on);});
-  document.getElementById("customPickAll")?.addEventListener("click",()=>{customPickable().forEach(([id])=>customSel.add(id));saveCustomPick();refreshCustomPick();});
-  document.getElementById("customPickNone")?.addEventListener("click",()=>{customSel.clear();saveCustomPick();refreshCustomPick();});
+  document.getElementById("customPickAll")?.addEventListener("click",()=>{if(CBTREE)CBTREE.toggleAll(true);});
+  document.getElementById("customPickNone")?.addEventListener("click",()=>{if(CBTREE)CBTREE.toggleAll(false);});
   document.getElementById("customShufQ")?.addEventListener("change",e=>customShufQ=e.target.checked);
   document.getElementById("customShufO")?.addEventListener("change",e=>customShufO=e.target.checked);
 }
@@ -2050,49 +2061,23 @@ function customTierCount(e){
   if(customTier==="all")return e.data.length;
   return e.data.reduce((n,q)=>n+(q.t===customTier?1:0),0);
 }
+let CBTREE=null;
 function renderCustomSubjects(){
   const wrap=document.getElementById("customSubjList");if(!wrap)return;
-  const all=customPickable(),bySub={};
-  for(const [id,e] of all)(bySub[e.subject]||(bySub[e.subject]=[])).push([id,e]);
-  const fTitle=c=>{const C=CATEGORIES[c],P=C&&C.parent&&CATEGORIES[C.parent];return C?(P?P.title+" › ":"")+C.title:"";};
-  const exRow=(id,e,ind)=>`<label class="cs-row cs-erow${ind?" cs-in":""}"><input type="checkbox" data-cb-e="${id}"><span class="cs-lab">${e.icon} ${esc(e.short||e.title)}</span><span class="cs-n" data-cb-n="${id}"></span></label>`;
-  wrap.innerHTML=Object.entries(SUBJECTS).filter(([k])=>bySub[k]).map(([k,s])=>{
-    const groups=[],byCat={};
-    for(const [id,e] of bySub[k]){const c=catOf(e)||"";if(!byCat[c]){byCat[c]=[];groups.push(c);}byCat[c].push([id,e]);}
-    groups.sort((a,b)=>(a?1:0)-(b?1:0));
-    const open=customOpen.has(k);
-    return `<div class="cs-sub">
-      <div class="cs-row cs-srow"><button class="afold" data-cbfold="${k}" aria-expanded="${open}" title="Show or hide this subject's exams"><span class="afold-ic">▸</span></button>
-        <label class="cs-lab"><input type="checkbox" data-cb-s="${k}"> <b>${s.icon} ${esc(s.name)}</b></label><span class="cs-n" data-cb-sn="${k}"></span></div>
-      <div class="cs-body" data-cbb="${k}" ${open?"":"hidden"}>${groups.map(c=>c
-        ?`<label class="cs-row cs-frow"><input type="checkbox" data-cb-f="${c}"><span class="cs-lab">📁 ${esc(fTitle(c))}</span><span class="cs-n">${byCat[c].length} exam${byCat[c].length===1?"":"s"}</span></label>`+byCat[c].map(([id,e])=>exRow(id,e,1)).join("")
-        :byCat[c].map(([id,e])=>exRow(id,e,0)).join("")).join("")}</div></div>`;}).join("")||`<p style="font-size:13px;color:var(--muted)">No exams yet.</p>`;
-  const inSub=k=>(bySub[k]||[]).map(x=>x[0]),inCat=c=>all.filter(([,e])=>catOf(e)===c).map(x=>x[0]);
-  const toggle=(ids,on)=>{ids.forEach(id=>on?customSel.add(id):customSel.delete(id));saveCustomPick();refreshCustomPick();};
-  wrap.querySelectorAll("[data-cb-e]").forEach(b=>b.onchange=()=>toggle([b.dataset.cbE],b.checked));
-  wrap.querySelectorAll("[data-cb-f]").forEach(b=>b.onchange=()=>toggle(inCat(b.dataset.cbF),b.checked));
-  wrap.querySelectorAll("[data-cb-s]").forEach(b=>b.onchange=()=>toggle(inSub(b.dataset.cbS),b.checked));
-  wrap.querySelectorAll("[data-cbfold]").forEach(b=>b.onclick=()=>{const k=b.dataset.cbfold,on=!customOpen.has(k);on?customOpen.add(k):customOpen.delete(k);
-    wrap.querySelector(`[data-cbb="${k}"]`).hidden=!on;b.setAttribute("aria-expanded",on);});
-  refreshCustomPick._inSub=inSub;refreshCustomPick._inCat=inCat;
-  refreshCustomPick();
+  const tree=pickTreeBuild(customPickable());
+  wrap.innerHTML=pickTreeHTML(tree,customOpen)||`<p style="font-size:13px;color:var(--muted)">No exams yet.</p>`;
+  CBTREE=wirePickTree(wrap,tree,{sel:customSel,open:customOpen,
+    note:id=>{const e=EXAMS[id];return e?customTierCount(e)+" Q"+(customTier==="all"?"":" "+customTier):"";},
+    onChange:()=>{saveCustomPick();syncSelCount();}});
 }
-function refreshCustomPick(){
-  const wrap=document.getElementById("customSubjList");if(!wrap||!refreshCustomPick._inSub)return;
-  const setBox=(b,list)=>{const on=list.filter(id=>customSel.has(id)).length;b.checked=on>0&&on===list.length;b.indeterminate=on>0&&on<list.length;return on;};
-  wrap.querySelectorAll("[data-cb-e]").forEach(b=>b.checked=customSel.has(b.dataset.cbE));
-  wrap.querySelectorAll("[data-cb-f]").forEach(b=>setBox(b,refreshCustomPick._inCat(b.dataset.cbF)));
-  wrap.querySelectorAll("[data-cb-s]").forEach(b=>{const k=b.dataset.cbS,list=refreshCustomPick._inSub(k),on=setBox(b,list),sn=wrap.querySelector(`[data-cb-sn="${k}"]`);
-    if(sn)sn.textContent=on?(on===list.length?`all ${list.length}`:`${on} of ${list.length}`):`${list.length} exam${list.length===1?"":"s"}`;});
-  syncSelCount();
-}
-function syncCbSummary(){ /* phone: the folded settings line, e.g. "50 questions · All types · Tutor" */
+function refreshCustomPick(){if(CBTREE)CBTREE.refresh();}
+function syncCbSummary(){ /* phone: the folded settings line, e.g. "50 questions · LOTS + HOTS · Tutor mode" */
   const el=document.getElementById("cbOptSum");if(!el)return;
   el.textContent=`${customSize?customSize+" questions":"All questions"} · ${customTier==="all"?"LOTS + HOTS":customTier+" only"} · ${customMode==="exam"?"Exam":"Tutor"} mode`;
 }
 function syncSelCount(){ /* live "N questions from M exams" + per-exam counts for the chosen question type */
   const wrap=document.getElementById("customSubjList");
-  if(wrap)wrap.querySelectorAll("[data-cb-n]").forEach(el=>{const e=EXAMS[el.dataset.cbN];if(e){const n=customTierCount(e);el.textContent=n+" Q"+(customTier==="all"?"":" "+customTier);}});
+  if(wrap)wrap.querySelectorAll("[data-ptx]").forEach(el=>{const e=EXAMS[el.dataset.ptx];if(e)el.textContent=customTierCount(e)+" Q"+(customTier==="all"?"":" "+customTier);});
   let n=0;for(const id of customSel)if(EXAMS[id])n+=customTierCount(EXAMS[id]);
   const take=customSize?Math.min(customSize,n):n;
   const el=document.getElementById("customSelCount");
@@ -3406,6 +3391,48 @@ function deckCounts(deck,now){
 const cntHTML=(c,cur)=>`<span class="acnt"><span class="an${cur==="n"?" on":""}" title="New">${c.n===Infinity?"∞":c.n}</span><span class="al${cur==="l"?" on":""}" title="Learning">${c.l}</span><span class="ar${cur==="r"?" on":""}" title="To review">${c.r}</span></span>`;
 const srsDueTotal=deck=>{const c=deckCounts(deck);return c.l+c.r;};
 
+/* ---------- nested exam picker: subject → folder → sub-folder → exam (any depth) ----------
+   Shared by Anki's 🎯 Custom study and the custom review block. Every subject and folder opens/closes
+   on its own and its checkbox ticks everything inside (half-filled = some). */
+function pickTreeBuild(exams){
+  const bySub={};
+  for(const [id,e] of exams){
+    const S=bySub[e.subject]||(bySub[e.subject]={k:e.subject,kids:{},order:[],exams:[]});
+    const chain=[];for(let c=catOf(e),g=0;c&&CATEGORIES[c]&&g<8;c=CATEGORIES[c].parent,g++)chain.unshift(c);
+    let n=S;for(const c of chain){if(!n.kids[c]){n.kids[c]={c,kids:{},order:[],exams:[]};n.order.push(c);}n=n.kids[c];}
+    n.exams.push(id);
+  }
+  return Object.keys(SUBJECTS).filter(k=>bySub[k]).map(k=>bySub[k]);
+}
+const ptIds=n=>[...n.exams,...n.order.flatMap(c=>ptIds(n.kids[c]))];
+function pickTreeHTML(tree,open){
+  const exam=(id,d)=>{const e=EXAMS[id];return `<label class="pt-row pt-ex" style="--d:${d}"><input type="checkbox" data-pte="${id}"><span class="pt-t">${e.icon} ${esc(e.short||e.title)}</span><span class="cs-n" data-ptx="${id}"></span></label>`;};
+  const node=(n,d,key,label,cls,tip)=>{const o=open.has(key);
+    return `<div class="pt-row ${cls}" style="--d:${d}"><button class="afold" data-ptfold="${key}" aria-expanded="${o}" title="${tip}"><span class="afold-ic">▸</span></button><label class="pt-lab"><input type="checkbox" data-ptn="${key}"><span class="pt-t">${label}</span></label><span class="cs-n" data-ptc="${key}"></span></div>
+      <div class="pt-body" data-ptb="${key}" ${o?"":"hidden"}>${n.exams.map(id=>exam(id,d+1)).join("")}${n.order.map(c=>node(n.kids[c],d+1,"f:"+c,"📁 "+esc(CATEGORIES[c].title),"pt-folder","Show or hide this folder")).join("")}</div>`;};
+  return tree.map(S=>{const s=SUBJECTS[S.k];return `<div class="pt-sub">${node(S,0,"s:"+S.k,`<b>${s.icon} ${esc(s.name)}</b>`,"pt-subrow","Show or hide this subject's exams")}</div>`;}).join("");
+}
+function wirePickTree(root,tree,P){ /* P = {sel:Set of exam ids, open:Set of "s:subject"/"f:folder", note:id→text, onChange} */
+  const ids={},walk=(n,key)=>{ids[key]=ptIds(n);n.order.forEach(c=>walk(n.kids[c],"f:"+c));};
+  tree.forEach(S=>walk(S,"s:"+S.k));
+  const refresh=()=>{
+    root.querySelectorAll("[data-pte]").forEach(b=>b.checked=P.sel.has(b.dataset.pte));
+    root.querySelectorAll("[data-ptn]").forEach(b=>{const list=ids[b.dataset.ptn]||[],on=list.filter(id=>P.sel.has(id)).length;
+      b.checked=on>0&&on===list.length;b.indeterminate=on>0&&on<list.length;
+      const c=root.querySelector(`[data-ptc="${b.dataset.ptn}"]`);
+      if(c)c.textContent=on?(on===list.length?`all ${list.length}`:`${on} of ${list.length}`):`${list.length} exam${list.length===1?"":"s"}`;});
+    if(P.note)root.querySelectorAll("[data-ptx]").forEach(el=>el.textContent=P.note(el.dataset.ptx));
+    if(P.onChange)P.onChange();
+  };
+  const toggle=(list,on)=>{list.forEach(id=>on?P.sel.add(id):P.sel.delete(id));refresh();};
+  root.querySelectorAll("[data-pte]").forEach(b=>b.onchange=()=>toggle([b.dataset.pte],b.checked));
+  root.querySelectorAll("[data-ptn]").forEach(b=>b.onchange=()=>toggle(ids[b.dataset.ptn]||[],b.checked));
+  root.querySelectorAll("[data-ptfold]").forEach(b=>b.onclick=()=>{const k=b.dataset.ptfold,on=!P.open.has(k);on?P.open.add(k):P.open.delete(k);
+    const body=root.querySelector(`[data-ptb="${k}"]`);if(body)body.hidden=!on;b.setAttribute("aria-expanded",on);});
+  refresh();
+  return {refresh,toggleAll:on=>toggle(tree.flatMap(ptIds),on)};
+}
+
 /* ---------- custom study: a temporary deck pooled from the exams you pick ----------
    Like Anki's Custom Study / filtered deck. Ratings save to each card's own exam (same schedule as studying it
    there). A card leaves once it's done for today; when none are left the deck deletes itself. Synced. */
@@ -3418,22 +3445,11 @@ function renderCustomBuild(pre){
   srsMigrateWeak();
   const now=Date.now();
   const subs=Object.entries(SUBJECTS).map(([k,s])=>[k,s,deckExams("s-"+k)]).filter(x=>x[2].length);
-  const cnt={},ids={};
+  const cnt={};
   for(const [,,ex] of subs)for(const [id] of ex){const sc=deckScan("e-"+id,now);cnt[id]={n:sc.nw.length,d:sc.lrn.length+sc.rev.length};}
   for(const id of [...CB.sel])if(!cnt[id])CB.sel.delete(id);
-  if(pre&&SUBJECTS[pre])CB.open.add(pre);
-  const fTitle=c=>{const C=CATEGORIES[c],P=C.parent&&CATEGORIES[C.parent];return (P?P.title+" › ":"")+C.title;};
-  const exRow=(id,e,ind)=>`<label class="cs-row cs-erow${ind?" cs-in":""}"><input type="checkbox" data-cs-e="${id}"><span class="cs-lab">${e.icon} ${esc(e.short||e.title)}</span><span class="cs-n">${cnt[id].n} new · ${cnt[id].d} due</span></label>`;
-  const tree=subs.map(([k,s,ex])=>{
-    const groups=[],byCat={};
-    for(const [id,e] of ex){const c=catOf(e)||"";if(!byCat[c]){byCat[c]=[];groups.push(c);}byCat[c].push([id,e]);ids[id]=k;}
-    groups.sort((a,b)=>(a?1:0)-(b?1:0));
-    return `<div class="cs-sub">
-      <div class="cs-row cs-srow"><button class="afold" data-csfold="${k}" aria-expanded="${CB.open.has(k)}" title="Show or hide this subject's exams"><span class="afold-ic">▸</span></button>
-        <label class="cs-lab"><input type="checkbox" data-cs-s="${k}"> <b>${s.icon} ${esc(s.name)}</b></label><span class="cs-n" data-cs-sn="${k}"></span></div>
-      <div class="cs-body" data-csb="${k}" ${CB.open.has(k)?"":"hidden"}>${groups.map(c=>c
-        ?`<label class="cs-row cs-frow"><input type="checkbox" data-cs-f="${c}"><span class="cs-lab">📁 ${esc(fTitle(c))}</span><span class="cs-n">${byCat[c].length} exam${byCat[c].length===1?"":"s"}</span></label>`+byCat[c].map(([id,e])=>exRow(id,e,1)).join("")
-        :byCat[c].map(([id,e])=>exRow(id,e,0)).join("")).join("")}</div></div>`;}).join("");
+  if(pre&&SUBJECTS[pre])CB.open.add("s:"+pre);
+  const ptree=pickTreeBuild(subs.flatMap(x=>x[2])),tree=pickTreeHTML(ptree,CB.open);
   const cur=getCustom(),curLeft=cur?customLeft(now):0;
   app.innerHTML=`
   <div class="crumbs"><a href="#/anki">← Anki Mode</a> <span>›</span> <b>🎯 Custom study</b>${themeBtnHTML("","margin-left:auto")}</div>
@@ -3454,27 +3470,15 @@ function renderCustomBuild(pre){
     <div class="cs-foot-row"><span id="csSum"></span><button class="btn" id="csGo">Start custom study</button></div>
   </div>`;
   const total=()=>{let n=0,d=0;for(const id of CB.sel){n+=cnt[id].n;d+=cnt[id].d;}return {n:CB.mode==="due"?0:n,d:CB.mode==="new"?0:d};};
-  const setBox=(b,list)=>{const on=list.filter(id=>CB.sel.has(id)).length;b.checked=on>0&&on===list.length;b.indeterminate=on>0&&on<list.length;return on;};
-  const inSub=k=>Object.keys(ids).filter(id=>ids[id]===k),inCat=c=>Object.keys(ids).filter(id=>catOf(EXAMS[id])===c);
-  const refresh=()=>{
-    app.querySelectorAll("[data-cs-e]").forEach(b=>b.checked=CB.sel.has(b.dataset.csE));
-    app.querySelectorAll("[data-cs-f]").forEach(b=>setBox(b,inCat(b.dataset.csF)));
-    app.querySelectorAll("[data-cs-s]").forEach(b=>{const k=b.dataset.csS,on=setBox(b,inSub(k)),sn=app.querySelector(`[data-cs-sn="${k}"]`);
-      if(sn)sn.textContent=on?`${on} of ${inSub(k).length} selected`:`${inSub(k).length} exam${inSub(k).length===1?"":"s"}`;});
+  const sum=()=>{
     const t=total(),n=t.n+t.d,go=document.getElementById("csGo");
     document.getElementById("csSum").innerHTML=CB.sel.size?`<b>${n} card${n===1?"":"s"}</b> from ${CB.sel.size} exam${CB.sel.size===1?"":"s"} <span class="muted">· ${t.n} new · ${t.d} due</span>`:`<span class="muted">Tick the exams you want to study together</span>`;
     go.disabled=!n;
   };
-  const toggle=(list,on)=>{list.forEach(id=>on?CB.sel.add(id):CB.sel.delete(id));refresh();};
-  app.querySelectorAll("[data-cs-e]").forEach(b=>b.onchange=()=>toggle([b.dataset.csE],b.checked));
-  app.querySelectorAll("[data-cs-f]").forEach(b=>b.onchange=()=>toggle(inCat(b.dataset.csF),b.checked));
-  app.querySelectorAll("[data-cs-s]").forEach(b=>b.onchange=()=>{toggle(inSub(b.dataset.csS),b.checked);
-    const k=b.dataset.csS;if(b.checked&&!CB.open.has(k)){CB.open.add(k);app.querySelector(`[data-csb="${k}"]`).hidden=false;app.querySelector(`[data-csfold="${k}"]`).setAttribute("aria-expanded",true);}});
-  app.querySelectorAll("[data-csfold]").forEach(b=>b.onclick=()=>{const k=b.dataset.csfold,on=!CB.open.has(k);on?CB.open.add(k):CB.open.delete(k);
-    app.querySelector(`[data-csb="${k}"]`).hidden=!on;b.setAttribute("aria-expanded",on);});
-  app.querySelectorAll("[data-csmode]").forEach(b=>b.onclick=()=>{CB.mode=b.dataset.csmode;app.querySelectorAll("[data-csmode]").forEach(x=>x.classList.toggle("on",x===b));refresh();});
-  document.getElementById("csAll").onclick=()=>toggle(Object.keys(ids),true);
-  document.getElementById("csNone").onclick=()=>toggle(Object.keys(ids),false);
+  const pt=wirePickTree(app.querySelector(".cs-tree"),ptree,{sel:CB.sel,open:CB.open,note:id=>`${cnt[id].n} new · ${cnt[id].d} due`,onChange:sum});
+  app.querySelectorAll("[data-csmode]").forEach(b=>b.onclick=()=>{CB.mode=b.dataset.csmode;app.querySelectorAll("[data-csmode]").forEach(x=>x.classList.toggle("on",x===b));sum();});
+  document.getElementById("csAll").onclick=()=>pt.toggleAll(true);
+  document.getElementById("csNone").onclick=()=>pt.toggleAll(false);
   document.getElementById("csGo").onclick=()=>{
     const ex={},now2=Date.now();
     for(const id of CB.sel){const sc=deckScan("e-"+id,now2),pick=[];
@@ -3485,7 +3489,7 @@ function renderCustomBuild(pre){
     lsSet(CUSTOMK,{t:now2,mode:CB.mode,ex});
     ANKI.t0=0;ANKI.from="#/anki";location.hash="#/anki/c";
   };
-  refresh();syncThemeBtns();
+  syncThemeBtns();
 }
 
 /* ---------- Anki home: deck list ---------- */
