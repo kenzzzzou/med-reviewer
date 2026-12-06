@@ -157,7 +157,7 @@
   .ftitle{display:block;text-wrap:balance;letter-spacing:-.005em}
   .fmeta{font-size:12.5px;color:var(--muted);margin-top:4px}
   .fprog{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:600;color:var(--muted)}
-  .fbar{flex:0 0 64px;height:5px;border-radius:3px;background:var(--grey-d);overflow:hidden}.fbar i{display:block;height:100%;background:var(--green,#16a34a);border-radius:3px}
+  .fbar{flex:0 0 64px;height:5px;border-radius:3px;background:var(--grey-d);overflow:hidden}.fbar i{display:block;height:100%;background:var(--green);border-radius:3px}
   .echips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
   .ebtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .best{background:var(--green-l);color:var(--green);border:1px solid var(--green-b);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
@@ -558,7 +558,7 @@
   /* inline subject card mastery */
   .s-mastery{margin-top:10px;width:100%}
    .s-mtrack{height:6px;background:var(--grey-d);border-radius:999px;overflow:hidden;margin-bottom:4px}
-  .s-mfill{height:100%;border-radius:999px;transition:width .4s}
+  .s-mfill{height:100%;border-radius:999px;transition:width .4s;background:var(--green)}   /* progress is always green; subject colors are for icons */
   .s-mval{font-size:11.5px;font-weight:700;color:var(--muted);display:block}
 
   /* search auto-hide: a .search-sec (heading + its card grid) hides when it has no visible matches */
@@ -606,6 +606,7 @@
   .qs-opt{padding:5px 0}.qs-opt.ok{color:var(--green);font-weight:700}
   .muted{color:var(--muted)}
   .soon-list{display:flex;flex-wrap:wrap;gap:8px}
+  .hero-ic{width:1em;height:1em;vertical-align:-.12em;margin-right:.35em;flex:0 0 auto}
   .crumbs .crumb-side{font-size:13px;font-weight:600;margin-right:8px;white-space:nowrap}
   .sync-nag{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:8px 14px;border-radius:10px;background:var(--amber-l);border:1px solid var(--amber-b);font-size:13.5px}
   .sync-nag>span{flex:1;min-width:200px}
@@ -632,9 +633,9 @@
   .sync-chip [data-state="error"]{font-weight:700}
   .sync-state[data-state="error"]{color:var(--red);font-weight:600}
   .sync-state[data-state="ok"]{color:var(--green);font-weight:600}
-  .soon-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px dashed var(--border);border-radius:999px;background:var(--card);color:var(--muted);font-size:13.5px;font-weight:600;text-decoration:none;opacity:.85}
+  .soon-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 11px;border:1px dashed var(--border);border-radius:999px;background:var(--card);color:var(--muted);font-size:13.5px;font-weight:600;text-decoration:none;opacity:.85}
   .soon-chip:hover{opacity:1;color:var(--ink)}
-  .soon-ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:14px}
+  .soon-ic{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 10px}
 
   @media(max-width:600px){
     .qtext{font-size:16px}
@@ -2039,6 +2040,7 @@ function aggAllData(){ /* {key:value,...} for every backup-able key */
     under medrev-att-custom-block / medrev-best-custom-block, never
     touching the registered subjects' historical scores)
 =============================================================== */
+const nf=n=>Number(n||0).toLocaleString("en-PH");   /* 1,922 — same number style everywhere */
 const CUSTOM_SUB={subject:"custom",icon:"🎯",cls:"sec-amber",title:"Custom Review Block",short:"Custom",desc:"Your hand-picked mix of exams."};
 const WEAK_SUB={subject:"custom",icon:"🔥",cls:"sec-amber",title:"Weak Spots Drill",short:"Weak Spots",desc:"Questions you have missed, most-missed first."};
 const SCRATCH={"custom-block":CUSTOM_SUB,"weak-drill":WEAK_SUB};   /* temporary exams: kept out of totals, search and subject stats */
@@ -2105,7 +2107,7 @@ function syncSelCount(){ /* live "N questions from M exams" + per-exam counts fo
   let n=0;for(const id of customSel)if(EXAMS[id])n+=customTierCount(EXAMS[id]);
   const take=customSize?Math.min(customSize,n):n;
   const el=document.getElementById("customSelCount");
-  if(el)el.innerHTML=customSel.size?`<b>${take}</b> of ${n} question${n===1?"":"s"} · ${customSel.size} exam${customSel.size===1?"":"s"}`:"Nothing picked yet";
+  if(el)el.innerHTML=customSel.size?`<b>${nf(take)}</b> of ${nf(n)} question${n===1?"":"s"} · ${customSel.size} exam${customSel.size===1?"":"s"}`:"Nothing picked yet";
   const go=document.getElementById("customBlockLaunch");if(go)go.disabled=!take;
   syncCbSummary();
 }
@@ -2290,8 +2292,8 @@ function todayHTML(prog){
     <div class="tbtns"><a class="btn hero-cta" href="${href}">${btn}</a>${extra||""}</div></div>`;
   const tiles=[];
   tiles.push(due
-    ?tile("Anki",`${due} card${due===1?"":"s"} due`,"Ready for review now","Study now","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`)
-    :tile("Anki","Nothing due",newN?`${newN} new cards when you want them`:"You're all caught up","Learn new cards","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`));
+    ?tile("Anki",`${nf(due)} card${due===1?"":"s"} due`,"Ready for review now","Study now","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`)
+    :tile("Anki","Nothing due",newN?`${nf(newN)} new cards when you want them`:"You're all caught up","Learn new cards","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`));
   if(prog.length){const x=prog[0],ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length;
     tiles.push(tile("Pick up where you left off",`${ex.icon} ${esc(ex.short||ex.title)}`,`${d}/${x.att.answers.length} answered${x.att.ts?" · "+agoText(x.att.ts):""}`,"Resume","#/exam/"+x.id));}
   const w=weakestExam();
@@ -2321,7 +2323,7 @@ function renderHome(){
         <div class="ss"><b>${records.length?avgScore+"%":"—"}</b><span>avg score</span></div>
         <div class="ss"><b>${last?short(last):"—"}</b><span>studied</span></div>
       </div>
-      <div class="scount">${n} exam${n>1?"s":""} · ${items.toLocaleString("en-PH")} items</div>`;
+      <div class="scount">${n} exam${n>1?"s":""} · ${nf(items)} items</div>`;
     }else{
       metaHTML=`<span class="chip skipc">Coming soon</span>`;
     }
@@ -2334,13 +2336,13 @@ function renderHome(){
   const soon=Object.entries(SUBJECTS).filter(([k])=>!hasExams(k));
   const soonHTML=soon.length?`<div class="search-sec soon-sec">
       <h3 class="sect-h" style="margin:22px 0 10px">🕒 Coming soon</h3>
-      <div class="soon-list">${soon.map(([k,s])=>`<a class="soon-chip" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}"><span class="soon-ic" style="background:${s.color}">${s.icon}</span>${s.name}</a>`).join("")}</div>
+      <div class="soon-list">${soon.map(([k,s])=>`<a class="soon-chip" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}"><span class="soon-ic" style="background:${s.color}" aria-hidden="true"></span>${s.name}</a>`).join("")}</div>
     </div>`:"";
   app.classList.toggle("wide",prog.length>0);
   app.innerHTML=`
   <div class="home-grid ${prog.length?"has-side":""}"><div class="home-main">
   <div class="sitehero">
-    <div class="hero-top"><h1>🩺 Med Reviewer Hub</h1>${themeBtnHTML("","margin-left:auto")}</div>
+    <div class="hero-top"><h1><svg class="hero-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Med Reviewer Hub</h1>${themeBtnHTML("","margin-left:auto")}</div>
     <p>2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027</p>
     ${todayHTML(prog)}
     <div class="hero-links">
@@ -2481,7 +2483,7 @@ function renderProgress(){
      m=n?Math.round(real.reduce((a,[id])=>a+((getBest(id)||{}).pct||0),0)/n):0;
    return `<div class="pstats pstats-sub">
     <div class="pstat"><b>${n}</b><span>Exams on the site</span></div>
-    <div class="pstat"><b>${items}</b><span>Questions on the site</span></div>
+    <div class="pstat"><b>${nf(items)}</b><span>Questions on the site</span></div>
     <div class="pstat"><b>${done}</b><span>Exams finished at least once</span></div>
     <div class="pstat"><b>${m}%</b><span>Overall mastery (best scores, untaken = 0)</span></div>
   </div>`;})()}
@@ -2636,7 +2638,7 @@ function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
       <div class="etitle">${e.icon} ${e.title} ${e.mixed?`<span class="chip hot">MEGA</span>`:""}</div>
       ${e.desc?`<div class="edesc" title="${esc(String(e.desc).replace(/<[^>]+>/g,""))}">${e.desc}</div>`:""}
       <div class="echips">
-        <span class="chip ${e.cls||"sec-blue"}">${e.data.length} items</span>
+        <span class="chip ${e.cls||"sec-blue"}">${nf(e.data.length)} items</span>
         <span class="chip lot">🧠 ${lots} LOTS</span>
         <span class="chip hot">🔥 ${hots} HOTS</span>
         ${e.data.some(q=>q.kind==="id")?`<span class="chip sec-violet">✏️ Type-the-answer${e.data.some(q=>q.kind==="id"&&q.pics&&q.pics.length)?" · 🖼 photos":""}</span>`:e.data.some(q=>q.pics)?`<span class="chip sec-violet">🖼 Photo questions</span>`:""}
@@ -2705,7 +2707,7 @@ function catCardHTML(k,id,c){ /* folder card · counts include the exams in its 
   return `<a class="scard" href="#/s/${k}/${id}" data-search="${esc(hay)}">
       <div class="sicon${num?" snum":""}" style="background:${c.color||s.color}">${num?num[1]:c.icon}</div>
       <div style="flex:1;min-width:0"><b class="ftitle">${num?esc(num[2]):c.title}</b>
-      <div class="fmeta">${n?`${n} exam${n>1?"s":""} · ${it} items`:"Empty"}</div>
+      <div class="fmeta">${n?`${n} exam${n>1?"s":""} · ${nf(it)} items`:"Empty"}</div>
       ${n?(()=>{const rec=cex.map(([eid])=>getBest(eid)).filter(b=>b&&b.pct!=null);   /* progress instead of a description: the name already says the topic */
         if(!rec.length)return `<div class="fprog">Not started</div>`;
         const avg=Math.round(rec.reduce((a,b)=>a+b.pct,0)/rec.length);
@@ -2731,13 +2733,13 @@ function renderSubject(k){
     <div><h2>${s.name}</h2><div class="sd">${s.desc}</div>
       ${exs.length?`<div class="smeta">
         <span class="chip sec-blue">${real.length} exam${real.length>1?"s":""}</span>
-        <span class="chip skipc">${items} items total</span>
+        <span class="chip skipc">${nf(items)} items total</span>
         ${cats.length?`<span class="chip sec-violet">📁 ${cats.length} categor${cats.length>1?"ies":"y"}</span>`:""}
       </div>`:""}
-      ${real.length?(()=>{const c=deckCounts("s-"+k);return `<a class="btn ghost abtn" style="margin-top:12px" href="#/anki/s-${k}">🧠 Anki mode · ${c.l+c.r} due · ${c.n===Infinity?"∞":c.n} new</a> <a class="btn ghost abtn" style="margin-top:12px" href="#/anki/build-${k}" title="Pick exams to study together in Anki mode">🎯 Custom study</a>`;})():""}
+      ${real.length?(()=>{const c=deckCounts("s-"+k);return `<a class="btn ghost abtn" style="margin-top:12px" href="#/anki/s-${k}">🧠 Anki mode · ${nf(c.l+c.r)} due · ${c.n===Infinity?"∞":nf(c.n)} new</a> <a class="btn ghost abtn" style="margin-top:12px" href="#/anki/build-${k}" title="Pick exams to study together in Anki mode">🎯 Custom study</a>`;})():""}
       ${exs.length?`
       <div style="margin-top:12px;max-width:320px">
-        <div class="s-mtrack"><div class="s-mfill" style="width:${subjectMasteryPct}%;background:${s.color}"></div></div>
+        <div class="s-mtrack"><div class="s-mfill" style="width:${subjectMasteryPct}%"></div></div>
         <span class="s-mval">${records.length>0?`🏆 ${avgScore}% avg score · ${records.length}/${real.length} completed`:`⚪ 0% · 0/${real.length} completed`}</span>
       </div>`:""}
     </div>
@@ -2778,10 +2780,10 @@ function renderCategory(k,catKey){
   <div class="subjhead">
     <div class="sicon" style="background:${c.color||s.color}">${c.icon}</div>
     <div><h2>${c.title}</h2><div class="sd">${c.desc}</div>
-      ${all.length||subs.length?`<div class="smeta">${subs.length?`<span class="chip sec-violet">📁 ${subs.length} folder${subs.length>1?"s":""}</span>`:""}${all.length?`<span class="chip ${c.cls||"sec-blue"}">${all.length} exam${all.length>1?"s":""}</span><span class="chip skipc">${items} items total</span>`:""}</div>`:""}
+      ${all.length||subs.length?`<div class="smeta">${subs.length?`<span class="chip sec-violet">📁 ${subs.length} folder${subs.length>1?"s":""}</span>`:""}${all.length?`<span class="chip ${c.cls||"sec-blue"}">${all.length} exam${all.length>1?"s":""}</span><span class="chip skipc">${nf(items)} items total</span>`:""}</div>`:""}
       ${all.length?`
       <div style="margin-top:12px;max-width:320px">
-        <div class="s-mtrack"><div class="s-mfill" style="width:${catMasteryPct}%;background:${c.color||s.color}"></div></div>
+        <div class="s-mtrack"><div class="s-mfill" style="width:${catMasteryPct}%"></div></div>
         <span class="s-mval">${catRecords.length>0?`🏆 ${catAvg}% avg score · ${catRecords.length}/${all.length} completed`:`⚪ 0% · 0/${all.length} completed`}</span>
       </div>`:""}
     </div>
@@ -3417,7 +3419,7 @@ function deckCounts(deck,now){
   now=now||Date.now();const sc=deckScan(deck,now);
   return {n:deck==="c"?sc.nw.length:Math.min(sc.nw.length,srsNewLeft(now)),l:sc.lrn.length,r:sc.rev.length,total:sc.total,seen:sc.seen,leech:sc.leech,next:sc.next,susp:sc.susp,bur:sc.bur};
 }
-const cntHTML=(c,cur)=>`<span class="acnt"><span class="an${cur==="n"?" on":""}" title="New">${c.n===Infinity?"∞":c.n}</span><span class="al${cur==="l"?" on":""}" title="Learning">${c.l}</span><span class="ar${cur==="r"?" on":""}" title="To review">${c.r}</span></span>`;
+const cntHTML=(c,cur)=>`<span class="acnt"><span class="an${cur==="n"?" on":""}" title="New">${c.n===Infinity?"∞":nf(c.n)}</span><span class="al${cur==="l"?" on":""}" title="Learning">${nf(c.l)}</span><span class="ar${cur==="r"?" on":""}" title="To review">${nf(c.r)}</span></span>`;
 const srsDueTotal=deck=>{const c=deckCounts(deck);return c.l+c.r;};
 
 /* ---------- nested exam picker: subject → folder → sub-folder → exam (any depth) ----------
@@ -3501,10 +3503,10 @@ function renderCustomBuild(pre){
   const total=()=>{let n=0,d=0;for(const id of CB.sel){n+=cnt[id].n;d+=cnt[id].d;}return {n:CB.mode==="due"?0:n,d:CB.mode==="new"?0:d};};
   const sum=()=>{
     const t=total(),n=t.n+t.d,go=document.getElementById("csGo");
-    document.getElementById("csSum").innerHTML=CB.sel.size?`<b>${n} card${n===1?"":"s"}</b> from ${CB.sel.size} exam${CB.sel.size===1?"":"s"} <span class="muted">· ${t.n} new · ${t.d} due</span>`:`<span class="muted">Tick the exams you want to study together</span>`;
+    document.getElementById("csSum").innerHTML=CB.sel.size?`<b>${nf(n)} card${n===1?"":"s"}</b> from ${CB.sel.size} exam${CB.sel.size===1?"":"s"} <span class="muted">· ${nf(t.n)} new · ${nf(t.d)} due</span>`:`<span class="muted">Tick the exams you want to study together</span>`;
     go.disabled=!n;
   };
-  const pt=wirePickTree(app.querySelector(".cs-tree"),ptree,{sel:CB.sel,open:CB.open,note:id=>`${cnt[id].n} new · ${cnt[id].d} due`,onChange:sum});
+  const pt=wirePickTree(app.querySelector(".cs-tree"),ptree,{sel:CB.sel,open:CB.open,note:id=>`${nf(cnt[id].n)} new · ${nf(cnt[id].d)} due`,onChange:sum});
   app.querySelectorAll("[data-csmode]").forEach(b=>b.onclick=()=>{CB.mode=b.dataset.csmode;app.querySelectorAll("[data-csmode]").forEach(x=>x.classList.toggle("on",x===b));sum();});
   document.getElementById("csAll").onclick=()=>pt.toggleAll(true);
   document.getElementById("csNone").onclick=()=>pt.toggleAll(false);
@@ -3544,14 +3546,14 @@ function renderAnkiHome(){
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>🧠 Anki Mode</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="card ahero">
     <h2>🧠 Anki Mode</h2>
-    <p class="muted" style="font-size:14px;margin-top:4px">Spaced repetition: answer, rate how it felt, and each question comes back right before you'd forget it. ${all.seen} of ${all.total} cards started.</p>
+    <p class="muted" style="font-size:14px;margin-top:4px">Spaced repetition: answer, rate how it felt, and each question comes back right before you'd forget it. ${nf(all.seen)} of ${nf(all.total)} cards started.</p>
     <div class="atotals">
       <div><b class="an">${all.n===Infinity?"∞":all.n}</b><span>New</span></div>
       <div><b class="al">${all.l}</b><span>Learning</span></div>
       <div><b class="ar">${all.r}</b><span>To review</span></div>
     </div>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <a class="btn" style="font-size:16px;padding:13px 26px" href="#/anki/all">▶ Study all${all.l+all.r?` · ${all.l+all.r} due`:""}</a>
+      <a class="btn" style="font-size:16px;padding:13px 26px" href="#/anki/all">▶ Study all${all.l+all.r?` · ${nf(all.l+all.r)} due`:""}</a>
       <a class="btn ghost" style="font-size:16px;padding:13px 22px" href="#/anki/build" title="Pick exams to study together as one temporary deck">🎯 Custom study</a>
     </div>
   </div>
