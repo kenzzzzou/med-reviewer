@@ -327,6 +327,25 @@
   .afold{border:0;background:transparent;color:var(--muted);cursor:pointer;width:26px;height:26px;margin:-4px 4px -4px -6px;border-radius:8px;font-size:14px;vertical-align:middle}
   .afold:hover{background:var(--blue-l);color:var(--blue)}
   .afold-ic{display:inline-block;transition:transform .15s}
+  .cs-tree{padding:10px 14px}
+  .cs-tools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:4px}
+  .cs-sub+.cs-sub{border-top:1px solid var(--border)}
+  .cs-row{display:flex;align-items:center;gap:8px;padding:9px 2px;min-width:0}
+  label.cs-row{cursor:pointer}
+  .cs-row input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--blue);margin:0}
+  .cs-srow .cs-lab{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0}
+  .cs-lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cs-n{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cs-erow,.cs-frow{padding-left:32px;font-size:14px}.cs-erow.cs-in{padding-left:58px;font-size:13.5px}
+  .cs-frow{font-weight:700}
+  .cs-erow:hover,.cs-frow:hover{background:var(--blue-l);border-radius:8px}
+  .cs-foot{position:sticky;bottom:0;z-index:30;margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+  .cs-foot-row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+  .cs-foot .btn:disabled{opacity:.45;cursor:not-allowed}
+  .cs-warn{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .cs-cur{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:2px solid var(--blue)}
+  .cs-cur-b{display:flex;gap:8px}
+  @media(max-width:600px){.cs-erow.cs-in{padding-left:40px}.cs-erow,.cs-frow{padding-left:22px}.cs-erow .cs-n{font-size:11px}}
   .afold[aria-expanded="true"] .afold-ic{transform:rotate(90deg)}
   .acount{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
   .afold-all{border:1px solid var(--border);background:var(--card);color:var(--blue);font:inherit;font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;padding:2px 9px;border-radius:999px;cursor:pointer;margin-left:8px}
@@ -1591,7 +1610,8 @@ function route(){
     }
   }
   E.id=null;
-  if(m=h.match(/^#\/anki\/([a-z0-9-]+)/i)){startAnki(m[1].toLowerCase());}
+  if(m=h.match(/^#\/anki\/build(?:-([a-z0-9-]+))?$/i)){renderCustomBuild(m[1]&&m[1].toLowerCase());}
+  else if(m=h.match(/^#\/anki\/([a-z0-9-]+)/i)){startAnki(m[1].toLowerCase());}
   else if(m=h.match(/^#\/anki/i)){renderAnkiHome();}
   else if(m=h.match(/^#\/progress/i)){renderProgress();}
   else if(m=h.match(/^#\/(settings|guide)/i)){renderGuide();}
@@ -2301,7 +2321,7 @@ function renderSubject(k){
         <span class="chip skipc">${items} items total</span>
         ${cats.length?`<span class="chip sec-violet">📁 ${cats.length} categor${cats.length>1?"ies":"y"}</span>`:""}
       </div>`:""}
-      ${real.length?(()=>{const c=deckCounts("s-"+k);return `<a class="btn ghost abtn" style="margin-top:12px" href="#/anki/s-${k}">🧠 Anki mode · ${c.l+c.r} due · ${c.n===Infinity?"∞":c.n} new</a>`;})():""}
+      ${real.length?(()=>{const c=deckCounts("s-"+k);return `<a class="btn ghost abtn" style="margin-top:12px" href="#/anki/s-${k}">🧠 Anki mode · ${c.l+c.r} due · ${c.n===Infinity?"∞":c.n} new</a> <a class="btn ghost abtn" style="margin-top:12px" href="#/anki/build-${k}" title="Pick exams to study together in Anki mode">🎯 Custom study</a>`;})():""}
       ${exs.length?`
       <div style="margin-top:12px;max-width:320px">
         <div class="s-mtrack"><div class="s-mfill" style="width:${subjectMasteryPct}%;background:${s.color}"></div></div>
@@ -2937,10 +2957,12 @@ function deckExams(deck){
   if(deck==="all")return real;
   if(deck.indexOf("s-")===0)return real.filter(([,e])=>e.subject===deck.slice(2));
   if(deck.indexOf("e-")===0)return real.filter(([id])=>id===deck.slice(2));
+  if(deck==="c"){const cu=getCustom();return cu?real.filter(([id])=>cu.ex[id]):[];}
   return [];
 }
 function deckTitle(deck){
   if(deck==="all")return "All decks";
+  if(deck==="c")return "🎯 Custom study";
   if(deck.indexOf("s-")===0){const s=SUBJECTS[deck.slice(2)];return s?s.icon+" "+s.name:"Deck";}
   const e=EXAMS[deck.slice(2)];return e?e.icon+" "+(e.short||e.title):"Deck";
 }
@@ -2951,25 +2973,114 @@ function srsNewLeft(now){
 }
 function deckScan(deck,now){
   const end=srsDayEnd(now),o={nw:[],lrn:[],rev:[],seen:0,total:0,leech:0,next:null};
+  const cu=deck==="c"?getCustom():null,drop={};   /* custom study: only the cards picked when it was made */
   for(const [id,e] of deckExams(deck)){
-    const cards=getSrs(id),bySuf={};
+    const cards=getSrs(id),bySuf={},only=cu?new Set(cu.ex[id]):null;
     for(const kk in cards){const c=cards[kk];if(c&&c.s){const h=kk.slice(kk.indexOf("|")+1);if(!bySuf[h])bySuf[h]=c;}}
     e.data.forEach((q,i)=>{
+      if(only&&!only.has(i))return;
       const ref=srsRefOf(id,q,i),k=cardKeyOf(ref),c=(cards[k]&&cards[k].s)?cards[k]:(cards[k]?null:(bySuf[ref[2]]||null));o.total++;
       if(!c||!c.s){o.nw.push({ref,q,c:null});return;}
       o.seen++;if((c.l||0)>=SRS_P.leech)o.leech++;
       if(c.d<end){(c.s===2?o.rev:o.lrn).push({ref,q,c});}
-      else if(o.next===null||c.d<o.next)o.next=c.d;
+      else{if(cu&&c.s===2)(drop[id]||(drop[id]=new Set())).add(i);   /* done for today → it leaves custom study for good */
+        if(o.next===null||c.d<o.next)o.next=c.d;}
     });
+  }
+  if(cu&&Object.keys(drop).length&&now<=Date.now()+60e3){
+    for(const id in drop){cu.ex[id]=cu.ex[id].filter(i=>!drop[id].has(i));if(!cu.ex[id].length)delete cu.ex[id];}
+    lsSet(CUSTOMK,cu);
   }
   return o;
 }
 function deckCounts(deck,now){
   now=now||Date.now();const sc=deckScan(deck,now);
-  return {n:Math.min(sc.nw.length,srsNewLeft(now)),l:sc.lrn.length,r:sc.rev.length,total:sc.total,seen:sc.seen,leech:sc.leech,next:sc.next};
+  return {n:deck==="c"?sc.nw.length:Math.min(sc.nw.length,srsNewLeft(now)),l:sc.lrn.length,r:sc.rev.length,total:sc.total,seen:sc.seen,leech:sc.leech,next:sc.next};
 }
 const cntHTML=(c,cur)=>`<span class="acnt"><span class="an${cur==="n"?" on":""}" title="New">${c.n===Infinity?"∞":c.n}</span><span class="al${cur==="l"?" on":""}" title="Learning">${c.l}</span><span class="ar${cur==="r"?" on":""}" title="To review">${c.r}</span></span>`;
 const srsDueTotal=deck=>{const c=deckCounts(deck);return c.l+c.r;};
+
+/* ---------- custom study: a temporary deck pooled from the exams you pick ----------
+   Like Anki's Custom Study / filtered deck. Ratings save to each card's own exam (same schedule as studying it
+   there). A card leaves once it's done for today; when none are left the deck deletes itself. Synced. */
+const CUSTOMK="medrev-ankicustom";   /* {t: made at, mode: both|due|new, ex: {examId: [card index, …]}} */
+function getCustom(){const v=lsGet(CUSTOMK,null);return(v&&typeof v==="object"&&v.ex&&typeof v.ex==="object"&&Object.keys(v.ex).length)?v:null;}
+function dropCustom(){try{localStorage.removeItem(CUSTOMK)}catch(e){}}
+function customLeft(now){const c=deckCounts("c",now||Date.now());return c.n+c.l+c.r;}
+const CB={sel:new Set(),mode:"both",open:new Set()};
+function renderCustomBuild(pre){
+  srsMigrateWeak();
+  const now=Date.now();
+  const subs=Object.entries(SUBJECTS).map(([k,s])=>[k,s,deckExams("s-"+k)]).filter(x=>x[2].length);
+  const cnt={},ids={};
+  for(const [,,ex] of subs)for(const [id] of ex){const sc=deckScan("e-"+id,now);cnt[id]={n:sc.nw.length,d:sc.lrn.length+sc.rev.length};}
+  for(const id of [...CB.sel])if(!cnt[id])CB.sel.delete(id);
+  if(pre&&SUBJECTS[pre])CB.open.add(pre);
+  const fTitle=c=>{const C=CATEGORIES[c],P=C.parent&&CATEGORIES[C.parent];return (P?P.title+" › ":"")+C.title;};
+  const exRow=(id,e,ind)=>`<label class="cs-row cs-erow${ind?" cs-in":""}"><input type="checkbox" data-cs-e="${id}"><span class="cs-lab">${e.icon} ${esc(e.short||e.title)}</span><span class="cs-n">${cnt[id].n} new · ${cnt[id].d} due</span></label>`;
+  const tree=subs.map(([k,s,ex])=>{
+    const groups=[],byCat={};
+    for(const [id,e] of ex){const c=catOf(e)||"";if(!byCat[c]){byCat[c]=[];groups.push(c);}byCat[c].push([id,e]);ids[id]=k;}
+    groups.sort((a,b)=>(a?1:0)-(b?1:0));
+    return `<div class="cs-sub">
+      <div class="cs-row cs-srow"><button class="afold" data-csfold="${k}" aria-expanded="${CB.open.has(k)}" title="Show or hide this subject's exams"><span class="afold-ic">▸</span></button>
+        <label class="cs-lab"><input type="checkbox" data-cs-s="${k}"> <b>${s.icon} ${esc(s.name)}</b></label><span class="cs-n" data-cs-sn="${k}"></span></div>
+      <div class="cs-body" data-csb="${k}" ${CB.open.has(k)?"":"hidden"}>${groups.map(c=>c
+        ?`<label class="cs-row cs-frow"><input type="checkbox" data-cs-f="${c}"><span class="cs-lab">📁 ${esc(fTitle(c))}</span><span class="cs-n">${byCat[c].length} exam${byCat[c].length===1?"":"s"}</span></label>`+byCat[c].map(([id,e])=>exRow(id,e,1)).join("")
+        :byCat[c].map(([id,e])=>exRow(id,e,0)).join("")).join("")}</div></div>`;}).join("");
+  const cur=getCustom(),curLeft=cur?customLeft(now):0;
+  app.innerHTML=`
+  <div class="crumbs"><a href="#/anki">← Anki Mode</a> <span>›</span> <b>🎯 Custom study</b>${themeBtnHTML("","margin-left:auto")}</div>
+  <div class="card">
+    <h2 style="font-size:20px">🎯 Custom study</h2>
+    <p class="muted" style="font-size:13.5px;margin-top:4px">Pick any subjects, folders or exams to study together as one temporary deck. Your ratings are saved to each card, the same as studying it in its own deck. The deck removes itself once you've studied every card in it.</p>
+    <div class="settings-row" style="border:0;margin:12px 0 0;padding:0">
+      <span class="slab">Include</span>
+      <div class="seg" id="csMode">${[["both","Due + new"],["due","Due only"],["new","New only"]].map(([m,l])=>`<button class="seg-b ${CB.mode===m?"on":""}" data-csmode="${m}">${l}</button>`).join("")}</div>
+    </div>
+  </div>
+  <div class="card cs-tree" style="margin-top:12px">
+    <div class="cs-tools"><button class="afold-all" id="csAll">Select all</button><button class="afold-all" id="csNone">Clear</button></div>
+    ${tree}
+  </div>
+  <div class="cs-foot">
+    ${cur&&curLeft?`<p class="cs-warn">⚠️ Starting replaces your current custom study (${curLeft} card${curLeft===1?"":"s"} left). Progress you made in it stays saved.</p>`:""}
+    <div class="cs-foot-row"><span id="csSum"></span><button class="btn" id="csGo">Start custom study</button></div>
+  </div>`;
+  const total=()=>{let n=0,d=0;for(const id of CB.sel){n+=cnt[id].n;d+=cnt[id].d;}return {n:CB.mode==="due"?0:n,d:CB.mode==="new"?0:d};};
+  const setBox=(b,list)=>{const on=list.filter(id=>CB.sel.has(id)).length;b.checked=on>0&&on===list.length;b.indeterminate=on>0&&on<list.length;return on;};
+  const inSub=k=>Object.keys(ids).filter(id=>ids[id]===k),inCat=c=>Object.keys(ids).filter(id=>catOf(EXAMS[id])===c);
+  const refresh=()=>{
+    app.querySelectorAll("[data-cs-e]").forEach(b=>b.checked=CB.sel.has(b.dataset.csE));
+    app.querySelectorAll("[data-cs-f]").forEach(b=>setBox(b,inCat(b.dataset.csF)));
+    app.querySelectorAll("[data-cs-s]").forEach(b=>{const k=b.dataset.csS,on=setBox(b,inSub(k)),sn=app.querySelector(`[data-cs-sn="${k}"]`);
+      if(sn)sn.textContent=on?`${on} of ${inSub(k).length} selected`:`${inSub(k).length} exam${inSub(k).length===1?"":"s"}`;});
+    const t=total(),n=t.n+t.d,go=document.getElementById("csGo");
+    document.getElementById("csSum").innerHTML=CB.sel.size?`<b>${n} card${n===1?"":"s"}</b> from ${CB.sel.size} exam${CB.sel.size===1?"":"s"} <span class="muted">· ${t.n} new · ${t.d} due</span>`:`<span class="muted">Tick the exams you want to study together</span>`;
+    go.disabled=!n;
+  };
+  const toggle=(list,on)=>{list.forEach(id=>on?CB.sel.add(id):CB.sel.delete(id));refresh();};
+  app.querySelectorAll("[data-cs-e]").forEach(b=>b.onchange=()=>toggle([b.dataset.csE],b.checked));
+  app.querySelectorAll("[data-cs-f]").forEach(b=>b.onchange=()=>toggle(inCat(b.dataset.csF),b.checked));
+  app.querySelectorAll("[data-cs-s]").forEach(b=>b.onchange=()=>{toggle(inSub(b.dataset.csS),b.checked);
+    const k=b.dataset.csS;if(b.checked&&!CB.open.has(k)){CB.open.add(k);app.querySelector(`[data-csb="${k}"]`).hidden=false;app.querySelector(`[data-csfold="${k}"]`).setAttribute("aria-expanded",true);}});
+  app.querySelectorAll("[data-csfold]").forEach(b=>b.onclick=()=>{const k=b.dataset.csfold,on=!CB.open.has(k);on?CB.open.add(k):CB.open.delete(k);
+    app.querySelector(`[data-csb="${k}"]`).hidden=!on;b.setAttribute("aria-expanded",on);});
+  app.querySelectorAll("[data-csmode]").forEach(b=>b.onclick=()=>{CB.mode=b.dataset.csmode;app.querySelectorAll("[data-csmode]").forEach(x=>x.classList.toggle("on",x===b));refresh();});
+  document.getElementById("csAll").onclick=()=>toggle(Object.keys(ids),true);
+  document.getElementById("csNone").onclick=()=>toggle(Object.keys(ids),false);
+  document.getElementById("csGo").onclick=()=>{
+    const ex={},now2=Date.now();
+    for(const id of CB.sel){const sc=deckScan("e-"+id,now2),pick=[];
+      if(CB.mode!=="due")sc.nw.forEach(x=>pick.push(x.ref[1]));
+      if(CB.mode!=="new")sc.lrn.concat(sc.rev).forEach(x=>pick.push(x.ref[1]));
+      if(pick.length)ex[id]=pick.filter(i=>Number.isInteger(i)).sort((a,b)=>a-b);}
+    if(!Object.keys(ex).length){showToast("Nothing to study in those exams right now.");return;}
+    lsSet(CUSTOMK,{t:now2,mode:CB.mode,ex});
+    ANKI.t0=0;ANKI.from="#/anki";location.hash="#/anki/c";
+  };
+  refresh();syncThemeBtns();
+}
 
 /* ---------- Anki home: deck list ---------- */
 const ANKI_OPEN_K="medrevlocal-ankiopen";   /* which subjects show their topics (this device only) */
@@ -2988,6 +3099,8 @@ function renderAnkiHome(){
     return row("s-"+k,`<b>${s.icon} ${esc(s.name)}</b>`,"asub","",` <span class="acount">${ex.length} topic${ex.length===1?"":"s"}</span>`)+
       ex.map(([id,e])=>row("e-"+id,`${e.icon} ${esc(e.short||e.title)}`,"aex",`data-sub="${k}" ${open.has(k)?"":"hidden"}`)).join("");}).join("");
   const lim=srsNewLimit(),wk=weakList().length;
+  let cu=getCustom(),cuc=null;
+  if(cu){cuc=deckCounts("c",now);if(!(cuc.n+cuc.l+cuc.r)){dropCustom();cu=null;}}
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>🧠 Anki Mode</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="card ahero">
@@ -2998,8 +3111,16 @@ function renderAnkiHome(){
       <div><b class="al">${all.l}</b><span>Learning</span></div>
       <div><b class="ar">${all.r}</b><span>To review</span></div>
     </div>
-    <a class="btn" style="font-size:16px;padding:13px 26px" href="#/anki/all">▶ Study all${all.l+all.r?` · ${all.l+all.r} due`:""}</a>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="btn" style="font-size:16px;padding:13px 26px" href="#/anki/all">▶ Study all${all.l+all.r?` · ${all.l+all.r} due`:""}</a>
+      <a class="btn ghost" style="font-size:16px;padding:13px 22px" href="#/anki/build" title="Pick exams to study together as one temporary deck">🎯 Custom study</a>
+    </div>
   </div>
+  ${cu?`<div class="card cs-cur">
+    <div><b>🎯 Custom study</b> <span class="muted" style="font-size:13px">· ${Object.keys(cu.ex).length} exam${Object.keys(cu.ex).length===1?"":"s"} · ${cuc.n+cuc.l+cuc.r} card${cuc.n+cuc.l+cuc.r===1?"":"s"} left</span>
+      <div style="margin-top:6px">${cntHTML(cuc)}</div></div>
+    <div class="cs-cur-b"><a class="btn abtn" href="#/anki/c">Continue</a><button class="btn ghost abtn" id="csDiscard" title="Remove this temporary deck. Progress you made stays saved.">Discard</button></div>
+  </div>`:""}
   <div class="ptable-wrap" style="margin-top:14px"><table class="ptable adecks">
     <thead><tr><th>Deck <button class="afold-all" id="foldAll">${subs.every(([k])=>open.has(k))?"Collapse all":"Expand all"}</button></th><th title="New cards">New</th><th title="Learning — seen recently, coming back within minutes">Learn</th><th title="Reviews due today">Due</th><th></th></tr></thead>
     <tbody>${rows}</tbody></table></div>
@@ -3015,12 +3136,16 @@ function renderAnkiHome(){
         <li><b class="an">New</b> = never studied · <b class="al">Learning</b> = being learned, comes back in 1–10 minutes · <b class="ar">Due</b> = review scheduled for today.</li>
         <li>A new card needs <b>Good</b> twice (now, then after 10 minutes) to graduate to a 1-day review. Then the gap keeps growing: about 2.5× after each Good, less with Hard, more with Easy. Forgetting a review (Again) sends it back to relearning and makes the card come back more often.</li>
         <li><b>Normal exams count too.</b> A question you miss in any exam is relearned here soon. A first-time correct answer is scheduled for tomorrow. A correct answer on a card that's due counts as Good.</li>
+        <li><b>🎯 Custom study</b> pools any exams you pick into one temporary deck. Ratings there count for each card's own deck, and the custom deck removes itself once every card in it is done for the day.</li>
         <li>🩸 marks cards you've forgotten ${SRS_P.leech}+ times. The day rolls over at 4 AM. Your schedule syncs to your other devices.</li>
         <li>Keys: 1–4 / A–D answer · then 1 Again, 2 Hard, 3 Good, 4 Easy (Space/Enter = Good) · Z undo.</li>
       </ul></details>
   </div>
   <p style="text-align:center;margin-top:16px"><a class="btn ghost" href="#/">← Back to Subjects</a></p>`;
   app.querySelectorAll("[data-npd]").forEach(b=>b.onclick=()=>{const c=srsCfg();c.npd=+b.dataset.npd;lsSet(SRSCFGK,c);renderAnkiHome();});
+  const dc=document.getElementById("csDiscard");
+  if(dc)dc.onclick=()=>{if(!dc.dataset.sure){dc.dataset.sure=1;dc.textContent="Tap again to discard";setTimeout(()=>{if(dc.isConnected){delete dc.dataset.sure;dc.textContent="Discard";}},3500);return;}
+    dropCustom();showToast("🎯 Custom study discarded. Your progress is still saved.");renderAnkiHome();};
   const setFold=(k,on)=>{
     app.querySelectorAll(`tr[data-sub="${k}"]`).forEach(tr=>tr.hidden=!on);
     const b=app.querySelector(`[data-fold="${k}"]`);if(b)b.setAttribute("aria-expanded",on);
@@ -3041,7 +3166,7 @@ const ANKI={from:"",active:false,deck:"all",cur:null,ans:null,typed:null,clue:fa
 function deckHome(deck){
   if(deck.indexOf("e-")===0)return examBack(EXAMS[deck.slice(2)]).href;
   if(deck.indexOf("s-")===0)return "#/s/"+deck.slice(2);
-  return "#/anki";
+  return "#/anki";   /* all decks, custom study */
 }
 function pageLabel(h){
   let m;
@@ -3056,12 +3181,13 @@ function pageLabel(h){
 }
 function ankiCrumbs(){
   const from=ANKI.from||deckHome(ANKI.deck),toList=!/^#\/anki/i.test(from);
-  return `<div class="crumbs"><a href="${from}">← ${esc(pageLabel(from))}</a> <span>›</span> <b>🧠 ${deckTitle(ANKI.deck)}</b>
+  return `<div class="crumbs"><a href="${from}">← ${esc(pageLabel(from))}</a> <span>›</span> <b>${ANKI.deck==="c"?"":"🧠 "}${deckTitle(ANKI.deck)}</b>
     ${toList?`<a href="#/anki" class="crumb-side" style="margin-left:auto">All Anki decks</a>`:""}${themeBtnHTML("",toList?"":"margin-left:auto")}</div>`;
 }
 function startAnki(deck){
   if(deck!=="all"&&!deckExams(deck).length){location.hash="#/anki";return;}
-  if(!/^#\/anki\//i.test(PREV_HASH))ANKI.from=PREV_HASH||deckHome(deck);   /* opened from a subject/exam page, the deck list, or a fresh load */
+  if(!/^#\/anki\//i.test(PREV_HASH))ANKI.from=PREV_HASH||deckHome(deck);
+  else if(deck==="c"&&/^#\/anki\/build/i.test(PREV_HASH))ANKI.from="#/anki";   /* opened from a subject/exam page, the deck list, or a fresh load */
   srsMigrateWeak();
   if(ANKI.deck!==deck||!ANKI.t0){Object.assign(ANKI,{deck,done:0,right:0,t0:Date.now(),seed:Math.random(),undo:null});}
   ANKI.active=true;ANKI.cur=null;ankiNext();
@@ -3073,6 +3199,8 @@ function ankiPick(now){
     const h=x=>qHash(cardKeyOf(x.ref)+ANKI.seed);
     sc.rev.sort((a,b)=>(srsDayStart(a.c.d)-srsDayStart(b.c.d))||(h(a)<h(b)?-1:1));return {...sc.rev[0],kind:"r"};
   }
+  if(sc.nw.length&&ANKI.deck==="c"){   /* custom study: new cards from every picked exam, mixed */
+    const h=x=>qHash(cardKeyOf(x.ref)+ANKI.seed);sc.nw.sort((a,b)=>h(a)<h(b)?-1:1);return {...sc.nw[0],kind:"n"};}
   if(sc.nw.length&&srsNewLeft(now)>0)return {...sc.nw[0],kind:"n"};
   const ah=sc.lrn.filter(x=>x.c.d<=now+SRS_P.ahead).sort(byDue);if(ah.length)return {...ah[0],kind:"l"};
   return null;
@@ -3186,7 +3314,7 @@ function ankiRate(g){
   const cards=getSrs(id),weak=getWeak(),stats=getStats(),cfg=srsCfg();
   const [oldK,oldC]=srsFind(cards,cur.ref);
   ANKI.undo={cur,ans:ANKI.ans,typed:ANKI.typed,clue:ANKI.clue,card:oldC||null,oldK,weak:weak[wk]?JSON.parse(JSON.stringify(weak[wk])):null,
-    stat:stats[id]?stats[id].slice():null,cfg:{nd:cfg.nd,nn:cfg.nn},done:ANKI.done,right:ANKI.right};
+    stat:stats[id]?stats[id].slice():null,cfg:{nd:cfg.nd,nn:cfg.nn},done:ANKI.done,right:ANKI.right,cust:ANKI.deck==="c"?getCustom():null};
   srsSet(cards,cur.ref,srsSchedule(cur.c,g,now));lsSet(SRSK(id),cards);
   noteAnswer(weak,stats,q,ok);lsSet(WEAKK,weak);lsSet(STATSK,stats);
   if(!cur.c||!cur.c.s){const day=srsDayStart(now);cfg.nn=(cfg.nd===day?(cfg.nn||0):0)+1;cfg.nd=day;lsSet(SRSCFGK,cfg);}
@@ -3200,11 +3328,13 @@ function ankiUndo(){
   const weak=getWeak();if(u.weak)weak[wk]={...u.weak,u:now};else delete weak[wk];lsSet(WEAKK,weak);
   const stats=getStats();if(u.stat)stats[id]=u.stat;else delete stats[id];lsSet(STATSK,stats);
   const cfg=srsCfg();cfg.nd=u.cfg.nd;cfg.nn=u.cfg.nn;lsSet(SRSCFGK,cfg);
+  if(u.cust)lsSet(CUSTOMK,u.cust);   /* brings the card (or the whole finished deck) back into custom study */
   ANKI.done=u.done;ANKI.right=u.right;ANKI.undo=null;
   ANKI.cur={...u.cur,c:u.card};ANKI.ans=u.ans;ANKI.typed=u.typed;ANKI.clue=u.clue;
   renderAnkiCard();showToast("↶ Rating undone — rate it again");
 }
 function renderAnkiDone(){
+  if(ANKI.deck==="c"&&(!getCustom()||!customLeft())){renderCustomDone();return;}
   const now=Date.now(),c=deckCounts(ANKI.deck,now),tom=deckCounts(ANKI.deck,srsDayEnd(now)+60e3);
   const nextLearn=c.l?Math.min(...deckScan(ANKI.deck,now).lrn.map(x=>x.c.d)):null;
   const mins=Math.max(1,Math.round((now-ANKI.t0)/60e3));
@@ -3214,8 +3344,9 @@ function renderAnkiDone(){
     <b>Congratulations! You've finished this deck for now.</b>
     ${ANKI.done?`<p style="font-size:14px;margin-top:6px">${ANKI.done} card${ANKI.done===1?"":"s"} studied in ${mins} min · ${Math.round(ANKI.right/ANKI.done*100)}% right</p>`:""}
     ${nextLearn?`<p style="font-size:13.5px;margin-top:6px">⏳ ${c.l} learning card${c.l===1?"":"s"} come${c.l===1?"s":""} back in about ${Math.max(1,Math.round((nextLearn-now)/60e3))} min.</p>`:""}
-    ${!c.n&&srsNewLeft(now)===0?`<p style="font-size:13.5px;margin-top:6px">🆕 You've reached today's new-card limit (${srsNewLimit()}). Change it on the Anki Mode page.</p>`:""}
-    <p style="font-size:13.5px;margin-top:6px;color:var(--muted)">Tomorrow: about ${tom.r} review${tom.r===1?"":"s"} due.</p>
+    ${ANKI.deck==="c"&&c.l?`<p style="font-size:13.5px;margin-top:6px">🎯 This custom deck stays until those are done, then removes itself.</p>`:""}
+    ${ANKI.deck!=="c"&&!c.n&&srsNewLeft(now)===0?`<p style="font-size:13.5px;margin-top:6px">🆕 You've reached today's new-card limit (${srsNewLimit()}). Change it on the Anki Mode page.</p>`:""}
+    ${ANKI.deck==="c"?"":`<p style="font-size:13.5px;margin-top:6px;color:var(--muted)">Tomorrow: about ${tom.r} review${tom.r===1?"":"s"} due.</p>`}
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
       ${ANKI.undo?`<button class="btn ghost" id="aUndo">↶ Undo last</button>`:""}
       ${nextLearn?`<button class="btn ghost" id="aAgain">↻ Check again</button>`:""}
@@ -3225,6 +3356,24 @@ function renderAnkiDone(){
   </div>`;
   const u=document.getElementById("aUndo");if(u)u.onclick=ankiUndo;
   const a=document.getElementById("aAgain");if(a)a.onclick=ankiNext;
+  syncThemeBtns();
+}
+function renderCustomDone(){ /* every card in the custom deck is done → the deck is gone */
+  dropCustom();
+  const now=Date.now(),mins=Math.max(1,Math.round((now-ANKI.t0)/60e3));
+  app.innerHTML=`
+  ${ankiCrumbs()}
+  <div class="emptybox" style="margin-top:10px"><div class="big">🎯</div>
+    <b>Custom study complete!</b>
+    ${ANKI.done?`<p style="font-size:14px;margin-top:6px">${ANKI.done} card${ANKI.done===1?"":"s"} studied in ${mins} min · ${Math.round(ANKI.right/ANKI.done*100)}% right</p>`:""}
+    <p style="font-size:13.5px;margin-top:6px">You've studied every card in it, so the temporary deck was removed. Your ratings are saved to each card in its own deck.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+      ${ANKI.undo?`<button class="btn ghost" id="aUndo">↶ Undo last</button>`:""}
+      <a class="btn" href="#/anki">← Back to Anki Mode</a>
+      <a class="btn ghost" href="#/anki/build">🎯 New custom study</a>
+    </div>
+  </div>`;
+  const u=document.getElementById("aUndo");if(u)u.onclick=ankiUndo;
   syncThemeBtns();
 }
 document.addEventListener("keydown",e=>{
