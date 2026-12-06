@@ -93,8 +93,26 @@
   .sstats .ss+.ss{border-left:1px solid var(--border)}
   .sstats .ss b{display:block;font-size:16px;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sstats .ss span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap}
-  .sstats .ss-due b{color:var(--red)}
+  .sstats .ss-due b{color:var(--blue)}[data-theme="dark"] .sstats .ss-due b{color:var(--blue-d)}
   .scount{font-size:12.5px;color:var(--muted);margin-top:8px}
+  /* ---- home polish: one spacing scale (24 between blocks · 12 heading→content), fewer lines, fewer bolds ---- */
+  .search-area{margin-top:24px}
+  .search-sec > h3.sect-h{margin:28px 0 12px;font-size:15px;font-weight:650;letter-spacing:-.005em}
+  .search-area .search-input{padding-left:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:18px 50%}
+  .scard-home .sname b{font-weight:650}
+  .scard-home .sstats{border:0;border-radius:0;margin-top:16px;overflow:visible}
+  .scard-home .sstats .ss{padding:0 12px}.scard-home .sstats .ss:first-child{padding-left:0}
+  .scard-home .sstats .ss+.ss{border-left:1px solid var(--border)}
+  .scard-home .sstats .ss b{font-weight:650;font-size:17px}
+  .scard-home .sstats .ss:last-child b{font-weight:500}
+  .scard-home .sstats .ss span{margin-top:1px}
+  .scard-home .scount{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+  .soon-sec{margin-top:24px}
+  .soon-line{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 0}
+  .soon-line span{margin-right:6px}
+  .soon-link{color:var(--ink);font-weight:500;text-decoration:none}.soon-link:hover{color:var(--blue)}
+  .soon-link+.soon-link::before{content:"·";color:var(--muted);margin:0 8px;display:inline-block}
+  .soon-link[hidden]{display:none}
   .scard.scard-home{flex-wrap:wrap;align-items:center;row-gap:0}
   .scard-home .sname{flex:1;min-width:0}
   .scard-home .sstats,.scard-home .scount{flex:0 0 100%}
@@ -184,7 +202,7 @@
   .card h3{font-size:15px;margin-bottom:10px}
   .ul{margin:6px 0 0 18px;font-size:14px;color:var(--ink)}
   .ul li{margin-bottom:5px}
-  .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:32px}
   .foot a{color:var(--blue);font-weight:600;text-decoration:none}.foot a:hover{text-decoration:underline}
 
   /* chips */
@@ -654,6 +672,8 @@
   .sync-state[data-state="stale"]{color:var(--red);font-weight:600}
   .ss b.sc-hi{color:var(--green)}.ss b.sc-mid{color:#d97706}[data-theme="dark"] .ss b.sc-mid{color:var(--amber)}.ss b.sc-lo{color:var(--red)}
   .gear-btn{text-decoration:none;font-size:17px}
+  .hero-tr .theme-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);box-shadow:none}
+  .hero-tr .theme-btn:hover{background:rgba(255,255,255,.24)}
   .hero-tr{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
   .sync-mini{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#fff;opacity:.78;text-decoration:none;white-space:nowrap;min-width:0}
   .sync-mini:hover{opacity:1}
@@ -2415,8 +2435,7 @@ function renderHome(){
   const subs=Object.entries(SUBJECTS).filter(([k])=>hasExams(k)).map(subCard).join("");
   const soon=Object.entries(SUBJECTS).filter(([k])=>!hasExams(k));
   const soonHTML=soon.length?`<div class="search-sec soon-sec">
-      <h3 class="sect-h" style="margin:22px 0 10px">🕒 Coming soon</h3>
-      <div class="soon-list">${soon.map(([k,s])=>`<a class="soon-chip" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}"><span class="soon-ic" style="background:${s.color}" aria-hidden="true"></span>${s.name}</a>`).join("")}</div>
+      <p class="soon-line"><span>Coming soon:</span>${soon.map(([k,s])=>`<a class="soon-link" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}">${s.name}</a>`).join("")}</p>
     </div>`:"";
   app.classList.toggle("wide",prog.length>0);
   app.innerHTML=`
@@ -2426,18 +2445,18 @@ function renderHome(){
     <p>2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027</p>
     ${todayHTML(prog)}
     <div class="hero-links">
-      <button class="btn hero-sub" onclick="openCustomBlock()">🎯 Build a custom review block</button>
-      ${weakCount?`<button class="btn hero-sub" onclick="launchWeak(25)">🔥 Drill my weak spots (${weakCount})</button>`:""}
-      <a class="btn hero-sub" href="#/progress">📊 My progress</a>
+      <button class="btn hero-sub" onclick="openCustomBlock()">Build a custom review block</button>
+      ${weakCount?`<button class="btn hero-sub" onclick="launchWeak(25)">Drill my weak spots (${weakCount})</button>`:""}
+      <a class="btn hero-sub" href="#/progress">My progress</a>
     </div>
   </div>
   ${dataWarnHTML()}
   ${syncNagHTML()}
   ${prog.length?`<div class="cont-compact">${continueHTML(prog,"compact")}</div>`:""}
   <div class="search-area">
-    <input type="search" class="search-input" placeholder="🔍 Search exams, subjects, or any question text…" aria-label="Search subjects and exams">
+    <input type="search" class="search-input" placeholder="Search exams, subjects, or any question text…" aria-label="Search subjects and exams">
     <div class="search-sec">
-      <h3 class="sect-h" style="margin: 16px 0 10px;">📚 Subjects & Modules</h3>
+      <h3 class="sect-h">Subjects</h3>
       <div class="sgrid">${subs}</div>
     </div>
     ${soonHTML}
@@ -2816,7 +2835,7 @@ function renderSubject(k){
       <a class="btn ghost abtn" href="#/anki/build-${k}" title="Pick exams to study together in Anki mode">🎯 Custom study</a></div>`;})():""}
   </div>
   <div class="search-area">
-    <input type="search" class="search-input" placeholder="🔍 Search exams in ${s.name}…" aria-label="Search exams in ${s.name}">
+    <input type="search" class="search-input" placeholder="Search exams in ${s.name}…" aria-label="Search exams in ${s.name}">
     <div class="search-sec">${cats.length?`<h3 class="sect-h">📁 Categories</h3><div class="sgrid">${catCards}</div>`:""}</div>
     <div class="search-sec">${uncat.length?`${cats.length?`<h3 class="sect-h">📄 Exams</h3>`:""}${sessionBarHTML(uncat.map(([id])=>id))}<div class="ecards">${uncat.map(([id,e])=>examCardHTML(id,e)).join("")}</div>`:""}</div>
     ${exs.length||cats.length?"":
@@ -2862,7 +2881,7 @@ function renderCategory(k,catKey){
     ${all.length?(()=>{const d=deckCounts("f-"+catKey);return `<div class="sh-acts"><a class="btn ${d.l+d.r?"":"ghost "}abtn" href="#/anki/f-${catKey}" title="Spaced-repetition review of everything in this folder">🧠 Anki mode · ${nf(d.l+d.r)} due · ${d.n===Infinity?"∞":nf(d.n)} new</a></div>`;})():""}
   </div>
   <div class="search-area">
-    <input type="search" class="search-input" placeholder="🔍 Search exams in ${c.title}…" aria-label="Search exams in ${c.title}">
+    <input type="search" class="search-input" placeholder="Search exams in ${c.title}…" aria-label="Search exams in ${c.title}">
     ${(()=>{ /* a sub-folder that only holds folders becomes a heading with its cards right here — one click less */
       const group=id=>!Object.values(EXAMS).some(e=>e.category===id)&&subCats(id).length>0;
       const plain=subs.filter(id=>!group(id)),groups=subs.filter(group);
