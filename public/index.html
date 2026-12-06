@@ -431,6 +431,8 @@
   .ratebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
   .rate-b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 6px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:.15s}
   .rate-b b{font-size:15px}.rate-b span{font-size:12px;color:var(--muted)}
+  .rate-b{position:relative}.rate-b .rk{position:absolute;top:5px;left:6px;font:600 10.5px/1.5 inherit;color:var(--muted);border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--card)}
+  @media (hover:none) and (pointer:coarse){.rate-b .rk{display:none}}
   .rate-b.again{border-color:#ef9a9e}.rate-b.hard{border-color:#f3c27a}.rate-b.good{border-color:#86d8a3}.rate-b.easy{border-color:#93bdf5}
   .rate-b.again b{color:#d9363e}.rate-b.hard b{color:#c27803}.rate-b.good b{color:#16a34a}.rate-b.easy b{color:#1266d4}
   .rate-b:hover,.rate-b.rec{background:var(--blue-l)}.rate-b.rec{box-shadow:inset 0 0 0 1px currentColor}
@@ -460,7 +462,11 @@
   .askp-foot{border-top:1px solid var(--border);padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
   .askp-foot .ask-row{margin-top:0}
   .askp-empty{color:var(--muted);font-size:14px;padding:24px 4px}.askp-empty b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px}
-  .ask-open{margin-top:10px}
+  .note-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .note-edit{margin-top:10px}
+  .note-edit textarea{width:100%;resize:vertical;font:inherit;font-size:14px;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--ink);line-height:1.45}
+  .note-edit textarea:focus{outline:none;border-color:var(--blue)}
+  .note-edit-b{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
   @media(min-width:1100px){
     body.askp-open{padding-right:400px}
     body.askp-open .qnav{left:calc(50% - 200px);width:calc(min(100vw - 400px,940px) - 32px)}
@@ -707,7 +713,7 @@ try{
 <script src="data/patho.js?v=20261204a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261206a"></script>
+<script src="data/para.js?v=20261206b"></script>
 <script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
@@ -1559,14 +1565,15 @@ function copyText(t){
   if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(fallback);
   fallback();return Promise.resolve();
 }
-function reportQuestion(i){
-  const q=E.items[i],a=E.answers[i],exId=q._r?q._r[0]:E.id,ex=EXAMS[exId]||EXAMS[E.id]||{title:E.id};
-  const where=q._r?(exId+" #"+(q._r[1]+1)):E.id;
+function reportQuestion(i){const q=E.items[i];reportItem(q,E.answers[i],q.kind==="id"?idTyped(i):null,E.id);}
+function reportItem(q,a,typed,fallbackId){   /* exams and Anki: open a pre-filled GitHub issue about this question */
+  const exId=q._r?q._r[0]:fallbackId,ex=EXAMS[exId]||EXAMS[fallbackId]||{title:fallbackId};
+  const where=q._r?(exId+" #"+(q._r[1]+1)):fallbackId;
   const plain=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&amp;/g,"&");
   const body=["**What is wrong:** ","","---",
     "**Exam:** "+ex.title+" (`"+where+"`"+(q._r?", hash `"+q._r[2]+"`":"")+")","",
     "**Question:** "+q.q,"",
-    ...(q.kind==="id"?[...(q.pics&&q.pics.length?["**Pictures:** "+q.pics.join(", ")]:[]),"**Typed answer:** "+(idTyped(i)!==null?idTyped(i):"(none)")+(a===q.a?" ✅ accepted":(a!=null?" ❌ not accepted":"")),""]:[]),
+    ...(q.kind==="id"?[...(q.pics&&q.pics.length?["**Pictures:** "+q.pics.join(", ")]:[]),"**Typed answer:** "+(typed!==null&&typed!==undefined?typed:"(none)")+(a===q.a?" ✅ accepted":(a!=null?" ❌ not accepted":"")),""]:[]),
     ...q.o.map((o,k)=>"- "+letter(k)+". "+o+(k===q.a?" ✅ *(answer key)*":"")+(k===a&&k!==q.a?" ❌ *(my answer)*":"")),"",
     "**Rationalization:** "+plain(q.e)].join("\n");
   const title="Question report: "+(ex.short||ex.title)+" — "+String(q.q).slice(0,60)+(String(q.q).length>60?"…":"");
@@ -1639,13 +1646,23 @@ function mdLite(t){ /* tiny, safe markdown: escape first, then **bold**, *italic
 const ASKP={open:false,id:null,follow:true,main:null};
 function notesHTML(k){
   const notes=liveNotes(k);
-  return notes.length?`<div class="qnotes"><div class="ex-h">📌 Your saved notes</div>${notes.map(n=>`<div class="qnote"><div class="md">${mdLite(n.x)}</div><button class="qnote-x" data-delnote="${n.t}" title="Delete this note" aria-label="Delete note">✕</button></div>`).join("")}</div>`:"";
+  return notes.length?`<div class="qnotes"><div class="ex-h">📌 Your notes</div>${notes.map(n=>`<div class="qnote"><div class="md">${mdLite(n.x)}</div><button class="qnote-x" data-delnote="${n.t}" title="Delete this note" aria-label="Delete note">✕</button></div>`).join("")}</div>`:"";
 }
 function renderAskInline(el){
   const id=el.dataset.ask,c=ASKCTX[id];if(!c)return;
   const k=askKey(c);
-  el.innerHTML=notesHTML(k)+(el.hasAttribute("data-main")?"":`<button class="btn-flag ask-open" title="Ask the AI tutor about this question">💬 Ask about this question</button>`);
+  el.innerHTML=notesHTML(k)+`<div class="note-acts"><button class="btn-flag note-add" title="Write your own note or mnemonic for this question">✏️ Add note</button>${el.hasAttribute("data-main")?"":`<button class="btn-flag ask-open" title="Ask the AI tutor about this question">💬 Ask about this question</button>`}</div>`;
   const ob=el.querySelector(".ask-open");if(ob)ob.onclick=()=>openAsk(id,false);
+  el.querySelector(".note-add").onclick=()=>{
+    const acts=el.querySelector(".note-acts");
+    acts.outerHTML=`<div class="note-edit"><textarea rows="3" placeholder="Your note, mnemonic or reminder for this question…" aria-label="Your note"></textarea><div class="note-edit-b"><button class="btn ghost abtn" data-nc>Cancel</button><button class="btn abtn" data-ns>Save note</button></div></div>`;
+    const box=el.querySelector(".note-edit"),ta=box.querySelector("textarea");
+    ta.addEventListener("keydown",ev=>{ev.stopPropagation();if(ev.key==="Escape"){ev.preventDefault();renderAskInline(el);}if(ev.key==="Enter"&&(ev.metaKey||ev.ctrlKey)){ev.preventDefault();box.querySelector("[data-ns]").click();}});
+    box.querySelector("[data-nc]").onclick=()=>renderAskInline(el);
+    box.querySelector("[data-ns]").onclick=()=>{const t=ta.value.trim();if(!t){renderAskInline(el);return;}
+      const all=getNotes();(all[k]||(all[k]=[])).push({t:Date.now(),x:t,own:1});lsSet(NOTESK,all);showToast("📌 Note saved under this question");refreshAsk(k);};
+    try{ta.focus({preventScroll:true})}catch(e){}
+  };
   el.querySelectorAll("[data-delnote]").forEach(b=>b.onclick=()=>{
     if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="✕";}},3000);return;}
     const all=getNotes();(all[k]||[]).forEach(n=>{if(String(n.t)===b.dataset.delnote){n.d=1;n.x="";}});lsSet(NOTESK,all);refreshAsk(k);});
@@ -1771,6 +1788,11 @@ function askScan(){
   updateAskFab();
 }
 new MutationObserver(askScan).observe(document.getElementById("app"),{childList:true,subtree:true});
+document.addEventListener("keydown",e=>{   /* "?" opens the tutor for the answered question */
+  if(e.key!=="?"||e.ctrlKey||e.metaKey||e.altKey||ASKP.open||!ASKP.main)return;
+  const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+  e.preventDefault();openAsk(ASKP.main,true);
+});
 window.addEventListener("hashchange",()=>{   /* the panel follows you between questions, and closes when you leave studying */
   if(ASKP.open&&(!ASKP.follow||!/^#\/(exam|anki)\//i.test(location.hash)))closeAsk();
 });
@@ -3721,15 +3743,16 @@ function ankiOptsHTML(q){
   return q.o.map((o,i)=>{let cls="opt",mk="";if(i===q.a){cls+=" correct";mk="✓";}else if(i===a){cls+=" wrong";mk="✗";}
     return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(i)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${i===a&&i!==q.a?"omx":""}">${mk}</span>`:""}</div>`;}).join("");
 }
+const ankiKeyStrip=()=>`<kbd>Z</kbd> undo · <kbd>−</kbd> bury · <kbd>@</kbd> suspend · <kbd>?</kbd> ask`;
 function ankiRateBar(){
   const q=ANKI.cur.item,ok=ANKI.ans===q.a,now=Date.now(),c=ANKI.cur.c;
   const pv=g=>ivlLabel(srsSchedule(c,g,now,true),now);
-  if(!ok)return `<div class="ratebar"><button class="rate-b again wide" data-g="1"><b>Again</b><span>${pv(1)}</span></button></div>
-    <p class="kbd" style="margin-top:6px">Wrong answers count as <b>Again</b>, so you'll see this card again soon · Space / Enter / 1</p>`;
+  if(!ok)return `<div class="ratebar"><button class="rate-b again wide" data-g="1"><kbd class="rk">1</kbd><b>Again</b><span>${pv(1)}</span></button></div>
+    <p class="kbd" style="margin-top:6px">Wrong answers count as <b>Again</b>, so you'll see this card again soon · <kbd>Space</kbd> or <kbd>1</kbd> · ${ankiKeyStrip()}</p>`;
   const rec=ANKI.clue?2:3;
   return `<div class="ratebar">${[[1,"Again","again"],[2,"Hard","hard"],[3,"Good","good"],[4,"Easy","easy"]].map(([g,l,cl])=>
-    `<button class="rate-b ${cl}${g===rec?" rec":""}" data-g="${g}"><b>${l}</b><span>${pv(g)}</span></button>`).join("")}</div>
-    <p class="kbd" style="margin-top:6px">${ANKI.clue?"You used the clue, so <b>Hard</b> is suggested · ":""}1 Again · 2 Hard · 3 Good · 4 Easy · Space = ${ANKI.clue?"Hard":"Good"}</p>`;
+    `<button class="rate-b ${cl}${g===rec?" rec":""}" data-g="${g}"><kbd class="rk">${g}</kbd><b>${l}</b><span>${pv(g)}</span></button>`).join("")}</div>
+    <p class="kbd" style="margin-top:6px">${ANKI.clue?"You used the clue, so <b>Hard</b> is suggested · ":""}<kbd>Space</kbd> = ${ANKI.clue?"Hard":"Good"} · ${ankiKeyStrip()}</p>`;
 }
 function renderAnkiCard(){
   const cur=ANKI.cur,q=cur.item,ex=EXAMS[cur.ref[0]]||{},c=cur.c,now=Date.now();
@@ -3769,7 +3792,7 @@ function renderAnkiCard(){
   </div>
   <div class="asession">
     <span>📚 ${ANKI.done} studied${ANKI.done?` · ${Math.round(ANKI.right/ANKI.done*100)}% right`:""} · ⏱ ${mins} min</span>
-    <span class="aflags">${ANKI.undo?`<button class="btn-flag" id="aUndo" title="Undo the last action (Z)">↶ Undo</button>`:""}<button class="btn-flag" id="aBury" title="Hide this card until tomorrow. Its schedule doesn't change. (−)">⏭ Bury</button><button class="btn-flag" id="aSusp" title="Hide this card until you unsuspend it on the Anki Mode page (@)">⏸ Suspend</button></span>
+    <span class="aflags">${ANKI.undo?`<button class="btn-flag" id="aUndo" title="Undo the last action (Z)">↶ Undo</button>`:""}<button class="btn-flag" id="aReport" title="Something wrong with this card? Opens a report I can fix">🛠 Report</button><button class="btn-flag" id="aBury" title="Hide this card until tomorrow. Its schedule doesn't change. (−)">⏭ Bury</button><button class="btn-flag" id="aSusp" title="Hide this card until you unsuspend it on the Anki Mode page (@)">⏸ Suspend</button></span>
   </div>
   ${answered?"":`<p class="kbd">${isId?`<kbd>Enter</kbd> check · `:""}<kbd>1</kbd>–<kbd>4</kbd> answer · then <kbd>1</kbd>–<kbd>4</kbd> rate · <kbd>Z</kbd> undo · <kbd>−</kbd> bury · <kbd>@</kbd> suspend</p>`}`;
   app.querySelectorAll("[data-ai]").forEach(b=>{
@@ -3779,6 +3802,7 @@ function renderAnkiCard(){
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>ankiRate(+b.dataset.g));
   const u=document.getElementById("aUndo");if(u)u.onclick=ankiUndo;
   document.getElementById("aBury").onclick=()=>ankiHide("bury");
+  document.getElementById("aReport").onclick=()=>reportItem(ANKI.cur.item,ANKI.ans,ANKI.cur.item.kind==="id"?ANKI.typed:null,ANKI.cur.ref[0]);
   document.getElementById("aSusp").onclick=()=>ankiHide("susp");
   if(isId){
     const inp=document.getElementById("aInput"),chk=document.getElementById("aCheck"),cl=document.getElementById("aClue");
