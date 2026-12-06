@@ -164,11 +164,15 @@
   .ftitle{display:block;text-wrap:balance;letter-spacing:-.005em}
   .fcol{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column}
   .fcol .fprog{margin-top:auto;padding-top:8px}
+  .fdue{color:var(--red);font-weight:700}
   .fmeta{font-size:12.5px;color:var(--muted);margin-top:4px}
   .fprog{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:600;color:var(--muted)}
   .fbar{flex:0 0 64px;height:5px;border-radius:3px;background:var(--grey-d);overflow:hidden}.fbar i{display:block;height:100%;background:var(--green);border-radius:3px}
   .echips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .emeta{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .escore{font-size:12.5px;color:var(--muted);margin-top:4px}.escore b{color:var(--green);font-weight:700}
   .ebtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  @media(min-width:701px){.ebtns{flex-direction:column;align-items:stretch;width:190px;flex:0 0 190px}.ebtns .btn{justify-content:center;text-align:center}}
   .best{background:var(--green-l);color:var(--green);border:1px solid var(--green-b);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
   .emptybox{text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:16px;padding:38px 20px;color:var(--muted);margin-top:16px}
   .emptybox .big{font-size:40px;margin-bottom:8px}
@@ -1794,7 +1798,7 @@ function sciItalics(root){
     frag.append(t.slice(last));n.replaceWith(frag);
   }
 }
-const SCI_SEL=".qtext,.opt,.ex-body,.idclue-h,.qnotes,.ask-msg.ai,.rev-mini summary";
+const SCI_SEL=".qtext,.opt,.ex-body,.idclue-h,.qnotes,.ask-msg.ai,.rev-mini summary,.subjhead .sd,.edesc";
 function sciScan(root){(root||document).querySelectorAll(SCI_SEL).forEach(el=>{if(el.dataset.sci!==el.textContent.length+"")sciItalics(el),el.dataset.sci=el.textContent.length;});}
 new MutationObserver(()=>sciScan(document.getElementById("app"))).observe(document.getElementById("app"),{childList:true,subtree:true});
 new MutationObserver(()=>{const p=document.getElementById("askPanel");if(p)sciScan(p);}).observe(document.body,{childList:true,subtree:true});
@@ -2689,25 +2693,20 @@ function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
     <div class="einfo">
       <div class="etitle">${e.icon} ${e.title} ${e.mixed?`<span class="chip hot">MEGA</span>`:""}</div>
       ${e.desc?`<div class="edesc" title="${esc(String(e.desc).replace(/<[^>]+>/g,""))}">${e.desc}</div>`:""}
-      <div class="echips">
-        <span class="chip ${e.cls||"sec-blue"}">${nf(e.data.length)} items</span>
-        <span class="chip lot">🧠 ${lots} LOTS</span>
-        <span class="chip hot">🔥 ${hots} HOTS</span>
-        ${e.data.some(q=>q.kind==="id")?`<span class="chip sec-violet">✏️ Type-the-answer${e.data.some(q=>q.kind==="id"&&q.pics&&q.pics.length)?" · 🖼 photos":""}</span>`:e.data.some(q=>q.pics)?`<span class="chip sec-violet">🖼 Photo questions</span>`:""}
-        ${b?`<span class="best">🏆 Best ${b.pct}%</span><span class="chip skipc">${b.attempts} attempt${b.attempts>1?"s":""}</span>`:""}
-        ${hist.length>=2?`<span class="chip skipc" title="Your last ${Math.min(5,hist.length)} scores">📈 ${hist.slice(-5).map(h=>h.pct).join("→")}%</span>`:""}
-      </div>
+      <div class="emeta">${nf(e.data.length)} items · ${nf(lots)} LOTS · ${nf(hots)} HOTS${e.data.some(q=>q.kind==="id")?` · ✏️ Type-the-answer${e.data.some(q=>q.kind==="id"&&q.pics&&q.pics.length)?" with photos":""}`:e.data.some(q=>q.pics)?" · 🖼 Photo questions":""}</div>
+      ${b?`<div class="escore"><b>🏆 Best ${b.pct}%</b> · ${b.attempts} attempt${b.attempts>1?"s":""}${hist.length>=2?` · <span title="Your last ${Math.min(5,hist.length)} scores, oldest first">📈 ${hist.slice(-5).map(h=>h.pct).join(" → ")}%</span>`:""}</div>`:""}
     </div>
     <div class="ebtns">
       ${inProg?`<a class="btn ghost" href="#/exam/${id}">⏯ Resume (${progN}/${att.answers.length})</a>
-      <button class="btn" data-new="${id}">▶ Start New</button>`:
-      `<button class="btn" data-new="${id}">▶ Start Exam</button>`}
-      ${lastSv?`<a class="btn ghost" href="#/exam/${id}/review" title="Reopen your last results and review">📋 Last result (${lastSv.last.pct}%)</a>`:""}
+      <button class="btn" data-new="${id}" data-np="1">${startLabel(l.mode,true)}</button>`:
+      `<button class="btn" data-new="${id}">${startLabel(l.mode,false)}</button>`}
+      ${lastSv?`<a class="btn ghost" href="#/exam/${id}/review" title="Reopen your last results (${lastSv.last.pct}%) and review">📋 Last result</a>`:""}
       ${e.mixed||isScratch(id)?"":(()=>{const d=srsDueTotal("e-"+id);return `<a class="btn ghost" href="#/anki/e-${id}" title="Spaced-repetition review of this exam">Anki mode${d?` · ${d} due`:""}</a>`;})()}
     </div>
   </div>`;
 }
 /* one row of session settings for all the exams listed on a page (remembered per exam, like before) */
+const startLabel=(mode,again)=>`▶ Start${again?" new":""} · ${mode==="exam"?"Exam":"Tutor"}`;   /* the button says which mode it will open */
 function sessionBarHTML(ids){
   if(!ids.length)return "";
   const l=LAUNCH[ids[0]]||dfltLaunch();
@@ -2727,7 +2726,8 @@ function bindStartNew(){
     const setAll=f=>ids.forEach(id=>{const l=LAUNCH[id]||(LAUNCH[id]=dfltLaunch());f(l);saveLaunch(id);});
     bar.querySelectorAll(".seg-b").forEach(b=>b.onclick=()=>{
       setAll(l=>{l.mode=b.dataset.mode;});
-      bar.querySelectorAll(".seg-b").forEach(x=>x.classList.toggle("on",x===b));});
+      bar.querySelectorAll(".seg-b").forEach(x=>x.classList.toggle("on",x===b));
+      app.querySelectorAll("[data-new]").forEach(btn=>{if(ids.includes(btn.dataset.new)&&btn.dataset.armed!=="1")btn.textContent=startLabel(b.dataset.mode,btn.dataset.np==="1");});});
     bar.querySelectorAll("[data-shuf]").forEach(cb=>cb.onchange=()=>setAll(l=>{if(cb.dataset.shuf==="q")l.shuffleQ=cb.checked;else l.shuffleO=cb.checked;}));
   });
   app.querySelectorAll("[data-new]").forEach(btn=>btn.onclick=()=>{
@@ -2759,7 +2759,7 @@ function catCardHTML(k,id,c){ /* folder card · counts include the exams in its 
   return `<a class="scard" href="#/s/${k}/${id}" data-search="${esc(hay)}">
       <div class="sicon${num?" snum":""}" style="background:${c.color||s.color}">${num?num[1]:c.icon}</div>
       <div class="fcol"><b class="ftitle">${num?esc(num[2]):c.title}</b>
-      <div class="fmeta">${n?`${n} exam${n>1?"s":""} · ${nf(it)} items`:"Empty"}</div>
+      <div class="fmeta">${n?`${n} exam${n>1?"s":""} · ${nf(it)} items`:"Empty"}${n?(()=>{const d=srsDueTotal("f-"+id);return d?` · <span class="fdue">${nf(d)} due</span>`:"";})():""}</div>
       ${n?(()=>{const rec=cex.map(([eid])=>getBest(eid)).filter(b=>b&&b.pct!=null);   /* progress instead of a description: the name already says the topic */
         if(!rec.length)return `<div class="fprog">Not started</div>`;
         const avg=Math.round(rec.reduce((a,b)=>a+b.pct,0)/rec.length);
@@ -2832,11 +2832,12 @@ function renderCategory(k,catKey){
     <div class="sh-main"><h2>${num?esc(num[2]):c.title}</h2>${c.desc?`<div class="sd">${c.desc}</div>`:""}
       ${all.length||subs.length?`<div class="sh-meta">${[subs.length?`${subs.length} folder${subs.length>1?"s":""}`:"",all.length?`${all.length} exam${all.length>1?"s":""}`:"",all.length?`${nf(items)} items`:""].filter(Boolean).join(" · ")}</div>`:""}
       ${all.length?`
-      <div class="sh-prog">
+      <div class="sh-prog" data-cat-prog>
         <div class="s-mtrack"><div class="s-mfill" style="width:${catMasteryPct}%"></div></div>
         <span class="s-mval">${catRecords.length>0?`🏆 ${catAvg}% avg score · ${catRecords.length}/${all.length} completed`:`⚪ 0% · 0/${all.length} completed`}</span>
       </div>`:""}
     </div>
+    ${all.length?(()=>{const d=deckCounts("f-"+catKey);return `<div class="sh-acts"><a class="btn ${d.l+d.r?"":"ghost "}abtn" href="#/anki/f-${catKey}" title="Spaced-repetition review of everything in this folder">🧠 Anki mode · ${nf(d.l+d.r)} due · ${d.n===Infinity?"∞":nf(d.n)} new</a></div>`;})():""}
   </div>
   <div class="search-area">
     <input type="search" class="search-input" placeholder="🔍 Search exams in ${c.title}…" aria-label="Search exams in ${c.title}">
@@ -3432,12 +3433,14 @@ function deckExams(deck){
   if(deck.indexOf("s-")===0)return real.filter(([,e])=>e.subject===deck.slice(2));
   if(deck.indexOf("e-")===0)return real.filter(([id])=>id===deck.slice(2));
   if(deck==="c"){const cu=getCustom();return cu?real.filter(([id])=>cu.ex[id]):[];}
+  if(deck.indexOf("f-")===0){const t=CATEGORIES[deck.slice(2)]?catTree(deck.slice(2)):[];return real.filter(([,e])=>t.includes(e.category));}   /* a folder and its sub-folders */
   return [];
 }
 function deckTitle(deck){
   if(deck==="all")return "All decks";
   if(deck==="c")return "🎯 Custom study";
   if(deck.indexOf("s-")===0){const s=SUBJECTS[deck.slice(2)];return s?s.icon+" "+s.name:"Deck";}
+  if(deck.indexOf("f-")===0){const c=CATEGORIES[deck.slice(2)];return c?"📁 "+c.title:"Deck";}
   const e=EXAMS[deck.slice(2)];return e?e.icon+" "+(e.short||e.title):"Deck";
 }
 const srsNewLimit=()=>{const n=+srsCfg().npd;return n>0?n:0;};   /* 0 = no limit */
@@ -3664,6 +3667,7 @@ const ANKI={from:"",active:false,deck:"all",cur:null,ans:null,typed:null,clue:fa
 function deckHome(deck){
   if(deck.indexOf("e-")===0)return examBack(EXAMS[deck.slice(2)]).href;
   if(deck.indexOf("s-")===0)return "#/s/"+deck.slice(2);
+  if(deck.indexOf("f-")===0){const c=CATEGORIES[deck.slice(2)];return c?`#/s/${c.subject}/${deck.slice(2)}`:"#/anki";}
   return "#/anki";   /* all decks, custom study */
 }
 function pageLabel(h){
