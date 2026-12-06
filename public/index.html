@@ -1665,9 +1665,12 @@ function renderAskPanel(){
   qline.textContent=(ex.short||ex.title||"")+" · "+c.q.q;qline.title=c.q.q;
   const saved=new Set(liveNotes(k).map(n=>n.x));
   const msgs=th.msgs.map((m,i)=>m.r==="u"?`<div class="ask-msg me">${esc(m.t)}</div>`
+    :m.live?(m.t?`<div class="ask-msg ai live"><div class="md">${mdLite(m.t)}</div></div>`:"")
     :`<div class="ask-msg ai"><div class="md">${mdLite(m.t)}</div><div class="ask-meta">${m.backup?"Backup AI":"Gemini"}<button class="ask-pin" data-pin="${i}" ${saved.has(m.t)?"disabled":""}>${saved.has(m.t)?"✓ Saved to this question":"📌 Save to this question"}</button></div></div>`).join("");
+  const lastM=th.msgs[th.msgs.length-1],writing=!!(lastM&&lastM.live&&lastM.t);
+  const stick=body.scrollHeight-body.scrollTop-body.clientHeight<80||!th.busy;   /* keep following the answer unless you scrolled up */
   body.innerHTML=`<div class="ask-chips">${askChips(c).map(([l],i)=>`<button class="ask-chip" data-chip="${i}" ${th.busy?"disabled":""}>${l}</button>`).join("")}</div>
-    <div class="ask-thread">${msgs}${th.busy?`<div class="ask-msg ai busy"><span class="dots"><i></i><i></i><i></i></span> Thinking…</div>`:""}${th.err?`<div class="ask-err">${esc(th.err)} <button class="ask-retry">Try again</button></div>`:""}</div>`;
+    <div class="ask-thread">${msgs}${th.busy&&!writing?`<div class="ask-msg ai busy"><span class="dots"><i></i><i></i><i></i></span> Thinking…</div>`:""}${th.err?`<div class="ask-err">${esc(th.err)}${lastM&&lastM.r==="u"?` <button class="ask-retry">Try again</button>`:""}</div>`:""}</div>`;
   foot.innerHTML=`<div class="ask-row"><textarea rows="1" placeholder="Type your question…" aria-label="Your question" ${th.busy?"disabled":""}>${esc(th.draft||"")}</textarea><button class="btn ask-send" ${th.busy?"disabled":""}>Ask</button></div>
     <p class="ask-foot">Free AI tutor (Gemini, with a backup). It can be wrong, so double-check key facts with your trans.${th.msgs.length?` · <button class="ask-clear">Clear chat</button>`:""}</p>`;
   const ta=foot.querySelector("textarea"),id=ASKP.id;
@@ -1681,7 +1684,7 @@ function renderAskPanel(){
   const rt=body.querySelector(".ask-retry");if(rt)rt.onclick=()=>askSend(k,id,null);
   body.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.pin];if(!m)return;
     const all=getNotes();(all[k]||(all[k]=[])).push({t:Date.now(),x:m.t});lsSet(NOTESK,all);showToast("📌 Saved under this question's rationalization");refreshAsk(k);});
-  body.scrollTop=body.scrollHeight;
+  if(stick)body.scrollTop=body.scrollHeight;
 }
 function refreshAsk(k){
   document.querySelectorAll("[data-ask]").forEach(el=>{const c=ASKCTX[el.dataset.ask];if(c&&askKey(c)===k)renderAskInline(el);});
@@ -1698,13 +1701,27 @@ async function askSend(k,id,text){
   let dev=null;try{dev=localStorage.getItem("medrevlocal-askid");if(!dev){dev=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).slice(0,36);localStorage.setItem("medrevlocal-askid",dev);}}catch(e){}
   th.busy=true;th.err="";refreshAsk(k);
   const ctx=askContext(c);
+  let m=null;
   try{
     const r=await fetch("/api/ask",{method:"POST",headers:{"content-type":"application/json"},cache:"no-store",
-      body:JSON.stringify({user:cfg&&cfg.user||"",dev,ctx,msgs:th.msgs.slice(-16).map(m=>({r:m.r,t:m.t}))})});
-    let j=null;try{j=await r.json()}catch(e){}
-    if(!r.ok||!j||!j.text)throw new Error((j&&j.error)||("Couldn't reach the AI tutor ("+r.status+")"));
-    th.msgs.push({r:"a",t:j.text,backup:!!j.backup});
-  }catch(e){th.err=navigator.onLine===false?"You're offline. Ask needs the internet.":String(e.message||e);}
+      body:JSON.stringify({user:cfg&&cfg.user||"",dev,ctx,msgs:th.msgs.slice(-16).map(x=>({r:x.r,t:x.t}))})});
+    if(!r.ok||!/ndjson/.test(r.headers.get("content-type")||"")){let j=null;try{j=await r.json()}catch(e){}
+      throw new Error((j&&j.error)||("Couldn't reach the AI tutor ("+r.status+")"));}
+    m={r:"a",t:"",live:true};th.msgs.push(m);
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf="",fin=null,pend=false;
+    const paint=()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;refreshAsk(k);});};
+    for(;;){
+      const {value,done}=await rd.read();if(value)buf+=dec.decode(value,{stream:true});
+      let n;while((n=buf.indexOf("\n"))>=0){const line=buf.slice(0,n);buf=buf.slice(n+1);if(!line.trim())continue;
+        let o;try{o=JSON.parse(line)}catch(e){continue}
+        if(typeof o.d==="string"){m.t+=o.d;paint();}else if(o.done||o.error)fin=o;}
+      if(done)break;
+    }
+    m.live=false;
+    if(fin&&fin.done)m.backup=!!fin.backup;
+    else{if(!m.t.trim())th.msgs.pop();else m.t+="\n\n*(The answer was cut off.)*";th.err=(fin&&fin.error)||"The answer got cut off. Try again.";}
+  }catch(e){if(m){m.live=false;if(!m.t.trim())th.msgs.splice(th.msgs.indexOf(m),1);}
+    th.err=navigator.onLine===false?"You're offline. Ask needs the internet.":String(e.message||e);}
   th.busy=false;
   const cur=ASKCTX[ASKP.id];if(!(ASKP.open&&cur&&askKey(cur)===k))th.unread=true;   /* answer arrived while the panel was closed → dot on 💬 */
   refreshAsk(k);
