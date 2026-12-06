@@ -334,10 +334,38 @@
   .afold:hover{background:var(--blue-l);color:var(--blue)}
   .afold-ic{display:inline-block;transition:transform .15s}
   .cs-tree{padding:10px 14px}
-  .cb-tree{border:1.5px solid var(--border);border-radius:12px;padding:4px 10px;margin:6px 0 14px;max-height:42vh;overflow:auto}
-  .cb-pick-h{display:flex;align-items:center;gap:8px}.cb-pick-h .slab{margin-right:auto}
-  .cb-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;bottom:-20px;margin:4px -20px -20px;padding:12px 20px 16px;background:var(--card);border-top:1px solid var(--border);border-radius:0 0 18px 18px}
-  .cb-count{margin-right:auto;font-size:13px;color:var(--muted);align-self:center}.cb-count b{color:var(--ink)}
+  .modal.cb-modal{max-width:880px;height:min(640px,88vh);display:flex;flex-direction:column;overflow:hidden;padding:18px 20px 16px}
+  .cb-modal .mhead{margin-bottom:10px}.cb-modal .mhead h3{font-size:18px}
+  .cb-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}
+  .cb-left{display:flex;flex-direction:column;min-height:0}
+  .cb-pick-h{display:flex;align-items:center;gap:6px;margin-bottom:6px}.cb-pick-h .slab{margin-right:auto}
+  .cb-tree{flex:1;min-height:0;overflow:auto;border:1.5px solid var(--border);border-radius:12px;padding:2px 10px;font-size:14px}
+  .cb-tree .cs-row{padding-top:6px;padding-bottom:6px}.cb-tree .cs-srow b{font-size:14.5px}
+  .cb-tree .cs-erow,.cb-tree .cs-frow{font-size:13.5px}
+  .cb-right{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .cb-optbtn{display:none}
+  .cb-opts{display:flex;flex-direction:column;gap:14px}
+  .cb-opt{display:flex;flex-direction:column;gap:6px}
+  .cb-opt .seg{align-self:flex-start}.cb-opt .seg-b{padding:6px 11px}
+  .cb-checks{gap:8px}.cb-checks .sw{font-size:13.5px}
+  .cb-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid var(--border)}
+  .cb-count{font-size:13px;color:var(--muted)}.cb-count b{color:var(--ink);font-size:15px}
+  .cb-btns{display:flex;gap:8px}.cb-btns .btn{flex:1;justify-content:center}
+  @media(max-width:760px){
+    #customBlockOverlay{padding:0;place-items:end center}
+    .modal.cb-modal{height:94vh;height:94dvh;max-height:none;border-radius:18px 18px 0 0;padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
+    .modal.cb-modal{width:100%;max-width:100%}
+    .cb-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px}
+    .cb-left,.cb-right{min-width:0}
+    .cb-right{gap:8px}
+    .cb-optbtn{display:flex;align-items:center;gap:8px;width:100%;border:1.5px solid var(--border);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+    .cb-optbtn span:first-child{flex:1;min-width:0}
+    .cb-caret{color:var(--muted);transition:transform .15s}.cb-optbtn[aria-expanded="true"] .cb-caret{transform:rotate(180deg)}
+    .cb-opts{display:none;gap:12px;padding:4px 2px}.cb-opts.show{display:flex}
+    .cb-foot{flex-direction:row;align-items:center;padding-top:10px}
+    .cb-count{flex:1;min-width:0}.cb-btns .btn{flex:0 0 auto}
+    #customBlockCancel{display:none}
+  }
   #customBlockLaunch:disabled{opacity:.45;cursor:not-allowed}
   .cs-tools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:4px}
   .cs-sub+.cs-sub{border-top:1px solid var(--border)}
@@ -702,40 +730,38 @@ try{
 
 <!-- feature 4 · custom multi-subject review block builder -->
 <div class="overlay" id="customBlockOverlay" hidden>
-  <div class="modal" style="max-width:560px">
-    <div class="mhead"><h3>🎯 Build a Custom Review Block</h3><button class="mclose" id="customBlockClose">✕</button></div>
-    <p style="color:var(--muted);font-size:14px;margin-bottom:10px">Mix questions from any subjects, folders or exams into one fresh review session.</p>
-    <div class="cb-pick-h"><span class="slab">📚 Include</span><button class="afold-all" id="customPickAll">Select all</button><button class="afold-all" id="customPickNone">Clear</button></div>
-    <div id="customSubjList" class="cs-tree cb-tree"></div>
-    <div class="settings-row" style="margin-bottom:10px">
-      <span class="slab">🔢 Size</span>
-      <div class="seg" id="customSizeSeg">
-        <button class="seg-b on" data-n="25">25</button>
-        <button class="seg-b" data-n="50">50</button>
-        <button class="seg-b" data-n="75">75</button>
-        <button class="seg-b" data-n="100">100</button>
-        <button class="seg-b" data-n="0" title="Every question from what you picked">All</button>
-      </div>
-      <span class="slab">🧠 Question type</span>
-      <div class="seg" id="customTierSeg">
-        <button class="seg-b on" data-t="all">All</button>
-        <button class="seg-b" data-t="LOTS">LOTS</button>
-        <button class="seg-b" data-t="HOTS">HOTS</button>
-      </div>
-    </div>
-    <div class="settings-row" style="margin-bottom:10px">
-      <span class="slab">🛠 Mode</span>
-      <div class="seg" id="customModeSeg">
-        <button class="seg-b on" data-m="tutor">📖 Tutor</button>
-        <button class="seg-b" data-m="exam">📝 Exam</button>
-      </div>
-      <label class="sw"><input type="checkbox" id="customShufQ" checked> 🔀 Shuffle questions</label>
-      <label class="sw"><input type="checkbox" id="customShufO"> 🔀 Shuffle choices</label>
-    </div>
-    <div class="cb-foot">
-      <span id="customSelCount" class="cb-count"></span>
-      <button class="btn ghost" id="customBlockCancel">Cancel</button>
-      <button class="btn" id="customBlockLaunch">🚀 Launch Block</button>
+  <div class="modal cb-modal" role="dialog" aria-labelledby="cbTitle">
+    <div class="mhead"><h3 id="cbTitle">🎯 Custom review block</h3><button class="mclose" id="customBlockClose" aria-label="Close">✕</button></div>
+    <div class="cb-grid">
+      <section class="cb-left">
+        <div class="cb-pick-h"><span class="slab">Exams</span><button class="afold-all" id="customPickAll">Select all</button><button class="afold-all" id="customPickNone">Clear</button></div>
+        <div id="customSubjList" class="cs-tree cb-tree"></div>
+      </section>
+      <section class="cb-right">
+        <button class="cb-optbtn" id="cbOptBtn" aria-expanded="false" aria-controls="cbOpts"><span id="cbOptSum"></span><span class="cb-caret" aria-hidden="true">▾</span></button>
+        <div class="cb-opts" id="cbOpts">
+          <div class="cb-opt"><span class="slab">Size</span>
+            <div class="seg" id="customSizeSeg">
+              <button class="seg-b on" data-n="25">25</button><button class="seg-b" data-n="50">50</button><button class="seg-b" data-n="75">75</button><button class="seg-b" data-n="100">100</button><button class="seg-b" data-n="0" title="Every question from what you picked">All</button>
+            </div></div>
+          <div class="cb-opt"><span class="slab">Questions</span>
+            <div class="seg" id="customTierSeg">
+              <button class="seg-b on" data-t="all">All</button><button class="seg-b" data-t="LOTS">LOTS</button><button class="seg-b" data-t="HOTS">HOTS</button>
+            </div></div>
+          <div class="cb-opt"><span class="slab">Mode</span>
+            <div class="seg" id="customModeSeg">
+              <button class="seg-b on" data-m="tutor">Tutor</button><button class="seg-b" data-m="exam">Exam</button>
+            </div></div>
+          <div class="cb-opt cb-checks">
+            <label class="sw"><input type="checkbox" id="customShufQ" checked> Shuffle questions</label>
+            <label class="sw"><input type="checkbox" id="customShufO"> Shuffle choices</label>
+          </div>
+        </div>
+        <div class="cb-foot">
+          <span id="customSelCount" class="cb-count"></span>
+          <div class="cb-btns"><button class="btn ghost" id="customBlockCancel">Cancel</button><button class="btn" id="customBlockLaunch">Start block</button></div>
+        </div>
+      </section>
     </div>
   </div>
 </div>
@@ -1989,6 +2015,7 @@ function openCustomBlock(){ /* feature-4 launcher: show the builder modal */
   const ovl=document.getElementById("customBlockOverlay");if(!ovl)return;
   customSel=loadCustomPick();customTier="all";customSize=50;customMode="tutor";customShufQ=true;customShufO=true;
   syncCustomTierUI();renderCustomSubjects();renderCustomSegs();
+  document.getElementById("cbOpts")?.classList.remove("show");document.getElementById("cbOptBtn")?.setAttribute("aria-expanded","false");
   ovl.hidden=false;document.getElementById("customBlockClose")?.focus();
   bindCustomBlockOverlay();
 }
@@ -2002,7 +2029,9 @@ function bindCustomBlockOverlay(){ /* wire feature-4 modal controls once */
   document.querySelectorAll("#customTierSeg .seg-b").forEach(b=>b.onclick=()=>{
     customTier=b.dataset.t;syncCustomSegs("customTierSeg",customTier);syncSelCount();});
   document.querySelectorAll("#customModeSeg .seg-b").forEach(b=>b.onclick=()=>{
-    customMode=b.dataset.m;syncCustomSegs("customModeSeg",customMode);});
+    customMode=b.dataset.m;syncCustomSegs("customModeSeg",customMode);syncCbSummary();});
+  document.getElementById("cbOptBtn")?.addEventListener("click",e=>{const b=e.currentTarget,o=document.getElementById("cbOpts"),on=!o.classList.contains("show");
+    o.classList.toggle("show",on);b.setAttribute("aria-expanded",on);});
   document.getElementById("customPickAll")?.addEventListener("click",()=>{customPickable().forEach(([id])=>customSel.add(id));saveCustomPick();refreshCustomPick();});
   document.getElementById("customPickNone")?.addEventListener("click",()=>{customSel.clear();saveCustomPick();refreshCustomPick();});
   document.getElementById("customShufQ")?.addEventListener("change",e=>customShufQ=e.target.checked);
@@ -2057,6 +2086,10 @@ function refreshCustomPick(){
     if(sn)sn.textContent=on?(on===list.length?`all ${list.length}`:`${on} of ${list.length}`):`${list.length} exam${list.length===1?"":"s"}`;});
   syncSelCount();
 }
+function syncCbSummary(){ /* phone: the folded settings line, e.g. "50 questions · All types · Tutor" */
+  const el=document.getElementById("cbOptSum");if(!el)return;
+  el.textContent=`${customSize?customSize+" questions":"All questions"} · ${customTier==="all"?"LOTS + HOTS":customTier+" only"} · ${customMode==="exam"?"Exam":"Tutor"} mode`;
+}
 function syncSelCount(){ /* live "N questions from M exams" + per-exam counts for the chosen question type */
   const wrap=document.getElementById("customSubjList");
   if(wrap)wrap.querySelectorAll("[data-cb-n]").forEach(el=>{const e=EXAMS[el.dataset.cbN];if(e){const n=customTierCount(e);el.textContent=n+" Q"+(customTier==="all"?"":" "+customTier);}});
@@ -2065,6 +2098,7 @@ function syncSelCount(){ /* live "N questions from M exams" + per-exam counts fo
   const el=document.getElementById("customSelCount");
   if(el)el.innerHTML=customSel.size?`<b>${take}</b> of ${n} question${n===1?"":"s"} · ${customSel.size} exam${customSel.size===1?"":"s"}`:"Nothing picked yet";
   const go=document.getElementById("customBlockLaunch");if(go)go.disabled=!take;
+  syncCbSummary();
 }
 function renderCustomSegs(){ /* set defaults for the segmented controls */
   document.querySelectorAll("#customSizeSeg .seg-b").forEach(b=>b.classList.toggle("on",+b.dataset.n===customSize));
