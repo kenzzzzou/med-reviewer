@@ -3642,7 +3642,7 @@ function renderAnkiHome(){
   const row=(deck,label,cls,extra,after)=>{const c=deckCounts(deck,now),has=c.n+c.l+c.r>0;
     return `<tr class="${cls}" ${extra||""}><td>${cls==="asub"?`<button class="afold" data-fold="${deck.slice(2)}" aria-expanded="${open.has(deck.slice(2))}" title="Show or hide this subject's topics"><span class="afold-ic">▸</span></button>`:""}<a href="#/anki/${deck}">${label}</a>${after||""}${c.leech?` <span class="chip wrongc" title="Cards you've forgotten ${SRS_P.leech}+ times">🩸 ${c.leech}</span>`:""}</td>
       <td class="an${c.n?"":" z"}">${c.n===Infinity?"∞":nf(c.n)}</td><td class="al${c.l?"":" z"}">${nf(c.l)}</td><td class="ar${c.r?"":" z"}">${nf(c.r)}</td>
-      <td><a class="btn ghost abtn" href="#/anki/${deck}">${has?"Study":"Open"}</a></td></tr>`;};
+      <td><a class="btn ${has?"":"ghost"} abtn" href="#/anki/${deck}">${has?"Study":"Open"}</a></td></tr>`;};   /* solid = cards left · white = deck finished */
   const rows=subs.map(([k,s])=>{const ex=deckExams("s-"+k);
     return row("s-"+k,`<b>${s.icon} ${esc(s.name)}</b>`,"asub","",` <span class="acount">${ex.length} topic${ex.length===1?"":"s"}</span>`)+
       ex.map(([id,e])=>row("e-"+id,`${e.icon} ${esc(e.short||e.title)}`,"aex",`data-sub="${k}" ${open.has(k)?"":"hidden"}`)).join("");}).join("");
