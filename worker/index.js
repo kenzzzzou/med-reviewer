@@ -14,6 +14,13 @@
  *   "snap-list" → {snaps:[{day, t, size}]} (last 14 days kept)
  *   "snap-get"  {day} → {day, data}
  *
+ * POST /api/ask  JSON {user, ctx, msgs:[{r:"u"|"a", t}]}  → {text, model, backup}
+ *   "Ask about this question": an AI tutor that already has the question, the choices,
+ *   your answer and the rationalization (ctx). Free: Google Gemini Flash (free tier) first,
+ *   then Cloudflare Workers AI (free daily allowance) as a backup when Gemini is busy or out.
+ *   Only the owner's sync code may use it (secret ASK_CODE), with a daily cap (ASK_DAILY, default 300).
+ *   Secrets (Cloudflare → Worker → Settings → Variables and Secrets): GEMINI_API_KEY, ASK_CODE.
+ *
  * One row per (user, key). Writes are last-writer-wins per key; the browser merges
  * best scores / history / weak spots / stats before pushing, so nothing is lost.
  */
@@ -39,6 +46,7 @@ async function ensureSchema(db) {
   await db.batch([
     db.prepare("CREATE TABLE IF NOT EXISTS kv (u TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, d TEXT, PRIMARY KEY (u, k))"),
     db.prepare("CREATE TABLE IF NOT EXISTS snaps (u TEXT NOT NULL, day TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (u, day))"),
+    db.prepare("CREATE TABLE IF NOT EXISTS ask_use (u TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (u, day))"),
   ]);
   schemaDone = true;
 }
@@ -137,6 +145,110 @@ async function handleSync(request, env) {
   return json({ now, pull });
 }
 
+/* ---------- Ask about this question ---------- */
+const ASK_SYSTEM = `You are a friendly, precise tutor for a 2nd-year medical student in the Philippines (University of Santo Tomas) reviewing for exams.
+The student is looking at ONE practice question from their own reviewer. Its text, choices, the answer key, the student's answer and the reviewer's rationalization are given below.
+Rules:
+- Answer only what is asked, about this question and its topic. Be concise: usually under 180 words, unless the student asks for more.
+- Use short paragraphs or bullet points. Bold the key terms with **double asterisks**. No tables, no headings bigger than bold text.
+- Refer to choices by their letter, exactly as given below (the letters are the order the student sees).
+- Stay consistent with the answer key and the rationalization. If you are fairly sure the answer key is wrong, say so plainly and explain why — never silently contradict it.
+- If you are not sure about a fact, say so. Never invent sources, studies or numbers.
+- Plain, warm language. No filler, no "Great question!".`;
+const GEMINI_MODELS = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+const CF_MODEL = "@cf/openai/gpt-oss-120b";
+const ASK_MAX_CTX = 12_000, ASK_MAX_MSG = 2_000, ASK_MAX_TURNS = 16;
+
+async function sha256hex(text) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function cfText(r) {   /* Workers AI answers come in a few shapes depending on the model */
+  if (!r) return "";
+  if (typeof r === "string") return r;
+  if (typeof r.response === "string") return r.response;
+  if (r.result) return cfText(r.result);
+  if (Array.isArray(r.choices) && r.choices[0]) { const m = r.choices[0].message || r.choices[0]; return String(m.content || m.text || ""); }
+  if (Array.isArray(r.output)) {
+    return r.output.filter(o => o && o.type === "message").flatMap(o => o.content || [])
+      .map(c => (c && (c.text || c.output_text)) || "").join("");
+  }
+  if (typeof r.output_text === "string") return r.output_text;
+  return "";
+}
+async function askGemini(env, ctx, msgs) {
+  const key = env.GEMINI_API_KEY;
+  if (!key) return { err: "no key" };
+  const base = env.GEMINI_URL || "https://generativelanguage.googleapis.com/v1beta/models/";
+  const models = env.GEMINI_MODELS ? String(env.GEMINI_MODELS).split(",").map(x => x.trim()).filter(Boolean) : GEMINI_MODELS;
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: ASK_SYSTEM + "\n\n---\n" + ctx }] },
+    contents: msgs.map(m => ({ role: m.r === "a" ? "model" : "user", parts: [{ text: m.t }] })),
+    generationConfig: { temperature: 0.4, maxOutputTokens: 4096 }
+  });
+  let last = "";
+  for (const model of models) {
+    let r;
+    try {
+      r = await fetch(base + encodeURIComponent(model) + ":generateContent", {
+        method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key }, body
+      });
+    } catch (e) { last = String(e && e.message || e); continue; }
+    if (!r.ok) {   /* 404 = that model isn't offered (any more) · 429 = its free quota is used up · 5xx = busy → next */
+      last = model + " " + r.status; console.log("ask: gemini", last, (await r.text().catch(() => "")).slice(0, 200));
+      continue;
+    }
+    const j = await r.json().catch(() => null);
+    const parts = (j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+    const text = parts.filter(p => p && !p.thought && typeof p.text === "string").map(p => p.text).join("").trim();
+    if (text) return { text, model };
+    last = model + " empty (" + ((j && j.candidates && j.candidates[0] && j.candidates[0].finishReason) || (j && j.promptFeedback && j.promptFeedback.blockReason) || "no text") + ")";
+  }
+  return { err: last || "gemini failed" };
+}
+async function askCloudflare(env, ctx, msgs) {
+  if (!env.AI) return { err: "Workers AI not connected" };
+  try {
+    const r = await env.AI.run(CF_MODEL, {
+      messages: [{ role: "system", content: ASK_SYSTEM + "\n\n---\n" + ctx }, ...msgs.map(m => ({ role: m.r === "a" ? "assistant" : "user", content: m.t }))],
+      max_tokens: 2500, temperature: 0.4
+    });
+    const text = cfText(r).replace(/^[\s\S]*?<\/think>/, "").trim();
+    return text ? { text, model: CF_MODEL } : { err: "empty answer" };
+  } catch (e) { return { err: String(e && e.message || e).slice(0, 200) }; }
+}
+async function handleAsk(request, env) {
+  if (request.method !== "POST") return json({ error: "POST only" }, 405);
+  const raw = await request.text();
+  if (raw.length > 60_000) return json({ error: "Question too long" }, 413);
+  let body; try { body = JSON.parse(raw); } catch { return json({ error: "Bad JSON" }, 400); }
+  const user = String(body.user || "");
+  if (!USER_RE.test(user)) return json({ error: "Turn on sync first — Ask works with your sync code." }, 400);
+  if (!env.ASK_CODE || !(env.GEMINI_API_KEY || env.AI)) return json({ error: "Ask isn't set up on the server yet.", setup: true }, 503);
+  if (user !== await sha256hex("medrev-sync-v1:" + String(env.ASK_CODE).trim())) return json({ error: "Ask is only available on devices synced with the site owner's code." }, 403);
+  const ctx = String(body.ctx || "").slice(0, ASK_MAX_CTX);
+  const msgs = (Array.isArray(body.msgs) ? body.msgs : []).slice(-ASK_MAX_TURNS)
+    .map(m => ({ r: m && m.r === "a" ? "a" : "u", t: String(m && m.t || "").slice(0, ASK_MAX_MSG).trim() })).filter(m => m.t);
+  if (!ctx || !msgs.length || msgs[msgs.length - 1].r !== "u") return json({ error: "Nothing to ask" }, 400);
+  while (msgs.length && msgs[0].r !== "u") msgs.shift();
+
+  const cap = Math.max(1, +env.ASK_DAILY || 300), day = manilaDay(Date.now());
+  if (env.DB) {
+    await ensureSchema(env.DB);
+    const row = await env.DB.prepare("SELECT n FROM ask_use WHERE u = ? AND day = ?").bind(user, day).first();
+    if (row && row.n >= cap) return json({ error: `You've used today's ${cap} questions. It resets at midnight.` }, 429);
+  }
+  let res = await askGemini(env, ctx, msgs), backup = false;
+  if (!res.text) {
+    console.log("ask: gemini unavailable →", res.err);
+    const cf = await askCloudflare(env, ctx, msgs);
+    if (cf.text) { res = cf; backup = true; }
+    else return json({ error: "The AI tutor is busy right now. Try again in a minute.", detail: (res.err + " · " + cf.err).slice(0, 300) }, 502);
+  }
+  if (env.DB) await env.DB.prepare("INSERT INTO ask_use (u, day, n) VALUES (?, ?, 1) ON CONFLICT (u, day) DO UPDATE SET n = n + 1").bind(user, day).run();
+  return json({ text: res.text.slice(0, 12_000), model: res.model, backup });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -148,6 +260,10 @@ export default {
         const quota = /limit/i.test(msg);
         return json({ error: quota ? "Daily free sync limit reached — try again tomorrow" : "Server error", detail: msg.slice(0, 200) }, quota ? 429 : 500);
       }
+    }
+    if (url.pathname === "/api/ask") {
+      try { return await handleAsk(request, env); }
+      catch (err) { console.error("ask failed:", String(err && err.message || err)); return json({ error: "Server error", detail: String(err && err.message || err).slice(0, 200) }, 500); }
     }
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
     return env.ASSETS.fetch(request);
