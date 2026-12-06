@@ -56,9 +56,15 @@
   [data-theme="dark"] .elim-pill{color:#ffd97a;background:rgba(240,199,94,.12);border-color:rgba(240,199,94,.35)}
   .topbar.elim-active .elim-pill{display:inline-flex}
   .tbwrap{max-width:940px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px}
-  .tbleft{display:flex;align-items:center;gap:10px;font-size:15px}
+  .tbleft{display:flex;align-items:center;gap:10px;font-size:15px;min-width:0;flex:1}
+  .tbleft b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .tbleft a{font-size:17px;text-decoration:none}
-  .tbright{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+  .tbright{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);flex:0 0 auto}
+  #answeredTxt{white-space:nowrap}
+  #answeredTxt .at-s::before{content:" · "}
+  @media(max-width:600px){#tbMode{display:none!important}.tbright{gap:8px}
+    #answeredTxt{font-size:11.5px;display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}#answeredTxt .at-s::before{content:none}
+    .tbleft{gap:8px}.tbleft b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13.5px;line-height:1.25}}
   .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue-d);background:var(--blue-l);padding:3px 10px;border-radius:999px}
   .pbar{height:4px;background:var(--grey-d)}
   #pfill{height:100%;width:0;background:linear-gradient(90deg,#1266d4,#22b07d);transition:width .3s}
@@ -1567,7 +1573,7 @@ function runningScore(){
 function updateProgress(){
   const n=E.items.length,a=E.answers.filter(x=>x!==null).length;
   document.getElementById("pfill").style.width=(n?a/n*100:0)+"%";
-  document.getElementById("answeredTxt").textContent="Answered "+a+"/"+n+" · Score "+runningScore();
+  document.getElementById("answeredTxt").innerHTML=`<span>Answered ${+a}/${+n}</span><span class="at-s">Score ${+runningScore()}</span>`;
   document.getElementById("timer").textContent=fmt(E.elapsed);
 }
 
