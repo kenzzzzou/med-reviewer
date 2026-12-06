@@ -18,8 +18,12 @@
  *   "Ask about this question": an AI tutor that already has the question, the choices,
  *   your answer and the rationalization (ctx). Free: Google Gemini Flash (free tier) first,
  *   then Cloudflare Workers AI (free daily allowance) as a backup when Gemini is busy or out.
- *   Only the owner's sync code may use it (secret ASK_CODE), with a daily cap (ASK_DAILY, default 300).
- *   Secrets (Cloudflare → Worker → Settings → Variables and Secrets): GEMINI_API_KEY, ASK_CODE.
+ *   Open to every visitor of the site, with limits so nobody can use up the free quota:
+ *     per device ASK_DAILY (default 50/day) · per network/IP ASK_IP_DAILY (default 200/day) ·
+ *     the owner (sync code = optional secret ASK_CODE) ASK_OWNER_DAILY (default 300/day, no IP limit) ·
+ *     the Workers AI backup ASK_BACKUP_DAILY for the whole site (default 60/day ≈ the free 10,000 neurons).
+ *   Only requests from the site itself are accepted (Origin check). IPs are stored only as salted hashes.
+ *   Secrets (Cloudflare → Worker → Settings → Variables and Secrets): GEMINI_API_KEY, optional ASK_CODE.
  *
  * One row per (user, key). Writes are last-writer-wins per key; the browser merges
  * best scores / history / weak spots / stats before pushing, so nothing is lost.
@@ -219,33 +223,54 @@ async function askCloudflare(env, ctx, msgs) {
 }
 async function handleAsk(request, env) {
   if (request.method !== "POST") return json({ error: "POST only" }, 405);
+  const url = new URL(request.url), origin = request.headers.get("Origin") || "";
+  let sameSite = false; try { sameSite = !!origin && new URL(origin).host === url.host; } catch { }
+  if (!sameSite) return json({ error: "Ask only works on the Med Reviewer Hub site." }, 403);
   const raw = await request.text();
   if (raw.length > 60_000) return json({ error: "Question too long" }, 413);
   let body; try { body = JSON.parse(raw); } catch { return json({ error: "Bad JSON" }, 400); }
-  const user = String(body.user || "");
-  if (!USER_RE.test(user)) return json({ error: "Turn on sync first — Ask works with your sync code." }, 400);
-  if (!env.ASK_CODE || !(env.GEMINI_API_KEY || env.AI)) return json({ error: "Ask isn't set up on the server yet.", setup: true }, 503);
-  if (user !== await sha256hex("medrev-sync-v1:" + String(env.ASK_CODE).trim())) return json({ error: "Ask is only available on devices synced with the site owner's code." }, 403);
+  if (!(env.GEMINI_API_KEY || env.AI)) return json({ error: "Ask isn't set up on the server yet.", setup: true }, 503);
+  const user = USER_RE.test(String(body.user || "")) ? String(body.user) : "";
+  const dev = /^[A-Za-z0-9-]{8,40}$/.test(String(body.dev || "")) ? String(body.dev) : "";
   const ctx = String(body.ctx || "").slice(0, ASK_MAX_CTX);
   const msgs = (Array.isArray(body.msgs) ? body.msgs : []).slice(-ASK_MAX_TURNS)
     .map(m => ({ r: m && m.r === "a" ? "a" : "u", t: String(m && m.t || "").slice(0, ASK_MAX_MSG).trim() })).filter(m => m.t);
   if (!ctx || !msgs.length || msgs[msgs.length - 1].r !== "u") return json({ error: "Nothing to ask" }, 400);
   while (msgs.length && msgs[0].r !== "u") msgs.shift();
 
-  const cap = Math.max(1, +env.ASK_DAILY || 300), day = manilaDay(Date.now());
-  if (env.DB) {
-    await ensureSchema(env.DB);
-    const row = await env.DB.prepare("SELECT n FROM ask_use WHERE u = ? AND day = ?").bind(user, day).first();
-    if (row && row.n >= cap) return json({ error: `You've used today's ${cap} questions. It resets at midnight.` }, 429);
+  /* who is asking → which daily limits apply */
+  const owner = !!(user && env.ASK_CODE && user === await sha256hex("medrev-sync-v1:" + String(env.ASK_CODE).trim()));
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  const ipKey = ip ? "ip:" + (await sha256hex("medrev-ask-ip:" + (env.ASK_SALT || "salt") + ":" + ip)).slice(0, 32) : "";
+  const lim = [];
+  if (owner) lim.push(["own:" + user.slice(0, 32), Math.max(1, +env.ASK_OWNER_DAILY || 300), "You've used today's {n} questions. It resets at midnight."]);
+  else {
+    lim.push(["dev:" + (dev || ipKey || "anon"), Math.max(1, +env.ASK_DAILY || 50), "You've used today's {n} free questions. It resets at midnight."]);
+    if (ipKey) lim.push([ipKey, Math.max(1, +env.ASK_IP_DAILY || 200), "Too many questions from your network today. It resets at midnight."]);
   }
+  const day = manilaDay(Date.now()), db = env.DB;
+  const used = async k => { const r = await db.prepare("SELECT n FROM ask_use WHERE u = ? AND day = ?").bind(k, day).first(); return r ? r.n : 0; };
+  if (db) {
+    await ensureSchema(db);
+    for (const [k, cap, msg] of lim) if (await used(k) >= cap) return json({ error: msg.replace("{n}", cap) }, 429);
+  }
+
   let res = await askGemini(env, ctx, msgs), backup = false;
   if (!res.text) {
     console.log("ask: gemini unavailable →", res.err);
+    const bcap = Math.max(0, env.ASK_BACKUP_DAILY === undefined ? 60 : +env.ASK_BACKUP_DAILY || 0);
+    if (db && await used("__backup__") >= bcap) return json({ error: "The AI tutor has hit today's free limit. Try again later or tomorrow.", detail: String(res.err).slice(0, 200) }, 429);
     const cf = await askCloudflare(env, ctx, msgs);
     if (cf.text) { res = cf; backup = true; }
     else return json({ error: "The AI tutor is busy right now. Try again in a minute.", detail: (res.err + " · " + cf.err).slice(0, 300) }, 502);
   }
-  if (env.DB) await env.DB.prepare("INSERT INTO ask_use (u, day, n) VALUES (?, ?, 1) ON CONFLICT (u, day) DO UPDATE SET n = n + 1").bind(user, day).run();
+  if (db) {
+    const keys = lim.map(x => x[0]); if (backup) keys.push("__backup__");
+    const up = k => db.prepare("INSERT INTO ask_use (u, day, n) VALUES (?, ?, 1) ON CONFLICT (u, day) DO UPDATE SET n = n + 1").bind(k, day);
+    const stmts = keys.map(up);
+    if (Math.random() < 0.02) stmts.push(db.prepare("DELETE FROM ask_use WHERE day < ?").bind(manilaDay(Date.now() - 7 * 86400_000)));
+    await db.batch(stmts);
+  }
   return json({ text: res.text.slice(0, 12_000), model: res.model, backup });
 }
 

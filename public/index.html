@@ -1502,7 +1502,7 @@ const REPORT_URL="https://github.com/kenzzzzou/med-reviewer/issues/new";
 /* ---------- 💬 Ask about this question (AI tutor) + 📌 saved notes ----------
    The box sits under every rationalization (tutor mode, results review, Anki). It sends the question,
    choices (in the order you see them), the key, your answer and the rationalization to /api/ask,
-   which uses free Gemini Flash with Cloudflare Workers AI as a backup. Threads live in memory per
+   which uses free Gemini Flash with Cloudflare Workers AI as a backup. Open to every visitor (daily limits on the server). Threads live in memory per
    question; answers you pin are saved per question in medrev-notes (synced) and show up next time. */
 const NOTESK="medrev-notes";
 const getNotes=()=>{const v=lsGet(NOTESK,{});return(v&&typeof v==="object"&&!Array.isArray(v))?v:{}};
@@ -1626,8 +1626,7 @@ function renderAskPanel(){
   const saved=new Set(liveNotes(k).map(n=>n.x));
   const msgs=th.msgs.map((m,i)=>m.r==="u"?`<div class="ask-msg me">${esc(m.t)}</div>`
     :`<div class="ask-msg ai"><div class="md">${mdLite(m.t)}</div><div class="ask-meta">${m.backup?"Backup AI":"Gemini"}<button class="ask-pin" data-pin="${i}" ${saved.has(m.t)?"disabled":""}>${saved.has(m.t)?"✓ Saved to this question":"📌 Save to this question"}</button></div></div>`).join("");
-  body.innerHTML=`${syncCfg()?"":`<p class="ask-off">Ask works on your devices with sync turned on. <a href="#/settings">Turn on sync</a></p>`}
-    <div class="ask-chips">${askChips(c).map(([l],i)=>`<button class="ask-chip" data-chip="${i}" ${th.busy?"disabled":""}>${l}</button>`).join("")}</div>
+  body.innerHTML=`<div class="ask-chips">${askChips(c).map(([l],i)=>`<button class="ask-chip" data-chip="${i}" ${th.busy?"disabled":""}>${l}</button>`).join("")}</div>
     <div class="ask-thread">${msgs}${th.busy?`<div class="ask-msg ai busy"><span class="dots"><i></i><i></i><i></i></span> Thinking…</div>`:""}${th.err?`<div class="ask-err">${esc(th.err)} <button class="ask-retry">Try again</button></div>`:""}</div>`;
   foot.innerHTML=`<div class="ask-row"><textarea rows="1" placeholder="Type your question…" aria-label="Your question" ${th.busy?"disabled":""}>${esc(th.draft||"")}</textarea><button class="btn ask-send" ${th.busy?"disabled":""}>Ask</button></div>
     <p class="ask-foot">Free AI tutor (Gemini, with a backup). It can be wrong, so double-check key facts with your trans.${th.msgs.length?` · <button class="ask-clear">Clear chat</button>`:""}</p>`;
@@ -1656,12 +1655,12 @@ async function askSend(k,id,text){
   if(text!==null){text=String(text||"").trim();if(!text)return;th.msgs.push({r:"u",t:text});th.draft="";}
   else if(!th.msgs.length||th.msgs[th.msgs.length-1].r!=="u")return;   /* retry the last question */
   const cfg=syncCfg();
-  if(!cfg||!cfg.user){th.err="Turn on sync first (Settings → Sync). Ask only works on your synced devices.";refreshAsk(k);return;}
+  let dev=null;try{dev=localStorage.getItem("medrevlocal-askid");if(!dev){dev=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).slice(0,36);localStorage.setItem("medrevlocal-askid",dev);}}catch(e){}
   th.busy=true;th.err="";refreshAsk(k);
   const ctx=askContext(c);
   try{
     const r=await fetch("/api/ask",{method:"POST",headers:{"content-type":"application/json"},cache:"no-store",
-      body:JSON.stringify({user:cfg.user,ctx,msgs:th.msgs.slice(-16).map(m=>({r:m.r,t:m.t}))})});
+      body:JSON.stringify({user:cfg&&cfg.user||"",dev,ctx,msgs:th.msgs.slice(-16).map(m=>({r:m.r,t:m.t}))})});
     let j=null;try{j=await r.json()}catch(e){}
     if(!r.ok||!j||!j.text)throw new Error((j&&j.error)||("Couldn't reach the AI tutor ("+r.status+")"));
     th.msgs.push({r:"a",t:j.text,backup:!!j.backup});
