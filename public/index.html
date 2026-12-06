@@ -201,7 +201,7 @@
   .qnum .of{font-size:13px;color:var(--muted);font-weight:600}
   .qcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-top:14px;animation:pop .25s ease}
   @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .qtext{font-size:17.5px;font-weight:600;margin:12px 0 16px;line-height:1.5}
+  .qtext{font-size:18.5px;font-weight:600;margin:12px 0 20px;line-height:1.5}
   .opts{display:grid;gap:10px}
   .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;border:2px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-size:15.5px;font-family:inherit;color:var(--ink);transition:.15s;line-height:1.45}
   .opt:hover{border-color:var(--blue);background:var(--blue-l)}
@@ -223,6 +223,9 @@
   .qnav .btn{flex:1;min-width:0}
   .wrap:has(.qnav){padding-bottom:130px}
   .kbd{color:var(--muted);font-size:12.5px;text-align:center;margin-top:14px}
+  .kbd kbd{display:inline-block;min-width:20px;padding:0 6px;margin:0 1px;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;background:var(--card);color:var(--ink);font:600 11.5px/1.6 inherit;text-align:center}
+  @media (hover:none) and (pointer:coarse){.kbd{display:none}}   /* no keyboard on phones and tablets */
+  i.sci{font-style:italic}
 
   /* buttons */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;appearance:none;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:15px;padding:12px 22px;border-radius:12px;cursor:pointer;transition:.15s;box-shadow:0 4px 12px rgba(18,102,212,.25);font-family:inherit;text-decoration:none}
@@ -655,7 +658,7 @@
   .soon-ic{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 10px}
 
   @media(max-width:600px){
-    .qtext{font-size:16px}
+    .qtext{font-size:17px}
     .brow{grid-template-columns:1fr 56px}
     .brow .blabel{grid-column:1/-1}
     .sitehero h1{font-size:22px}
@@ -1762,6 +1765,34 @@ new MutationObserver(askScan).observe(document.getElementById("app"),{childList:
 window.addEventListener("hashchange",()=>{   /* the panel follows you between questions, and closes when you leave studying */
   if(ASKP.open&&(!ASKP.follow||!/^#\/(exam|anki)\//i.test(location.hash)))closeAsk();
 });
+
+/* ---------- scientific names in italics: Taenia solium · T. solium · T. b. gambiense · Plasmodium spp. ----------
+   Only genera from this list (guessing "Capital word + lowercase word" would italicize "The patient").
+   Runs on the text of questions, choices, rationalizations, saved notes and Ask answers — never on titles. */
+const SCI_GENERA="Taenia Echinococcus Hymenolepis Rodentolepis Dipylidium Diphyllobothrium Dibothriocephalus Spirometra Entamoeba Endolimax Iodamoeba Naegleria Acanthamoeba Balamuthia Giardia Chilomastix Trichomonas Pentatrichomonas Dientamoeba Balantidium Balantioides Toxoplasma Cryptosporidium Cystoisospora Isospora Cyclospora Sarcocystis Leishmania Trypanosoma Plasmodium Babesia Schistosoma Fasciola Fasciolopsis Clonorchis Opisthorchis Paragonimus Ascaris Trichuris Enterobius Necator Ancylostoma Strongyloides Trichinella Wuchereria Brugia Onchocerca Loa Toxocara Capillaria Anisakis Angiostrongylus Glossina Triatoma Rhodnius Lutzomyia Phlebotomus Anopheles Aedes Culex Mansonia Ctenocephalides Pulex Xenopsylla Pediculus Sarcoptes Staphylococcus Streptococcus Enterococcus Escherichia Klebsiella Salmonella Shigella Pseudomonas Mycobacterium Clostridium Clostridioides Listeria Neisseria Haemophilus Helicobacter Campylobacter Vibrio Treponema Borrelia Leptospira Chlamydia Chlamydophila Mycoplasma Rickettsia Legionella Bordetella Corynebacterium Proteus Enterobacter Serratia Yersinia Brucella Francisella Bacteroides Gardnerella Burkholderia Acinetobacter Actinomyces Nocardia Cutibacterium Candida Aspergillus Cryptococcus Histoplasma Pneumocystis".split(" ");
+const SCI_EPI="solium saginata asiatica granulosus multilocularis nana diminuta caninum latum histolytica dispar moshkovskii coli hartmanni butschlii buetschlii fowleri castellanii mandrillaris lamblia intestinalis duodenalis mesnili vaginalis tenax hominis fragilis gondii parvum belli cayetanensis donovani infantum tropica major braziliensis mexicana cruzi brucei gambiense rhodesiense falciparum vivax malariae ovale knowlesi microti japonicum mansoni haematobium hepatica buski sinensis westermani lumbricoides trichiura vermicularis americanus duodenale stercoralis spiralis bancrofti malayi volvulus canis cati aureus epidermidis saprophyticus pyogenes agalactiae pneumoniae faecalis typhi aeruginosa tuberculosis leprae difficile perfringens tetani botulinum monocytogenes gonorrhoeae meningitidis influenzae pylori jejuni cholerae pallidum burgdorferi trachomatis albicans fumigatus neoformans jirovecii capsulatum gambiae".split(" ");
+const SCI_STOP=new Set("is are was were and or of in the a an to as has have can may with by from for on at that which this its causes cause produces infection infections eggs egg cyst cysts larva larvae adult adults trophozoite trophozoites species stage stages".split(" "));
+const SCI_RE=new RegExp("\\b(?:("+SCI_GENERA.join("|")+")(?:\\s+(spp?\\.|[a-z]{3,}(?![a-z])))?(?![A-Za-z])|([A-Z])\\.\\s?(?:([a-z])\\.\\s?)?("+SCI_EPI.join("|")+")(?![a-z]))","g");
+function sciItalics(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentElement;if(!p||p.closest("i,em,code,script,style,textarea,input,.sci,.no-sci"))return NodeFilter.FILTER_REJECT;
+    SCI_RE.lastIndex=0;return SCI_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){
+    const t=n.nodeValue,frag=document.createDocumentFragment();let last=0,m;SCI_RE.lastIndex=0;
+    while((m=SCI_RE.exec(t))){
+      let txt=m[0];
+      if(m[1]&&m[2]&&SCI_STOP.has(m[2]))txt=m[1];   /* "Giardia is…" → only the genus */
+      const end=m.index+txt.length;SCI_RE.lastIndex=end;
+      frag.append(t.slice(last,m.index));const i=document.createElement("i");i.className="sci";i.textContent=txt;frag.append(i);last=end;
+    }
+    frag.append(t.slice(last));n.replaceWith(frag);
+  }
+}
+const SCI_SEL=".qtext,.opt,.ex-body,.idclue-h,.qnotes,.ask-msg.ai,.rev-mini summary";
+function sciScan(root){(root||document).querySelectorAll(SCI_SEL).forEach(el=>{if(el.dataset.sci!==el.textContent.length+"")sciItalics(el),el.dataset.sci=el.textContent.length;});}
+new MutationObserver(()=>sciScan(document.getElementById("app"))).observe(document.getElementById("app"),{childList:true,subtree:true});
+new MutationObserver(()=>{const p=document.getElementById("askPanel");if(p)sciScan(p);}).observe(document.body,{childList:true,subtree:true});
 
 /* ---------- question-text search (home / subject / category pages) ---------- */
 let QIDX=null;
@@ -3643,7 +3674,7 @@ function pageLabel(h){
 }
 function ankiCrumbs(){
   const from=ANKI.from||deckHome(ANKI.deck),toList=!/^#\/anki/i.test(from);
-  return `<div class="crumbs"><a href="${from}">← ${esc(pageLabel(from))}</a> <span>›</span> <b>${ANKI.deck==="c"?"":"🧠 "}${deckTitle(ANKI.deck)}</b>
+  return `<div class="crumbs"><a href="${from}">← ${esc(pageLabel(from))}</a> <span>›</span> <b>${ANKI.deck==="all"?"🧠 ":""}${deckTitle(ANKI.deck)}</b>
     ${toList?`<a href="#/anki" class="crumb-side" style="margin-left:auto">All Anki decks</a>`:""}${themeBtnHTML("",toList?"":"margin-left:auto")}</div>`;
 }
 function startAnki(deck){
@@ -3714,7 +3745,7 @@ function renderAnkiCard(){
   ${ankiCrumbs()}
   <div class="qhead">
     <div class="chips">
-      <span class="chip ${ex.cls||"sec-blue"}">${ex.icon||""} ${esc(ex.short||"")}</span>
+      ${ANKI.deck.indexOf("e-")===0?"":`<span class="chip ${ex.cls||"sec-blue"}">${ex.icon||""} ${esc(ex.short||"")}</span>`}   <!-- which exam: only needed when the deck mixes exams -->
       <span class="chip ${state[1]}c">${state[0]}</span>
       <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>
       ${c&&(c.l||0)>=SRS_P.leech?`<span class="chip wrongc" title="Forgotten ${c.l} times">🩸 Forgotten ${c.l}×</span>`:""}
@@ -3731,7 +3762,7 @@ function renderAnkiCard(){
     <span>📚 ${ANKI.done} studied${ANKI.done?` · ${Math.round(ANKI.right/ANKI.done*100)}% right`:""} · ⏱ ${mins} min</span>
     <span class="aflags">${ANKI.undo?`<button class="btn-flag" id="aUndo" title="Undo the last action (Z)">↶ Undo</button>`:""}<button class="btn-flag" id="aBury" title="Hide this card until tomorrow. Its schedule doesn't change. (−)">⏭ Bury</button><button class="btn-flag" id="aSusp" title="Hide this card until you unsuspend it on the Anki Mode page (@)">⏸ Suspend</button></span>
   </div>
-  ${answered?"":`<p class="kbd">⌨︎ ${isId?"Type, then Enter to check · ":""}1–4 / A–D answer${isId?" (after the clue opens)":""} · then rate 1 Again · 2 Hard · 3 Good · 4 Easy · Z undo · − bury · @ suspend</p>`}`;
+  ${answered?"":`<p class="kbd">${isId?`<kbd>Enter</kbd> check · `:""}<kbd>1</kbd>–<kbd>4</kbd> answer · then <kbd>1</kbd>–<kbd>4</kbd> rate · <kbd>Z</kbd> undo · <kbd>−</kbd> bury · <kbd>@</kbd> suspend</p>`}`;
   app.querySelectorAll("[data-ai]").forEach(b=>{
     b.onclick=()=>ankiChoose(+b.dataset.ai);
     b.addEventListener("contextmenu",ev=>{ev.preventDefault();const i=+b.dataset.ai,k=ANKI.elim.indexOf(i);if(k>=0)ANKI.elim.splice(k,1);else ANKI.elim.push(i);renderAnkiCard();});
