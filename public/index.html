@@ -563,7 +563,7 @@ try{
 <script src="data/patho.js?v=20261204a"></script>
 <script src="data/surg.js?v=20261203a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
-<script src="data/para.js?v=20261205p"></script>
+<script src="data/para.js?v=20261206a"></script>
 <script src="data/epi.js?v=20261204a"></script>
 </head>
 <body>
@@ -1122,6 +1122,56 @@ const EXAMS={
     desc:"Epidemiology (WHO 2024, Palawan) · species distribution · Anopheles vectors · life cycle (hypnozoites, relapse vs recrudescence) · cycle times & paroxysm stages · pathogenesis (hemozoin, cytokines, PfEMP1) · complications (blackwater, algid, cerebral) · species morphology & stippling dots · P. knowlesi · smears, QBC, RDT, LAMP · prevention & protective host factors",
     tags:["lecture","lecture exam","reviewer","par 12","plasmodium","malaria","identification","falciparum","vivax","malariae","ovale","knowlesi","anopheles","flavirostris","hypnozoite","relapse","recrudescence","paroxysm","hemozoin","pfemp1","blackwater","cerebral malaria","maurer","schuffner","ziemann","james","band form","rosette","applique","thick smear","thin smear","qbc","acridine orange","rdt","pfhrp2","lamp","g6pd","duffy"],
     data:rawBank("PARA_L12_REV_RAW").map(toQ)},
+  /* para samplex */
+  "para-sx07-hy":{subject:"para",category:"para-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Cestodes Samplex · Exam 1",
+    desc:"57 items asked in 2 or more past exam sets, most repeated first · D. latum anemia and infective stage · neurocysticercosis · hydatid cyst rupture · taeniid eggs · Dipylidium and its flea host · H. nana direct life cycle · definitive and intermediate hosts",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 07", "cestodes", "tapeworm", "taenia", "solium", "saginata", "cysticercosis", "echinococcus", "hydatid", "hymenolepis", "nana", "diminuta", "dipylidium", "diphyllobothrium", "latum", "high-yield", "repeated"],
+    data:rawBank("PARA_SX07_HY_RAW").map(toQ)},
+  "para-sx07-once":{subject:"para",category:"para-sx07",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Cestodes Samplex · Exam 2",
+    desc:"77 items asked in one past exam set · Taeniasis diagnosis and prevention · cysticercosis · E. granulosus life cycle · Hymenolepis eggs and rostella · rostellum matching · scolex and proglottid picture items · drugs of choice",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 07", "cestodes", "tapeworm", "taenia", "solium", "saginata", "cysticercosis", "echinococcus", "hydatid", "hymenolepis", "nana", "diminuta", "dipylidium", "diphyllobothrium", "latum", "asked once"],
+    data:rawBank("PARA_SX07_ONCE_RAW").map(toQ)},
+  "para-sx08-hy":{subject:"para",category:"para-sx08",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Amoeba Samplex · Exam 1",
+    desc:"54 items asked in 2 or more past exam sets, most repeated first · Iodamoeba glycogen vacuole · Gal/GalNAc lectin · amebic liver abscess · hematophagous trophozoites · PAM vs GAE · Endolimax · E. hartmanni · E. coli vs E. histolytica · amebic dysentery cases",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 08", "amoeba", "amebiasis", "entamoeba", "histolytica", "dispar", "coli", "hartmanni", "endolimax", "iodamoeba", "naegleria", "acanthamoeba", "pam", "gae", "liver abscess", "high-yield", "repeated"],
+    data:rawBank("PARA_SX08_HY_RAW").map(toQ)},
+  "para-sx08-once":{subject:"para",category:"para-sx08",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Amoeba Samplex · Exam 2",
+    desc:"81 items asked in one past exam set · Free-living amoebae (replication, specimens, keratitis) · amebiasis cases · causative stage of each lesion · amebic vs bacillary dysentery · infective to man? matching · commensals",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 08", "amoeba", "amebiasis", "entamoeba", "histolytica", "dispar", "coli", "hartmanni", "endolimax", "iodamoeba", "naegleria", "acanthamoeba", "pam", "gae", "liver abscess", "asked once"],
+    data:rawBank("PARA_SX08_ONCE_RAW").map(toQ)},
+  "para-sx09-hy":{subject:"para",category:"para-sx09",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Ciliates & Flagellates Samplex · Exam 1",
+    desc:"58 items asked in 2 or more past exam sets, most repeated first · Trichomoniasis treatment, discharge and wet mount · Balantidium coli (nuclei, habitat, hyaluronidase) · T. tenax · Giardia (villous changes, malabsorption, Enterotest, motility) · Dientamoeba and pinworm eggs · Chilomastix lemon-shaped cyst · Diamond's medium",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 09", "ciliates", "flagellates", "balantidium", "giardia", "lamblia", "trichomonas", "vaginalis", "tenax", "hominis", "chilomastix", "dientamoeba", "trichomoniasis", "giardiasis", "high-yield", "repeated"],
+    data:rawBank("PARA_SX09_HY_RAW").map(toQ)},
+  "para-sx09-once":{subject:"para",category:"para-sx09",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Ciliates & Flagellates Samplex · Exam 2",
+    desc:"56 items asked in one past exam set · Trichomoniasis vs bacterial vaginosis · Giardia cases (viability, excystation, reservoirs) · pathogenic vs non-pathogenic flagellates · habitats · Chilomastix · Dientamoeba",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 09", "ciliates", "flagellates", "balantidium", "giardia", "lamblia", "trichomonas", "vaginalis", "tenax", "hominis", "chilomastix", "dientamoeba", "trichomoniasis", "giardiasis", "asked once"],
+    data:rawBank("PARA_SX09_ONCE_RAW").map(toQ)},
+  "para-sx10-hy":{subject:"para",category:"para-sx10",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Coccidians Samplex · Exam 1",
+    desc:"26 items asked in 2 or more past exam sets, most repeated first · Cryptosporidium autoinfection, acid-fast stain and chlorination · Cystoisospora acid-fast oocysts, man as only host, sporulation · Toxoplasma cat host, transmission, congenital infection and serology",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 10", "coccidia", "coccidian", "toxoplasma", "gondii", "cryptosporidium", "parvum", "cystoisospora", "isospora", "belli", "cyclospora", "oocyst", "acid-fast", "high-yield", "repeated"],
+    data:rawBank("PARA_SX10_HY_RAW").map(toQ)},
+  "para-sx10-once":{subject:"para",category:"para-sx10",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Coccidians Samplex · Exam 2",
+    desc:"47 items asked in one past exam set · Toxoplasma life cycle, diagnosis and congenital infection · Cryptosporidium and Cyclospora · Cystoisospora stages and treatment · matching items",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 10", "coccidia", "coccidian", "toxoplasma", "gondii", "cryptosporidium", "parvum", "cystoisospora", "isospora", "belli", "cyclospora", "oocyst", "acid-fast", "asked once"],
+    data:rawBank("PARA_SX10_ONCE_RAW").map(toQ)},
+  "para-sx11-hy":{subject:"para",category:"para-sx11",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Leishmania & Trypanosoma Samplex · Exam 1",
+    desc:"31 items asked in 2 or more past exam sets, most repeated first · Vectors (reduviid bug, sandfly, tsetse fly) · infective and diagnostic stages · Romaña, Winterbottom and Kerandel signs · chagoma · oriental sore, espundia, bay sore · Montenegro test · antigenic variation · Chagas megacolon and heart",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 11", "leishmania", "leishmaniasis", "kala-azar", "trypanosoma", "cruzi", "chagas", "brucei", "gambiense", "rhodesiense", "sleeping sickness", "sandfly", "tsetse", "reduviid", "high-yield", "repeated"],
+    data:rawBank("PARA_SX11_HY_RAW").map(toQ)},
+  "para-sx11-once":{subject:"para",category:"para-sx11",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Leishmania & Trypanosoma Samplex · Exam 2",
+    desc:"38 items asked in one past exam set · Forms of leishmaniasis (kala-azar, PKDL, diffuse cutaneous) · treatment and tests · African vs American trypanosomiasis · specimens and stains",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 11", "leishmania", "leishmaniasis", "kala-azar", "trypanosoma", "cruzi", "chagas", "brucei", "gambiense", "rhodesiense", "sleeping sickness", "sandfly", "tsetse", "reduviid", "asked once"],
+    data:rawBank("PARA_SX11_ONCE_RAW").map(toQ)},
+  "para-sx12-hy":{subject:"para",category:"para-sx12",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Plasmodium Samplex · Exam 1",
+    desc:"61 items asked in 2 or more past exam sets, most repeated first · Species on smears (banana gametocytes, band forms, Schüffner's dots, rosette schizonts) · paroxysm intervals · infective stages · relapse vs recrudescence · cerebral malaria and blackwater fever · Philippine vectors and species · RDTs and smears · P. knowlesi",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 12", "plasmodium", "malaria", "falciparum", "vivax", "malariae", "ovale", "knowlesi", "anopheles", "hypnozoite", "relapse", "recrudescence", "blackwater", "cerebral malaria", "smear", "high-yield", "repeated"],
+    data:rawBank("PARA_SX12_HY_RAW").map(toQ)},
+  "para-sx12-once":{subject:"para",category:"para-sx12",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Plasmodium Samplex · Exam 2",
+    desc:"52 items asked in one past exam set · Life cycle details · anemia and renal failure · lab tests (QBC, smear timing) · host resistance · knowlesi risk factors · sequestration · cycle stages",
+    tags:["samplex", "pre-finals", "pooled", "past exams", "par 12", "plasmodium", "malaria", "falciparum", "vivax", "malariae", "ovale", "knowlesi", "anopheles", "hypnozoite", "relapse", "recrudescence", "blackwater", "cerebral malaria", "smear", "asked once"],
+    data:rawBank("PARA_SX12_ONCE_RAW").map(toQ)},
+  /* end para samplex */
   "epi-ce2-harm-hy":{subject:"epi",category:"epi-ce2-harm",icon:"⭐",cls:"sec-amber",title:"Studies on Harm — High-Yield (Repeated Questions)",short:"CE2 Harm · High-Yield",
     desc:"17 items asked in 2 or more past exam sets, most repeated first · Study designs for harm (RCT, cohort, case-control, cross-sectional) · relative risk vs odds ratio · harm questions and PICO · design for rare or late outcomes",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship","high-yield","repeated"],
@@ -1210,7 +1260,7 @@ const CATEGORIES={
   "para-practice":{subject:"para",fixed:true,icon:"📝",color:"#7c3aed",cls:"sec-rose",title:"Lecture Exams",
     desc:"Lecture-based practice exams · 07 Intestinal Cestodes · 08 Intestinal Amoeba · 09 Ciliates and Flagellates · 10 Coccidian Parasites · 11 Leishmania & Trypanosoma · 12 Plasmodium"},
   "para-samplex":{subject:"para",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
-    desc:"Past-exam samplexes"},
+    desc:"Past-exam samplexes · pre-finals pooled bank · 07 Intestinal Cestodes · 08 Intestinal Amoeba · 09 Ciliates and Flagellates · 10 Coccidian Parasites · 11 Leishmania & Trypanosoma · 12 Plasmodium"},
   "para-practicals":{subject:"para",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
     desc:"Practical-exam reviewers · 2nd Practicals"},
   "patho-prac2":{subject:"patho",parent:"patho-practicals",icon:"🧫",color:"#0f766e",cls:"sec-teal",title:"Practicals 2",
@@ -1229,6 +1279,20 @@ const CATEGORIES={
     desc:"PAR 11 · Dr. Dela Cruz · Leishmania spp. · Trypanosoma cruzi · T. b. gambiense · T. b. rhodesiense"},
   "para-l12":{subject:"para",parent:"para-practice",icon:"🦟",color:"#7c3aed",cls:"sec-violet",title:"12_Plasmodium",
     desc:"PAR 12 · Dr. Dominguez · Plasmodium falciparum · P. malariae · P. vivax · P. ovale · P. knowlesi"},
+  /* para samplex */
+  "para-sx07":{subject:"para",parent:"para-samplex",icon:"🪱",color:"#b45309",cls:"sec-amber",title:"07_Intestinal Cestodes",
+    desc:"Pre-finals pooled samplex · 24 past exam sets (2010–2025) · Exam 1 repeated questions · Exam 2 asked once"},
+  "para-sx08":{subject:"para",parent:"para-samplex",icon:"🦠",color:"#b45309",cls:"sec-amber",title:"08_Intestinal Amoeba",
+    desc:"Pre-finals pooled samplex · 24 past exam sets (2010–2025) · Exam 1 repeated questions · Exam 2 asked once"},
+  "para-sx09":{subject:"para",parent:"para-samplex",icon:"🔬",color:"#b45309",cls:"sec-amber",title:"09_Ciliates and Flagellates",
+    desc:"Pre-finals pooled samplex · 24 past exam sets (2010–2025) · Exam 1 repeated questions · Exam 2 asked once"},
+  "para-sx10":{subject:"para",parent:"para-samplex",icon:"🧫",color:"#b45309",cls:"sec-amber",title:"10_Coccidian Parasites",
+    desc:"Pre-finals pooled samplex · 24 past exam sets (2010–2025) · Exam 1 repeated questions · Exam 2 asked once"},
+  "para-sx11":{subject:"para",parent:"para-samplex",icon:"🩸",color:"#b45309",cls:"sec-amber",title:"11_Leishmania & Trypanosoma",
+    desc:"Pre-finals pooled samplex · 24 past exam sets (2010–2025) · Exam 1 repeated questions · Exam 2 asked once"},
+  "para-sx12":{subject:"para",parent:"para-samplex",icon:"🦟",color:"#b45309",cls:"sec-amber",title:"12_Plasmodium",
+    desc:"Pre-finals pooled samplex · 24 past exam sets (2010–2025) · Exam 1 repeated questions · Exam 2 asked once"},
+  /* end para samplex */
   "surg-2028":{subject:"surg",parent:"surg-samplex",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
     desc:"Surgery samplex · A.Y. 2027–2028 — curated topic batches covering the surgery lectures"},
   "epi-ce2-harm":{subject:"epi",parent:"epi-samplex",icon:"⚠️",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Harm",
@@ -1962,7 +2026,7 @@ function renderHome(){
     <div class="qsearch" hidden></div>
   </div>
   <div style="margin-top:18px;text-align:center"><a class="btn ghost" href="#/settings">⚙️ Settings & Backup</a></div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br>Last updated: Dec 5, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br>Last updated: Dec 6, 2026</p>
   </div>${prog.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(prog,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
