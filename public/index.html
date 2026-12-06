@@ -334,6 +334,11 @@
   .afold:hover{background:var(--blue-l);color:var(--blue)}
   .afold-ic{display:inline-block;transition:transform .15s}
   .cs-tree{padding:10px 14px}
+  .cb-tree{border:1.5px solid var(--border);border-radius:12px;padding:4px 10px;margin:6px 0 14px;max-height:42vh;overflow:auto}
+  .cb-pick-h{display:flex;align-items:center;gap:8px}.cb-pick-h .slab{margin-right:auto}
+  .cb-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;bottom:-20px;margin:4px -20px -20px;padding:12px 20px 16px;background:var(--card);border-top:1px solid var(--border);border-radius:0 0 18px 18px}
+  .cb-count{margin-right:auto;font-size:13px;color:var(--muted);align-self:center}.cb-count b{color:var(--ink)}
+  #customBlockLaunch:disabled{opacity:.45;cursor:not-allowed}
   .cs-tools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:4px}
   .cs-sub+.cs-sub{border-top:1px solid var(--border)}
   .cs-row{display:flex;align-items:center;gap:8px;padding:9px 2px;min-width:0}
@@ -699,13 +704,9 @@ try{
 <div class="overlay" id="customBlockOverlay" hidden>
   <div class="modal" style="max-width:560px">
     <div class="mhead"><h3>🎯 Build a Custom Review Block</h3><button class="mclose" id="customBlockClose">✕</button></div>
-    <p style="color:var(--muted);font-size:14px;margin-bottom:10px">Mix questions from <b>one or more subjects</b> into a single fresh review session. Choose your mix and size, then hit <b>Launch</b> — it starts immediately as a brand-new exam (ID <code>custom-block</code>) that never overwrites the registered subjects' best scores.</p>
-    <div class="settings-row">
-      <span class="slab">📚 Subjects</span>
-      <label class="sw"><input type="checkbox" id="customAllSubj" checked> All</label>
-      <span id="customSelCount" style="margin-left:auto;font-size:11px;color:var(--muted)"></span>
-    </div>
-    <div id="customSubjList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0 14px"></div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:10px">Mix questions from any subjects, folders or exams into one fresh review session.</p>
+    <div class="cb-pick-h"><span class="slab">📚 Include</span><button class="afold-all" id="customPickAll">Select all</button><button class="afold-all" id="customPickNone">Clear</button></div>
+    <div id="customSubjList" class="cs-tree cb-tree"></div>
     <div class="settings-row" style="margin-bottom:10px">
       <span class="slab">🔢 Size</span>
       <div class="seg" id="customSizeSeg">
@@ -713,6 +714,7 @@ try{
         <button class="seg-b" data-n="50">50</button>
         <button class="seg-b" data-n="75">75</button>
         <button class="seg-b" data-n="100">100</button>
+        <button class="seg-b" data-n="0" title="Every question from what you picked">All</button>
       </div>
       <span class="slab">🧠 Question type</span>
       <div class="seg" id="customTierSeg">
@@ -730,7 +732,8 @@ try{
       <label class="sw"><input type="checkbox" id="customShufQ" checked> 🔀 Shuffle questions</label>
       <label class="sw"><input type="checkbox" id="customShufO"> 🔀 Shuffle choices</label>
     </div>
-    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px;flex-wrap:wrap">
+    <div class="cb-foot">
+      <span id="customSelCount" class="cb-count"></span>
       <button class="btn ghost" id="customBlockCancel">Cancel</button>
       <button class="btn" id="customBlockLaunch">🚀 Launch Block</button>
     </div>
@@ -1975,7 +1978,7 @@ function aggAllData(){ /* {key:value,...} for every backup-able key */
     under medrev-att-custom-block / medrev-best-custom-block, never
     touching the registered subjects' historical scores)
 =============================================================== */
-const CUSTOM_SUB={subject:"custom",icon:"🎯",cls:"sec-amber",title:"Custom Review Block",short:"Custom",desc:"Your hand-picked mix of subjects."};
+const CUSTOM_SUB={subject:"custom",icon:"🎯",cls:"sec-amber",title:"Custom Review Block",short:"Custom",desc:"Your hand-picked mix of exams."};
 const WEAK_SUB={subject:"custom",icon:"🔥",cls:"sec-amber",title:"Weak Spots Drill",short:"Weak Spots",desc:"Questions you have missed, most-missed first."};
 const SCRATCH={"custom-block":CUSTOM_SUB,"weak-drill":WEAK_SUB};   /* temporary exams: kept out of totals, search and subject stats */
 function isScratch(id){return Object.prototype.hasOwnProperty.call(SCRATCH,id);}
@@ -1984,7 +1987,7 @@ let customTier="all",customSize=50,customMode="tutor",customShufQ=true,customShu
 /* ---------- overlay lifecycle ---------- */
 function openCustomBlock(){ /* feature-4 launcher: show the builder modal */
   const ovl=document.getElementById("customBlockOverlay");if(!ovl)return;
-  customSel=new Set();customTier="all";customSize=50;customMode="tutor";customShufQ=true;customShufO=true;
+  customSel=loadCustomPick();customTier="all";customSize=50;customMode="tutor";customShufQ=true;customShufO=true;
   syncCustomTierUI();renderCustomSubjects();renderCustomSegs();
   ovl.hidden=false;document.getElementById("customBlockClose")?.focus();
   bindCustomBlockOverlay();
@@ -1995,31 +1998,73 @@ function bindCustomBlockOverlay(){ /* wire feature-4 modal controls once */
   close("customBlockClose");close("customBlockCancel");
   document.getElementById("customBlockLaunch")?.addEventListener("click",launchCustomBlock);
   document.querySelectorAll("#customSizeSeg .seg-b").forEach(b=>b.onclick=()=>{
-    customSize=+b.dataset.n;syncCustomSegs("customSizeSeg",customSize);});
+    customSize=+b.dataset.n;syncCustomSegs("customSizeSeg",customSize);syncSelCount();});
   document.querySelectorAll("#customTierSeg .seg-b").forEach(b=>b.onclick=()=>{
-    customTier=b.dataset.t;syncCustomSegs("customTierSeg",customTier);});
+    customTier=b.dataset.t;syncCustomSegs("customTierSeg",customTier);syncSelCount();});
   document.querySelectorAll("#customModeSeg .seg-b").forEach(b=>b.onclick=()=>{
     customMode=b.dataset.m;syncCustomSegs("customModeSeg",customMode);});
-  document.getElementById("customAllSubj")?.addEventListener("click",e=>{
-    const on=e.target.checked;
-    document.querySelectorAll("#customSubjList [data-subj]").forEach(c=>c.checked=on);syncSelCount();});
+  document.getElementById("customPickAll")?.addEventListener("click",()=>{customPickable().forEach(([id])=>customSel.add(id));saveCustomPick();refreshCustomPick();});
+  document.getElementById("customPickNone")?.addEventListener("click",()=>{customSel.clear();saveCustomPick();refreshCustomPick();});
   document.getElementById("customShufQ")?.addEventListener("change",e=>customShufQ=e.target.checked);
   document.getElementById("customShufO")?.addEventListener("change",e=>customShufO=e.target.checked);
 }
-function renderCustomSubjects(){ /* checkbox grid of selectable subjects */
+/* the picker: subjects → folders → exams, any mix (same idea as Anki's 🎯 Custom study) */
+const CBPICK="medrevlocal-cbpick";let customOpen=new Set();
+const customPickable=()=>Object.entries(EXAMS).filter(([id,e])=>!isScratch(id)&&!e.mixed&&e.data.length&&SUBJECTS[e.subject]);
+function loadCustomPick(){
+  const ok=new Set(customPickable().map(([id])=>id));
+  try{const v=JSON.parse(localStorage.getItem(CBPICK)||"null");if(Array.isArray(v)){const s=new Set(v.filter(id=>ok.has(id)));if(s.size)return s;}}catch(e){}
+  return new Set(ok);   /* first time: everything, like before */
+}
+function saveCustomPick(){try{localStorage.setItem(CBPICK,JSON.stringify([...customSel]))}catch(e){}}
+function customTierCount(e){
+  if(customTier==="all")return e.data.length;
+  return e.data.reduce((n,q)=>n+(q.t===customTier?1:0),0);
+}
+function renderCustomSubjects(){
   const wrap=document.getElementById("customSubjList");if(!wrap)return;
-  const subs=Object.entries(SUBJECTS).filter(([id])=>Object.values(EXAMS).some(e=>e.subject===id&&!e.mixed));
-  wrap.innerHTML=subs.map(([id,s])=>{
-    const exs=Object.values(EXAMS).filter(e=>e.subject===id&&!e.mixed);
-    const items=exs.reduce((a,e)=>a+e.data.length,0);
-    return `<label class="bpc"><input type="checkbox" data-subj="${id}" value="${id}" checked onchange="syncSelCount()"> ${s.icon} <b>${s.name}</b> <span class="bpc-n" style="margin-left:auto;font-size:11px;color:var(--muted)">${exs.length} exam${exs.length>1?"s":""} · ${items} items</span></label>`;
-  }).join("")||`<p style="font-size:13px;color:var(--muted);grid-column:1/-1">No subjects have exams yet.</p>`;
+  const all=customPickable(),bySub={};
+  for(const [id,e] of all)(bySub[e.subject]||(bySub[e.subject]=[])).push([id,e]);
+  const fTitle=c=>{const C=CATEGORIES[c],P=C&&C.parent&&CATEGORIES[C.parent];return C?(P?P.title+" › ":"")+C.title:"";};
+  const exRow=(id,e,ind)=>`<label class="cs-row cs-erow${ind?" cs-in":""}"><input type="checkbox" data-cb-e="${id}"><span class="cs-lab">${e.icon} ${esc(e.short||e.title)}</span><span class="cs-n" data-cb-n="${id}"></span></label>`;
+  wrap.innerHTML=Object.entries(SUBJECTS).filter(([k])=>bySub[k]).map(([k,s])=>{
+    const groups=[],byCat={};
+    for(const [id,e] of bySub[k]){const c=catOf(e)||"";if(!byCat[c]){byCat[c]=[];groups.push(c);}byCat[c].push([id,e]);}
+    groups.sort((a,b)=>(a?1:0)-(b?1:0));
+    const open=customOpen.has(k);
+    return `<div class="cs-sub">
+      <div class="cs-row cs-srow"><button class="afold" data-cbfold="${k}" aria-expanded="${open}" title="Show or hide this subject's exams"><span class="afold-ic">▸</span></button>
+        <label class="cs-lab"><input type="checkbox" data-cb-s="${k}"> <b>${s.icon} ${esc(s.name)}</b></label><span class="cs-n" data-cb-sn="${k}"></span></div>
+      <div class="cs-body" data-cbb="${k}" ${open?"":"hidden"}>${groups.map(c=>c
+        ?`<label class="cs-row cs-frow"><input type="checkbox" data-cb-f="${c}"><span class="cs-lab">📁 ${esc(fTitle(c))}</span><span class="cs-n">${byCat[c].length} exam${byCat[c].length===1?"":"s"}</span></label>`+byCat[c].map(([id,e])=>exRow(id,e,1)).join("")
+        :byCat[c].map(([id,e])=>exRow(id,e,0)).join("")).join("")}</div></div>`;}).join("")||`<p style="font-size:13px;color:var(--muted)">No exams yet.</p>`;
+  const inSub=k=>(bySub[k]||[]).map(x=>x[0]),inCat=c=>all.filter(([,e])=>catOf(e)===c).map(x=>x[0]);
+  const toggle=(ids,on)=>{ids.forEach(id=>on?customSel.add(id):customSel.delete(id));saveCustomPick();refreshCustomPick();};
+  wrap.querySelectorAll("[data-cb-e]").forEach(b=>b.onchange=()=>toggle([b.dataset.cbE],b.checked));
+  wrap.querySelectorAll("[data-cb-f]").forEach(b=>b.onchange=()=>toggle(inCat(b.dataset.cbF),b.checked));
+  wrap.querySelectorAll("[data-cb-s]").forEach(b=>b.onchange=()=>toggle(inSub(b.dataset.cbS),b.checked));
+  wrap.querySelectorAll("[data-cbfold]").forEach(b=>b.onclick=()=>{const k=b.dataset.cbfold,on=!customOpen.has(k);on?customOpen.add(k):customOpen.delete(k);
+    wrap.querySelector(`[data-cbb="${k}"]`).hidden=!on;b.setAttribute("aria-expanded",on);});
+  refreshCustomPick._inSub=inSub;refreshCustomPick._inCat=inCat;
+  refreshCustomPick();
+}
+function refreshCustomPick(){
+  const wrap=document.getElementById("customSubjList");if(!wrap||!refreshCustomPick._inSub)return;
+  const setBox=(b,list)=>{const on=list.filter(id=>customSel.has(id)).length;b.checked=on>0&&on===list.length;b.indeterminate=on>0&&on<list.length;return on;};
+  wrap.querySelectorAll("[data-cb-e]").forEach(b=>b.checked=customSel.has(b.dataset.cbE));
+  wrap.querySelectorAll("[data-cb-f]").forEach(b=>setBox(b,refreshCustomPick._inCat(b.dataset.cbF)));
+  wrap.querySelectorAll("[data-cb-s]").forEach(b=>{const k=b.dataset.cbS,list=refreshCustomPick._inSub(k),on=setBox(b,list),sn=wrap.querySelector(`[data-cb-sn="${k}"]`);
+    if(sn)sn.textContent=on?(on===list.length?`all ${list.length}`:`${on} of ${list.length}`):`${list.length} exam${list.length===1?"":"s"}`;});
   syncSelCount();
 }
-function syncSelCount(){ /* live "X subjects selected" pill */
-  const el=document.getElementById("customSelCount");if(!el)return;
-  const n=document.querySelectorAll("#customSubjList [data-subj]:checked").length;
-  el.textContent=n+` subject${n===1?"":"s"} selected`;
+function syncSelCount(){ /* live "N questions from M exams" + per-exam counts for the chosen question type */
+  const wrap=document.getElementById("customSubjList");
+  if(wrap)wrap.querySelectorAll("[data-cb-n]").forEach(el=>{const e=EXAMS[el.dataset.cbN];if(e){const n=customTierCount(e);el.textContent=n+" Q"+(customTier==="all"?"":" "+customTier);}});
+  let n=0;for(const id of customSel)if(EXAMS[id])n+=customTierCount(EXAMS[id]);
+  const take=customSize?Math.min(customSize,n):n;
+  const el=document.getElementById("customSelCount");
+  if(el)el.innerHTML=customSel.size?`<b>${take}</b> of ${n} question${n===1?"":"s"} · ${customSel.size} exam${customSel.size===1?"":"s"}`:"Nothing picked yet";
+  const go=document.getElementById("customBlockLaunch");if(go)go.disabled=!take;
 }
 function renderCustomSegs(){ /* set defaults for the segmented controls */
   document.querySelectorAll("#customSizeSeg .seg-b").forEach(b=>b.classList.toggle("on",+b.dataset.n===customSize));
@@ -2035,18 +2080,17 @@ function syncCustomSegs(segId,activeVal){document.querySelectorAll(`#${segId} .s
 function syncCustomTierUI(){/*(controls derived from customTier)*/}
 
 function launchCustomBlock(){ /* assemble the pool, register a scratch exam, start it */
-  const sel=[...document.querySelectorAll("#customSubjList [data-subj]:checked")].map(c=>c.value);
-  if(!sel.length){showToast("👆 Tick at least one subject.");return;}
+  if(!customSel.size){showToast("👆 Tick at least one exam.");return;}
   const pool=[];
-  for(const [id,e] of Object.entries(EXAMS)){
-    if(isScratch(id)||e.mixed||!sel.includes(e.subject))continue;
+  for(const [id,e] of customPickable()){
+    if(!customSel.has(id))continue;
     for(const [qi,q] of e.data.entries()){
       if(customTier!=="all"&&q.t!==(customTier==="LOTS"?"LOTS":"HOTS"))continue;
       pool.push(Object.assign({},q,{_r:q._r||[id,qi,qHash(q.q)]}));
     }
   }
-  if(!pool.length){showToast("😕 No questions match those subjects + tier. Try another combo.");return;}
-  const items=shuffleArr(pool).slice(0,Math.min(customSize,pool.length));
+  if(!pool.length){showToast("😕 No questions match those exams + question type. Try another combo.");return;}
+  const items=shuffleArr(pool).slice(0,customSize?Math.min(customSize,pool.length):pool.length);
   EXAMS["custom-block"]={...CUSTOM_SUB,data:items};
   clearAtt("custom-block");
   LAUNCH["custom-block"]={mode:customMode,shuffleQ:customShufQ,shuffleO:customShufO};
