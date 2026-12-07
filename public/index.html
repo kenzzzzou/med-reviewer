@@ -742,6 +742,7 @@ try{
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261206b"></script>
 <script src="data/epi.js?v=20261204a"></script>
+<script src="data/micro.js?v=20261207a"></script>
 </head>
 <body>
 
@@ -1350,6 +1351,80 @@ const EXAMS={
     tags:["samplex", "pre-finals", "pooled", "past exams", "par 12", "plasmodium", "malaria", "falciparum", "vivax", "malariae", "ovale", "knowlesi", "anopheles", "hypnozoite", "relapse", "recrudescence", "blackwater", "cerebral malaria", "smear", "asked once"],
     data:rawBank("PARA_SX12_ONCE_RAW").map(toQ)},
   /* end para samplex */
+  /* mic samplex */
+  "mic-sx07-hy":{subject:"micro",category:"mic-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Enterobacteriaceae Samplex · Exam 1",
+    desc:"Proteus and ammonia-smelling urine · E. coli on EMB agar · Enterobacter AmpC resistance · Shiga-like toxin · the EHEC pathotype",
+    tags:["enterobacteriaceae", "enteric bacteria", "e. coli", "escherichia", "etec", "ehec", "epec", "eiec", "o157:h7", "hus", "shiga toxin", "salmonella", "typhoid", "shigella", "klebsiella", "proteus", "enterobacter", "ampc", "esbl", "emb agar", "tsi", "lactose fermenter", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 07", "microbiology", "high-yield", "repeated"],
+    data:rawBank("MIC_SX07_HY_RAW").map(toQ)},
+  "mic-sx07-once":{subject:"micro",category:"mic-sx07",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Enterobacteriaceae Samplex · Exam 2",
+    desc:"Family features and lactose fermenters · ETEC and EHEC toxins · Proteus swarming and struvite stones · Klebsiella · Salmonella Typhi and non-typhoidal Salmonella · ESBL · HUS · TSI agar · antigens and plasmids",
+    tags:["enterobacteriaceae", "enteric bacteria", "e. coli", "escherichia", "etec", "ehec", "epec", "eiec", "o157:h7", "hus", "shiga toxin", "salmonella", "typhoid", "shigella", "klebsiella", "proteus", "enterobacter", "ampc", "esbl", "emb agar", "tsi", "lactose fermenter", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 07", "microbiology", "asked once"],
+    data:rawBank("MIC_SX07_ONCE_RAW").map(toQ)},
+  "mic-sx08-hy":{subject:"micro",category:"mic-sx08",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Pseudomonas & GN Samplex · Exam 1",
+    desc:"Antipseudomonal penicillin · P. aeruginosa laboratory clues · LPS and septic shock · glanders · Whitmore disease",
+    tags:["pseudomonas", "aeruginosa", "pyocyanin", "pyoverdin", "alginate", "exotoxin a", "ecthyma gangrenosum", "burkholderia", "cepacia", "mallei", "glanders", "pseudomallei", "melioidosis", "whitmore", "acinetobacter", "baumannii", "colistin", "stenotrophomonas", "maltophilia", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 08", "microbiology", "high-yield", "repeated"],
+    data:rawBank("MIC_SX08_HY_RAW").map(toQ)},
+  "mic-sx08-once":{subject:"micro",category:"mic-sx08",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Pseudomonas & GN Samplex · Exam 2",
+    desc:"Pigments, alginate, exotoxin A and ecthyma gangrenosum · Acinetobacter and colistin · B. cepacia · B. pseudomallei safety-pin staining · Stenotrophomonas",
+    tags:["pseudomonas", "aeruginosa", "pyocyanin", "pyoverdin", "alginate", "exotoxin a", "ecthyma gangrenosum", "burkholderia", "cepacia", "mallei", "glanders", "pseudomallei", "melioidosis", "whitmore", "acinetobacter", "baumannii", "colistin", "stenotrophomonas", "maltophilia", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 08", "microbiology", "asked once"],
+    data:rawBank("MIC_SX08_ONCE_RAW").map(toQ)},
+  "mic-sx09-hy":{subject:"micro",category:"mic-sx09",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Vibrio, Campylo & H. pylori Samplex · Exam 1",
+    desc:"C. jejuni and Guillain-Barré · C. jejuni LPS · H. pylori urease, acid survival and gastric cancer · V. cholerae on TCBS and the O/129 disk · microaerophiles · protective factors in cholera · erythromycin for C. jejuni",
+    tags:["vibrio", "cholerae", "cholera", "tcbs", "o/129", "campylobacter", "jejuni", "guillain-barre", "molecular mimicry", "helicobacter", "pylori", "urease", "gastric adenocarcinoma", "microaerophilic", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 09", "microbiology", "high-yield", "repeated"],
+    data:rawBank("MIC_SX09_HY_RAW").map(toQ)},
+  "mic-sx09-once":{subject:"micro",category:"mic-sx09",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Vibrio, Campylo & H. pylori Samplex · Exam 2",
+    desc:"V. cholerae antigenic structure (O1, O139) · cholera toxin and the pathogenesis of cholera",
+    tags:["vibrio", "cholerae", "cholera", "tcbs", "o/129", "campylobacter", "jejuni", "guillain-barre", "molecular mimicry", "helicobacter", "pylori", "urease", "gastric adenocarcinoma", "microaerophilic", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 09", "microbiology", "asked once"],
+    data:rawBank("MIC_SX09_ONCE_RAW").map(toQ)},
+  "mic-sx10-hy":{subject:"micro",category:"mic-sx10",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Haemophilus to Pasteurella Samplex · Exam 1",
+    desc:"Chancroid · Brucella intracellular survival · Pasteurella bite wounds · forms of plague and prophylaxis · yersiniabactin · pseudoappendicitis · the Hib capsule · Koch-Weeks bacillus · satellitism · bisected pearls",
+    tags:["haemophilus", "influenzae", "hib", "ducreyi", "chancroid", "aegyptius", "satellitism", "bordetella", "pertussis", "whooping cough", "bordet-gengou", "regan-lowe", "brucella", "brucellosis", "francisella", "tularemia", "yersinia", "pestis", "plague", "bubo", "enterocolitica", "pseudotuberculosis", "pasteurella", "multocida", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 10", "microbiology", "high-yield", "repeated"],
+    data:rawBank("MIC_SX10_HY_RAW").map(toQ)},
+  "mic-sx10-once":{subject:"micro",category:"mic-sx10",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Haemophilus to Pasteurella Samplex · Exam 2",
+    desc:"H. influenzae types, biotypes, vaccine and prophylaxis · pertussis toxins, phases and laboratory diagnosis · plague treatment and control · Y. enterocolitica · Brucella serology · tularemia and biosafety",
+    tags:["haemophilus", "influenzae", "hib", "ducreyi", "chancroid", "aegyptius", "satellitism", "bordetella", "pertussis", "whooping cough", "bordet-gengou", "regan-lowe", "brucella", "brucellosis", "francisella", "tularemia", "yersinia", "pestis", "plague", "bubo", "enterocolitica", "pseudotuberculosis", "pasteurella", "multocida", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 10", "microbiology", "asked once"],
+    data:rawBank("MIC_SX10_ONCE_RAW").map(toQ)},
+  "mic-sx11-hy":{subject:"micro",category:"mic-sx11",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Neisseria & Anaerobes Samplex · Exam 1",
+    desc:"Gonorrhea (NAAT, Por, tetM, partner treatment, newborn eye prophylaxis) · N. meningitidis (Thayer-Martin, capsule, maltose, Waterhouse-Friderichsen) · Moraxella · Lemierre disease · B. fragilis capsule · Actinomyces · aspiration lung abscess",
+    tags:["neisseria", "gonorrhoeae", "gonorrhea", "meningitidis", "meningococcemia", "waterhouse-friderichsen", "thayer-martin", "naat", "por", "moraxella", "catarrhalis", "anaerobes", "bacteroides", "fragilis", "fusobacterium", "necrophorum", "lemierre", "actinomyces", "sulfur granules", "prevotella", "cutibacterium", "bacterial vaginosis", "amsel", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 11", "microbiology", "high-yield", "repeated"],
+    data:rawBank("MIC_SX11_HY_RAW").map(toQ)},
+  "mic-sx11-once":{subject:"micro",category:"mic-sx11",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Neisseria & Anaerobes Samplex · Exam 2",
+    desc:"Meningococcal spread · gonorrhea Gram stain and sequelae · facultative versus obligate anaerobes · drugs for Bacteroides and Actinomyces · F. necrophorum leukotoxin · Amsel criteria · signs of anaerobic infection · Cutibacterium",
+    tags:["neisseria", "gonorrhoeae", "gonorrhea", "meningitidis", "meningococcemia", "waterhouse-friderichsen", "thayer-martin", "naat", "por", "moraxella", "catarrhalis", "anaerobes", "bacteroides", "fragilis", "fusobacterium", "necrophorum", "lemierre", "actinomyces", "sulfur granules", "prevotella", "cutibacterium", "bacterial vaginosis", "amsel", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 11", "microbiology", "asked once"],
+    data:rawBank("MIC_SX11_ONCE_RAW").map(toQ)},
+  "mic-sx12-hy":{subject:"micro",category:"mic-sx12",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Legionella & Bartonella Samplex · Exam 1",
+    desc:"Oroya fever · B. quintana and the body louse · Legionella from aerosolized water",
+    tags:["legionella", "pneumophila", "legionnaires", "pontiac fever", "bcye", "urinary antigen", "mip protein", "bartonella", "bacilliformis", "oroya", "carrion", "verruga peruana", "henselae", "cat-scratch", "bacillary angiomatosis", "quintana", "trench fever", "streptobacillus", "rat-bite fever", "haverhill", "tropheryma", "whipple", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 12", "microbiology", "high-yield", "repeated"],
+    data:rawBank("MIC_SX12_HY_RAW").map(toQ)},
+  "mic-sx12-once":{subject:"micro",category:"mic-sx12",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Legionella & Bartonella Samplex · Exam 2",
+    desc:"Legionnaires' disease case (outbreak sources, urinary antigen) · Pontiac fever · Mip protein and macrophage survival · cat-scratch disease and bacillary angiomatosis · Carrión disease vectors · rat-bite and Haverhill fever · Whipple disease",
+    tags:["legionella", "pneumophila", "legionnaires", "pontiac fever", "bcye", "urinary antigen", "mip protein", "bartonella", "bacilliformis", "oroya", "carrion", "verruga peruana", "henselae", "cat-scratch", "bacillary angiomatosis", "quintana", "trench fever", "streptobacillus", "rat-bite fever", "haverhill", "tropheryma", "whipple", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 12", "microbiology", "asked once"],
+    data:rawBank("MIC_SX12_ONCE_RAW").map(toQ)},
+  "mic-sx13a-hy":{subject:"micro",category:"mic-sx13a",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Spirochetes & Chlamydia Samplex · Exam 1",
+    desc:"Bejel · sulfonamide-sensitive Chlamydia · Lyme disease and erythema migrans · C. pneumoniae transmission · growing T. pallidum · lymphogranuloma venereum buboes · prozone phenomenon · silver stains · what kills spirochetes",
+    tags:["spirochetes", "treponema", "pallidum", "syphilis", "chancre", "bejel", "yaws", "pinta", "vdrl", "rpr", "fta-abs", "prozone", "borrelia", "burgdorferi", "lyme", "erythema migrans", "relapsing fever", "leptospira", "leptospirosis", "chlamydia", "trachomatis", "trachoma", "lgv", "bubo", "psittaci", "psittacosis", "pneumoniae", "elementary body", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 13a", "microbiology", "high-yield", "repeated"],
+    data:rawBank("MIC_SX13A_HY_RAW").map(toQ)},
+  "mic-sx13a-once":{subject:"micro",category:"mic-sx13a",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Spirochetes & Chlamydia Samplex · Exam 2",
+    desc:"Stages and lesions of syphilis · treponemal versus non-treponemal tests · pinta · relapsing fever · leptospirosis reservoirs · trachoma and SAFE · elementary and reticulate bodies · psittacosis · inclusion conjunctivitis · Reiter syndrome",
+    tags:["spirochetes", "treponema", "pallidum", "syphilis", "chancre", "bejel", "yaws", "pinta", "vdrl", "rpr", "fta-abs", "prozone", "borrelia", "burgdorferi", "lyme", "erythema migrans", "relapsing fever", "leptospira", "leptospirosis", "chlamydia", "trachomatis", "trachoma", "lgv", "bubo", "psittaci", "psittacosis", "pneumoniae", "elementary body", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 13a", "microbiology", "asked once"],
+    data:rawBank("MIC_SX13A_ONCE_RAW").map(toQ)},
+  "mic-sx13b-hy":{subject:"micro",category:"mic-sx13b",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Rickettsia & Mycoplasma Samplex · Exam 1",
+    desc:"Why Ureaplasma is so named · Rocky Mountain spotted fever rash · Ehrlichia morulae · scrub typhus eschar · chronic Q fever endocarditis · typhus vectors · cold agglutinins · spheroplasts · P1 adhesin · Brill-Zinsser disease",
+    tags:["rickettsia", "rickettsii", "rocky mountain spotted fever", "prowazekii", "epidemic typhus", "typhi", "endemic typhus", "brill-zinsser", "orientia", "tsutsugamushi", "scrub typhus", "eschar", "akari", "rickettsialpox", "ehrlichia", "anaplasma", "morulae", "coxiella", "burnetii", "q fever", "mycoplasma", "pneumoniae", "hominis", "genitalium", "ureaplasma", "urealyticum", "cold agglutinins", "eaton's agar", "fried egg", "l-form", "protoplast", "spheroplast", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 13b", "microbiology", "high-yield", "repeated"],
+    data:rawBank("MIC_SX13B_HY_RAW").map(toQ)},
+  "mic-sx13b-once":{subject:"micro",category:"mic-sx13b",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Rickettsia & Mycoplasma Samplex · Exam 2",
+    desc:"Mycoplasma pneumoniae (atypical pneumonia, Eaton's agar, cholesterol, penicillin resistance, extrapulmonary disease) · genital mycoplasmas · Q fever routes and prevention · rickettsial culture · rickettsialpox · L-form bacteria",
+    tags:["rickettsia", "rickettsii", "rocky mountain spotted fever", "prowazekii", "epidemic typhus", "typhi", "endemic typhus", "brill-zinsser", "orientia", "tsutsugamushi", "scrub typhus", "eschar", "akari", "rickettsialpox", "ehrlichia", "anaplasma", "morulae", "coxiella", "burnetii", "q fever", "mycoplasma", "pneumoniae", "hominis", "genitalium", "ureaplasma", "urealyticum", "cold agglutinins", "eaton's agar", "fried egg", "l-form", "protoplast", "spheroplast", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 13b", "microbiology", "asked once"],
+    data:rawBank("MIC_SX13B_ONCE_RAW").map(toQ)},
+  "mic-sx14-hy":{subject:"micro",category:"mic-sx14",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Mycobacteria Samplex · Exam 1",
+    desc:"TB regimens (2HRZE/4HR and 2HRZE/10HR) · isolation media · leprosy nerve lesions · photochromogens · MAC in HIV · N95 and airborne precautions · leprosy multidrug therapy · site with the longest treatment · TB prevalence · poly-drug resistance · rapid growers · tuberculoid and lepromatous features · culture for treatment response · TB infection versus disease",
+    tags:["mycobacteria", "tuberculosis", "tb", "hrze", "dots", "lowenstein-jensen", "middlebrook", "ogawa", "acid-fast", "xpert", "genexpert", "rpob", "mdr-tb", "igra", "leprae", "leprosy", "tuberculoid", "lepromatous", "dapsone", "clofazimine", "rifampicin", "runyon", "photochromogen", "scotochromogen", "avium", "kansasii", "marinum", "fortuitum", "chelonae", "abscessus", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 14", "microbiology", "high-yield", "repeated"],
+    data:rawBank("MIC_SX14_HY_RAW").map(toQ)},
+  "mic-sx14-once":{subject:"micro",category:"mic-sx14",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Mycobacteria Samplex · Exam 2",
+    desc:"Xpert MTB/RIF (advantages and result codes) · multibacillary leprosy therapy · biochemical tests for M. tuberculosis · Runyon scotochromogens · IGRA · presumptive TB criteria · favoured sites · intensive-phase duration · rifampicin and rpoB · MDR-TB definition",
+    tags:["mycobacteria", "tuberculosis", "tb", "hrze", "dots", "lowenstein-jensen", "middlebrook", "ogawa", "acid-fast", "xpert", "genexpert", "rpob", "mdr-tb", "igra", "leprae", "leprosy", "tuberculoid", "lepromatous", "dapsone", "clofazimine", "rifampicin", "runyon", "photochromogen", "scotochromogen", "avium", "kansasii", "marinum", "fortuitum", "chelonae", "abscessus", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 14", "microbiology", "asked once"],
+    data:rawBank("MIC_SX14_ONCE_RAW").map(toQ)},
+  /* end mic samplex */
   "epi-ce2-harm-hy":{subject:"epi",category:"epi-ce2-harm",icon:"⭐",cls:"sec-amber",title:"Studies on Harm — High-Yield (Repeated Questions)",short:"CE2 Harm · High-Yield",
     desc:"Study designs for harm (RCT, cohort, case-control, cross-sectional) · relative risk vs odds ratio · harm questions and PICO · design for rare or late outcomes",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship","high-yield","repeated"],
@@ -1473,6 +1548,28 @@ const CATEGORIES={
   "para-sx12":{subject:"para",parent:"para-sx-prefinals",icon:"🦟",color:"#b45309",cls:"sec-amber",title:"12_Plasmodium",
     desc:"Plasmodium falciparum · P. vivax · P. malariae · P. ovale · P. knowlesi"},
   /* end para samplex */
+  /* mic samplex */
+  "mic-sx2nd":{subject:"micro",parent:"micro-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
+    desc:"Topics 07–14"},
+  "mic-sx07":{subject:"micro",parent:"mic-sx2nd",icon:"🦠",color:"#b45309",cls:"sec-amber",title:"07_Enterobacteriaceae",
+    desc:"Escherichia coli · Salmonella · Shigella · Klebsiella · Proteus · Enterobacter · Morganella · Yersinia enterocolitica"},
+  "mic-sx08":{subject:"micro",parent:"mic-sx2nd",icon:"🧫",color:"#b45309",cls:"sec-amber",title:"08_Pseudomonas, Burkholderia & Uncommon Gram-Negative",
+    desc:"Pseudomonas aeruginosa · Burkholderia cepacia, mallei & pseudomallei · Acinetobacter baumannii · Stenotrophomonas maltophilia"},
+  "mic-sx09":{subject:"micro",parent:"mic-sx2nd",icon:"🌊",color:"#b45309",cls:"sec-amber",title:"09_Vibrio, Campylobacter & Helicobacter",
+    desc:"Vibrio cholerae · Campylobacter jejuni · Helicobacter pylori"},
+  "mic-sx10":{subject:"micro",parent:"mic-sx2nd",icon:"🐀",color:"#b45309",cls:"sec-amber",title:"10_Haemophilus, Bordetella, Brucella, Francisella, Yersinia, Pasteurella",
+    desc:"Haemophilus influenzae & ducreyi · Bordetella pertussis · Brucella · Francisella tularensis · Yersinia pestis & enterocolitica · Pasteurella multocida"},
+  "mic-sx11":{subject:"micro",parent:"mic-sx2nd",icon:"🔬",color:"#b45309",cls:"sec-amber",title:"11_Neisseria & Anaerobes",
+    desc:"Neisseria gonorrhoeae & meningitidis · Moraxella catarrhalis · Bacteroides · Fusobacterium · Prevotella · Actinomyces · Cutibacterium"},
+  "mic-sx12":{subject:"micro",parent:"mic-sx2nd",icon:"💧",color:"#b45309",cls:"sec-amber",title:"12_Legionella, Bartonella & Unusual Pathogens",
+    desc:"Legionella pneumophila · Bartonella bacilliformis, henselae & quintana · Streptobacillus moniliformis · Tropheryma whipplei"},
+  "mic-sx13a":{subject:"micro",parent:"mic-sx2nd",icon:"🌀",color:"#b45309",cls:"sec-amber",title:"13a_Spirochetes & Chlamydia",
+    desc:"Treponema pallidum & the endemic treponematoses · Borrelia · Leptospira · Chlamydia trachomatis, pneumoniae & psittaci"},
+  "mic-sx13b":{subject:"micro",parent:"mic-sx2nd",icon:"🕷️",color:"#b45309",cls:"sec-amber",title:"13b_Rickettsia, Mycoplasma & Cell Wall-Defective Bacteria",
+    desc:"Rickettsia · Orientia tsutsugamushi · Ehrlichia & Anaplasma · Coxiella burnetii · Mycoplasma & Ureaplasma · L-forms, protoplasts & spheroplasts"},
+  "mic-sx14":{subject:"micro",parent:"mic-sx2nd",icon:"🫁",color:"#b45309",cls:"sec-amber",title:"14_Mycobacteria",
+    desc:"Mycobacterium tuberculosis · M. leprae · non-tuberculous mycobacteria (MAC, kansasii, marinum, fortuitum, chelonae, abscessus)"},
+  /* end mic samplex */
   "surg-2028":{subject:"surg",parent:"surg-samplex",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
     desc:"Wound Healing · Surgical Infections"},
   "epi-ce2-harm":{subject:"epi",parent:"epi-samplex",icon:"⚠️",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Harm",
@@ -1487,7 +1584,7 @@ const CATEGORIES={
     desc:"Antiseizure agents, anti-Parkinson medications, and drugs for dementia"},
 };
 /* folder names are kept as the user gives them ("07_Intestinal Cestodes"); on screen the "07_" reads "07 · " */
-for(const c of Object.values(CATEGORIES))if(c&&typeof c.title==="string")c.title=c.title.replace(/^(\d+)_\s*/,"$1 · ");
+for(const c of Object.values(CATEGORIES))if(c&&typeof c.title==="string")c.title=c.title.replace(/^(\d+[a-z]?)_\s*/i,"$1 · ");
 
 /* folders only appear once they hold 2+ exams; a one-exam folder is skipped so its exam is one tap closer */
 const catSize=c=>Object.values(EXAMS).filter(x=>x.category===c&&!x.mixed).length;
@@ -2470,7 +2567,7 @@ function renderHome(){
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 6, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 7, 2026</p>
   </div>${prog.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(prog,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
@@ -2802,7 +2899,7 @@ function catCardHTML(k,id,c){ /* folder card · counts include the exams in its 
   const cex=catExams(id).filter(([,e])=>e.subject===k&&!e.mixed);
   const n=cex.length,it=cex.reduce((a,[,e])=>a+e.data.length,0),nsub=subCats(id).length;
   const hay=searchHay(s.name,c.title,c.desc,...subCats(id).map(x=>CATEGORIES[x].title+" "+CATEGORIES[x].desc),cex.map(([eid,e])=>[e.title,e.desc,(e.tags||[]).join(" "),eid]).flat().join(" "));
-  const num=String(c.title).match(/^(\d+) · (.+)$/);   /* numbered topic folders: the number goes in the tile, the title is just the name */
+  const num=String(c.title).match(/^(\d+[a-z]?) · (.+)$/);   /* numbered topic folders: the number goes in the tile, the title is just the name */
   return `<a class="scard" href="#/s/${k}/${id}" data-search="${esc(hay)}">
       <div class="sicon${num?" snum":""}" style="background:${c.color||s.color}">${num?num[1]:c.icon}</div>
       <div class="fcol"><b class="ftitle">${num?esc(num[2]):c.title}</b>
@@ -2870,7 +2967,7 @@ function renderCategory(k,catKey){
   const catMasteryPct=all.length>0?Math.round(catRecords.reduce((a,b)=>a+b.pct,0)/all.length):0;
   const chain=[];for(let p=c.parent;p&&CATEGORIES[p];p=CATEGORIES[p].parent)chain.unshift(p);
   const crumbs=chain.map(p=>`<a href="#/s/${k}/${p}">${CATEGORIES[p].title}</a> <span>›</span> `).join("");
-  const num=String(c.title).match(/^(\d+) · (.+)$/);   /* numbered topic folder: number in the tile, like its card */
+  const num=String(c.title).match(/^(\d+[a-z]?) · (.+)$/);   /* numbered topic folder: number in the tile, like its card */
   const up=c.parent&&CATEGORIES[c.parent]?{href:`#/s/${k}/${c.parent}`,label:CATEGORIES[c.parent].title}:{href:`#/s/${k}`,label:s.name};
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <a href="#/s/${k}">${s.name}</a> <span>›</span> ${crumbs}<b>${c.title}</b>${themeBtnHTML("","margin-left:auto")}</div>
