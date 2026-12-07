@@ -237,5 +237,20 @@
   "choices": {
    "D": "Formed and semi-formed only"
   }
+ },
+ "S26-80": {
+  "row": [
+   "L",
+   "MATCHING (Parasite → diagnostic stage): Trypanosoma cruzi",
+   [
+    "Epimastigote",
+    "Oocyst",
+    "Trypomastigote",
+    "Tachyzoite"
+   ],
+   2,
+   "<div style=\"margin-top:0px\">By the trans (PAR 11), the diagnostic stage of T. cruzi is the <b>trypomastigote</b> seen in the patient's blood (acute phase). The amastigote is the intracellular tissue form in heart muscle and chagomas; the amastigote is the diagnostic stage of <b>Leishmania</b> spp. <b>Note:</b> the original key took amastigote, so that choice was replaced here (the epimastigote is the stage in the triatomine bug).</div><div style=\"margin-top:6px\"><b>Also asked as:</b><ul style=\"margin:4px 0 0 18px;padding:0\"><li><span style=\"font-size:12px;color:var(--muted)\">L26-18</span> Diagnostic stage: Trypanosoma spp. → <b>Amastigote</b></li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 2 sets: S26-80 · L26-18</span></div>"
+  ],
+  "why": "GitHub issue #1 (2026-12-07): key changed to Trypomastigote per the PAR 11 trans; Amastigote choice replaced by Epimastigote. Keep this row on future updates."
  }
 }
