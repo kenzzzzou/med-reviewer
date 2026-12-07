@@ -2985,12 +2985,7 @@ function renderCategory(k,catKey){
   </div>
   <div class="search-area">
     ${all.length>6?`<input type="search" class="search-input" placeholder="Search exams in ${c.title}…" aria-label="Search exams in ${c.title}">`:""}
-    ${(()=>{ /* a sub-folder that only holds folders becomes a heading with its cards right here — one click less */
-      const group=id=>!Object.values(EXAMS).some(e=>e.category===id)&&subCats(id).length>0;
-      const plain=subs.filter(id=>!group(id)),groups=subs.filter(group);
-      return (plain.length?`<div class="search-sec"><h3 class="sect-h">Folders</h3><div class="sgrid">${plain.map(id=>catCardHTML(k,id,CATEGORIES[id])).join("")}</div></div>`:"")+
-        groups.map(g=>`<div class="search-sec"><h3 class="sect-h"><a class="sect-link" href="#/s/${k}/${g}">${CATEGORIES[g].title}</a></h3><div class="sgrid">${subCats(g).filter(id=>CATEGORIES[id].subject===k).map(id=>catCardHTML(k,id,CATEGORIES[id])).join("")}</div></div>`).join("");
-    })()}
+    ${subs.length?`<div class="search-sec"><h3 class="sect-h">Folders</h3><div class="sgrid">${subs.map(id=>catCardHTML(k,id,CATEGORIES[id])).join("")}</div></div>`:""}   <!-- every sub-folder is a card you click into (user, 2026-12-07) -->
     ${exs.length?`<div class="search-sec"><h3 class="sect-h">Exams</h3>${sessionBarHTML(exs.map(([id])=>id))}<div class="ecards">${exs.map(([id,e])=>examCardHTML(id,e)).join("")}</div></div>`:
     subs.length?"":`<div class="emptybox"><div class="big">📭</div><b>No exams in this category yet</b>
       <p style="font-size:13.5px;margin-top:4px">Exams in the <b>${c.title}</b> folder will appear here.</p>
