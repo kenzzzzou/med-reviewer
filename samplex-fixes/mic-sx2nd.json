@@ -1,0 +1,126 @@
+{
+ "B28-92": {
+  "rat": [
+   [
+    "ADP-ribosylates ₛ Gₒ → ↑cAMP",
+    "ADP-ribosylates Gₛ → ↑cAMP"
+   ]
+  ]
+ },
+ "B25-2": {
+  "rat": [
+   [
+    "<b>ADP-ribosylates G</b> → adenylyl cyclase locked on → <b>↑cAMP s</b>",
+    "<b>ADP-ribosylates Gₛ</b> → adenylyl cyclase locked on → <b>↑cAMP</b>"
+   ]
+  ]
+ },
+ "B28-87": {
+  "rat": [
+   [
+    "<b>ADP-RIBOSYLATES the Gₒ subunit</b> of the inhibitory",
+    "<b>ADP-RIBOSYLATES the Gᵢ subunit</b> of the inhibitory"
+   ],
+   [
+    "<b>ADP-RIBOSYLATES the Gₒ subunit</b>, disrupting",
+    "<b>ADP-RIBOSYLATES the Gᵢ subunit</b>, disrupting"
+   ]
+  ]
+ },
+ "B27-37": {
+  "rat": [
+   [
+    "ADP-ribosylates G and causes",
+    "ADP-ribosylates Gᵢ and causes"
+   ]
+  ]
+ },
+ "B26-41": {
+  "rat": [
+   [
+    "ADP-ribosylates G → <b>LYMPHOCYTOSIS</b>, histamine sensitization, i increased insulin",
+    "ADP-ribosylates Gᵢ → <b>LYMPHOCYTOSIS</b>, histamine sensitization, increased insulin"
+   ]
+  ]
+ },
+ "B25-36": {
+  "rat": [
+   [
+    "ADP-ribosylates G → <b>LYMPHOCYTOSIS</b>, histamine sensitization, i increased insulin",
+    "ADP-ribosylates Gᵢ → <b>LYMPHOCYTOSIS</b>, histamine sensitization, increased insulin"
+   ]
+  ]
+ },
+ "B25-42": {
+  "rat": [
+   [
+    "ADP-ribosylates G → <b>LYMPHOCYTOSIS</b>, histamine sensitization, i increased insulin",
+    "ADP-ribosylates Gᵢ → <b>LYMPHOCYTOSIS</b>, histamine sensitization, increased insulin"
+   ]
+  ]
+ },
+ "B25-46": {
+  "rat": [
+   [
+    "ADP-ribosylates G → <b>LYMPHOCYTOSIS</b>, histamine sensitization, i increased insulin",
+    "ADP-ribosylates Gᵢ → <b>LYMPHOCYTOSIS</b>, histamine sensitization, increased insulin"
+   ]
+  ]
+ },
+ "B24-9": {
+  "rat": [
+   [
+    "ADP-ribosylates G → <b>LYMPHOCYTOSIS</b>, histamine sensitization, i increased insulin",
+    "ADP-ribosylates Gᵢ → <b>LYMPHOCYTOSIS</b>, histamine sensitization, increased insulin"
+   ]
+  ]
+ },
+ "B24-11": {
+  "rat": [
+   [
+    "ADP-ribosylates G → <b>LYMPHOCYTOSIS</b>, histamine sensitization, i increased insulin",
+    "ADP-ribosylates Gᵢ → <b>LYMPHOCYTOSIS</b>, histamine sensitization, increased insulin"
+   ]
+  ]
+ },
+ "B25-99": {
+  "rat": [
+   [
+    "CO and H produced by fermentation 2 2",
+    "CO₂ and H₂ produced by fermentation"
+   ]
+  ]
+ },
+ "B28-99": {
+  "stem": [
+   [
+    "MATCHING TYPE (for numbers 99–100). Match the disease with the organism: A. Burkholderia cepacia B. Burkholderia mallei C. Burkholderia pseudomallei Human glanders",
+    "Which Burkholderia species causes human glanders?"
+   ]
+  ]
+ },
+ "B28-100": {
+  "stem": [
+   [
+    "MATCHING TYPE (for numbers 99–100). Match the disease with the organism: A. Burkholderia cepacia B. Burkholderia mallei C. Burkholderia pseudomallei Whitmore's Disease",
+    "Which Burkholderia species causes Whitmore's disease?"
+   ]
+  ]
+ },
+ "B27-57": {
+  "stem": [
+   [
+    "The antibiotic of choice for this case is:",
+    "A 50-year-old with a 20-day non-productive cough and patchy lung infiltrates fails a week of a second-generation cephalosporin; the cause is Mycoplasma pneumoniae. The antibiotic of choice for this case is:"
+   ]
+  ]
+ },
+ "B27-56": {
+  "stem": [
+   [
+    "A 50-year-old male known hypertensive with impaired fasting glucose came into your clinic with a 20-day history of non-productive cough, accompanied by mild undocumented fever, and lethargy. The patient was given a second generation cephalosporin. After a week of treatment, the patient has persistence of symptoms and is now accompanied by blood-tinged sputum. Chest x-ray revealed patchy lung infiltrates. Sputum culture showed no growth and gram stain showed gram positive cocci in chains.",
+    "A 50-year-old male known hypertensive with impaired fasting glucose came into your clinic with a 20-day history of non-productive cough, accompanied by mild undocumented fever, and lethargy. The patient was given a second generation cephalosporin. After a week of treatment, the patient has persistence of symptoms and is now accompanied by blood-tinged sputum. Chest x-ray revealed patchy lung infiltrates. Sputum culture showed no growth and gram stain showed gram positive cocci in chains. What is the most likely organism?"
+   ]
+  ]
+ }
+}
