@@ -1,0 +1,241 @@
+{
+ "S23-16": {
+  "rat": [
+   [
+    "⚠ The S23 key printed B/C.",
+    "⚠ The S23 key printed two answers (T. saginata and H. diminuta)."
+   ]
+  ]
+ },
+ "PF28-19": {
+  "rat": [
+   [
+    "A is heteroinfection; B is external autoinfection (anus-to-mouth).",
+    "Eggs from one person reaching another person's mouth is heteroinfection; anus-to-mouth or fingertip transfer is external autoinfection."
+   ]
+  ]
+ },
+ "PF18-12": {
+  "rat": [
+   [
+    "The paper marked C/D",
+    "The paper marked both H. nana and H. diminuta"
+   ]
+  ]
+ },
+ "PF16-58": {
+  "rat": [
+   [
+    "— both sit under choice B.",
+    "— both are in the “Cysticercus cellulosae/bovis” choice."
+   ]
+  ]
+ },
+ "PF16-60": {
+  "rat": [
+   [
+    " (choice B).",
+    "."
+   ]
+  ]
+ },
+ "R2-22": {
+  "rat": [
+   [
+    "so B–D are true",
+    "so the three “has no …” statements are true"
+   ]
+  ]
+ },
+ "R2-83": {
+  "rat": [
+   [
+    "so A is inappropriate",
+    "so “motile trophozoites as well as cysts” is the inappropriate statement"
+   ]
+  ]
+ },
+ "F24-61": {
+  "rat": [
+   [
+    "The key printed D (Cercaria)",
+    "The key printed Cercaria"
+   ],
+   [
+    "Answer A by the trans; the key's D looks like an error.",
+    "By the trans the answer is amoeboid trophozoites; the key's cercaria looks like an error. The site follows the pooled bank's answer column."
+   ]
+  ]
+ },
+ "PF18-85": {
+  "rat": [
+   [
+    "reads A (cyst)",
+    "reads cyst"
+   ]
+  ]
+ },
+ "PF16-22": {
+  "rat": [
+   [
+    "so D could also be argued; the key chose C.",
+    "so “cosmopolitan” could also be argued; the key chose “no satisfactory treatment”."
+   ]
+  ]
+ },
+ "PF19-32": {
+  "rat": [
+   [
+    "read A (Iodamoeba)",
+    "read Iodamoeba"
+   ]
+  ]
+ },
+ "R4-59": {
+  "rat": [
+   [
+    "reads C (Both), but the compiled samplex keys A (Enterotest)",
+    "reads Both, but the compiled samplex keys Enterotest"
+   ]
+  ]
+ },
+ "L26-16": {
+  "rat": [
+   [
+    "The key accepts B or C.",
+    "The key accepts stool or duodenal aspirate."
+   ]
+  ]
+ },
+ "PF18-41": {
+  "rat": [
+   [
+    "read A (pathogenic)",
+    "read pathogenic"
+   ]
+  ]
+ },
+ "PF18-18": {
+  "rat": [
+   [
+    "Answer follows the paper (D).",
+    "Answer follows the paper (atovaquone)."
+   ],
+   [
+    "A is false (cat feces), B is false (tissue cysts contain bradyzoites), and C is false (the brain is primarily involved).",
+    "The other statements are false: oocysts are shed in cat (not rat) feces, tissue cysts contain bradyzoites, and the brain (not the liver) is primarily involved."
+   ]
+  ]
+ },
+ "PS27-69": {
+  "rat": [
+   [
+    "The key takes A, at the height of fever.",
+    "The key takes “at the height of fever”."
+   ]
+  ]
+ },
+ "PF27-63": {
+  "rat": [
+   [
+    "The key printed B (every 24–48 hours).",
+    "The key printed every 24–48 hours."
+   ],
+   [
+    "for 48 hours (choice D).",
+    "for 48 hours (also one of the choices)."
+   ]
+  ]
+ },
+ "PF16-48": {
+  "rat": [
+   [
+    "so D is also true, but the key chose A.",
+    "so “man is the intermediate host” is also true, but the key chose the ring-form statement."
+   ]
+  ]
+ },
+ "PF19-13": {
+  "rat": [
+   [
+    "chose 'D. Only A & B' (adding cryptozoites)",
+    "chose “Hypnozoites and cryptozoites only” (adding cryptozoites)"
+   ]
+  ],
+  "choices": {
+   "D": "Hypnozoites and cryptozoites only"
+  }
+ },
+ "PI26-2": {
+  "rat": [
+   [
+    "T. saginata and H. diminuta are unarmed.",
+    "T. saginata and H. diminuta are unarmed; H. nana has a single ring of hooklets. (The original paper listed T. saginata twice; the repeat was replaced with H. nana.)"
+   ]
+  ],
+  "choices": {
+   "C": "Hymenolepis nana"
+  }
+ },
+ "PI26-4": {
+  "rat": [
+   [
+    "Read each picture by those features (A immature, B mature, C gravid).",
+    "Read each picture by those features (A immature, B mature, C gravid). The picture is not reproduced here; the answer follows the key."
+   ]
+  ],
+  "stem": [
+   [
+    "Identify the stage of development of each.",
+    "Identify the stage of development of each. (Picture not reproduced.)"
+   ]
+  ]
+ },
+ "S23-84": {
+  "stem": [
+   [
+    "seen: Normal, regular-sized red blood cells 1-2 trophozoites per RBCs Few banana-shaped gametocytes Which",
+    "seen: normal, regular-sized red blood cells; 1–2 trophozoites per RBC; few banana-shaped gametocytes. Which"
+   ]
+  ]
+ },
+ "S22-61": {
+  "stem": [
+   [
+    "seen: ● Larger than normal red blood cells ● 1 trophozoite per RBC ● Pigmented schizonts and gametocytes Which of the following is the most likely infecting organisms?",
+    "seen: larger than normal red blood cells; 1 trophozoite per RBC; pigmented schizonts and gametocytes. Which of the following is the most likely infecting organism?"
+   ]
+  ]
+ },
+ "S23-76": {
+  "stem": [
+   [
+    "seen: Larger than normal, ovoid red blood cells Ruffled cell edges of some RBCs 1-2 trophozoites per RBCs Which",
+    "seen: larger than normal, ovoid red blood cells; ruffled cell edges of some RBCs; 1–2 trophozoites per RBC. Which"
+   ]
+  ]
+ },
+ "S22-34": {
+  "stem": [
+   [
+    "Case for questions numbers 34 to 36 A 22-year old previous healthy",
+    "Case: A 22-year-old previously healthy"
+   ]
+  ]
+ },
+ "S23-6": {
+  "choices": {
+   "D": "All of the above"
+  }
+ },
+ "FR27-17": {
+  "choices": {
+   "D": "Puncture the cyst and instill anthelminthics after"
+  }
+ },
+ "R4-57": {
+  "choices": {
+   "D": "Formed and semi-formed only"
+  }
+ }
+}
