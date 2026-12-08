@@ -2459,7 +2459,10 @@ function launchCustomBlock(title){ /* assemble the pool, register a scratch exam
    "custom" = the usual pickers with this page's exams ticked; "hy" = every Exam 1 (repeated questions) in the folder,
    started straight away (Anki: a temporary custom deck; Tutor/Exam: one shuffled block of all of them). */
 const isHYExam=id=>/-hy$/.test(id);   /* samplex "Exam 1 — Repeated Questions" banks; Lecture Exams' Exam 1s are not repeats */
-const scopeHY=sc=>scopeExamIds(sc).filter(id=>EXAMS[id]&&EXAMS[id].data.length&&isHYExam(id,EXAMS[id]));
+/* High-yield lives only inside one samplex (e.g. "2nd Shifting Exam", "Pre-Finals", or a topic folder in them).
+   The general "Samplex" folder can hold several samplexes (2nd, 3rd shifting…), so it never pools them together. */
+const isSamplexRoot=c=>!!CATEGORIES[c]&&/^samplex$/i.test(String(CATEGORIES[c].title||"").trim());
+const scopeHY=sc=>isSamplexRoot(sc)||!CATEGORIES[sc]?[]:scopeExamIds(sc).filter(id=>EXAMS[id]&&EXAMS[id].data.length&&isHYExam(id,EXAMS[id]));
 let RM=null;
 function openReviewChooser(kind,scope){
   const sc=scopeKey(scope);if(!sc&&kind!=="custom")return;   /* no scope (home page) = pick from every subject */
