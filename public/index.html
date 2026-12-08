@@ -851,7 +851,7 @@ try{
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
 <script src="data/epi.js?v=20261204a"></script>
-<script src="data/micro.js?v=20261208d"></script>
+<script src="data/micro.js?v=20261208e"></script>
 </head>
 <body>
 
@@ -1496,6 +1496,10 @@ const EXAMS={
     desc:"Signature disease, key toxin or virulence factor, culture and biochemical results, and treatment for Vibrio cholerae · V. parahaemolyticus · V. vulnificus · Campylobacter jejuni · Helicobacter pylori",
     tags:["lecture", "lecture exam", "mic 09", "microbiology", "profiles", "organism profile", "doc", "dalumpines", "vibrio", "cholerae", "cholera", "o1", "o139", "el tor", "classic", "ogawa", "inaba", "hikojima", "toxin-coregulated pilus", "cholera toxin", "gm1", "adenylyl cyclase", "camp", "rice water", "shooting star", "tcbs", "bromothymol blue", "alkaline peptone water", "tetracycline", "parahaemolyticus", "vulnificus", "raw oysters", "hemorrhagic bullae", "halophilic", "campylobacter", "jejuni", "fetus", "coli", "seagull wing", "gull wing", "darting motility", "microaerophilic", "capnophilic", "42c", "hippurate", "skirrow", "cdt", "cytolethal distending toxin", "crypt abscess", "guillain-barre", "gbs", "gm-1 ganglioside", "molecular mimicry", "reactive arthritis", "azithromycin", "helicobacter", "pylori", "urease", "vaca", "caga", "baba", "saba", "stuart", "clotest", "rapid urease test", "phenol red", "triple therapy", "quadruple therapy", "warren and marshall", "gastric adenocarcinoma", "malt"],
     data:rawBank("MIC_L09_PROF_RAW").map(toQ)},
+  "mic-l10-prof":{subject:"micro",category:"mic-l10",icon:"📋",cls:"sec-teal",title:"Exam 1 — Organism Profiles",short:"Haemophilus & Zoonoses · Exam 1",
+    desc:"Signature disease, key toxin or virulence factor, culture and biochemical results, and treatment for Haemophilus influenzae & ducreyi · Bordetella pertussis · Brucella · Francisella tularensis · Yersinia pestis & enterocolitica · Pasteurella multocida",
+    tags:["lecture", "lecture exam", "mic 10", "microbiology", "profiles", "organism profile", "doc", "mesina", "haemophilus", "influenzae", "ducreyi", "aegyptius", "factor x", "factor v", "hemin", "nad", "satellitism", "satellite phenomenon", "chocolate agar", "isovitalex", "prp", "polyribitol", "hib", "conjugate vaccine", "chancroid", "school of fish", "hacek", "bordetella", "pertussis", "whooping cough", "bvgas", "pertussis toxin", "adenylate cyclase toxin", "tracheal cytotoxin", "dermonecrotic", "filamentous hemagglutinin", "pertactin", "bordet-gengou", "regan-lowe", "catarrhal", "paroxysmal", "convalescent", "erythromycin", "dtap", "tdap", "brucella", "brucellosis", "malta fever", "undulant fever", "abortus", "melitensis", "suis", "canis", "prozone", "blocking antibodies", "brucellacapt", "doxycycline", "rifampin", "francisella", "tularensis", "tularemia", "rabbit fever", "cystine", "bsl-3", "jellison", "ulceroglandular", "parinaud", "dermacentor", "chrysops", "streptomycin", "yersinia", "pestis", "plague", "black death", "xenopsylla", "buboes", "bubonic", "septicemic", "pneumonic", "f1 capsule", "v and w antigens", "yersiniabactin", "plasminogen activating protease", "enterocolitica", "pseudotuberculosis", "cold enrichment", "cin agar", "terminal ileum", "pseudoappendicitis", "hla-b27", "pasteurella", "multocida", "cat bite", "dog bite", "penicillin g"],
+    data:rawBank("MIC_L10_PROF_RAW").map(toQ)},
   /* end mic lecture */
   /* mic samplex */
   "mic-sx07-hy":{subject:"micro",category:"mic-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Enterobacteriaceae Samplex · Exam 1",
@@ -1701,6 +1705,8 @@ const CATEGORIES={
     desc:"MIC 08 · Dr. Shieh-Alag · Pseudomonas aeruginosa · Burkholderia pseudomallei, mallei & cepacia · Stenotrophomonas maltophilia · Acinetobacter"},
   "mic-l09":{subject:"micro",parent:"micro-practice",icon:"🌊",color:"#16a34a",cls:"sec-rose",title:"09_Vibrio, Campylobacter & Helicobacter",
     desc:"MIC 09 · Dr. Dalumpines · Vibrio cholerae, parahaemolyticus & vulnificus · Campylobacter jejuni · Helicobacter pylori"},
+  "mic-l10":{subject:"micro",parent:"micro-practice",icon:"🐀",color:"#16a34a",cls:"sec-rose",title:"10_Haemophilus, Bordetella, Brucella, Francisella, Yersinia, Pasteurella",
+    desc:"MIC 10 · Dr. Mesina · Haemophilus influenzae & ducreyi · Bordetella pertussis · Brucella · Francisella tularensis · Yersinia pestis & enterocolitica · Pasteurella multocida"},
   /* end mic lecture */
   /* mic samplex */
   "mic-sx2nd":{subject:"micro",parent:"micro-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
