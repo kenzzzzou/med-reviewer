@@ -851,7 +851,7 @@ try{
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
 <script src="data/epi.js?v=20261204a"></script>
-<script src="data/micro.js?v=20261207c"></script>
+<script src="data/micro.js?v=20261208a"></script>
 </head>
 <body>
 
@@ -1483,6 +1483,12 @@ const EXAMS={
     tags:["samplex", "pre-finals", "pooled", "past exams", "par 12", "plasmodium", "malaria", "falciparum", "vivax", "malariae", "ovale", "knowlesi", "anopheles", "hypnozoite", "relapse", "recrudescence", "blackwater", "cerebral malaria", "smear", "asked once"],
     data:rawBank("PARA_SX12_ONCE_RAW").map(toQ)},
   /* end para samplex */
+  /* mic lecture */
+  "mic-l07-prof":{subject:"micro",category:"mic-l07",icon:"📋",cls:"sec-teal",title:"Exam 1 — Organism Profiles",short:"Enterobacteriaceae · Exam 1",
+    desc:"Signature disease, key toxin or virulence factor, media and biochemical results, and treatment or resistance for E. coli and its pathotypes (ETEC, EIEC, EPEC, EHEC, EAEC) · Shigella · Salmonella · Klebsiella · Enterobacter · Serratia · Proteus · Yersinia enterocolitica",
+    tags:["lecture", "lecture exam", "mic 07", "microbiology", "enterobacteriaceae", "enteric bacteria", "profiles", "organism profile", "doc", "reyes", "e. coli", "escherichia", "etec", "eiec", "epec", "ehec", "stec", "eaec", "o157:h7", "cfa", "intimin", "bundle-forming pilus", "lee", "shiga-like toxin", "hus", "shigella", "dysentery", "tenesmus", "ciprofloxacin", "salmonella", "typhi", "paratyphi", "enteric fever", "typhoid", "rose spots", "enterocolitis", "septicemia", "klebsiella", "currant jelly", "st16", "st258", "esbl", "carbapenemase", "k1", "liver abscess", "enterobacter", "cloacae", "aerogenes", "cronobacter", "ampc", "serratia", "marcescens", "prodigiosin", "endocarditis", "proteus", "mirabilis", "vulgaris", "urease", "lysine deaminase", "yersinia enterocolitica", "cin agar", "xld", "ssa", "hektoen", "bismuth sulfite", "sorbitol macconkey", "colony morphology", "gram stain", "motility", "oxidase", "nitrate"],
+    data:rawBank("MIC_L07_PROF_RAW").map(toQ)},
+  /* end mic lecture */
   /* mic samplex */
   "mic-sx07-hy":{subject:"micro",category:"mic-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Enterobacteriaceae Samplex · Exam 1",
     desc:"Proteus and ammonia-smelling urine · E. coli on EMB agar · Enterobacter AmpC resistance · Shiga-like toxin · the EHEC pathotype",
@@ -1680,6 +1686,10 @@ const CATEGORIES={
   "para-sx12":{subject:"para",parent:"para-sx-prefinals",icon:"🦟",color:"#b45309",cls:"sec-amber",title:"12_Plasmodium",
     desc:"Plasmodium falciparum · P. vivax · P. malariae · P. ovale · P. knowlesi"},
   /* end para samplex */
+  /* mic lecture */
+  "mic-l07":{subject:"micro",parent:"micro-practice",icon:"🦠",color:"#16a34a",cls:"sec-rose",title:"07_Enterobacteriaceae",
+    desc:"MIC 07 · Dr. Reyes · Escherichia coli & its pathotypes · Shigella · Salmonella · Klebsiella · Enterobacter · Serratia · Proteus"},
+  /* end mic lecture */
   /* mic samplex */
   "mic-sx2nd":{subject:"micro",parent:"micro-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
     desc:"Topics 07–14"},
