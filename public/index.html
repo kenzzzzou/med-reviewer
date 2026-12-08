@@ -86,6 +86,8 @@
   .tday .tbtns{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:12px}
   .tday .btn.hero-cta,.tday .btn.hero-sub{padding:8px 14px;font-size:14px}
   .tday .tlink{color:#fff;opacity:.9;font-size:13px;font-weight:600}
+  .tday .tlink-b{background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-decoration:underline}
+  .tday .tlink-b.armed{opacity:1;text-decoration:none;background:rgba(255,255,255,.2);border-radius:6px;padding:2px 6px}
   .btn.hero-sub{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:8px 14px;border-radius:10px;font-size:13.5px}
   .btn.hero-sub:hover{background:rgba(255,255,255,.24);color:#fff}
   .sstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
@@ -116,6 +118,17 @@
   .soon-link[hidden]{display:none}
   .scard.scard-home{flex-wrap:wrap;align-items:center;row-gap:0}
   .scard-home .sname{flex:1;min-width:0}
+  @media(max-width:600px){   /* phones: one compact row per subject (icon · name + size · due / avg / studied) */
+    .sgrid:has(.scard-home){gap:10px}
+    .scard.scard-home{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ic nm st" "ic ct st";column-gap:12px;row-gap:1px;padding:12px 14px;align-items:center}
+    .scard-home .sicon{grid-area:ic;width:40px;height:40px;flex-basis:40px;font-size:20px;border-radius:11px}
+    .scard-home .sname{grid-area:nm;align-self:end;font-size:15px}
+    .scard-home .scount{grid-area:ct;align-self:start;margin:0;padding:0;border:0;font-size:12px}
+    .scard-home .sstats{grid-area:st;display:flex;margin:0}
+    .scard-home .sstats .ss{padding:0 8px;text-align:center}.scard-home .sstats .ss:first-child{padding-left:0}.scard-home .sstats .ss:last-child{padding-right:0}
+    .scard-home .sstats .ss b{font-size:14.5px}.scard-home .sstats .ss span{font-size:10.5px}
+    .scard-home .skipc{grid-area:st}
+  }
   .scard-home .sstats,.scard-home .scount{flex:0 0 100%}
   .scard-home .sstats{margin-top:14px}
   .pstats-sub{margin-top:12px}
@@ -459,6 +472,9 @@
   .adecks td a:not(.btn):hover{color:var(--blue)}
   .adecks tr.aex td a:not(.btn){color:var(--muted)}
   .ptable.adecks{min-width:0}
+  .adeck-tools{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+  .adeck-tools .afold-all{margin-left:0}
+  .adk{display:flex;align-items:center;gap:2px}.adk-l{min-width:0}
   .adecks td:first-child{white-space:normal}
   .btn.abtn{padding:6px 14px;font-size:13px;box-shadow:none}
   .ratebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
@@ -542,7 +558,6 @@
   @media(max-width:600px){.atotals{gap:22px}.adecks tr.aex td:first-child{padding-left:16px}.ratebar{gap:6px}.rate-b{padding:10px 2px}
     .adecks th,.adecks td{padding:8px 3px;font-size:13px}.adecks th{font-size:10.5px;letter-spacing:0}
     .adecks td:first-child{padding-left:8px}.adecks .acount{display:none}.adecks .abtn{padding:6px 8px;font-size:12px;min-width:0}
-    .adecks .afold-all{display:block;margin:4px 0 0}
     .ptable.adecks{table-layout:fixed;width:100%}
     .adecks th:nth-child(2),.adecks th:nth-child(3),.adecks th:nth-child(4){width:40px;font-size:10px;text-transform:none;letter-spacing:0}
     .adecks th:nth-child(5){width:64px}
@@ -673,6 +688,30 @@
   .trendline{margin-top:10px;font-size:13px;color:var(--muted)}
   .weaknote{margin-top:8px;font-size:13px;color:var(--amber);font-weight:600}
   .ptable-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--card);margin-top:10px}
+  /* My Progress: taken exams first, grouped by folder; not-started folded away */
+  .psec{margin-top:24px}.psec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+  .psec-sum{font-size:12.5px;font-weight:500;color:var(--muted)}
+  .ptab{border:1px solid var(--border);border-radius:14px;background:var(--card);overflow:hidden}
+  .prow{display:grid;grid-template-columns:minmax(0,1fr) 64px 56px 56px 88px 112px 52px 52px 48px;align-items:center;gap:0 8px;padding:9px 14px;border-top:1px solid var(--border);font-size:13.5px}
+  .prow.phead{border-top:0;font-size:12px;color:var(--muted);font-weight:600;padding-top:10px;padding-bottom:8px}
+  .prow .pc{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .prow .pc-0{color:var(--muted)}
+  .pex{color:var(--ink);text-decoration:none;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pex:hover{color:var(--blue)}
+  .pfold{padding:8px 14px 4px;font-size:12px;font-weight:600;color:var(--muted);border-top:1px solid var(--border);background:var(--grey)}
+  .pfold+.prow{border-top:0}
+  .pns{margin-top:8px;border:1px dashed var(--border);border-radius:12px;padding:8px 14px;background:var(--card)}
+  .pns>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .pns-list{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+  .pns-g{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+  .pns-f{flex:0 0 100%;font-size:12px;font-weight:600;color:var(--muted)}
+  .pns-g a{color:var(--blue-d);text-decoration:none}.pns-g a:hover{text-decoration:underline}
+  @media(max-width:700px){   /* phones: each exam = name, then its numbers on one wrapped line (empty ones hidden) */
+    .prow.phead{display:none}
+    .prow{grid-template-columns:none;display:flex;flex-wrap:wrap;gap:3px 12px;padding:10px 14px}
+    .prow .pex{flex:0 0 100%;white-space:normal}
+    .prow .pc{font-size:12.5px}.prow .pc::before{content:attr(data-l) " ";color:var(--muted)}
+    .prow .pc-0{display:none}
+  }
   .ptable{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
   .ptable th,.ptable td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
   .ptable th{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -680,6 +719,7 @@
   .pstats{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
   .pstat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 18px;min-width:120px}
   .pstat b{display:block;font-size:22px}.pstat span{font-size:12px;color:var(--muted)}
+  @media(max-width:600px){.pstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pstat{min-width:0;padding:10px 14px}.pstats-sub{margin-top:10px}}
   .qsearch{margin-top:18px}
   .qs-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:8px}
   .qs-item summary{cursor:pointer;font-weight:600;font-size:14.5px;line-height:1.45}
@@ -695,6 +735,7 @@
   .sync-nag a{font-weight:700;color:var(--blue-d);text-decoration:none}
   .sync-nag a:hover{text-decoration:underline}
   .sync-nag .nag-later{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:2px 0}
+  @media(max-width:600px){.sync-nag>span{flex-basis:100%}}
   .nag-btns{display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:flex-end}
   .nag-btns .btn{padding:8px 14px;font-size:13px}
   .undo-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:310;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--card);padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px;max-width:calc(100vw - 24px)}
@@ -2421,15 +2462,15 @@ const isHYExam=id=>/-hy$/.test(id);   /* samplex "Exam 1 — Repeated Questions"
 const scopeHY=sc=>scopeExamIds(sc).filter(id=>EXAMS[id]&&EXAMS[id].data.length&&isHYExam(id,EXAMS[id]));
 let RM=null;
 function openReviewChooser(kind,scope){
-  const sc=scopeKey(scope);if(!sc)return;
+  const sc=scopeKey(scope);if(!sc&&kind!=="custom")return;   /* no scope (home page) = pick from every subject */
   const ov=document.getElementById("rmOverlay");if(!ov)return;
-  const name=CATEGORIES[sc]?String(CATEGORIES[sc].title).replace(/^(\d+[a-z]?) · /,"$1 "):SUBJECTS[sc].name;
+  const name=!sc?"":CATEGORIES[sc]?String(CATEGORIES[sc].title).replace(/^(\d+[a-z]?) · /,"$1 "):SUBJECTS[sc].name;
   RM={kind,sc,name};
   if(kind==="hy"){const ids=scopeHY(sc),n=ids.reduce((a,id)=>a+EXAMS[id].data.length,0);
     document.getElementById("rmTitle").textContent="⭐ High-yield review";
     document.getElementById("rmSub").innerHTML=`All <b>${nf(n)}</b> repeated questions from the ${ids.length} high-yield exam${ids.length===1?"":"s"} (Exam 1${ids.length===1?"":"s"}) in ${esc(name)}, mixed together.`;}
   else{document.getElementById("rmTitle").textContent="🎯 Custom review";
-    document.getElementById("rmSub").innerHTML=`Pick which exams to mix next. Everything in ${esc(name)} starts ticked.`;}
+    document.getElementById("rmSub").innerHTML=sc?`Pick which exams to mix next. Everything in ${esc(name)} starts ticked.`:"Pick which exams to mix next, from any subject.";}
   const cur=getCustom(),left=cur?customLeft():0;
   document.getElementById("rmAnkiNote").textContent=left&&kind==="hy"?`Spaced repetition. Replaces your current custom study (${left} card${left===1?"":"s"} left); progress stays saved.`:"Spaced repetition. Ratings count for each card's own deck.";
   ov.hidden=false;ov.querySelector(".rm-opt")?.focus();
@@ -2440,7 +2481,7 @@ function openReviewChooser(kind,scope){
 function reviewGo(mode){
   if(!RM)return;const {kind,sc,name}=RM;
   if(kind==="custom"){
-    if(mode==="anki"){location.hash="#/anki/build-"+sc;return;}
+    if(mode==="anki"){location.hash=sc?"#/anki/build-"+sc:"#/anki/build";return;}
     openCustomBlock(sc,mode);return;
   }
   const ids=scopeHY(sc);
@@ -2609,7 +2650,8 @@ function todayHTML(prog){
     ?tile("Anki",`${nf(due)} card${due===1?"":"s"} due`,"Ready for review now","Study now","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`)
     :tile("Anki","Nothing due",newN?`${nf(newN)} new cards when you want them`:"You're all caught up","Learn new cards","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`));
   if(prog.length){const x=prog[0],ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length;
-    tiles.push(tile("Pick up where you left off",`${ex.icon} ${esc(ex.short||ex.title)}`,`${d}/${x.att.answers.length} answered${x.att.ts?" · "+agoText(x.att.ts):""}`,"Resume","#/exam/"+x.id));}
+    tiles.push(tile("Pick up where you left off",`${ex.icon} ${esc(ex.short||ex.title)}`,`${d}/${x.att.answers.length} answered${x.att.ts?" · "+agoText(x.att.ts):""}`,"Resume","#/exam/"+x.id,
+      `<button class="tlink tlink-b" data-clear="${x.id}" title="Discard this unfinished attempt">Discard</button>`));}
   const w=weakestExam();
   if(w)tiles.push(tile("Weakest topic",`${w.e.icon} ${esc(w.e.short||w.e.title)}`,`${w.pct}% correct over ${w.n} answers`,"Review in Anki","#/anki/e-"+w.id));
   return `<div class="today">${tiles.join("")}</div>`;
@@ -2651,22 +2693,23 @@ function renderHome(){
   const soonHTML=soon.length?`<div class="search-sec soon-sec">
       <p class="soon-line"><span>Coming soon:</span>${soon.map(([k,s])=>`<a class="soon-link" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}">${s.name}</a>`).join("")}</p>
     </div>`:"";
-  app.classList.toggle("wide",prog.length>0);
+  const rest=prog.slice(1);   /* the most recent one already sits in the blue "Pick up where you left off" box */
+  app.classList.toggle("wide",rest.length>0);
   app.innerHTML=`
-  <div class="home-grid ${prog.length?"has-side":""}"><div class="home-main">
+  <div class="home-grid ${rest.length?"has-side":""}"><div class="home-main">
   <div class="sitehero">
     <div class="hero-top"><h1><svg class="hero-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Med Reviewer Hub</h1><div class="hero-tr">${syncCfg()?`<a class="sync-mini" href="#/settings" title="Sync settings">☁️ <span data-sync-status data-state="${syncState()}">${esc(syncStatusText())}</span></a>`:""}<a class="theme-btn gear-btn" href="#/settings" title="Settings & Backup" aria-label="Settings & Backup">⚙️</a>${themeBtnHTML("","")}</div></div>
     <p>2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027</p>
     ${todayHTML(prog)}
     <div class="hero-links">
-      <button class="btn hero-sub" onclick="openCustomBlock()">Build a custom review block</button>
+      <button class="btn hero-sub" onclick="openReviewChooser('custom')">🎯 Custom review</button>
       ${weakCount?`<button class="btn hero-sub" onclick="launchWeak(25)">Drill my weak spots (${weakCount})</button>`:""}
       <a class="btn hero-sub" href="#/progress">My progress</a>
     </div>
   </div>
   ${dataWarnHTML()}
   ${syncNagHTML()}
-  ${prog.length?`<div class="cont-compact">${continueHTML(prog,"compact")}</div>`:""}
+  ${rest.length?`<div class="cont-compact">${continueHTML(rest,"compact")}</div>`:""}
   <div class="search-area">
     <input type="search" class="search-input" placeholder="Search exams, subjects, or any question text…" aria-label="Search subjects and exams">
     <div class="search-sec">
@@ -2677,8 +2720,8 @@ function renderHome(){
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 7, 2026</p>
-  </div>${prog.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(prog,"side")}</aside>`:""}</div>`;
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 8, 2026</p>
+  </div>${rest.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(rest,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
   bindSyncNag();
@@ -2692,11 +2735,11 @@ function continueHTML(prog,variant){
       ?`<div class="side-item"><a class="side-title" href="#/exam/${x.id}">${ex.icon} ${esc(ex.short||ex.title)}</a>
           <div class="side-meta">${d}/${x.att.answers.length} answered${ago?" · "+ago:""}</div>
           <div class="side-btns"><a class="btn side-resume" href="#/exam/${x.id}">Resume →</a><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button></div></div>`
-      :`<div class="resumeitem"><div><b>${ex.icon} ${ex.title}</b> <span class="chip skipc">${d}/${x.att.answers.length} answered${ago?" · "+ago:""}</span></div>
+      :`<div class="resumeitem"><div><b>${ex.icon} ${esc(ex.short||ex.title)}</b> <span class="chip skipc">${d}/${x.att.answers.length} answered${ago?" · "+ago:""}</span></div>
           <div class="resume-btns"><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button><a class="btn ghost" href="#/exam/${x.id}">Resume →</a></div></div>`;};
   return `<div class="resume-sec ${side?"side":""}">
     <div class="resume-head">
-      <h3 class="sect-h" style="margin:0">⏳ ${side?"Continue":"Continue where you left off"}${prog.length>1?` <span class="muted">(${prog.length})</span>`:""}</h3>
+      <h3 class="sect-h" style="margin:0">⏳ Also unfinished${prog.length>1?` <span class="muted">(${prog.length})</span>`:""}</h3>
       <button class="btn-flag" data-clear-all title="Discard every unfinished exam in this list">🧹 Clear all</button>
     </div>
     <div class="resumebox">${shown.map(item).join("")}
@@ -2770,18 +2813,33 @@ function renderProgress(){
   const tot=Object.values(stats).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]);
   const acc=tot[1]?Math.round(tot[0]/tot[1]*100):null;
   const pc=(ok,n)=>n?Math.round(ok/n*100)+"%":"—";
+  /* per subject: exams you've taken first (grouped by folder, like the site), the rest folded into "N not started" */
+  const folderPath=e=>{const t=[];for(let c=catOf(e),g=0;c&&CATEGORIES[c]&&g<8;c=CATEGORIES[c].parent,g++)t.unshift(CATEGORIES[c].title);return t.join(" › ");};
+  const PCOLS=[["Attempts","pa"],["Best","pb"],["Last","pl"],["Trend","pt"],["Accuracy","pacc"],["LOTS","plo"],["HOTS","pho"],["Weak","pw"]];
   const secs=Object.entries(SUBJECTS).map(([k,sj])=>{
     const exs=real.filter(([,e])=>e.subject===k);if(!exs.length)return "";
-    const rows=exs.map(([id,e])=>{
-      const h=getHist(id),b=getBest(id),st=stats[id]||[0,0,0,0,0,0];
-      const wk=Object.values(weakAll).filter(w=>w.r&&w.r[0]===id).length;
-      return `<tr><td><a href="#/s/${k}${catOf(e)?"/"+e.category:""}">${e.icon} ${esc(e.short||e.title)}</a></td>
-        <td>${h.length||(b?b.attempts:0)}</td><td>${b?b.pct+"%":"—"}</td><td>${h.length?h[h.length-1].pct+"%":"—"}</td>
-        <td>${sparkSVG(h.map(x=>x.pct),80,22)||"—"}</td><td>${pc(st[0],st[1])} <span class="muted">(${st[1]})</span></td>
-        <td>${pc(st[2],st[3])}</td><td>${pc(st[4],st[5])}</td><td>${wk||"—"}</td></tr>`;}).join("");
-    return `<h3 class="sect-h" style="margin:22px 0 0">${sj.icon} ${sj.name}</h3>
-      <div class="ptable-wrap"><table class="ptable"><thead><tr><th>Exam</th><th>Attempts</th><th>Best</th><th>Last</th><th>Trend</th><th>All-time accuracy</th><th>LOTS</th><th>HOTS</th><th>Weak</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  }).join("");
+    const info=exs.map(([id,e])=>{const h=getHist(id),b=getBest(id),st=stats[id]||[0,0,0,0,0,0];
+      return {id,e,h,b,st,taken:!!(b||h.length||st[1]),wk:Object.values(weakAll).filter(w=>w.r&&w.r[0]===id).length};});
+    const taken=info.filter(x=>x.taken),todo=info.filter(x=>!x.taken);
+    const groups=list=>{const m=new Map();for(const x of list){const f=folderPath(x.e);if(!m.has(f))m.set(f,[]);m.get(f).push(x);}return [...m];};
+    const cell=(cls,label,v,empty)=>`<span class="pc ${cls}${empty?" pc-0":""}" data-l="${label}">${v}</span>`;
+    const row=x=>{const {id,e,h,b,st,wk}=x,last=h.length?h[h.length-1].pct:null;
+      return `<div class="prow"><a class="pex" href="#/s/${k}${catOf(e)?"/"+e.category:""}">${e.icon} ${esc(e.short||e.title)}</a>
+        ${cell("pa","Attempts",h.length||(b?b.attempts:0),!(h.length||(b&&b.attempts)))}
+        ${cell("pb","Best",b?`<b class="${b.pct>=80?"sc-hi":b.pct>=60?"sc-mid":"sc-lo"}">${b.pct}%</b>`:"—",!b)}
+        ${cell("pl","Last",last!=null?last+"%":"—",last==null)}
+        ${cell("pt","Trend",sparkSVG(h.map(y=>y.pct),80,22)||"—",h.length<2)}
+        ${cell("pacc","Accuracy",`${pc(st[0],st[1])} <span class="muted">(${st[1]})</span>`,!st[1])}
+        ${cell("plo","LOTS",pc(st[2],st[3]),!st[3])}${cell("pho","HOTS",pc(st[4],st[5]),!st[5])}
+        ${cell("pw","Weak",wk?`<b class="sc-lo">${wk}</b>`:"—",!wk)}</div>`;};
+    const head=`<div class="prow phead"><span>Exam</span>${PCOLS.map(([l,c])=>`<span class="pc ${c}">${l}</span>`).join("")}</div>`;
+    const bests=taken.filter(x=>x.b),avg=bests.length?Math.round(bests.reduce((a,x)=>a+x.b.pct,0)/bests.length):null;
+    const takenHTML=taken.length?`<div class="ptab">${head}${groups(taken).map(([f,l])=>`${f?`<div class="pfold">📁 ${esc(f)}</div>`:""}${l.map(row).join("")}`).join("")}</div>`:"";
+    const todoHTML=todo.length?`<details class="pns"><summary>${taken.length?`${todo.length} not started`:`Not started yet · ${todo.length} exam${todo.length===1?"":"s"}`}</summary>
+        <div class="pns-list">${groups(todo).map(([f,l])=>`<div class="pns-g">${f?`<span class="pns-f">📁 ${esc(f)}</span>`:""}${l.map(x=>`<a href="#/s/${k}${catOf(x.e)?"/"+x.e.category:""}">${x.e.icon} ${esc(x.e.short||x.e.title)}</a>`).join("")}</div>`).join("")}</div></details>`:"";
+    return [taken.length,`<section class="psec"><h3 class="sect-h psec-h">${sj.icon} ${sj.name}<span class="psec-sum">${taken.length} of ${exs.length} taken${avg!=null?` · ${avg}% avg best`:""}</span></h3>
+      ${takenHTML}${todoHTML}</section>`];
+  }).filter(Boolean).map((x,i)=>[...x,i]).sort((a,b)=>(b[0]>0)-(a[0]>0)||a[2]-b[2]).map(x=>x[1]).join("");   /* subjects you've studied first */
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>📊 My Progress</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="pstats">
@@ -3850,7 +3908,7 @@ function renderAnkiHome(){
   const subs=Object.entries(SUBJECTS).filter(([k])=>deckExams("s-"+k).length);
   const open=ankiOpenSubs();
   const row=(deck,label,cls,extra,after)=>{const c=deckCounts(deck,now),has=c.n+c.l+c.r>0;
-    return `<tr class="${cls}" ${extra||""}><td>${cls==="asub"?`<button class="afold" data-fold="${deck.slice(2)}" aria-expanded="${open.has(deck.slice(2))}" title="Show or hide this subject's topics"><span class="afold-ic">▸</span></button>`:""}<a href="#/anki/${deck}">${label}</a>${after||""}${c.leech?` <span class="chip wrongc" title="Cards you've forgotten ${SRS_P.leech}+ times">🩸 ${c.leech}</span>`:""}</td>
+    return `<tr class="${cls}" ${extra||""}><td><div class="adk">${cls==="asub"?`<button class="afold" data-fold="${deck.slice(2)}" aria-expanded="${open.has(deck.slice(2))}" title="Show or hide this subject's topics"><span class="afold-ic">▸</span></button>`:""}<span class="adk-l"><a href="#/anki/${deck}">${label}</a>${after||""}${c.leech?` <span class="chip wrongc" title="Cards you've forgotten ${SRS_P.leech}+ times">🩸 ${c.leech}</span>`:""}</span></div></td>
       <td class="an${c.n?"":" z"}">${c.n===Infinity?"∞":nf(c.n)}</td><td class="al${c.l?"":" z"}">${nf(c.l)}</td><td class="ar${c.r?"":" z"}">${nf(c.r)}</td>
       <td><a class="btn ${has?"":"ghost"} abtn" href="#/anki/${deck}">${has?"Study":"Open"}</a></td></tr>`;};   /* solid = cards left · white = deck finished */
   const rows=subs.map(([k,s])=>{const ex=deckExams("s-"+k);
@@ -3879,8 +3937,9 @@ function renderAnkiHome(){
       <div style="margin-top:6px">${cntHTML(cuc)}</div></div>
     <div class="cs-cur-b"><a class="btn abtn" href="#/anki/c">Continue</a><button class="btn ghost abtn" id="csDiscard" title="Remove this temporary deck. Progress you made stays saved.">Discard</button></div>
   </div>`:""}
-  <div class="ptable-wrap" style="margin-top:14px"><table class="ptable adecks">
-    <thead><tr><th>Deck <button class="afold-all" id="foldAll">${subs.every(([k])=>open.has(k))?"Collapse all":"Expand all"}</button></th><th title="New cards">New</th><th title="Learning — seen recently, coming back within minutes">Learn</th><th title="Reviews due today">Due</th><th></th></tr></thead>
+  <div class="adeck-tools"><h3 class="sect-h" style="margin:0">Decks</h3><button class="afold-all" id="foldAll">${subs.every(([k])=>open.has(k))?"Collapse all":"Expand all"}</button></div>
+  <div class="ptable-wrap" style="margin-top:8px"><table class="ptable adecks">
+    <thead><tr><th>Deck</th><th title="New cards">New</th><th title="Learning — seen recently, coming back within minutes">Learn</th><th title="Reviews due today">Due</th><th></th></tr></thead>
     <tbody>${rows}</tbody></table></div>
   <div class="card" style="margin-top:14px">
     <div class="settings-row" style="border:0;margin:0;padding:0">
