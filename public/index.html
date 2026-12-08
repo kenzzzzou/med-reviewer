@@ -346,6 +346,8 @@
   .navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
   .navb{height:38px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--muted);font-family:inherit;position:relative}
   .navb.ans{background:var(--green-l);border-color:var(--green-b);color:var(--green)}
+  .navb.wrong{background:var(--red-l);border-color:var(--red-b);color:var(--red)}
+  .navb.ansx{background:var(--blue-l);border-color:var(--blue-b);color:var(--blue-d)}
   .navb.cur{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue);color:var(--blue-d)}
   .navb.flagged::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
   .navb.cur.flagged{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
@@ -353,6 +355,7 @@
   .navlegend{display:flex;gap:14px;margin-top:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
   .lg{display:inline-block;width:12px;height:12px;border-radius:4px;border:1.5px solid var(--border);background:var(--card);vertical-align:-2px;margin-right:4px}
   .lg-ans{background:var(--green-l);border-color:var(--green-b)}
+  .lg-wrong{background:var(--red-l);border-color:var(--red-b)}.lg-ansx{background:var(--blue-l);border-color:var(--blue-b)}
   .lg-cur{outline:2px solid var(--blue)}
   .lg-flag{background:var(--amber-l);border-color:var(--flag-b)}
 
@@ -871,7 +874,7 @@ try{
       <button class="fbtn" data-nf="unanswered">⚪ Unanswered</button>
     </div>
     <div class="navgrid" id="navGrid"></div>
-    <div class="navlegend"><span><i class="lg lg-ans"></i>Answered</span><span><i class="lg"></i>Unanswered</span><span><i class="lg lg-cur"></i>Current</span><span><i class="lg lg-flag"></i>Flagged</span></div>
+    <div class="navlegend" id="navLegend"></div>
   </div>
 </div>
 
@@ -3551,9 +3554,15 @@ function toggleFlag(){
 function openNav(){
   const n=E.items.length,g=document.getElementById("navGrid");
   g.innerHTML=Array.from({length:n},(_,i)=>{
-    const cls=["navb",E.answers[i]!=null?"ans":"",i===E.cur?"cur":"",E.flags[i]?"flagged":""].filter(Boolean).join(" ");
+    /* Tutor mode already shows each answer, so the grid marks right (green) and wrong (red);
+       Exam mode keeps results hidden until the end, so answered is a neutral blue */
+    const a=E.answers[i],st=a==null?"":E.mode==="tutor"?(a===E.items[i].a?"ans":"wrong"):"ansx";
+    const cls=["navb",st,i===E.cur?"cur":"",E.flags[i]?"flagged":""].filter(Boolean).join(" ");
     return `<button class="${cls}" data-i="${i}">${i+1}</button>`;
   }).join("");
+  document.getElementById("navLegend").innerHTML=(E.mode==="tutor"
+    ?`<span><i class="lg lg-ans"></i>Correct</span><span><i class="lg lg-wrong"></i>Wrong</span>`
+    :`<span><i class="lg lg-ansx"></i>Answered</span>`)+`<span><i class="lg"></i>Unanswered</span><span><i class="lg lg-cur"></i>Current</span><span><i class="lg lg-flag"></i>Flagged</span>`;
   const filters=document.getElementById("navFilters");
   filters.style.display="flex";
   filters.querySelectorAll("[data-nf]").forEach(b=>b.classList.toggle("on",b.dataset.nf==="all"));
