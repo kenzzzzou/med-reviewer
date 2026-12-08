@@ -851,7 +851,7 @@ try{
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
 <script src="data/epi.js?v=20261204a"></script>
-<script src="data/micro.js?v=20261208e"></script>
+<script src="data/micro.js?v=20261208f"></script>
 </head>
 <body>
 
@@ -1500,6 +1500,10 @@ const EXAMS={
     desc:"Signature disease, key toxin or virulence factor, culture and biochemical results, and treatment for Haemophilus influenzae & ducreyi · Bordetella pertussis · Brucella · Francisella tularensis · Yersinia pestis & enterocolitica · Pasteurella multocida",
     tags:["lecture", "lecture exam", "mic 10", "microbiology", "profiles", "organism profile", "doc", "mesina", "haemophilus", "influenzae", "ducreyi", "aegyptius", "factor x", "factor v", "hemin", "nad", "satellitism", "satellite phenomenon", "chocolate agar", "isovitalex", "prp", "polyribitol", "hib", "conjugate vaccine", "chancroid", "school of fish", "hacek", "bordetella", "pertussis", "whooping cough", "bvgas", "pertussis toxin", "adenylate cyclase toxin", "tracheal cytotoxin", "dermonecrotic", "filamentous hemagglutinin", "pertactin", "bordet-gengou", "regan-lowe", "catarrhal", "paroxysmal", "convalescent", "erythromycin", "dtap", "tdap", "brucella", "brucellosis", "malta fever", "undulant fever", "abortus", "melitensis", "suis", "canis", "prozone", "blocking antibodies", "brucellacapt", "doxycycline", "rifampin", "francisella", "tularensis", "tularemia", "rabbit fever", "cystine", "bsl-3", "jellison", "ulceroglandular", "parinaud", "dermacentor", "chrysops", "streptomycin", "yersinia", "pestis", "plague", "black death", "xenopsylla", "buboes", "bubonic", "septicemic", "pneumonic", "f1 capsule", "v and w antigens", "yersiniabactin", "plasminogen activating protease", "enterocolitica", "pseudotuberculosis", "cold enrichment", "cin agar", "terminal ileum", "pseudoappendicitis", "hla-b27", "pasteurella", "multocida", "cat bite", "dog bite", "penicillin g"],
     data:rawBank("MIC_L10_PROF_RAW").map(toQ)},
+  "mic-l11-prof":{subject:"micro",category:"mic-l11",icon:"📋",cls:"sec-teal",title:"Exam 1 — Organism Profiles",short:"Neisseria & Anaerobes · Exam 1",
+    desc:"Signature disease, key virulence factor, culture and biochemical results, and treatment for Neisseria gonorrhoeae & meningitidis · Moraxella catarrhalis · Bacteroides, Prevotella, Fusobacterium & Porphyromonas · Actinomyces · Cutibacterium · bacterial vaginosis",
+    tags:["lecture", "lecture exam", "mic 11", "microbiology", "profiles", "organism profile", "doc", "ong-dulay", "neisseria", "gonorrhoeae", "gonococci", "gonorrhea", "meningitidis", "meningococci", "pili", "por", "opa", "rmp", "protein iii", "lipooligosaccharide", "los", "sialyltransferase", "nana", "iga1 protease", "tetm", "tem-1", "thayer-martin", "martin-lewis", "nyc medium", "gc-lect", "chocolate agar", "ophthalmia neonatorum", "urethritis", "endocervix", "salpingitis", "pid", "ectopic pregnancy", "mycoplasma genitalium", "naat", "ceftriaxone", "azithromycin", "doxycycline", "serogroups", "waterhouse-friderichsen", "fulminant meningococcemia", "complement deficiency", "c5-c8", "blocking iga", "carrier rate", "penicillin g", "chloramphenicol", "rifampin", "chemoprophylaxis", "meningococcal vaccine", "moraxella", "catarrhalis", "branhamella", "butyrate esterase", "dnase", "anaerobes", "obligate anaerobe", "facultative anaerobe", "superoxide dismutase", "catalase", "redox potential", "bacteroides", "fragilis", "capsule", "prevotella", "melaninogenica", "fusobacterium", "necrophorum", "nucleatum", "lemierre", "porphyromonas", "actinomyces", "israelii", "molar tooth", "sulfur granules", "lumpy jaw", "actinomycosis", "cutibacterium", "propionibacterium", "peptostreptococcus", "peptococcus", "bacterial vaginosis", "gardnerella", "clue cells", "amsel", "whiff test", "metronidazole", "clindamycin", "schaedler", "candle jar"],
+    data:rawBank("MIC_L11_PROF_RAW").map(toQ)},
   /* end mic lecture */
   /* mic samplex */
   "mic-sx07-hy":{subject:"micro",category:"mic-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Enterobacteriaceae Samplex · Exam 1",
@@ -1707,6 +1711,8 @@ const CATEGORIES={
     desc:"MIC 09 · Dr. Dalumpines · Vibrio cholerae, parahaemolyticus & vulnificus · Campylobacter jejuni · Helicobacter pylori"},
   "mic-l10":{subject:"micro",parent:"micro-practice",icon:"🐀",color:"#16a34a",cls:"sec-rose",title:"10_Haemophilus, Bordetella, Brucella, Francisella, Yersinia, Pasteurella",
     desc:"MIC 10 · Dr. Mesina · Haemophilus influenzae & ducreyi · Bordetella pertussis · Brucella · Francisella tularensis · Yersinia pestis & enterocolitica · Pasteurella multocida"},
+  "mic-l11":{subject:"micro",parent:"micro-practice",icon:"🦫",color:"#16a34a",cls:"sec-rose",title:"11_Neisseria and Other Anaerobes",
+    desc:"MIC 11 · Dr. Ong-Dulay · Neisseria gonorrhoeae & meningitidis · Moraxella catarrhalis · Bacteroides, Prevotella, Fusobacterium & Porphyromonas · Actinomyces · Cutibacterium · bacterial vaginosis"},
   /* end mic lecture */
   /* mic samplex */
   "mic-sx2nd":{subject:"micro",parent:"micro-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
