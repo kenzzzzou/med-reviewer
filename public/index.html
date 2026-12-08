@@ -851,7 +851,7 @@ try{
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
 <script src="data/epi.js?v=20261204a"></script>
-<script src="data/micro.js?v=20261208f"></script>
+<script src="data/micro.js?v=20261208g"></script>
 </head>
 <body>
 
@@ -1504,6 +1504,10 @@ const EXAMS={
     desc:"Signature disease, key virulence factor, culture and biochemical results, and treatment for Neisseria gonorrhoeae & meningitidis · Moraxella catarrhalis · Bacteroides, Prevotella, Fusobacterium & Porphyromonas · Actinomyces · Cutibacterium · bacterial vaginosis",
     tags:["lecture", "lecture exam", "mic 11", "microbiology", "profiles", "organism profile", "doc", "ong-dulay", "neisseria", "gonorrhoeae", "gonococci", "gonorrhea", "meningitidis", "meningococci", "pili", "por", "opa", "rmp", "protein iii", "lipooligosaccharide", "los", "sialyltransferase", "nana", "iga1 protease", "tetm", "tem-1", "thayer-martin", "martin-lewis", "nyc medium", "gc-lect", "chocolate agar", "ophthalmia neonatorum", "urethritis", "endocervix", "salpingitis", "pid", "ectopic pregnancy", "mycoplasma genitalium", "naat", "ceftriaxone", "azithromycin", "doxycycline", "serogroups", "waterhouse-friderichsen", "fulminant meningococcemia", "complement deficiency", "c5-c8", "blocking iga", "carrier rate", "penicillin g", "chloramphenicol", "rifampin", "chemoprophylaxis", "meningococcal vaccine", "moraxella", "catarrhalis", "branhamella", "butyrate esterase", "dnase", "anaerobes", "obligate anaerobe", "facultative anaerobe", "superoxide dismutase", "catalase", "redox potential", "bacteroides", "fragilis", "capsule", "prevotella", "melaninogenica", "fusobacterium", "necrophorum", "nucleatum", "lemierre", "porphyromonas", "actinomyces", "israelii", "molar tooth", "sulfur granules", "lumpy jaw", "actinomycosis", "cutibacterium", "propionibacterium", "peptostreptococcus", "peptococcus", "bacterial vaginosis", "gardnerella", "clue cells", "amsel", "whiff test", "metronidazole", "clindamycin", "schaedler", "candle jar"],
     data:rawBank("MIC_L11_PROF_RAW").map(toQ)},
+  "mic-l12-prof":{subject:"micro",category:"mic-l12",icon:"📋",cls:"sec-teal",title:"Exam 1 — Organism Profiles",short:"Legionella & Bartonella · Exam 1",
+    desc:"Signature disease, key virulence factor, culture and biochemical results, and treatment for Legionella pneumophila · Bartonella bacilliformis, henselae & quintana · bacillary angiomatosis · Streptobacillus moniliformis · Tropheryma whipplei",
+    tags:["lecture", "lecture exam", "mic 12", "microbiology", "profiles", "organism profile", "doc", "dominguez", "mesina", "legionella", "pneumophila", "legionnaires", "philadelphia 1976", "pontiac fever", "bcye", "cysteine", "iron", "dot/icm", "type iv secretion", "legionella-containing vacuole", "mip protein", "metalloprotease", "serogroup 1", "hippurate", "silver stain", "urine antigen", "macrolides", "levofloxacin", "beta-lactams", "cooling tower", "biofilm", "amoeba", "bartonella", "bacilliformis", "oroya fever", "verruga peruana", "carrion", "peruvian wart", "deformin", "sandfly", "lutzomyia", "chloramphenicol", "henselae", "cat-scratch disease", "ctenocephalides", "parinaud", "warthin-starry", "ifa", "peliosis hepatis", "quintana", "trench fever", "quintan fever", "five-day fever", "body louse", "culture-negative endocarditis", "bacillary angiomatosis", "kaposi sarcoma", "cranberry", "erythromycin", "streptobacillus", "moniliformis", "rat bite fever", "sodoku", "spirillum minus", "haverhill fever", "l-forms", "lister", "bulbar swelling", "tropheryma", "whipplei", "whipple disease", "pas-positive", "foamy macrophages", "acid-fast negative", "mesenteric lymph nodes", "tmp-smx", "colchicine"],
+    data:rawBank("MIC_L12_PROF_RAW").map(toQ)},
   /* end mic lecture */
   /* mic samplex */
   "mic-sx07-hy":{subject:"micro",category:"mic-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Enterobacteriaceae Samplex · Exam 1",
@@ -1713,6 +1717,8 @@ const CATEGORIES={
     desc:"MIC 10 · Dr. Mesina · Haemophilus influenzae & ducreyi · Bordetella pertussis · Brucella · Francisella tularensis · Yersinia pestis & enterocolitica · Pasteurella multocida"},
   "mic-l11":{subject:"micro",parent:"micro-practice",icon:"🦫",color:"#16a34a",cls:"sec-rose",title:"11_Neisseria and Other Anaerobes",
     desc:"MIC 11 · Dr. Ong-Dulay · Neisseria gonorrhoeae & meningitidis · Moraxella catarrhalis · Bacteroides, Prevotella, Fusobacterium & Porphyromonas · Actinomyces · Cutibacterium · bacterial vaginosis"},
+  "mic-l12":{subject:"micro",parent:"micro-practice",icon:"💧",color:"#16a34a",cls:"sec-rose",title:"12_Legionella, Bartonella & Unusual Pathogens",
+    desc:"MIC 12 · Dr. Dominguez & Dr. Mesina · Legionella pneumophila · Bartonella bacilliformis, henselae & quintana · Streptobacillus moniliformis · Tropheryma whipplei"},
   /* end mic lecture */
   /* mic samplex */
   "mic-sx2nd":{subject:"micro",parent:"micro-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
