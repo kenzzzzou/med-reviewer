@@ -394,6 +394,13 @@
   @media(max-width:600px){.pt-row{padding-left:calc(var(--d,0) * 16px + 2px)}.pt-ex{padding-left:calc(var(--d,0) * 16px + 8px)}.pt-ex .cs-n{font-size:11px}}
   .modal.cb-modal{max-width:880px;height:min(640px,88vh);display:flex;flex-direction:column;overflow:hidden;padding:18px 20px 16px}
   .cb-modal .mhead{margin-bottom:10px}.cb-modal .mhead h3{font-size:18px}
+  .rm-modal{max-width:440px}.rm-modal .mhead{margin-bottom:4px}.rm-modal .mhead h3{font-size:18px}
+  .rm-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .rm-opts{display:flex;flex-direction:column;gap:8px}
+  .rm-opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+  .rm-opt:hover,.rm-opt:focus-visible{border-color:var(--blue);background:var(--blue-l)}
+  .rm-opt b{display:block;font-size:15px}.rm-opt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .rm-ic{font-size:22px;flex:0 0 auto}
   .cb-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}
   .cb-left{display:flex;flex-direction:column;min-height:0}
   .cb-pick-h{display:flex;align-items:center;gap:6px;margin-bottom:6px}.cb-pick-h .slab{margin-right:auto}
@@ -831,6 +838,19 @@ try{
       <button class="btn ghost" id="importCancelBtn">Cancel</button>
       <button class="btn danger" id="importReplaceBtn">Replace</button>
       <button class="btn" id="importMergeBtn">Merge (recommended)</button>
+    </div>
+  </div>
+</div>
+
+<!-- review-mode chooser: folder/subject "Custom review" and "High-yield review" ask Anki or Tutor/Exam first -->
+<div class="overlay" id="rmOverlay" hidden>
+  <div class="modal rm-modal" role="dialog" aria-labelledby="rmTitle">
+    <div class="mhead"><h3 id="rmTitle">Custom review</h3><button class="mclose" id="rmClose" aria-label="Close">✕</button></div>
+    <p class="rm-sub" id="rmSub"></p>
+    <div class="rm-opts">
+      <button class="rm-opt" data-rm="anki"><span class="rm-ic">🧠</span><span><b>Anki mode</b><small id="rmAnkiNote">Spaced repetition. Ratings count for each card's own deck.</small></span></button>
+      <button class="rm-opt" data-rm="tutor"><span class="rm-ic">📖</span><span><b>Tutor mode</b><small>Answer and rationale right after each question.</small></span></button>
+      <button class="rm-opt" data-rm="exam"><span class="rm-ic">📝</span><span><b>Exam mode</b><small>Answers and score at the end.</small></span></button>
     </div>
   </div>
 </div>
@@ -2130,7 +2150,7 @@ function startTimer(){
   },250);
 }
 function stopTimer(){if(E.tid){clearInterval(E.tid);E.tid=null;}}
-function hideOverlays(){["navOverlay","confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","imgLightbox"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});}
+function hideOverlays(){["navOverlay","confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay","imgLightbox"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});}
 
 /* ---------- THEME ---------- */
 const THEME_KEY="medrev-theme";
@@ -2292,12 +2312,13 @@ function scopeOpenKeys(sc){
   const out=[];for(let c=sc,g=0;c&&CATEGORIES[c]&&g<8;c=CATEGORIES[c].parent,g++)out.unshift("f:"+c);
   return CATEGORIES[sc]?["s:"+CATEGORIES[sc].subject,...out]:out;
 }
-function openCustomBlock(scope){ /* feature-4 launcher: show the builder modal (scope = a subject or folder: only its exams ticked) */
+function openCustomBlock(scope,mode){ /* feature-4 launcher: show the builder modal (scope = a subject or folder: only its exams ticked) */
   const ovl=document.getElementById("customBlockOverlay");if(!ovl)return;
   customSel=loadCustomPick();customTier="all";customSize=50;customMode="tutor";customShufQ=true;customShufO=true;
   const sc=scopeKey(scope);
   if(sc){const ok=new Set(customPickable().map(([id])=>id)),pick=scopeExamIds(sc).filter(id=>ok.has(id));
     if(pick.length){customSel=new Set(pick);customOpen=new Set(scopeOpenKeys(sc));}}
+  if(mode==="tutor"||mode==="exam")customMode=mode;
   syncCustomTierUI();renderCustomSubjects();renderCustomSegs();
   document.getElementById("cbOpts")?.classList.remove("show");document.getElementById("cbOptBtn")?.setAttribute("aria-expanded","false");
   ovl.hidden=false;document.getElementById("customBlockClose")?.focus();
@@ -2371,7 +2392,8 @@ function syncCustomSegs(segId,activeVal){document.querySelectorAll(`#${segId} .s
 }
 function syncCustomTierUI(){/*(controls derived from customTier)*/}
 
-function launchCustomBlock(){ /* assemble the pool, register a scratch exam, start it */
+function launchCustomBlock(title){ /* assemble the pool, register a scratch exam, start it */
+  if(typeof title!=="string")title="";
   if(!customSel.size){showToast("👆 Tick at least one exam.");return;}
   const pool=[];
   for(const [id,e] of customPickable()){
@@ -2383,12 +2405,56 @@ function launchCustomBlock(){ /* assemble the pool, register a scratch exam, sta
   }
   if(!pool.length){showToast("😕 No questions match those exams + question type. Try another combo.");return;}
   const items=shuffleArr(pool).slice(0,customSize?Math.min(customSize,pool.length):pool.length);
-  EXAMS["custom-block"]={...CUSTOM_SUB,data:items};
+  EXAMS["custom-block"]={...CUSTOM_SUB,...(title?{title,short:title,icon:/^High-yield/.test(title)?"⭐":CUSTOM_SUB.icon}:{}),data:items};
   clearAtt("custom-block");
   LAUNCH["custom-block"]={mode:customMode,shuffleQ:customShufQ,shuffleO:customShufO};
   PA={id:"custom-block",mode:customMode,shuffleQ:customShufQ,shuffleO:customShufO};
   document.getElementById("customBlockOverlay").hidden=true;
   location.hash="#/exam/custom-block";
+}
+
+/* ---------- folder/subject review buttons: pick Anki or Tutor/Exam first ----------
+   "custom" = the usual pickers with this page's exams ticked; "hy" = every Exam 1 (repeated questions) in the folder,
+   started straight away (Anki: a temporary custom deck; Tutor/Exam: one shuffled block of all of them). */
+const isHYExam=(id,e)=>/-hy$/.test(id)||/^Exam 1\b/.test((e&&e.title)||"");
+const scopeHY=sc=>scopeExamIds(sc).filter(id=>EXAMS[id]&&EXAMS[id].data.length&&isHYExam(id,EXAMS[id]));
+let RM=null;
+function openReviewChooser(kind,scope){
+  const sc=scopeKey(scope);if(!sc)return;
+  const ov=document.getElementById("rmOverlay");if(!ov)return;
+  const name=CATEGORIES[sc]?String(CATEGORIES[sc].title).replace(/^(\d+[a-z]?) · /,"$1 "):SUBJECTS[sc].name;
+  RM={kind,sc,name};
+  if(kind==="hy"){const ids=scopeHY(sc),n=ids.reduce((a,id)=>a+EXAMS[id].data.length,0);
+    document.getElementById("rmTitle").textContent="⭐ High-yield review";
+    document.getElementById("rmSub").innerHTML=`All <b>${nf(n)}</b> repeated questions from the ${ids.length} Exam 1${ids.length===1?"":"s"} in ${esc(name)}, mixed together.`;}
+  else{document.getElementById("rmTitle").textContent="🎯 Custom review";
+    document.getElementById("rmSub").innerHTML=`Pick which exams to mix next. Everything in ${esc(name)} starts ticked.`;}
+  const cur=getCustom(),left=cur?customLeft():0;
+  document.getElementById("rmAnkiNote").textContent=left&&kind==="hy"?`Spaced repetition. Replaces your current custom study (${left} card${left===1?"":"s"} left); progress stays saved.`:"Spaced repetition. Ratings count for each card's own deck.";
+  ov.hidden=false;ov.querySelector(".rm-opt")?.focus();
+  if(!ov.dataset.bound){ov.dataset.bound="1";
+    document.getElementById("rmClose").onclick=()=>{ov.hidden=true;};
+    ov.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ov.hidden=true;reviewGo(b.dataset.rm);});}
+}
+function reviewGo(mode){
+  if(!RM)return;const {kind,sc,name}=RM;
+  if(kind==="custom"){
+    if(mode==="anki"){location.hash="#/anki/build-"+sc;return;}
+    openCustomBlock(sc,mode);return;
+  }
+  const ids=scopeHY(sc);
+  if(!ids.length){showToast("No Exam 1s in this folder.");return;}
+  if(mode==="anki"){
+    const ex={},now=Date.now();
+    for(const id of ids){const sc2=deckScan("e-"+id,now),pick=[];
+      sc2.nw.forEach(x=>pick.push(x.ref[1]));sc2.lrn.concat(sc2.rev).forEach(x=>pick.push(x.ref[1]));
+      if(pick.length)ex[id]=pick.filter(i=>Number.isInteger(i)).sort((a,b)=>a-b);}
+    if(!Object.keys(ex).length){showToast("✅ Nothing due or new in these Exam 1s right now.");return;}
+    lsSet(CUSTOMK,{t:now,mode:"both",ex});
+    ANKI.t0=0;ANKI.from=location.hash||"#/";location.hash="#/anki/c";return;
+  }
+  customSel=new Set(ids);customTier="all";customSize=0;customMode=mode;customShufQ=true;customShufO=true;
+  launchCustomBlock("High-yield · "+name);
 }
 
 /* ================================================================
@@ -2978,8 +3044,7 @@ function renderSubject(k){
     </div>
     ${real.length?(()=>{const c=deckCounts("s-"+k);return `<div class="sh-acts">
       <a class="btn ${c.l+c.r?"":"ghost "}abtn" href="#/anki/s-${k}">🧠 Anki mode · ${nf(c.l+c.r)} due · ${c.n===Infinity?"∞":nf(c.n)} new</a>
-      <a class="btn ghost abtn" href="#/anki/build-${k}" title="Pick exams to study together in Anki mode">🎯 Custom study</a>
-      <button class="btn ghost abtn" onclick="openCustomBlock('${k}')" title="Mix questions from the exams you pick into one exam">🎯 Custom review</button></div>`;})():""}
+      <button class="btn ghost abtn" onclick="openReviewChooser('custom','${k}')" title="Mix the exams you pick, in Anki, Tutor or Exam mode">🎯 Custom review</button></div>`;})():""}
   </div>
   <div class="search-area">
     <input type="search" class="search-input" placeholder="Search exams in ${s.name}…" aria-label="Search exams in ${s.name}">
@@ -3026,8 +3091,8 @@ function renderCategory(k,catKey){
       </div>`:""}
     </div>
     ${all.length?(()=>{const d=deckCounts("f-"+catKey);return `<div class="sh-acts"><a class="btn ${d.l+d.r?"":"ghost "}abtn" href="#/anki/f-${catKey}" title="Spaced-repetition review of everything in this folder">🧠 Anki mode · ${nf(d.l+d.r)} due · ${d.n===Infinity?"∞":nf(d.n)} new</a>
-      ${all.length>1?`<a class="btn ghost abtn" href="#/anki/build-${catKey}" title="Pick exams from this folder to study together in Anki mode">🎯 Custom study</a>
-      <button class="btn ghost abtn" onclick="openCustomBlock('${catKey}')" title="Mix questions from the exams you pick into one exam">🎯 Custom review</button>`:""}</div>`;})():""}
+      ${all.length>1?`<button class="btn ghost abtn" onclick="openReviewChooser('custom','${catKey}')" title="Mix the exams you pick, in Anki, Tutor or Exam mode">🎯 Custom review</button>`:""}
+      ${scopeHY(catKey).length?`<button class="btn ghost abtn" onclick="openReviewChooser('hy','${catKey}')" title="Every Exam 1 (questions asked in 2+ past exams) in this folder, mixed">⭐ High-yield review</button>`:""}</div>`;})():""}
   </div>
   <div class="search-area">
     ${all.length>6?`<input type="search" class="search-input" placeholder="Search exams in ${c.title}…" aria-label="Search exams in ${c.title}">`:""}
@@ -3373,7 +3438,7 @@ function closeOverlay(o){
   if(!o)return;o.hidden=true;
   if(o.id==="importOverlay")PENDING_IMPORT=null;
 }
-["confirmOverlay","resetOverlay","importOverlay","customBlockOverlay"].forEach(id=>{
+["confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay"].forEach(id=>{
   const o=document.getElementById(id);
   if(o)o.addEventListener("click",e=>{if(e.target===o)closeOverlay(o);});
 });
