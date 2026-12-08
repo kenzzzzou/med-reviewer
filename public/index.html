@@ -851,7 +851,7 @@ try{
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
 <script src="data/epi.js?v=20261204a"></script>
-<script src="data/micro.js?v=20261208i"></script>
+<script src="data/micro.js?v=20261208j"></script>
 </head>
 <body>
 
@@ -1510,6 +1510,7 @@ const EXAMS={
     data:rawBank("MIC_L12_PROF_RAW").map(toQ)},
     "mic-l13a-prof":{subject:"micro",category:"mic-l13a",icon:"📋",cls:"sec-teal",title:"Exam 1 — Organism Profiles",short:"13a_Spirochetes & Chlamydia · Exam 1",desc:"Core profiles for each organism: signature disease, key virulence factor, lab identification, treatment. Covers the gaps the 2nd Shifting samplex leaves.",tags:["Spirochetes","Treponema","Borrelia","Leptospira","Chlamydia","Mycoplasma","MIC 13a"],data:rawBank("MIC_L13A_PROF_RAW").map(toQ)},
     "mic-l13b-prof":{subject:"micro",category:"mic-l13b",icon:"📋",cls:"sec-teal",title:"Exam 1 — Organism Profiles",short:"13b_Rickettsia, Mycoplasma & Cell Wall-Defective Bacteria · Exam 1",desc:"Core profiles for each organism: signature disease, vector and reservoir, lab identification, treatment. Covers the gaps the 2nd Shifting samplex leaves.",tags:["Rickettsia","Ehrlichia","Anaplasma","Coxiella","Q fever","Mycoplasma","L forms","MIC 13b"],data:rawBank("MIC_L13B_PROF_RAW").map(toQ)},
+    "mic-l14-prof":{subject:"micro",category:"mic-l14",icon:"📋",cls:"sec-teal",title:"Exam 1 — Organism Profiles",short:"14_Mycobacteria · Exam 1",desc:"Core profiles for each organism: signature disease, key virulence factor, lab identification, treatment. Covers the gaps the 2nd Shifting samplex leaves.",tags:["Mycobacteria","Tuberculosis","M. leprae","NTM","Runyon","TB diagnostics","MIC 14"],data:rawBank("MIC_L14_PROF_RAW").map(toQ)},
   /* end mic lecture */
   /* mic samplex */
   "mic-sx07-hy":{subject:"micro",category:"mic-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Enterobacteriaceae Samplex · Exam 1",
@@ -1723,6 +1724,7 @@ const CATEGORIES={
     desc:"MIC 12 · Dr. Dominguez & Dr. Mesina · Legionella pneumophila · Bartonella bacilliformis, henselae & quintana · Streptobacillus moniliformis · Tropheryma whipplei"},
     "mic-l13a":{subject:"micro",parent:"micro-practice",icon:"🌀",color:"#16a34a",cls:"sec-rose",title:"13a_Spirochetes & Chlamydia",desc:"MIC 13a · Dr. Ong · Spirochetes, Chlamydia, Mycoplasma and other related genera"},
     "mic-l13b":{subject:"micro",parent:"micro-practice",icon:"🦈",color:"#16a34a",cls:"sec-rose",title:"13b_Rickettsia, Mycoplasma & Cell Wall-Defective Bacteria",desc:"MIC 13b · Dr. Ordenes · Rickettsia, Ehrlichia, Anaplasma, Coxiella, Mycoplasma and cell wall-defective bacteria"},
+    "mic-l14":{subject:"micro",parent:"micro-practice",icon:"🫁",color:"#16a34a",cls:"sec-rose",title:"14_Mycobacteria",desc:"MIC 14 · Dr. Delgado · M. tuberculosis, M. leprae and the non-tuberculous mycobacteria"},
   /* end mic lecture */
   /* mic samplex */
   "mic-sx2nd":{subject:"micro",parent:"micro-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
