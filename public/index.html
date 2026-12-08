@@ -185,12 +185,37 @@
   .sh-prog{margin-top:12px}
   .sh-acts{display:flex;flex-direction:column;gap:8px;flex:0 0 auto;align-self:center}
   .sh-acts .btn{margin:0;justify-content:center}
-  .hycard{display:flex;align-items:center;gap:18px;margin-top:14px;padding:16px 20px;border-radius:16px;background:var(--amber-l);border:1px solid var(--amber-b)}
-  .hy-txt{flex:1;min-width:0}.hy-txt h3{font-size:16px;color:var(--amber)}[data-theme="dark"] .hy-txt h3{color:#fbbf24}
+  .hycard{display:flex;align-items:center;gap:18px;margin-top:14px;padding:16px 20px;border-radius:16px;background:#fff3d6;border:1px solid #f0c46c;border-left:5px solid #e3a008;box-shadow:var(--shadow)}
+  [data-theme="dark"] .hycard{background:var(--amber-l);border-color:var(--amber-b);border-left-color:#d97706}
+  .hy-txt{flex:1;min-width:0}.hy-txt h3{font-size:16px;color:#92400e}[data-theme="dark"] .hy-txt h3{color:#fbbf24}
+  .hycard .btn.ghost{border-color:#ecc77a}[data-theme="dark"] .hycard .btn.ghost{border-color:var(--border)}
   .hy-txt p{font-size:13.5px;margin-top:4px}.hy-txt .hy-anki{color:var(--muted);font-size:12.5px}
   .hy-due{color:var(--blue)}[data-theme="dark"] .hy-due{color:var(--blue-d)}
   .hy-btns{display:flex;gap:8px;flex:0 0 auto}
   .hycard .btn.ghost{background:var(--card)}
+  /* samplex topic list */
+  .tlist{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;margin-top:12px}
+  .tl-row{display:grid;grid-template-columns:minmax(0,1fr) 210px 210px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--border)}
+  .tl-row:first-child{border-top:0}
+  .tl-head{font-size:12px;font-weight:600;color:var(--muted);padding-top:10px;padding-bottom:8px;background:var(--grey)}
+  .tl-topic{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:var(--ink)}
+  .tl-topic:hover .tl-name b{color:var(--blue)}
+  .tl-num{flex:0 0 40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+  .tl-name{min-width:0;display:flex;flex-direction:column}.tl-name b{font-size:14.5px;font-weight:650;line-height:1.3}
+  .tl-name small{font-size:12px;color:var(--muted);margin-top:2px}.tl-due{color:var(--blue);font-weight:600}
+  .tl-ex{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:8px 12px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;text-decoration:none;transition:.15s}
+  .tl-ex:hover{border-color:var(--blue);background:var(--blue-l)}
+  .tl-hy{border-color:#f0c46c;background:#fffaf0}[data-theme="dark"] .tl-hy{border-color:var(--amber-b);background:transparent}
+  .tl-ex.tl-on{border-color:var(--blue);background:var(--blue-l)}
+  .tl-s b.sc-hi{color:var(--green)}.tl-s b.sc-mid{color:#d97706}.tl-s b.sc-lo{color:var(--red)}
+  .tl-k{font-size:13px;font-weight:700}.tl-s{font-size:12px;color:var(--muted)}.tl-on .tl-s{color:var(--blue-d);font-weight:600}
+  .tl-none{color:var(--muted);border:0;background:none;cursor:default}
+  @media(max-width:700px){
+    .tl-head{display:none}
+    .tl-row{grid-template-columns:1fr 1fr;row-gap:8px;padding:12px}
+    .tl-topic{grid-column:1/-1}
+    .tl-ex{padding:7px 10px}
+  }
   .hycard .hy-b{padding:9px 16px;font-size:14px;margin:0;white-space:nowrap}
   @media(max-width:700px){.hycard{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}.hy-btns .hy-b{flex:1 1 0;padding:9px 6px;justify-content:center}}
   .sect-link{color:inherit;text-decoration:none}.sect-link:hover{color:var(--blue)}
@@ -2496,7 +2521,7 @@ function hyCardHTML(cat){
   const now=Date.now();let q=0,nw=0,due=0;
   for(const id of ids){q+=EXAMS[id].data.length;const sc=deckScan("e-"+id,now);nw+=sc.nw.length;due+=sc.lrn.length+sc.rev.length;}
   return `<section class="hycard" aria-label="High-yield review">
-    <div class="hy-txt"><h3>⭐ High-yield review</h3>
+    <div class="hy-txt"><h3>⭐ High-Yield Review (Repeat Questions)</h3>
       <p>The <b>${nf(q)}</b> questions that came out in 2 or more past exams, from the ${topics.size} topics, mixed together.</p>
       <p class="hy-anki">Anki: <b class="${due?"hy-due":""}">${nf(due)} due</b> · ${nf(nw)} new</p></div>
     <div class="hy-btns">
@@ -3072,15 +3097,15 @@ function bindStartNew(){
     bar.querySelectorAll(".seg-b").forEach(b=>b.onclick=()=>{
       setAll(l=>{l.mode=b.dataset.mode;});
       bar.querySelectorAll(".seg-b").forEach(x=>x.classList.toggle("on",x===b));
-      app.querySelectorAll("[data-new]").forEach(btn=>{if(ids.includes(btn.dataset.new)&&btn.dataset.armed!=="1")btn.textContent=startLabel(b.dataset.mode,btn.dataset.np==="1");});});
+      app.querySelectorAll("[data-new]").forEach(btn=>{if(ids.includes(btn.dataset.new)&&btn.dataset.armed!=="1"&&!btn.dataset.keep)btn.textContent=startLabel(b.dataset.mode,btn.dataset.np==="1");});});
     bar.querySelectorAll("[data-shuf]").forEach(cb=>cb.onchange=()=>setAll(l=>{if(cb.dataset.shuf==="q")l.shuffleQ=cb.checked;else l.shuffleO=cb.checked;}));
   });
   app.querySelectorAll("[data-new]").forEach(btn=>btn.onclick=()=>{
     const id=btn.dataset.new;const l=LAUNCH[id]||dfltLaunch();
     const sv=getAtt(id);
     if(sv&&sv.answers.some(a=>a!==null)&&btn.dataset.armed!=="1"){   /* first tap arms, second tap discards */
-      btn.dataset.armed="1";const old=btn.textContent;btn.textContent="⚠️ Tap again to discard progress";
-      setTimeout(()=>{btn.dataset.armed="";btn.textContent=old;},4000);return;
+      btn.dataset.armed="1";const old=btn.innerHTML;btn.textContent="⚠️ Tap again to discard progress";
+      setTimeout(()=>{btn.dataset.armed="";btn.innerHTML=old;},4000);return;
     }
     clearAtt(id);PA={id,mode:l.mode,shuffleQ:l.shuffleQ,shuffleO:l.shuffleO};
     location.hash="#/exam/"+id;
@@ -3094,6 +3119,45 @@ function folderSummary(id){ /* standard folders: "A, B, C" for up to 3 things in
   if(!all.length)return "";
   if(all.length<=3)return all.join(", ");
   return `${all.length} ${subs.length===all.length?"topics":"items"} · latest: ${all[all.length-1]}`;
+}
+/* ---------- samplex page: one row per topic with its Exam 1 (repeats) and Exam 2 (asked once) ----------
+   Used when every sub-folder is a samplex topic holding just a "-hy" and/or "-once" exam (user, 2026-12-08). */
+function samplexTopics(cat){
+  const subs=subCats(cat);if(!subs.length)return null;
+  const out=[];
+  for(const t of subs){
+    if(subCats(t).length)return null;
+    const ex=Object.keys(EXAMS).filter(id=>EXAMS[id].category===t&&!EXAMS[id].mixed);
+    if(!ex.length||!ex.every(id=>/-(hy|once)$/.test(id)))return null;
+    out.push({t,hy:ex.find(id=>/-hy$/.test(id)),once:ex.find(id=>/-once$/.test(id))});
+  }
+  return out;
+}
+function tlExamHTML(id,kind){
+  if(!id)return `<span class="tl-ex tl-none">—</span>`;
+  const e=EXAMS[id],att=getAtt(id),b=getBest(id),n=e.data.length;
+  const inProg=att&&att.answers.some(a=>a!==null),done=inProg?att.answers.filter(a=>a!==null).length:0;
+  const lab=kind==="hy"?"⭐ Exam 1":"📝 Exam 2";
+  const st=inProg?`Resume ${done}/${att.answers.length}`:b?`Best <b class="${b.pct>=80?"sc-hi":b.pct>=60?"sc-mid":"sc-lo"}">${b.pct}%</b>`:"Start";
+  const tip=`${esc(e.title)} · ${n} question${n===1?"":"s"}${!inProg&&b?" · tap to retake":""}`;
+  const inner=`<span class="tl-k">${lab}</span><span class="tl-s"><span class="tl-n">${n} Q</span> · ${st}</span>`;
+  return inProg?`<a class="tl-ex tl-${kind} tl-on" href="#/exam/${id}" title="${tip}">${inner}</a>`
+               :`<button class="tl-ex tl-${kind}" data-new="${id}" data-keep="1" title="${tip}">${inner}</button>`;
+}
+function topicListHTML(k,cat){
+  const rows=samplexTopics(cat);
+  const ids=rows.flatMap(r=>[r.hy,r.once].filter(Boolean));
+  return `<div class="search-sec"><h3 class="sect-h">Topics</h3>${sessionBarHTML(ids)}
+    <div class="tlist">
+      <div class="tl-row tl-head"><span>Topic</span><span>Exam 1 · repeated questions</span><span>Exam 2 · asked once</span></div>
+      ${rows.map(({t,hy,once})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+[a-z]?) · (.+)$/),
+          items=[hy,once].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[hy,once].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
+        return `<div class="tl-row">
+          <a class="tl-topic" href="#/s/${k}/${t}" title="Open this topic: its description, Anki mode and custom review">
+            <span class="tl-num" style="background:${c.color||SUBJECTS[k].color}">${m?m[1]:c.icon}</span>
+            <span class="tl-name"><b>${esc(m?m[2]:c.title)}</b><small>${nf(items)} items${due?` · <span class="tl-due">${nf(due)} due in Anki</span>`:""}</small></span></a>
+          ${tlExamHTML(hy,"hy")}${tlExamHTML(once,"once")}</div>`;}).join("")}
+    </div></div>`;
 }
 function catCardHTML(k,id,c){ /* folder card · counts include the exams in its sub-folders */
   const s=SUBJECTS[k];
@@ -3186,7 +3250,7 @@ function renderCategory(k,catKey){
   </div>
   ${hyCardHTML(catKey)}
   <div class="search-area">
-    ${subs.length?`<div class="search-sec"><h3 class="sect-h">Folders</h3><div class="sgrid">${subs.map(id=>catCardHTML(k,id,CATEGORIES[id])).join("")}</div></div>`:""}   <!-- every sub-folder is a card you click into (user, 2026-12-07) -->
+    ${subs.length?(samplexTopics(catKey)?topicListHTML(k,catKey):`<div class="search-sec"><h3 class="sect-h">Folders</h3><div class="sgrid">${subs.map(id=>catCardHTML(k,id,CATEGORIES[id])).join("")}</div></div>`):""}   <!-- every sub-folder is a card you click into (user, 2026-12-07); a samplex's topics are a list with their two exams (2026-12-08) -->
     ${exs.length?`<div class="search-sec"><h3 class="sect-h">Exams</h3>${sessionBarHTML(exs.map(([id])=>id))}<div class="ecards">${exs.map(([id,e])=>examCardHTML(id,e)).join("")}</div></div>`:
     subs.length?"":`<div class="emptybox"><div class="big">📭</div><b>No exams in this category yet</b>
       <p style="font-size:13.5px;margin-top:4px">Exams in the <b>${c.title}</b> folder will appear here.</p>
