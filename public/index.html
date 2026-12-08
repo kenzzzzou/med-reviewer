@@ -4386,7 +4386,10 @@ document.addEventListener("keydown",e=>{
   const q=E.items[E.cur];
   const onCtl=tg&&/^(BUTTON|A|SUMMARY)$/.test(tg.tagName);
   if((e.key==="Enter"||e.key===" ")&&!onCtl){        /* next question (tutor mode: only after answering, so it can't skip by accident) */
-    e.preventDefault();if(E.mode==="exam"||E.answers[E.cur]!==null)goRel(1);return;
+    e.preventDefault();if(E.mode==="exam"||E.answers[E.cur]!==null){
+      if(E.cur===E.items.length-1){const bs=document.getElementById("btnSummary");if(bs&&!bs.disabled)bs.click();}   /* last question: open the summary */
+      else goRel(1);}
+    return;
   }
   if(e.key==="n"||e.key==="N"){goRel(1);return;}
   if(e.key==="p"||e.key==="P"){goRel(-1);return;}
