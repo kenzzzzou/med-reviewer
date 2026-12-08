@@ -1207,6 +1207,8 @@ const SUBJECTS={
   micro: {name:"Microbiology",          icon:"🦠", color:"#be123c", desc:"Bacteriology, virology, mycology & antimicrobials"},
   para:  {name:"Parasitology",          icon:"🪱", color:"#7e22ce", desc:"Protozoa, helminths & arthropods of medical importance"}
 };
+/* subjects are listed alphabetically everywhere (home, Anki deck list, pickers, My Progress) — user, 2026-12-08 */
+Object.keys(SUBJECTS).sort((a,b)=>SUBJECTS[a].name.localeCompare(SUBJECTS[b].name)).forEach(k=>{const v=SUBJECTS[k];delete SUBJECTS[k];SUBJECTS[k]=v;});
 
 /* ================================================================
    2) QUESTION FORMAT (compact, easy to author):
