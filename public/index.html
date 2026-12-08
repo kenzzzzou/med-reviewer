@@ -206,6 +206,7 @@
   .tl-ex{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:8px 12px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;text-decoration:none;transition:.15s}
   .tl-ex:hover{border-color:var(--blue);background:var(--blue-l)}
   .tl-hy{border-color:#f0c46c;background:#fffaf0}[data-theme="dark"] .tl-hy{border-color:var(--amber-b);background:transparent}
+  .tl-prof{border-color:#8fcfc7;background:#f2faf9}[data-theme="dark"] .tl-prof{border-color:var(--teal-b);background:transparent}
   .tl-ex.tl-on{border-color:var(--blue);background:var(--blue-l)}
   .tl-s b.sc-hi{color:var(--green)}.tl-s b.sc-mid{color:#d97706}.tl-s b.sc-lo{color:var(--red)}
   .tl-k{font-size:13px;font-weight:700}.tl-s{font-size:12px;color:var(--muted)}.tl-on .tl-s{color:var(--blue-d);font-weight:600}
@@ -3177,43 +3178,58 @@ function folderSummary(id){ /* standard folders: "A, B, C" for up to 3 things in
   if(all.length<=3)return all.join(", ");
   return `${all.length} ${subs.length===all.length?"topics":"items"} · latest: ${all[all.length-1]}`;
 }
-/* ---------- samplex page: one row per topic with its Exam 1 (repeats) and Exam 2 (asked once) ----------
-   Used when every sub-folder is a samplex topic holding just a "-hy" and/or "-once" exam (user, 2026-12-08). */
-function samplexTopics(cat){
+/* ---------- topic list: one row per topic folder, with its Exam 1 and Exam 2 side by side ----------
+   Two families use it (user, 2026-12-08): a SAMPLEX topic folder holds "-hy" (Exam 1, the repeated
+   questions) and/or "-once" (Exam 2, asked once); a LECTURE EXAMS topic folder holds "-prof" (Exam 1,
+   organism profiles) and/or "-full" (Exam 2, the full reviewer). Same layout, different column names
+   and tint - Lecture Exams' Exam 1 is not a high-yield set, so it does not borrow the amber star. */
+const TOPIC_KINDS=[
+  {cls:"hy",  a:/-hy$/,   b:/-once$/, ha:"Exam 1 · repeated questions", hb:"Exam 2 · asked once",
+   la:"⭐ Exam 1", lb:"📝 Exam 2"},
+  {cls:"prof",a:/-prof$/, b:/-full$/, ha:"Exam 1 · organism profiles",  hb:"Exam 2 · full reviewer",
+   la:"📋 Exam 1", lb:"📚 Exam 2"},
+  {cls:"prof",a:/-id$/,   b:/-rev$/,  ha:"Exam 1 · name, stages, MOT & Tx", hb:"Exam 2 · full reviewer",
+   la:"🔎 Exam 1", lb:"📚 Exam 2"}
+];
+function topicRows(cat){
   const subs=subCats(cat);if(!subs.length)return null;
-  const out=[];
-  for(const t of subs){
-    if(subCats(t).length)return null;
-    const ex=Object.keys(EXAMS).filter(id=>EXAMS[id].category===t&&!EXAMS[id].mixed);
-    if(!ex.length||!ex.every(id=>/-(hy|once)$/.test(id)))return null;
-    out.push({t,hy:ex.find(id=>/-hy$/.test(id)),once:ex.find(id=>/-once$/.test(id))});
+  for(const K of TOPIC_KINDS){
+    const rows=[];let ok=true;
+    for(const t of subs){
+      if(subCats(t).length){ok=false;break;}
+      const ex=Object.keys(EXAMS).filter(id=>EXAMS[id].category===t&&!EXAMS[id].mixed);
+      if(!ex.length||!ex.every(id=>K.a.test(id)||K.b.test(id))){ok=false;break;}
+      rows.push({t,one:ex.find(id=>K.a.test(id)),two:ex.find(id=>K.b.test(id))});
+    }
+    if(ok)return {kind:K,rows};
   }
-  return out;
+  return null;
 }
-function tlExamHTML(id,kind){
-  if(!id)return `<span class="tl-ex tl-none">—</span>`;
+function tlExamHTML(id,slot,K){
+  const lab=slot==="one"?K.la:K.lb;
+  const cls=slot==="one"?K.cls:"two";   /* Exam 1 carries the family tint; Exam 2 is plain */
+  if(!id)return `<span class="tl-ex tl-none" title="${esc(lab.replace(/^\S+\s/,""))} has not been built for this topic yet">—</span>`;
   const e=EXAMS[id],att=getAtt(id),b=getBest(id),n=e.data.length;
   const inProg=att&&att.answers.some(a=>a!==null),done=inProg?att.answers.filter(a=>a!==null).length:0;
-  const lab=kind==="hy"?"⭐ Exam 1":"📝 Exam 2";
   const st=inProg?`Resume ${done}/${att.answers.length}`:b?`Best <b class="${b.pct>=80?"sc-hi":b.pct>=60?"sc-mid":"sc-lo"}">${b.pct}%</b>`:"Start";
   const tip=`${esc(e.title)} · ${n} question${n===1?"":"s"}${!inProg&&b?" · tap to retake":""}`;
   const inner=`<span class="tl-k">${lab}</span><span class="tl-s"><span class="tl-n">${n} Q</span> · ${st}</span>`;
-  return inProg?`<a class="tl-ex tl-${kind} tl-on" href="#/exam/${id}" title="${tip}">${inner}</a>`
-               :`<button class="tl-ex tl-${kind}" data-new="${id}" data-keep="1" title="${tip}">${inner}</button>`;
+  return inProg?`<a class="tl-ex tl-${cls} tl-on" href="#/exam/${id}" title="${tip}">${inner}</a>`
+               :`<button class="tl-ex tl-${cls}" data-new="${id}" data-keep="1" title="${tip}">${inner}</button>`;
 }
-function topicListHTML(k,cat){
-  const rows=samplexTopics(cat);
-  const ids=rows.flatMap(r=>[r.hy,r.once].filter(Boolean));
+function topicListHTML(k,cat,tr){
+  const {kind:K,rows}=tr;
+  const ids=rows.flatMap(r=>[r.one,r.two].filter(Boolean));
   return `<div class="search-sec"><h3 class="sect-h">Topics</h3>${sessionBarHTML(ids)}
     <div class="tlist">
-      <div class="tl-row tl-head"><span>Topic</span><span>Exam 1 · repeated questions</span><span>Exam 2 · asked once</span></div>
-      ${rows.map(({t,hy,once})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+[a-z]?) · (.+)$/),
-          items=[hy,once].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[hy,once].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
+      <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span><span>${K.hb}</span></div>
+      ${rows.map(({t,one,two})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+[a-z]?) · (.+)$/),
+          items=[one,two].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[one,two].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
         return `<div class="tl-row">
           <a class="tl-topic" href="#/s/${k}/${t}" title="Open this topic: its description, Anki mode and custom review">
             <span class="tl-num" style="background:${c.color||SUBJECTS[k].color}">${m?m[1]:c.icon}</span>
             <span class="tl-name"><b>${esc(m?m[2]:c.title)}</b><small>${nf(items)} items${due?` · <span class="tl-due">${nf(due)} due in Anki</span>`:""}</small></span></a>
-          ${tlExamHTML(hy,"hy")}${tlExamHTML(once,"once")}</div>`;}).join("")}
+          ${tlExamHTML(one,"one",K)}${tlExamHTML(two,"two",K)}</div>`;}).join("")}
     </div></div>`;
 }
 function catCardHTML(k,id,c){ /* folder card · counts include the exams in its sub-folders */
@@ -3307,7 +3323,7 @@ function renderCategory(k,catKey){
   </div>
   ${hyCardHTML(catKey)}
   <div class="search-area">
-    ${subs.length?(samplexTopics(catKey)?topicListHTML(k,catKey):`<div class="search-sec"><h3 class="sect-h">Folders</h3><div class="sgrid">${subs.map(id=>catCardHTML(k,id,CATEGORIES[id])).join("")}</div></div>`):""}   <!-- every sub-folder is a card you click into (user, 2026-12-07); a samplex's topics are a list with their two exams (2026-12-08) -->
+    ${subs.length?(()=>{const tr=topicRows(catKey);return tr?topicListHTML(k,catKey,tr):`<div class="search-sec"><h3 class="sect-h">Folders</h3><div class="sgrid">${subs.map(id=>catCardHTML(k,id,CATEGORIES[id])).join("")}</div></div>`;})():""}   <!-- every sub-folder is a card you click into (user, 2026-12-07); a samplex's or Lecture Exams' topics are a list with their two exams (2026-12-08) -->
     ${exs.length?`<div class="search-sec"><h3 class="sect-h">Exams</h3>${sessionBarHTML(exs.map(([id])=>id))}<div class="ecards">${exs.map(([id,e])=>examCardHTML(id,e)).join("")}</div></div>`:
     subs.length?"":`<div class="emptybox"><div class="big">📭</div><b>No exams in this category yet</b>
       <p style="font-size:13.5px;margin-top:4px">Exams in the <b>${c.title}</b> folder will appear here.</p>
