@@ -2227,7 +2227,7 @@ function route(){
     }
   }
   E.id=null;
-  if(m=h.match(/^#\/anki\/build(?:-([a-z0-9-]+))?$/i)){renderCustomBuild(m[1]&&m[1].toLowerCase());}
+  if(m=h.match(/^#\/anki\/build(?:-([a-z0-9_-]+))?$/i)){renderCustomBuild(scopeKey(m[1]));}
   else if(/^#\/anki\/hidden$/i.test(h)){renderAnkiHidden();}
   else if(m=h.match(/^#\/anki\/([a-z0-9-]+)/i)){startAnki(m[1].toLowerCase());}
   else if(m=h.match(/^#\/anki/i)){renderAnkiHome();}
@@ -2280,9 +2280,24 @@ function isScratch(id){return Object.prototype.hasOwnProperty.call(SCRATCH,id);}
 let customTier="all",customSize=50,customMode="tutor",customShufQ=true,customShufO=true,customSel=new Set();
 
 /* ---------- overlay lifecycle ---------- */
-function openCustomBlock(){ /* feature-4 launcher: show the builder modal */
+/* a subject or folder page opens the pickers with just its own exams ticked and its branch unfolded */
+const scopeKey=x=>{if(!x)return null;const f=k=>Object.keys(k).find(id=>id.toLowerCase()===String(x).toLowerCase());return f(CATEGORIES)||f(SUBJECTS)||null;};
+function scopeExamIds(sc){
+  if(CATEGORIES[sc])return catExams(sc).filter(([,e])=>e.subject===CATEGORIES[sc].subject).map(([id])=>id);
+  if(SUBJECTS[sc])return Object.entries(EXAMS).filter(([,e])=>e.subject===sc).map(([id])=>id);
+  return [];
+}
+function scopeOpenKeys(sc){
+  if(SUBJECTS[sc])return ["s:"+sc];
+  const out=[];for(let c=sc,g=0;c&&CATEGORIES[c]&&g<8;c=CATEGORIES[c].parent,g++)out.unshift("f:"+c);
+  return CATEGORIES[sc]?["s:"+CATEGORIES[sc].subject,...out]:out;
+}
+function openCustomBlock(scope){ /* feature-4 launcher: show the builder modal (scope = a subject or folder: only its exams ticked) */
   const ovl=document.getElementById("customBlockOverlay");if(!ovl)return;
   customSel=loadCustomPick();customTier="all";customSize=50;customMode="tutor";customShufQ=true;customShufO=true;
+  const sc=scopeKey(scope);
+  if(sc){const ok=new Set(customPickable().map(([id])=>id)),pick=scopeExamIds(sc).filter(id=>ok.has(id));
+    if(pick.length){customSel=new Set(pick);customOpen=new Set(scopeOpenKeys(sc));}}
   syncCustomTierUI();renderCustomSubjects();renderCustomSegs();
   document.getElementById("cbOpts")?.classList.remove("show");document.getElementById("cbOptBtn")?.setAttribute("aria-expanded","false");
   ovl.hidden=false;document.getElementById("customBlockClose")?.focus();
@@ -2963,7 +2978,8 @@ function renderSubject(k){
     </div>
     ${real.length?(()=>{const c=deckCounts("s-"+k);return `<div class="sh-acts">
       <a class="btn ${c.l+c.r?"":"ghost "}abtn" href="#/anki/s-${k}">🧠 Anki mode · ${nf(c.l+c.r)} due · ${c.n===Infinity?"∞":nf(c.n)} new</a>
-      <a class="btn ghost abtn" href="#/anki/build-${k}" title="Pick exams to study together in Anki mode">🎯 Custom study</a></div>`;})():""}
+      <a class="btn ghost abtn" href="#/anki/build-${k}" title="Pick exams to study together in Anki mode">🎯 Custom study</a>
+      <button class="btn ghost abtn" onclick="openCustomBlock('${k}')" title="Mix questions from the exams you pick into one exam">🎯 Custom review</button></div>`;})():""}
   </div>
   <div class="search-area">
     <input type="search" class="search-input" placeholder="Search exams in ${s.name}…" aria-label="Search exams in ${s.name}">
@@ -3009,7 +3025,9 @@ function renderCategory(k,catKey){
         <span class="s-mval">${catRecords.length>0?`🏆 ${catAvg}% avg score · ${catRecords.length}/${all.length} completed`:`⚪ 0% · 0/${all.length} completed`}</span>
       </div>`:""}
     </div>
-    ${all.length?(()=>{const d=deckCounts("f-"+catKey);return `<div class="sh-acts"><a class="btn ${d.l+d.r?"":"ghost "}abtn" href="#/anki/f-${catKey}" title="Spaced-repetition review of everything in this folder">🧠 Anki mode · ${nf(d.l+d.r)} due · ${d.n===Infinity?"∞":nf(d.n)} new</a></div>`;})():""}
+    ${all.length?(()=>{const d=deckCounts("f-"+catKey);return `<div class="sh-acts"><a class="btn ${d.l+d.r?"":"ghost "}abtn" href="#/anki/f-${catKey}" title="Spaced-repetition review of everything in this folder">🧠 Anki mode · ${nf(d.l+d.r)} due · ${d.n===Infinity?"∞":nf(d.n)} new</a>
+      ${all.length>1?`<a class="btn ghost abtn" href="#/anki/build-${catKey}" title="Pick exams from this folder to study together in Anki mode">🎯 Custom study</a>
+      <button class="btn ghost abtn" onclick="openCustomBlock('${catKey}')" title="Mix questions from the exams you pick into one exam">🎯 Custom review</button>`:""}</div>`;})():""}
   </div>
   <div class="search-area">
     ${all.length>6?`<input type="search" class="search-input" placeholder="Search exams in ${c.title}…" aria-label="Search exams in ${c.title}">`:""}
@@ -3706,11 +3724,16 @@ function renderCustomBuild(pre){
   const cnt={};
   for(const [,,ex] of subs)for(const [id] of ex){const sc=deckScan("e-"+id,now);cnt[id]={n:sc.nw.length,d:sc.lrn.length+sc.rev.length};}
   for(const id of [...CB.sel])if(!cnt[id])CB.sel.delete(id);
-  if(pre&&SUBJECTS[pre])CB.open.add("s:"+pre);
+  if(pre&&(SUBJECTS[pre]||CATEGORIES[pre])){
+    scopeOpenKeys(pre).forEach(k=>CB.open.add(k));
+    if(CATEGORIES[pre]&&CB.pre!==pre){const ids=scopeExamIds(pre).filter(id=>cnt[id]);if(ids.length){CB.sel.clear();ids.forEach(id=>CB.sel.add(id));}}
+  }
+  CB.pre=pre||null;
+  const back=pre&&CATEGORIES[pre]?{h:`#/s/${CATEGORIES[pre].subject}/${pre}`,t:CATEGORIES[pre].title}:pre&&SUBJECTS[pre]?{h:`#/s/${pre}`,t:SUBJECTS[pre].name}:{h:"#/anki",t:"Anki Mode"};
   const ptree=pickTreeBuild(subs.flatMap(x=>x[2])),tree=pickTreeHTML(ptree,CB.open);
   const cur=getCustom(),curLeft=cur?customLeft(now):0;
   app.innerHTML=`
-  <div class="crumbs"><a href="#/anki">← Anki Mode</a> <span>›</span> <b>🎯 Custom study</b>${themeBtnHTML("","margin-left:auto")}</div>
+  <div class="crumbs"><a href="${back.h}">← ${esc(String(back.t).replace(/^(\d+[a-z]?) · /,"$1 "))}</a> <span>›</span> <b>🎯 Custom study</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="card">
     <h2 style="font-size:20px">🎯 Custom study</h2>
     <p class="muted" style="font-size:13.5px;margin-top:4px">Pick any subjects, folders or exams to study together as one temporary deck. Your ratings are saved to each card, the same as studying it in its own deck. The deck removes itself once you've studied every card in it.</p>
