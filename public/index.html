@@ -663,12 +663,11 @@
   .explain .rx-note,.explain .rx-warn{padding:7px 11px;border-radius:8px;margin:0 0 10px;border-left:3px solid var(--green);background:var(--green-l)}
   .explain .rx-warn{border-left-color:var(--amber);background:var(--amber-l)}
   .explain .rx-pearl{color:var(--muted)}
-  .explain .rx-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border-radius:8px;
-    /* scroll shadows: a soft edge shows when part of a wide table is off-screen (phones) */
-    background:linear-gradient(to right,var(--card) 30%,transparent) left center/24px 100% no-repeat local,
-      linear-gradient(to left,var(--card) 30%,transparent) right center/24px 100% no-repeat local,
-      radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent) left center/12px 100% no-repeat scroll,
-      radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent) right center/12px 100% no-repeat scroll}
+  .explain .rx-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border-radius:8px;transition:box-shadow .15s}
+  /* a soft edge shadow only on the side(s) where a wide table continues off-screen (set by rxTblEdges) */
+  .explain .rx-tbl.can-r{box-shadow:inset -14px 0 12px -12px rgba(0,0,0,.3)}
+  .explain .rx-tbl.can-l{box-shadow:inset 14px 0 12px -12px rgba(0,0,0,.3)}
+  .explain .rx-tbl.can-l.can-r{box-shadow:inset -14px 0 12px -12px rgba(0,0,0,.3),inset 14px 0 12px -12px rgba(0,0,0,.3)}
   .explain .rx-tbl table{margin:0;font-size:13px;line-height:1.45}
   .explain .rx-tbl table:has(tr>:nth-child(3)){min-width:420px}
   .explain .rx-tbl table:has(tr>:nth-child(4)){min-width:540px}
@@ -1272,6 +1271,13 @@ function openLightbox(src){
 }
 document.getElementById("imgLightbox")?.addEventListener("click",function(){this.hidden=true;});
 document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".rx-fig img");if(im)openLightbox(im.src);});   /* diagrams inside samplex rationales */
+/* wide rationale tables: mark which side still has hidden columns, so the edge shadow only shows when it means something */
+function rxTblEdges(el){const r=el.scrollWidth-el.clientWidth-el.scrollLeft;el.classList.toggle("can-r",r>2);el.classList.toggle("can-l",el.scrollLeft>2);}
+const rxTblAll=()=>document.querySelectorAll(".rx-tbl").forEach(rxTblEdges);
+document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("rx-tbl"))rxTblEdges(t);},true);
+window.addEventListener("resize",rxTblAll);
+new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&(n.matches?.(".rx-tbl")||n.querySelector?.(".rx-tbl")))))requestAnimationFrame(rxTblAll);})
+  .observe(document.body,{childList:true,subtree:true});
 
 /* ================================================================
    3) EXAM REGISTRY — add new exams here (one entry per exam)
