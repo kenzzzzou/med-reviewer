@@ -1198,7 +1198,7 @@ function initSyncListeners(){   /* registered after the app's own save-on-hide h
 
 
 /* ================================================================
-   1) SUBJECT REGISTRY — edit freely (name, icon, color, desc)
+   1) SUBJECT REGISTRY — edit freely (name, icon, color, desc — desc is not shown, only searched)
 ================================================================ */
 const SUBJECTS={
   med1:  {name:"Medicine 1",            icon:"🫀", color:"#d43a5e", desc:"Cardiovascular, pulmonary, GI, renal & hematology cores"},
@@ -3317,7 +3317,7 @@ function renderSubject(k){
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>${s.name}</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="subjhead">
     <div class="sicon" style="background:${s.color}">${s.icon}</div>
-    <div class="sh-main"><h2>${s.name}</h2><div class="sd">${s.desc}</div>
+    <div class="sh-main"><h2>${s.name}</h2>
       ${exs.length?`<div class="sh-meta">${real.length} exam${real.length>1?"s":""} · ${nf(items)} items</div>
       <div class="sh-prog">
         <div class="s-mtrack"><div class="s-mfill" style="width:${subjectMasteryPct}%"></div></div>
