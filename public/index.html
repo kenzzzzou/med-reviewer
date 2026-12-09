@@ -183,6 +183,8 @@
   .sh-main{flex:1;min-width:0}
   .sh-meta{font-size:13px;color:var(--muted);margin-top:8px}
   .sh-prog{margin-top:12px}
+  .subjhead h2+.sh-meta{margin-top:3px}   /* no description line under the name (subject pages, 2026-12-09) */
+  .subjhead h2+.sh-meta+.sh-prog{margin-top:9px}
   .sh-acts{display:flex;flex-direction:column;gap:8px;flex:0 0 auto;align-self:center}
   .sh-acts .btn{margin:0;justify-content:center}
   .hycard{display:flex;align-items:center;gap:18px;margin-top:14px;padding:16px 20px;border-radius:16px;background:#fff3d6;border:1px solid #f0c46c;border-left:5px solid #e3a008;box-shadow:var(--shadow)}
@@ -826,8 +828,9 @@
     .hero-links{margin-top:12px}
     .hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .hstat{min-width:0}
-    .subjhead{flex-direction:column;align-items:flex-start}
-    .sh-main{width:100%}.sh-acts{width:100%;align-self:stretch}
+    .subjhead{flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px}   /* phones: icon beside the name, buttons below */
+    .subjhead .sicon{width:46px;height:46px;font-size:24px;border-radius:14px;align-self:flex-start}
+    .sh-main{flex:1;min-width:0}.sh-acts{width:100%;align-self:stretch}
     .qnav{gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
     .qnav .btn{white-space:nowrap}
     .qnav .btn .mini{display:none}
