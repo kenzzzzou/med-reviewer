@@ -1,0 +1,261 @@
+{
+ "B24-24": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and D use the diaphragm, which is for high-frequency sounds. B uses the bell but presses hard, converting it into a diaphragm.",
+    "<b>Why not the others:</b> The two diaphragm options use the diaphragm, which is for high-frequency sounds. Pressing the bell harder uses the right piece but converts it into a diaphragm."
+   ]
+  ]
+ },
+ "B24-43": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> B, C and D each attach a configuration to the wrong lesion.",
+    "<b>Why not the others:</b> The other three options each attach a configuration to the wrong lesion."
+   ]
+  ]
+ },
+ "B24-47": {
+  "rat": [
+   [
+    "Auscultogram “Auscultogram A” —",
+    "Auscultogram A —"
+   ]
+  ]
+ },
+ "B25-27": {
+  "rat": [
+   [
+    "Auscultogram “Auscultogram C” —",
+    "Auscultogram C —"
+   ]
+  ]
+ },
+ "B25-48": {
+  "rat": [
+   [
+    "Auscultogram “Auscultogram C” —",
+    "Auscultogram C —"
+   ]
+  ]
+ },
+ "B24-48": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and B name regurgitant",
+    "<b>Why not the others:</b> “Pulmonary regurgitation, aortic regurgitation, ventricular septal defect” and “Pulmonary hypertension, tricuspid regurgitation, aortic stenosis” name regurgitant"
+   ]
+  ]
+ },
+ "B24-84": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and D begin with ventilations",
+    "<b>Why not the others:</b> The two options that start with rescue breathing or ventilations"
+   ]
+  ]
+ },
+ "B25-21": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and B use the bell",
+    "<b>Why not the others:</b> The two bell options use the bell"
+   ]
+  ]
+ },
+ "B25-40": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and C require a",
+    "<b>Why not the others:</b> The two options with mitral regurgitation require a"
+   ]
+  ]
+ },
+ "B25-41": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and C name",
+    "<b>Why not the others:</b> The two options with mitral regurgitation name"
+   ]
+  ]
+ },
+ "B25-42": {
+  "choices": {
+   "D": "Mitral stenosis, mitral regurgitation, pulmonic regurgitation"
+  },
+  "note": "The printed item repeats “Mitral stenosis, mitral regurgitation, tricuspid regurgitation” as two options; the repeat was replaced with “Mitral stenosis, mitral regurgitation, pulmonic regurgitation”.",
+  "rat": [
+   [
+    "“Mitral stenosis, mitral regurgitation, tricuspid…” and “Mitral stenosis, mitral regurgitation, pulmonic…” are identical options and both require",
+    "The two mitral stenosis options both require"
+   ],
+   [
+    "B replaces the proven tricuspid regurgitation",
+    "The two options with pulmonic regurgitation replace the proven tricuspid regurgitation"
+   ]
+  ]
+ },
+ "B25-50": {
+  "rat": [
+   [
+    "C and D place the murmur at the <b>BASE</b>, where aortic and pulmonic lesions are heard — and D ’s diastolic decrescendo at the base",
+    "The two “Base” options place the murmur at the <b>BASE</b>, where aortic and pulmonic lesions are heard — and a diastolic decrescendo at the base"
+   ]
+  ]
+ },
+ "B26-100": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and B each name only one",
+    "<b>Why not the others:</b> Each of the first two options names only one"
+   ]
+  ]
+ },
+ "B26-24": {
+  "stem": [
+   [
+    "S2 soft at the apex, (+) S4, no murmurs",
+    "S2 soft at the apex, (+) S4, no murmurs. Which of the following is true?"
+   ]
+  ],
+  "rat": [
+   [
+    "<b>Why not the others:</b> B and <b>D</b>use the <b>diaphragm</b>, which filters out low frequencies. <b>C</b>and <b>D</b>place it at the <b>base</b>",
+    "<b>Why not the others:</b> The two diaphragm options use the <b>diaphragm</b>, which filters out low frequencies. The two base options place it at the <b>base</b>"
+   ]
+  ]
+ },
+ "B26-4": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and <b>D</b>substitute <b>ADductor</b> for abductor, and <b>B</b>and <b>D</b>reverse the longus and brevis.",
+    "<b>Why not the others:</b> The two adductor options substitute <b>ADductor</b> for abductor, and the two “pollicis brevis and extensor pollicis longus” options reverse the longus and brevis."
+   ]
+  ]
+ },
+ "B26-59": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> B and D require mitral <b>STENOSIS</b>",
+    "<b>Why not the others:</b> The two mitral stenosis options require mitral <b>STENOSIS</b>"
+   ],
+   [
+    "C requires <b>pulmonary hypertension</b>",
+    "“Mitral regurgitation with pulmonary hypertension” requires <b>pulmonary hypertension</b>"
+   ]
+  ]
+ },
+ "B26-63": {
+  "rat": [
+   [
+    "<b>VASOVAGAL (A)</b> syncope",
+    "<b>VASOVAGAL</b> syncope"
+   ],
+   [
+    "The printed key is <b>B</b>.",
+    "The printed key is <b>Situational</b>."
+   ]
+  ]
+ },
+ "B27-32": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and <b>B</b>name the wrong stethoscope piece",
+    "<b>Why not the others:</b> The two diaphragm options name the wrong stethoscope piece"
+   ],
+   [
+    "(the position in <b>A</b>is otherwise right). <b>C</b>is wrong because",
+    "(the left lateral decubitus option has the position right). The “first heart sound is abnormal” option is wrong because"
+   ]
+  ]
+ },
+ "B27-42": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A, B and C each include",
+    "<b>Why not the others:</b> The other three options each include"
+   ]
+  ]
+ },
+ "B27-45": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> B and <b>D</b>use the <b>bell</b>, which filters out a high-frequency base murmur. <b>C</b>and <b>D</b>use the <b>left lateral decubitus</b>",
+    "<b>Why not the others:</b> The two bell options use the <b>bell</b>, which filters out a high-frequency base murmur. The two options with the patient on his (L) side use the <b>left lateral decubitus</b>"
+   ]
+  ]
+ },
+ "B27-48": {
+  "rat": [
+   [
+    "so “Turn to his left” (D) is correct by content; the printed key is C. This is",
+    "so “Turn to his left” is correct by content and the printed key is wrong. This is"
+   ],
+   [
+    "<b>Why not the others:</b> A and C use the <b>diaphragm firmly pressed</b>, which filters the sound out entirely. B uses the right piece but sits the patient up",
+    "<b>Why not the others:</b> The two diaphragm options use the <b>diaphragm firmly pressed</b>, which filters the sound out entirely. The bell with the patient sitting up uses the right piece but sits the patient up"
+   ]
+  ]
+ },
+ "B27-51": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A leaves the patient flat, losing the benefit of leaning forward. <b>B</b>and <b>C</b>use the <b>bell</b>, which filters out the murmur, and <b>B</b>also uses the <b>mitral</b> position.",
+    "<b>Why not the others:</b> Lying flat loses the benefit of leaning forward. The two bell options use the <b>bell</b>, which filters out the murmur, and lying on the left side is the <b>mitral</b> position."
+   ]
+  ]
+ },
+ "B27-54": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and <b>D</b>use the <b>diaphragm</b>, which filters out a low-frequency rumble. <b>B</b>uses the right piece but the prone position, which is not a cardiac auscultatory position, and <b>D</b>turns the patient the wrong way.",
+    "<b>Why not the others:</b> The two diaphragm options use the <b>diaphragm</b>, which filters out a low-frequency rumble. Lying prone uses the right piece but not a cardiac auscultatory position, and turning the patient to his right turns him the wrong way."
+   ]
+  ]
+ },
+ "B28-57": {
+  "rat": [
+   [
+    "<b>Why not the others:</b> A and B require mitral",
+    "<b>Why not the others:</b> The two mitral stenosis options require mitral"
+   ],
+   [
+    "D requires <b>pulmonic stenosis</b>",
+    "“Mitral regurgitation, aortic stenosis, and pulmonic stenosis” requires <b>pulmonic stenosis</b>"
+   ]
+  ]
+ },
+ "B27-94": {
+  "choices": {
+   "D": "4 inches"
+  },
+  "note": "The printed item lists “3 inches” twice; the repeat was replaced with “4 inches”.",
+  "rat": [
+   [
+    "“3 inches” and “4 inches” both read “3 inches” — the item duplicates its last two options — and that depth exceeds the recommended maximum.",
+    "<b>3 inches</b> and <b>4 inches</b> exceed the recommended maximum of 2.4 inches."
+   ]
+  ]
+ },
+ "B27-95": {
+  "choices": {
+   "D": "Atrial fibrillation"
+  },
+  "ans": "A",
+  "note": "The printed item lists “Ventricular fibrillation” twice; the repeat was replaced with “Atrial fibrillation”.",
+  "rat": [
+   [
+    "★ <b>Ventricular fibrillation</b> — which the item lists <b>twice</b>, as both A and D.",
+    "★ <b>Ventricular fibrillation.</b>"
+   ],
+   [
+    "<ul><li>Options <b>“Ventricular fibrillation” and “Atrial fibrillation” are printed identically</b>; the printed key is <b>D</b>, and either letter names the correct rhythm.</li></ul>",
+    ""
+   ],
+   [
+    " and <b>Supraventricular tachycardia</b> are far less often",
+    ", <b>Supraventricular tachycardia</b> and <b>Atrial fibrillation</b> are far less often"
+   ]
+  ]
+ }
+}

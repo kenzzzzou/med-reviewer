@@ -853,6 +853,7 @@ try{
 <script src="data/para.js?v=20261207f"></script>
 <script src="data/epi.js?v=20261204a"></script>
 <script src="data/micro.js?v=20261209e"></script>
+<script src="data/med1.js?v=20261209a"></script>
 </head>
 <body>
 
@@ -1619,6 +1620,46 @@ const EXAMS={
     desc:"Forest-plot reading (pooled estimate, weight, precision, line of no effect) · heterogeneity (Q, chi², I²) · funnel plot and PRISMA · narrative vs systematic review · validity criteria · T/F items",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","systematic review","meta-analysis","forest plot","funnel plot","publication bias","heterogeneity","i2","chi-squared","prisma","pooling","weight","integrative study","individual patient data"],
     data:rawBank("EPI_SRMA_ONCE_RAW").map(toQ)},
+  "med1-sx10-hy":{subject:"med1",category:"med1-sx10",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Musculoskeletal Samplex · Exam 1",
+    desc:"Gout and podagra · Osteoarthritis vs inflammatory arthritis · Carpal tunnel tests · Ankylosing spondylitis and Schober test · Reactive, psoriatic and rheumatoid arthritis · Heberden nodes · Musculoskeletal red flags",
+    tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("MED1_SX10_HY_RAW").map(toQ)},
+  "med1-sx10-once":{subject:"med1",category:"med1-sx10",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Musculoskeletal Samplex · Exam 2",
+    desc:"Joint pain patterns (migratory, monoarthritis, oligoarthritis) · Shoulder, hip and knee special tests · Bursitis and tendinitis · Lumbar radiculopathy · Gait cycle · Synovial fluid and arthrocentesis",
+    tags:["samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("MED1_SX10_ONCE_RAW").map(toQ)},
+  "med1-sx11-hy":{subject:"med1",category:"med1-sx11",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Cardiovascular PE Samplex · Exam 1",
+    desc:"Carotid pulse contours · Measuring the JVP · Timing S1 with the carotid · Loud and soft S1 · Apex beat and heaves · JVP a and v waves · Splitting of S2 · Peripheral arterial disease",
+    tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("MED1_SX11_HY_RAW").map(toQ)},
+  "med1-sx11-once":{subject:"med1",category:"med1-sx11",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Cardiovascular PE Samplex · Exam 2",
+    desc:"JVP height and venous waves · Pulse grading and pulse deficit · Ankle-brachial index · Carotid bruit · S2 splitting patterns · Ventricular gallops · Precordial lifts and thrills",
+    tags:["samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("MED1_SX11_ONCE_RAW").map(toQ)},
+  "med1-sx12-hy":{subject:"med1",category:"med1-sx12",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Heart Sounds Samplex · Exam 1",
+    desc:"Mitral stenosis and opening snap · Aortic stenosis radiating to the neck · Mitral valve prolapse · Combined valvular lesions from case findings · Carvallo sign · Bell vs diaphragm and patient position",
+    tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("MED1_SX12_HY_RAW").map(toQ)},
+  "med1-sx12-once":{subject:"med1",category:"med1-sx12",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Heart Sounds Samplex · Exam 2",
+    desc:"Murmur configurations · Reading auscultograms · Innocent murmurs · Aortic and mitral regurgitation · VSD and PDA · Maneuvers that change murmurs · Heart failure on auscultation",
+    tags:["samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("MED1_SX12_ONCE_RAW").map(toQ)},
+  "med1-sx13-hy":{subject:"med1",category:"med1-sx13",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"BLS Samplex · Exam 1",
+    desc:"BLS sequence from scene safety · Ventricular fibrillation · Compression rate and depth · Jaw thrust · Hands-only CPR · Resuming compressions",
+    tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("MED1_SX13_HY_RAW").map(toQ)},
+  "med1-sx13-once":{subject:"med1",category:"med1-sx13",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"BLS Samplex · Exam 2",
+    desc:"Pulse check · 30:2 ratio · CAB sequence · AED pad placement · Rescue breathing · Recovery position",
+    tags:["samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("MED1_SX13_ONCE_RAW").map(toQ)},
+  "med1-sx14-hy":{subject:"med1",category:"med1-sx14",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Cardinal Manifestations Samplex · Exam 1",
+    desc:"Stable angina and CCS class · Acute coronary syndrome and aortic dissection · Orthopnea · Right-sided heart failure · Syncope types · Palpitations · Clubbing · NYHA class",
+    tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("MED1_SX14_HY_RAW").map(toQ)},
+  "med1-sx14-once":{subject:"med1",category:"med1-sx14",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Cardinal Manifestations Samplex · Exam 2",
+    desc:"Chest pain features (cardiac vs non-cardiac) · Heart failure signs · Paroxysmal nocturnal dyspnea · Edema · Situational syncope · Costochondritis",
+    tags:["samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("MED1_SX14_ONCE_RAW").map(toQ)},
 };
 validateBank();
 EXAMS["ane-mega"]={subject:"ane",category:"ane-practice",icon:"🔥",cls:"sec-amber",title:"MEGA Exam — All ANE Topics",short:"ANE Mega",
@@ -1636,6 +1677,18 @@ const CATEGORIES={
     desc:"Lecture-based practice exams"},
   "med1-samplex":{subject:"med1",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past-exam samplexes"},
+  "med1-sx-2ndshifting":{subject:"med1",parent:"med1-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
+    desc:"Topics 10–14"},
+  "med1-sx10":{subject:"med1",parent:"med1-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"10_Evaluation of the Musculoskeletal System",
+    desc:"Inflammatory vs mechanical joint pain · Gout & crystal arthritis · RA, SLE & spondyloarthritis · Special tests (Tinel, Phalen, Finkelstein, Schober, FABER)"},
+  "med1-sx11":{subject:"med1",parent:"med1-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"11_Cardiovascular PE",
+    desc:"JVP and venous waveforms · Carotid and peripheral pulses · Precordial palpation and apex beat · S1, S2 and splitting · S3 and S4"},
+  "med1-sx12":{subject:"med1",parent:"med1-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"12_Abnormal Heart Sounds",
+    desc:"Murmur timing, shape and grading · Valvular lesions (stenosis, regurgitation, prolapse) · Auscultograms · Auscultation technique and maneuvers"},
+  "med1-sx13":{subject:"med1",parent:"med1-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"13_Basic Life Support",
+    desc:"Adult BLS sequence (CAB) · High-quality CPR · AED use · Rescue breathing and recovery position"},
+  "med1-sx14":{subject:"med1",parent:"med1-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"14_Cardinal Manifestations of CV Disorders",
+    desc:"Chest pain and angina · Dyspnea, orthopnea and PND · Syncope · Palpitations · Edema and cyanosis · NYHA and CCS classes"},
   "med1-practicals":{subject:"med1",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
     desc:"Medicine 1 practical-exam reviewers"},
   "pharma-practice":{subject:"pharma",fixed:true,icon:"📝",color:"#7c3aed",cls:"sec-rose",title:"Lecture Exams",
@@ -2836,7 +2889,7 @@ function renderHome(){
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 8, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 9, 2026</p>
   </div>${rest.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(rest,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
