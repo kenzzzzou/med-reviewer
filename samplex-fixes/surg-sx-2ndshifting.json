@@ -7,7 +7,17 @@
    "D": "PAR-1 thrombin receptor"
   },
   "ans": "A",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>GP Ib/IX/V</b> — <b>von Willebrand factor</b> binds exposed subendothelial collagen and then the platelet <b>GP Ib/IX/V</b> receptor: this is <b>adhesion</b> (defective in <b>Bernard–Soulier</b> syndrome).</p><p class=\"rx-why\"><b>Why not the others: GP IIb/IIIa</b> mediates <b>aggregation</b> by fibrinogen bridging (defective in Glanzmann). <b>P2Y12 receptor</b> is the ADP receptor that amplifies activation (blocked by clopidogrel). <b>PAR-1 thrombin receptor</b> mediates thrombin-induced activation, not adhesion.</p><p class=\"rx-pearl\"><i>Adhesion = vWF + GP Ib/IX/V.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "aggregation",
+   "defective",
+   "fibrinogen",
+   "glanzmann",
+   "subendothelial",
+   "willebrand"
+  ]
  },
  "29C3-24": {
   "choices": {
@@ -17,7 +27,16 @@
    "D": "Protein S"
   },
   "ans": "C",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Alpha-2-antiplasmin</b> — the main <b>direct inhibitor of plasmin</b>, so it protects the fibrin clot from <b>premature lysis</b>.</p><ul><li><b>PAI-1</b> acts upstream by inhibiting <b>tPA/uPA</b>; thrombomodulin and protein C act on thrombin generation, not on plasmin.</li></ul><p class=\"rx-why\"><b>Why not the others: Antithrombin III</b> inhibits thrombin and factor Xa. <b>Tissue plasminogen activator</b> activates plasminogen — it promotes lysis. <b>Protein S</b> is the cofactor of activated protein C.</p><p class=\"rx-pearl\"><i>α2-antiplasmin blocks plasmin; PAI-1 blocks tPA.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "generation",
+   "inhibiting",
+   "inhibitor",
+   "thrombomodulin"
+  ]
  },
  "29C3-25": {
   "choices": {
@@ -27,7 +46,14 @@
    "D": "Von Willebrand disease"
   },
   "ans": "C",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Factor XIII deficiency</b> — <b>umbilical stump bleeding</b> days after birth with <b>normal clotting time, PT and aPTT</b> is the classic picture.</p><ul><li>Factor XIII <b>cross-links fibrin</b> after the cascade is complete, so the clot forms normally and screening tests stay normal, but the clot is unstable: <b>delayed bleeding</b> and poor wound healing.</li></ul><p class=\"rx-why\"><b>Why not the others: Factor VII deficiency</b> prolongs the PT. <b>Hemophilia A</b> prolongs the aPTT. <b>Von Willebrand disease</b> gives mucocutaneous bleeding with a long bleeding time and often a long aPTT.</p><p class=\"rx-pearl\"><i>Normal PT/aPTT + umbilical stump bleeding = factor XIII deficiency.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "cross-linked",
+   "cross-links",
+   "screening"
+  ]
  },
  "29C3-26": {
   "choices": {
@@ -37,7 +63,19 @@
    "D": "Severe hemophilia A"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Severe hemophilia A</b> — recurrent <b>spontaneous hemarthrosis</b> with no trauma means a plasma factor level <b>below 1%</b> (severe disease).</p><ul><li><b>Moderate (1–5%)</b> and <b>mild (5–30%)</b> hemophilia bleed mainly after trauma or surgery.</li></ul><p class=\"rx-why\"><b>Why not the others: Mild hemophilia A</b> bleeds only after injury or surgery. <b>Glanzmann thrombasthenia</b> and <b>Immune thrombocytopenic purpura</b> are platelet disorders, which cause mucocutaneous bleeding rather than joint bleeds.</p><p class=\"rx-pearl\"><i>Spontaneous recurrent hemarthrosis = severe hemophilia (&lt;1% factor).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "30",
+   "5",
+   "disorders",
+   "hemarthrosis",
+   "mucocutaneous",
+   "recurrent",
+   "spontaneous"
+  ]
  },
  "29C3-27": {
   "choices": {
@@ -47,7 +85,15 @@
    "D": "Transfuse platelets until the count is normal, then reassess"
   },
   "ans": "A",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Manage the infection and support depleted platelets and factors when bleeding</b> — diffuse oozing with <b>falling platelets, prolonged PT, low fibrinogen</b> and raised <b>fibrin degradation products</b> in a septic patient is <b>DIC</b>.</p><ul><li>The consumptive cycle continues until the <b>trigger is removed</b> (here the infection); platelets, plasma and fibrinogen are replaced only when the patient is <b>bleeding</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Start a heparin infusion at once to stop further microthrombi from forming in small vessels</b> — heparin worsens bleeding in an oozing patient. <b>Give tranexamic acid to block the raised fibrinolysis</b> — fibrinolysis in DIC is a response to microthrombi, and blocking it risks thrombosis. <b>Transfuse platelets until the count is normal, then reassess</b> — components are given for bleeding, not to normalize numbers, and the cause must be treated.</p><p class=\"rx-pearl\"><i>DIC: treat the cause; replace components only for bleeding.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "components",
+   "consumptive",
+   "continues",
+   "underlying"
+  ]
  },
  "29C3-28": {
   "choices": {
@@ -57,7 +103,19 @@
    "D": "Trauma-induced coagulopathy can begin before resuscitation"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Trauma-induced coagulopathy can begin before resuscitation</b> — over <b>one-third</b> of severely injured patients are already coagulopathic <b>on admission</b>, before large-volume fluids.</p><ul><li>It is driven by <b>tissue injury and shock</b> (protein C activation, hyperfibrinolysis), independent of the classic <b>dilution, hypothermia and acidosis</b> triad.</li></ul><p class=\"rx-why\"><b>Why not the others: The coagulopathy is caused by dilution from earlier fluids</b> — the patient has not had large volumes yet. <b>The findings point to an inherited factor deficiency</b> — the injury explains it. <b>Clotting tests are unreliable until the patient is warmed</b> — hypothermia worsens clotting, but the tests still show a real coagulopathy.</p><p class=\"rx-pearl\"><i>Trauma coagulopathy starts at injury, before any resuscitation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activation",
+   "admission",
+   "coagulopathic",
+   "hyperfibrinolysis",
+   "hypothermia",
+   "independent",
+   "large-volume",
+   "one-third"
+  ]
  },
  "29C3-29": {
   "choices": {
@@ -67,7 +125,19 @@
    "D": "Factor deficiency; fresh frozen plasma"
   },
   "ans": "A",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale). Viscoelastic testing and tranexamic acid are not in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Excessive fibrinolysis; tranexamic acid</b> — <b>LY30</b> is the percentage of clot lysed <b>30 minutes</b> after maximal amplitude on <b>TEG/ROTEM</b>, so a high value means <b>hyperfibrinolysis</b>, one mechanism of trauma coagulopathy.</p><ul><li><b>Tranexamic acid</b> is the antifibrinolytic: it blocks plasminogen activation.</li></ul><p class=\"rx-why\"><b>Why not the others: Low fibrinogen; cryoprecipitate</b> shows as a low alpha angle. <b>Platelet dysfunction; platelet transfusion</b> shows as a low maximal amplitude (MA). <b>Factor deficiency; fresh frozen plasma</b> shows as a prolonged R time.</p><p class=\"rx-pearl\"><i>High LY30 = hyperfibrinolysis → tranexamic acid.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activation",
+   "amplitude",
+   "antifibrinolytic",
+   "coagulopathy",
+   "hyperfibrinolysis",
+   "mechanism",
+   "percentage",
+   "plasminogen"
+  ]
  },
  "29C3-30": {
   "choices": {
@@ -77,7 +147,14 @@
    "D": "Desmopressin (DDAVP)"
   },
   "ans": "B",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Vitamin K</b> — a <b>stable</b> patient on warfarin with GI bleeding can be reversed with vitamin K, which restores factors <b>II, VII, IX and X</b> over hours.</p><ul><li>Rapid reversal with <b>PCC or FFP</b> (plus vitamin K) is kept for life-threatening bleeding or emergency surgery.</li></ul><p class=\"rx-why\"><b>Why not the others: Protamine sulfate</b> reverses heparin. <b>Platelet transfusion</b> — warfarin does not affect platelets. <b>Desmopressin (DDAVP)</b> raises vWF and factor VIII; it does not reverse warfarin.</p><p class=\"rx-pearl\"><i>Warfarin reversal: stable → vitamin K; unstable → PCC/FFP + vitamin K.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "appropriate",
+   "emergency",
+   "life-threatening"
+  ]
  },
  "29C3-34": {
   "choices": {
@@ -87,7 +164,13 @@
    "D": "AB-negative RBCs and A plasma"
   },
   "ans": "B",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>O-negative RBCs and AB plasma</b> — <b>O-negative</b> red cells carry no A, B or D antigen, and <b>AB plasma</b> carries no anti-A or anti-B, so both can be given to any recipient before full crossmatching.</p><p class=\"rx-why\"><b>Why not the others: AB-positive RBCs and O plasma</b> — AB red cells react with recipients' anti-A/anti-B, and O plasma contains anti-A and anti-B. <b>O-negative RBCs and O plasma</b> — the red cells are fine, but O plasma is not universal. <b>AB-negative RBCs and A plasma</b> — neither is universal.</p><p class=\"rx-pearl\"><i>Universal: O-negative red cells, AB plasma.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "recipient",
+   "universal"
+  ]
  },
  "29C3-35": {
   "choices": {
@@ -97,7 +180,17 @@
    "D": "Albumin 5%"
   },
   "ans": "B",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Cryoprecipitate</b> — a low <b>TEG alpha angle</b> reflects slow fibrin build-up — a <b>fibrinogen</b> deficit — matching the low fibrinogen (<b>150 mg/dL</b>).</p><ul><li>In massive transfusion, fibrinogen is checked after the first <b>6 RBC units</b>; if it is <b>200 mg/dL or less</b>, <b>20 units of cryoprecipitate</b> (2 g of fibrinogen) are given.</li><li>Cryoprecipitate is rich in fibrinogen, factors VIII and XIII, and vWF.</li></ul><p class=\"rx-why\"><b>Why not the others: Platelet concentrate</b> targets a low maximal amplitude (MA). <b>Packed red blood cells</b> carry oxygen, not fibrinogen. <b>Albumin 5%</b> is a volume expander with no clotting factors.</p><p class=\"rx-pearl\"><i>Low fibrinogen / low alpha angle → cryoprecipitate.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "20",
+   "200",
+   "6",
+   "platelets",
+   "prolonged"
+  ]
  },
  "29C3-36": {
   "choices": {
@@ -107,7 +200,14 @@
    "D": "Transfusion-associated circulatory overload"
   },
   "ans": "B",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Bacterial contamination of the platelet unit</b> — platelets are stored at <b>room temperature</b>, so they are the component most prone to bacterial contamination, one of the leading causes of transfusion-related death.</p><ul><li>High fever, rigors, hypotension and shock soon after transfusion suggest <b>transfusion-associated sepsis</b>: stop the transfusion, <b>culture</b> the unit and the patient, and give <b>antibiotics</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Transfusion-related acute lung injury</b> presents with respiratory distress and bilateral infiltrates. <b>Febrile non-hemolytic transfusion reaction</b> causes fever and chills without shock. <b>Transfusion-associated circulatory overload</b> causes volume overload with high venous pressure.</p><p class=\"rx-pearl\"><i>Fever + shock right after platelets = bacterial contamination.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "antibiotics",
+   "component",
+   "temperature"
+  ]
  },
  "29C3-37": {
   "choices": {
@@ -117,7 +217,13 @@
    "D": "XIa and XIIa"
   },
   "ans": "B",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>VIIIa and IXa</b> — factor <b>IXa</b> with its cofactor <b>VIIIa</b> (and <b>calcium</b>) on the activated platelet surface is the <b>intrinsic tenase</b>, which activates factor X.</p><p class=\"rx-why\"><b>Why not the others: VIIa and tissue factor</b> is the extrinsic tenase. <b>Va and Xa</b> is prothrombinase. <b>XIa and XIIa</b> are earlier contact-phase steps.</p><p class=\"rx-pearl\"><i>Tenases: TF–VIIa (extrinsic), IXa–VIIIa (intrinsic); prothrombinase: Xa–Va.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "extrinsic",
+   "prothrombinase"
+  ]
  },
  "29C3-39": {
   "choices": {
@@ -127,7 +233,17 @@
    "D": "Anticoagulant"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Anticoagulant</b> — protein C is a <b>vitamin K–dependent</b> natural anticoagulant: activated by <b>thrombin–thrombomodulin</b>, it inactivates factors <b>Va and VIIIa</b>, with <b>protein S</b> as cofactor.</p><ul><li>Its deficiency causes <b>thrombosis</b>, not bleeding.</li></ul><p class=\"rx-why\"><b>Why not the others: Procoagulant</b> is the opposite. <b>Fibrinolytic enzyme</b> is plasmin. <b>Platelet agonist</b> — protein C does not activate platelets.</p><p class=\"rx-pearl\"><i>Protein C (+ protein S) = natural anticoagulant; deficiency → thrombosis.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activated",
+   "deficiency",
+   "dependent",
+   "inactivates",
+   "thrombomodulin",
+   "thrombosis"
+  ]
  },
  "25L3a-27": {
   "choices": {
@@ -137,7 +253,13 @@
    "D": "Malignancy"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><p class=\"rx-star\">★ <b>Malignancy</b> — cancer is associated with <b>thrombocytosis</b> and a <b>hypercoagulable state</b>.</p><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L3a-27.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Hypersplenism</b> sequesters platelets and lowers the count. <b>Aplastic anemia</b> is marrow failure with thrombocytopenia. <b>Heparin therapy</b> can cause thrombocytopenia (HIT).</p><p class=\"rx-pearl\"><i>Cancer → thrombocytosis and hypercoagulability.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "associated",
+   "hypercoagulable"
+  ]
  },
  "25L3a-44": {
   "choices": {
@@ -147,7 +269,10 @@
    "D": "All of the above"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><p class=\"rx-star\">★ <b>All of the above</b> — the liver makes all clotting factors <b>except vWF</b>, so liver disease prolongs <b>PT and aPTT</b>, and <b>hypersplenism</b> lowers the platelet count.</p><p class=\"rx-why\"><b>Why not the others: Prolonged PT from decreased clotting factor synthesis</b>, <b>Prolonged aPTT</b> and <b>Thrombocytopenia from hypersplenism</b> are each true, so no single one is the full answer.</p><p class=\"rx-pearl\"><i>Liver disease: long PT and aPTT + low platelets.</i></p>",
+  "also_rx": {},
+  "rx_src": []
  },
  "25L3a-47": {
   "choices": {
@@ -157,7 +282,17 @@
    "D": "Subclinical (carrier range)"
   },
   "ans": "A",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><p class=\"rx-star\">★ <b>Mild</b> — a plasma factor level of <b>5–30%</b> is mild hemophilia: no spontaneous bleeding, but significant bleeding with <b>major trauma or surgery</b>.</p><ul><li>Severity depends on the measurable plasma level of <b>factor VIII or IX</b>: <b>&lt;1%</b> severe, <b>1–5%</b> moderately severe, <b>5–30%</b> mild.</li></ul><p class=\"rx-why\"><b>Why not the others: Moderate</b> is 1–5%. <b>Severe</b> is below 1%. <b>Subclinical (carrier range)</b> is above about 40%, not 5–30%.</p><p class=\"rx-pearl\"><i>Hemophilia: &lt;1% severe, 1–5% moderate, 5–30% mild.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "considered",
+   "measurable",
+   "moderately",
+   "significant",
+   "spontaneous"
+  ]
  },
  "29C3-1": {
   "choices": {
@@ -1327,15 +1462,16 @@
   ]
  },
  "28C3-11": {
-  "rat": [
-   [
-    "common pathway: Factor V (C), as",
-    "common pathway: Factor V, as"
-   ],
-   [
-    "★ <b>Factor V (C) by the trans",
-    "★ <b>Factor V by the trans"
-   ]
+  "rx": "<div class=\"rx-warn\">⚠ The printed key is Factor VII, but a deficiency that prolongs both PT and aPTT proportionately lies in the common pathway: Factor V, as the samplex's own rationale lists. Factor VII prolongs the PT only.</div><p class=\"rx-star\">★ <b>Factor VII</b> — the printed key; by the trans the answer is <b>factor V</b>, because a proportionate prolongation of <b>both PT and aPTT</b> places the defect in the <b>common pathway</b> (factor X, V, prothrombin, fibrinogen).</p><div class=\"rx-tbl\"><table><thead><tr><th>Factor</th><th>Pathway</th><th>Tests prolonged</th></tr></thead><tbody><tr><td>VIII</td><td><b>Intrinsic</b></td><td>aPTT</td></tr><tr><td>XIII</td><td>Fibrin formation</td><td>Neither PT nor aPTT</td></tr><tr><td><b>V</b></td><td><b>Common</b></td><td><b>Both</b></td></tr><tr><td>VII</td><td><b>Extrinsic</b></td><td>PT</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-11.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Factor VIII</b> is intrinsic, so only the aPTT is prolonged. <b>Factor XIII</b> acts after fibrin forms, so both tests are normal. <b>Factor V</b> is the common-pathway factor that truly fits the stem (see the warning).</p><p class=\"rx-pearl\"><i>Both PT and aPTT long = common pathway (X, V, II, I).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "extrinsic-pathway",
+   "fibrinogen",
+   "formation",
+   "intrinsic-pathway",
+   "prolonged",
+   "proportionately",
+   "rationale"
   ]
  },
  "25L2a-38": {
@@ -4668,6 +4804,974 @@
    "degradation",
    "plasminogen",
    "substrate"
+  ]
+ },
+ "28S2-10": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>All of the above</b> — each statement is a correct transfusion principle under current <b>restrictive</b> practice.</p><ul><li>Red cells are indicated at a <b>hemoglobin below about 7 g/dL</b>; a higher threshold (about <b>8–10 g/dL</b>) is considered in patients with <b>cardiac risk</b>; transfusion is rarely needed <b>above 10 g/dL</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: RBC transfusion is considered for cardiac risk with hemoglobin &lt; 10 g/dL</b>, <b>RBC transfusion indicated at hemoglobin &lt; 7 g/dL</b> and <b>RBC transfusion is rarely needed if hemoglobin &gt; 10 g/dL</b> are each true, so picking one leaves out the other two.</p><p class=\"rx-pearl\"><i>Transfuse &lt;7 g/dL; higher threshold for cardiac risk; rarely &gt;10 g/dL.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "7",
+   "8",
+   "indicated",
+   "principle",
+   "rationale",
+   "restrictive",
+   "statement",
+   "statements",
+   "threshold"
+  ]
+ },
+ "28S2-21": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Vascular constriction and platelet plug formation</b> — primary hemostasis is the immediate response: the vessel <b>constricts</b> and platelets <b>adhere, activate and aggregate</b> into a plug.</p><ul><li>The coagulation cascade and fibrin formation are <b>secondary hemostasis</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Intrinsic and Extrinsic pathway activation</b> and <b>Factor activation and Thrombin generation</b> are the coagulation cascade (secondary hemostasis). <b>Fibrin formation and fibrinolysis</b> are later events of clot stabilization and breakdown.</p><p class=\"rx-pearl\"><i>Primary hemostasis = vasoconstriction + platelet plug.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "aggregate",
+   "aggregation",
+   "breakdown",
+   "coagulation",
+   "constricts",
+   "immediate",
+   "platelets",
+   "rationale",
+   "secondary",
+   "stabilization"
+  ]
+ },
+ "28S2-22": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Primary hemostasis (vasoconstriction)</b> — clamping <b>mechanically stops flow</b>, doing the job that <b>vasoconstriction</b>, the first step of primary hemostasis, normally does.</p><ul><li>Platelet plug formation, coagulation and fibrinolysis still occur once the clamp is released.</li></ul><p class=\"rx-why\"><b>Why not the others: Fibrinolysis</b> still occurs later, once a clot has formed. <b>Platelet plug formation</b> and <b>Secondary hemostasis (coagulation cascade)</b> are still needed to seal the vessel permanently after release.</p><p class=\"rx-pearl\"><i>A clamp replaces vasoconstriction, not the plug or the clot.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "mechanically",
+   "permanently",
+   "rationale"
+  ]
+ },
+ "28S2-24": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Factor IXa plus Factor VIIIa</b> — the intrinsic pathway feeds the common pathway through the <b>intrinsic tenase</b> (IXa with cofactor VIIIa and <b>calcium</b>), which activates <b>factor X</b>.</p><p class=\"rx-why\"><b>Why not the others: Factor VIIa plus Tissue Factor</b> is the extrinsic tenase, which starts the extrinsic pathway. <b>Factor Xa plus Factor Va</b> is prothrombinase, already in the common pathway (prothrombin → thrombin). <b>Factor XIa</b> is an earlier intrinsic step that activates factor IX.</p><p class=\"rx-pearl\"><i>Intrinsic → common pathway via IXa–VIIIa activating X.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "activates",
+   "extrinsic",
+   "prothrombin",
+   "prothrombinase",
+   "rationale"
+  ]
+ },
+ "28S2-31": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Impaired synthesis of Factor V, VII, IX, and X and prothrombin</b> — the liver makes all clotting factors <b>except vWF</b>; when hepatocytes fail, <b>vitamin K cannot fix it</b>, because the problem is <b>synthesis</b>, not vitamin K supply.</p><ul><li><b>Factor V</b> is not even vitamin K–dependent. With a <b>normal platelet count</b>, the bleeding comes from the factors.</li></ul><p class=\"rx-why\"><b>Why not the others: Enhanced fibrinolysis due to splenic hyperactivity</b> — the spleen sequesters platelets; it does not drive fibrinolysis. <b>Decreased von Willebrand factor synthesis</b> — vWF is made by the endothelium. <b>Increased consumption of platelets due to portal hypertension</b> — the count is normal.</p><p class=\"rx-pearl\"><i>Cirrhotic bleeding unresponsive to vitamin K = failed factor synthesis.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "cirrhotic",
+   "coagulopathy",
+   "dependent",
+   "endothelium",
+   "hepatocytes",
+   "rationale",
+   "sequesters"
+  ]
+ },
+ "28S2-33": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Activated Protein C in inhibiting Factor Va and VIIIa</b> — <b>protein S</b> is the cofactor of <b>activated protein C</b>, which inactivates factors Va and VIIIa; without it this natural anticoagulant pathway weakens and <b>venous thrombosis</b> recurs.</p><p class=\"rx-why\"><b>Why not the others: Plasmin in degrading fibrin</b> — fibrinolysis does not depend on protein S. <b>Tissue Factor Pathway Inhibitor</b> — protein S helps TFPI too, but its classic role is as APC's cofactor. <b>Antithrombin in inhibiting Factor Xa and IIa</b> — antithrombin works independently of protein S and is enhanced by heparin.</p><p class=\"rx-pearl\"><i>Protein S deficiency → weak APC → venous thrombosis.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "fibrinolysis",
+   "inactivates",
+   "independently",
+   "predisposes",
+   "rationale",
+   "therefore"
+  ]
+ },
+ "28S2-37": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Activated partial thromboplastin time</b> — <b>unfractionated heparin</b> binds <b>antithrombin III</b> to inhibit <b>thrombin and factor Xa</b> and is monitored with the <b>aPTT</b> (or anti-Xa).</p><p class=\"rx-why\"><b>Why not the others: International Normalized Ratio</b> and <b>Prothrombin time</b> monitor warfarin. <b>Bleeding time</b> tests platelet function.</p><p class=\"rx-pearl\"><i>Heparin → aPTT; warfarin → PT/INR.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "antithrombin",
+   "monitored",
+   "rationale"
+  ]
+ },
+ "28S2-47": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>von Willebrand factor</b> — vWF bridges exposed <b>subendothelial collagen</b> to the platelet <b>GP Ib/IX/V</b> receptor, anchoring platelets in <b>adhesion</b>.</p><p class=\"rx-why\"><b>Why not the others: Plasminogen</b> is the precursor of plasmin in fibrinolysis. <b>Factor II (Thrombin)</b> activates platelets but does not mediate adhesion. <b>Fibrinogen</b> binds GP IIb/IIIa and bridges platelets in aggregation, the next step.</p><p class=\"rx-pearl\"><i>Adhesion = vWF; aggregation = fibrinogen.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "activates",
+   "aggregation",
+   "coagulation",
+   "fibrinolysis",
+   "platelets",
+   "precursor",
+   "rationale",
+   "subendothelial"
+  ]
+ },
+ "28S2-48": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Heparin-induced thrombocytopenia</b> — an <b>acquired</b>, antibody-mediated (<b>anti-PF4</b>/heparin) fall in platelets that begins about <b>5–7 days</b> after heparin is started.</p><p class=\"rx-why\"><b>Why not the others: Bernard-Soulier syndrome</b> and <b>Glanzmann's thrombasthenia</b> are inherited platelet function defects. <b>Hemophilia A</b> is an inherited factor VIII deficiency with a normal platelet count.</p><p class=\"rx-pearl\"><i>HIT = acquired, anti-PF4 thrombocytopenia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "4",
+   "5",
+   "7",
+   "antibody-mediated",
+   "deficiency",
+   "disorders",
+   "inherited",
+   "platelets",
+   "rationale"
+  ]
+ },
+ "28S2-55": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Factor VIII</b> — it is <b>not vitamin K–dependent</b>, so warfarin and vitamin K deficiency do not affect it.</p><ul><li>The vitamin K–dependent proteins are factors <b>II, VII, IX, X</b> and proteins <b>C and S</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Factor VII</b>, <b>Protein C</b> and <b>Factor IX</b> are all vitamin K–dependent, so they fall with warfarin.</p><p class=\"rx-pearl\"><i>Vitamin K–dependent: II, VII, IX, X, protein C, protein S — not VIII.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "dependent",
+   "rationale"
+  ]
+ },
+ "28S2-59": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Disseminated intravascular coagulation</b> — petechiae, widespread ecchymoses, <b>prolonged PT and aPTT</b> and <b>critically low fibrinogen</b> in a massively transfused trauma patient show <b>consumption</b> of platelets and factors.</p><p class=\"rx-why\"><b>Why not the others: Primary hyperfibrinolysis due to tissue plasminogen activator release</b> lowers fibrinogen but does not explain the platelet consumption with petechiae. <b>Hemodilution from crystalloid resuscitation alone</b> — the patient was massively transfused, and dilution alone does not drive fibrinogen this low. <b>Transfusion-related acute lung injury</b> is a lung injury, not a bleeding disorder.</p><p class=\"rx-pearl\"><i>Petechiae + long PT/aPTT + very low fibrinogen = consumptive coagulopathy (DIC).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "coagulopathy",
+   "consumption",
+   "consumptive",
+   "contributes",
+   "massively",
+   "platelets",
+   "rationale",
+   "transfused"
+  ]
+ },
+ "28S2-68": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Coagulation studies (PT/PTT)</b> — they show the patient's <b>ability to clot</b> and guide plasma and component replacement when <b>massive transfusion</b> is expected.</p><p class=\"rx-why\"><b>Why not the others: Complete Blood Count (CBC)</b> gives hemoglobin and platelet count, not factor function. <b>Serum Electrolytes</b> and <b>Arterial Blood Gas (ABG)</b> help resuscitation but do not measure clotting.</p><p class=\"rx-pearl\"><i>Ability to clot = PT/PTT.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "clotting-factor",
+   "component",
+   "hemoglobin",
+   "rationale",
+   "replacement",
+   "resuscitation"
+  ]
+ },
+ "28S2-76": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>D-dimer</b> — when <b>plasmin</b> degrades fibrin that was <b>cross-linked by factor XIIIa</b>, it releases D-dimer, which shows a fibrin clot was <b>formed and then lysed</b>.</p><p class=\"rx-why\"><b>Why not the others: Fibrin Monomer</b> forms when thrombin cleaves fibrinogen, before cross-linking. <b>Prothrombin Fragment 1+2</b> is released when prothrombin becomes thrombin — a marker of thrombin generation.</p><p class=\"rx-pearl\"><i>D-dimer = plasmin breakdown of cross-linked fibrin.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2028",
+   "breakdown",
+   "converted",
+   "cross-linking",
+   "degrading",
+   "fibrinogen",
+   "formation",
+   "generation",
+   "rationale",
+   "xiiia-stabilized"
+  ]
+ },
+ "28C3-1": {
+  "rx": "<p class=\"rx-star\">★ <b>Administration of fresh frozen plasma (FFP) and cryoprecipitate</b> — prolonged <b>PT and aPTT</b> with very <b>low fibrinogen</b> and high <b>D-dimer</b> after major surgery is a consumptive coagulopathy like <b>trauma-induced coagulopathy (TIC)</b>; FFP replaces the factors and cryoprecipitate rapidly restores fibrinogen.</p><ul><li>The patient is postoperative, not a trauma patient, but major surgery with significant <b>tissue injury and shock</b> triggers the same cascade as TIC, with acute onset within hours.</li><li>Impaired humoral coagulation → <b>prolonged PT and aPTT</b>; <b>hyperfibrinolysis</b> → elevated D-dimer, with fibrin degraded rapidly and <b>low fibrinogen</b>.</li><li>Mechanism: once blamed on <b>dilution</b> of factors (past); now on <b>shock and tissue injury</b> (present). Treatment: platelet transfusion, <b>FFP</b>, <b>cryoprecipitate</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Immediate administration of a massive dose of Vitamin K</b> is slow and restores only II, VII, IX and X — not fibrinogen. <b>Transfusion of packed red blood cells to correct anemia</b> treats anemia, not the coagulopathy. <b>Rapid reversal of any current antiplatelet therapy with a platelet transfusion</b> — no antiplatelet drug is mentioned; the deficit is factors and fibrinogen.</p><p class=\"rx-pearl\"><i>Long PT/aPTT + low fibrinogen + high D-dimer → FFP + cryoprecipitate.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "coagulation",
+   "consumptive",
+   "hyperfibrinolysis",
+   "mechanism",
+   "mentioned",
+   "pathophysiologic",
+   "postoperative",
+   "significant",
+   "suggestive",
+   "transfusions",
+   "trauma-induced",
+   "treatment"
+  ]
+ },
+ "28C3-2": {
+  "rx": "<p class=\"rx-star\">★ <b>Confirm that the last dose of enoxaparin was administered at least 24 hours prior to surgery.</b> — for <b>LMWH</b> the last dose is given <b>20–24 hours</b> before surgery; a dose 12 hours before leaves the patient still anticoagulated, so timing must be confirmed (and surgery delayed if necessary).</p><ul><li>\"<b>When to do surgery?</b>\" is the most important question; it depends on the type of procedure and coagulation studies. Reversal may be unnecessary (safe for surgery) when the <b>aPTT &lt;1.3× control</b> in a heparinized patient or the <b>INR &lt;1.5</b> on warfarin.</li><li><b>Warfarin</b>: hold <b>5 days</b> before surgery (INR 1.5 or less; prothrombin level &gt;50% is safe); restart after surgery — it takes 5 days to reach a therapeutic <b>INR 2.0–3.0</b>.</li><li><b>Enoxaparin (LMWH)</b>: last dose <b>20–24 hours</b> pre-op; restart <b>12–24 hours</b> post-surgery. LMWH needs a <b>24-hour hold</b> before major surgery; a last dose only 12 hours before means increased bleeding risk — delay surgery or document insufficient clearance.</li></ul><p class=\"rx-why\"><b>Why not the others: Recheck the patient's PT/INR to ensure it is in the normal range.</b> — warfarin was stopped 5 days ago, and the INR does not measure enoxaparin. <b>Administer protamine sulfate to completely reverse the enoxaparin.</b> — protamine reverses UFH and only partially reverses LMWH; it is not routine for an elective case. <b>Measure anti-Xa levels to confirm the reversal is complete.</b> — LMWH monitoring is not routine and does not replace the 24-hour hold.</p><p class=\"rx-pearl\"><i>LMWH: last dose ≥24 h before major surgery; warfarin: stop 5 days.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.3",
+   "1.5",
+   "2.0",
+   "20",
+   "3.0",
+   "5",
+   "50",
+   "anticoagulated",
+   "anticoagulation",
+   "clearance",
+   "coagulation",
+   "confirmed",
+   "heparinized",
+   "important",
+   "increased",
+   "insufficient",
+   "molecular",
+   "monitoring",
+   "necessary",
+   "operation",
+   "partially",
+   "post-operative",
+   "post-surgery",
+   "pre-operative",
+   "procedure",
+   "prothrombin",
+   "restarted",
+   "unfractionated"
+  ]
+ },
+ "28C3-3": {
+  "rx": "<p class=\"rx-star\">★ <b>Acute hemolytic reaction</b> — fever, chills, <b>back pain</b>, hypotension and <b>dark urine</b> with falling output right after the transfusion starts are <b>intravascular hemolysis</b> from <b>ABO-incompatible</b> blood; stop the transfusion immediately.</p><ul><li>It occurs with ABO-incompatible blood and can be fatal in up to <b>6%</b> of cases. Contributing factors: <b>technical or clerical errors</b> in the laboratory and administration of the wrong blood type.</li><li>Manifestations: intravascular destruction of red cells → <b>hemoglobinemia and hemoglobinuria</b>; <b>DIC</b>, initiated by antibody–antigen complexes activating <b>factor XII and complement</b>; <b>acute renal insufficiency</b> from free-hemoglobin toxicity (tubular necrosis, precipitation of hemoglobin in the tubules).</li><li>Treatment: <b>stop the transfusion</b>; send a sample of the recipient's blood with the suspected unit to the blood bank for comparison; <b>monitor urine output</b>; keep <b>adequate hydration</b> to prevent hemoglobin precipitating in the tubules.</li></ul><p class=\"rx-why\"><b>Why not the others: Allergic reaction</b> — rash, urticaria and flushing. <b>Transfusion-related acute lung injury (TRALI)</b> — dyspnea, hypoxemia and bilateral infiltrates, without hemoglobinuria. <b>Febrile non-hemolytic reaction</b> — a temperature rise above 1 °C without hemolysis, hypotension or dark urine.</p><p class=\"rx-pearl\"><i>Fever + back pain + hypotension + dark urine at transfusion start = acute hemolytic reaction.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "6",
+   "abo-incompatible",
+   "activating",
+   "activation",
+   "administration",
+   "antibody-antigen",
+   "associated",
+   "bilateral",
+   "coagulation",
+   "coagulopathy",
+   "comparison",
+   "complement",
+   "complexes",
+   "contributing",
+   "destruction",
+   "disseminated",
+   "hemoglobin",
+   "hemoglobinemia",
+   "hemoglobinuria",
+   "hemolysis",
+   "hydration",
+   "hypoxemia",
+   "immediate",
+   "infiltrates",
+   "insufficiency",
+   "intravascular",
+   "laboratory",
+   "maintained",
+   "manifestations",
+   "monitored",
+   "precipitation",
+   "pretransfusion",
+   "reactions",
+   "recipient",
+   "resulting",
+   "suspected",
+   "technical",
+   "temperature",
+   "treatment",
+   "urticaria"
+  ]
+ },
+ "28C3-4": {
+  "rx": "<p class=\"rx-star\">★ <b>von Willebrand factor (vWF)</b> — the liver makes all the coagulation factors <b>except vWF</b>, which comes from the <b>endothelium and subendothelium</b>, so it is the least likely to be deficient in cirrhosis.</p><ul><li>vWF is a large <b>glycoprotein</b> that carries <b>factor VIII</b> and mediates <b>platelet adhesion</b> to exposed subendothelium and aggregation under <b>high shear</b>.</li><li><b>Von Willebrand's disease</b> — a quantitative or qualitative defect in vWF — is the <b>most common congenital bleeding disorder</b>, with platelet-type bleeding: easy bruising and <b>mucosal bleeding</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Factor II (Prothrombin)</b>, <b>Factor VII</b> and <b>Fibrinogen (Factor I)</b> are all made in the liver, so they fall in end-stage liver disease.</p><p class=\"rx-pearl\"><i>Every clotting factor is hepatic except vWF.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "aggregation",
+   "characteristic",
+   "characterized",
+   "coagulation",
+   "conditions",
+   "congenital",
+   "disorders",
+   "endothelium",
+   "glycoprotein",
+   "important",
+   "responsible",
+   "subendothelium",
+   "synthesizes"
+  ]
+ },
+ "28C3-5": {
+  "rx": "<p class=\"rx-star\">★ <b>It forms a stable, inactive complex with the highly acidic heparin molecule.</b> — protamine is strongly <b>basic</b> and binds unfractionated heparin into an <b>inactive salt</b>.</p><ul><li>Each <b>1 mg of protamine neutralizes 90–115 units</b> of heparin; do not exceed <b>50 mg IV over any 10 minutes</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: It displaces heparin from antithrombin III, accelerating its clearance.</b> — protamine binds heparin directly. <b>It provides an exogenous source of clotting factors to overcome the inhibition.</b> — that is what plasma does. <b>It directly binds to activated Factor Xa, preventing thrombin generation.</b> — protamine does not act on Xa.</p><p class=\"rx-pearl\"><i>Protamine + heparin = inactive salt (1 mg per ~100 units).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "10",
+   "115",
+   "50",
+   "90",
+   "milligram",
+   "neutralizes"
+  ]
+ },
+ "28C3-7": {
+  "rx": "<p class=\"rx-star\">★ <b>Factor IX</b> — a prolonged <b>aPTT</b> with normal <b>PT and bleeding time</b> points to an <b>intrinsic-pathway</b> factor deficiency (hemophilia B).</p><div class=\"rx-tbl\"><table><thead><tr><th>Factor</th><th>Pathway</th><th>Effect on tests</th></tr></thead><tbody><tr><td><b>IX</b></td><td><b>Intrinsic</b></td><td><b>aPTT only</b>; PT and BT normal — matches</td></tr><tr><td>VII</td><td>Extrinsic</td><td>PT, not aPTT</td></tr><tr><td>X</td><td>Common</td><td>Both PT and aPTT</td></tr><tr><td>XIII</td><td>Stabilizes fibrin, downstream of PT/aPTT</td><td>PT and aPTT usually normal</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Factor VII</b> prolongs the PT, not the aPTT. <b>Factor X</b> prolongs both. <b>Factor XIII</b> leaves PT and aPTT normal.</p><p class=\"rx-pearl\"><i>Isolated long aPTT = intrinsic factor (VIII, IX, XI, XII).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "downstream",
+   "extrinsic",
+   "hemophilia",
+   "intrinsic",
+   "intrinsic-pathway",
+   "stabilizes"
+  ]
+ },
+ "28C3-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Protein C</b> — a <b>natural anticoagulant</b> that needs <b>vitamin K</b> for its functional carboxylation, like factors <b>II, VII, IX and X</b> (protein S is also vitamin K–dependent).</p><p class=\"rx-why\"><b>Why not the others: Antithrombin</b> is a natural anticoagulant but not vitamin K–dependent. <b>Plasminogen</b> is the precursor of plasmin (fibrinolysis), not vitamin K–dependent. <b>Alpha-2-antiplasmin</b> is a fibrinolysis inhibitor, not vitamin K–dependent.</p><p class=\"rx-pearl\"><i>Vitamin K–dependent inhibitors: proteins C and S.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anticoagulant",
+   "carboxylated",
+   "dependent",
+   "fibrinolysis",
+   "functionally",
+   "inhibitor",
+   "precursor"
+  ]
+ },
+ "28C3-10": {
+  "rx": "<div class=\"rx-note\">Tranexamic acid is not in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Tranexamic acid (TXA)</b> — an <b>antifibrinolytic</b> that blocks <b>plasminogen activation</b> and plasmin binding to fibrin, so clots are not broken down early.</p><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-10.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Heparin</b> is an anticoagulant acting through antithrombin III. <b>Warfarin</b> is a vitamin K antagonist anticoagulant. <b>Desmopressin (DDAVP)</b> releases vWF and factor VIII; it is not an antifibrinolytic.</p><p class=\"rx-pearl\"><i>TXA = antifibrinolytic (blocks plasminogen activation).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "antagonist",
+   "anticoagulant",
+   "antithrombin"
+  ]
+ },
+ "27C3-22": {
+  "rx": "<div class=\"rx-warn\">⚠ Printed key. Factor V, calcium and factor X belong to the common pathway, so a deficiency prolongs both aPTT and PT; the keyed choice is only the closest option, as the samplex rationale itself notes (possibly a typographical error).</div><p class=\"rx-star\">★ <b>Prolonged aPTT with normal PT and INR</b> — keyed as the closest choice, although a <b>common-pathway</b> deficiency (factor V, calcium, factor X) prolongs <b>both</b> aPTT and PT.</p><p class=\"rx-why\"><b>Why not the others: Hypercoagulability</b> — factor deficiencies cause bleeding, the opposite. <b>Decreased fibrinolysis</b> — factor deficiencies impair clot formation, not clot breakdown. <b>Increased formation of thrombin</b> — deficiencies decrease thrombin.</p><p class=\"rx-pearl\"><i>Common-pathway deficiency (X, V, Ca²⁺) → both PT and aPTT prolonged.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "breakdown",
+   "coagulation",
+   "deficiency",
+   "disorders",
+   "rationale",
+   "typographical"
+  ]
+ },
+ "27C3-37": {
+  "rx": "<div class=\"rx-note\">The liver also makes antiplasmin, so fibrinolysis can be increased in some patients; the transes do not settle this.</div><p class=\"rx-star\">★ <b>Decreased fibrinolysis</b> — <b>plasminogen is made by the liver</b>, so in liver failure less plasminogen is available to form plasmin; the samplex keys decreased fibrinolysis on this basis.</p><ul><li>The fibrinolytic system prevents too much clot formation (and thrombosis), allows restoration of blood flow during healing, and begins <b>at the same time</b> clot formation starts.</li><li><b>Plasmin</b>, a serine protease from <b>plasminogen</b> (source: the <b>liver</b>), is formed by plasminogen activators (e.g., <b>tPA</b>) and degrades the fibrin mesh into circulating <b>fibrin degradation products (FDPs)</b>, cleared by other proteases or by the kidney and liver.</li></ul><p class=\"rx-why\"><b>Why not the others: Vitamin K may reduce the incidence of bleeding</b> — vitamin K cannot help when hepatocytes cannot synthesize factors. <b>Decreased production of all coagulation factors</b> — vWF is not made by the liver. <b>Prolonged PT and aPTT with a normal platelet count</b> — thrombocytopenia from hypersplenism is common.</p><p class=\"rx-pearl\"><i>Liver makes plasminogen → liver failure lowers plasmin formation (samplex view).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.4",
+   "activators",
+   "antiplasmin",
+   "available",
+   "circulating",
+   "consequently",
+   "converted",
+   "degradation",
+   "eventually",
+   "fibrinolytic",
+   "following",
+   "formation",
+   "fragments",
+   "hepatocytes",
+   "hypersplenism",
+   "increased",
+   "initiated",
+   "plasminogen",
+   "proenzyme",
+   "proteases",
+   "restoration",
+   "synthesize",
+   "thrombocytopenia"
+  ]
+ },
+ "26C3-22": {
+  "rx": "<p class=\"rx-star\">★ <b>Citrate toxicity</b> — blood components are preserved with <b>CPD (citrate–phosphate–dextrose)</b>; massive transfusion delivers large amounts of citrate rapidly, which <b>binds calcium</b> (hypocalcemia).</p><p class=\"rx-why\"><b>Why not the others: Tachycardia</b> is a sign of the bleeding, not a complication of transfusion. <b>Delusional hypokalemia</b> — stored blood raises potassium. <b>Metabolic alkalosis</b> occurs later as citrate is metabolized to bicarbonate, but it follows from the citrate load; the keyed complication is citrate toxicity.</p><p class=\"rx-pearl\"><i>Massive transfusion → citrate binds calcium.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "bicarbonate",
+   "citrate-phosphate-dextrose",
+   "components",
+   "dilutional",
+   "hypocalcemia",
+   "metabolized",
+   "phosphate",
+   "potassium",
+   "preservative",
+   "preserved",
+   "transfused"
+  ]
+ },
+ "26C3-26": {
+  "rx": "<p class=\"rx-star\">★ <b>Moderate</b> — hemophilia severity follows the plasma factor level: <b>&lt;1% severe</b> (spontaneous bleeding), <b>1–5% moderate</b> (less spontaneous bleeding but severe bleeding after trauma or surgery), <b>5–30% mild</b>.</p><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-26.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Normal</b> — 1–5% is far below normal. <b>Severe</b> is below 1%. <b>Mild</b> is 5–30%.</p><p class=\"rx-pearl\"><i>Hemophilia: &lt;1% severe, 1–5% moderate, 5–30% mild.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "30",
+   "spontaneous"
+  ]
+ },
+ "26C3-30": {
+  "rx": "<p class=\"rx-star\">★ <b>Binding of factor XII to subendothelial collagen</b> — in the <b>classic cascade</b>, contact activation of factor XII by exposed subendothelium is the first step; the other choices follow.</p><ul><li>In the <b>cell-based model</b> (initiation, then amplification and propagation), <b>initiation</b> starts with <b>tissue factor</b> exposed after subendothelial injury binding <b>VIIa</b>; the complex converts X → Xa and XI → XIa, which activates V → Va, and the resulting <b>prothrombinase</b> makes small amounts of <b>thrombin</b> from prothrombin in a <b>Ca²⁺-dependent</b> process.</li></ul><p class=\"rx-why\"><b>Why not the others: Complexing of factor IX with factor VIII in the presence of ionized calcium conversion of prothrombin to thrombin</b> — later tenase and prothrombinase steps. <b>Formation of fibrin from fibrinogen</b> is the final step. <b>Cleavage of factor XI to activate factor IX</b> comes after factor XII activation.</p><p class=\"rx-pearl\"><i>Classic cascade starts with XII; the cell-based model starts with TF–VIIa.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "activates",
+   "activating",
+   "activation",
+   "ca-dependent",
+   "catalyzes",
+   "cell-based",
+   "following",
+   "generates",
+   "hemostasis",
+   "initiated",
+   "initiating",
+   "initiation",
+   "prothrombinase",
+   "resulting",
+   "subendothelium"
+  ]
+ },
+ "26C3-39": {
+  "rx": "<div class=\"rx-note\">The trans's warfarin reversal agents are vitamin K and PCC; cryoprecipitate comes from the samplex list.</div><p class=\"rx-star\">★ <b>Reversal options include vitamin K and cryoprecipitate administration</b> — in an emergency, warfarin is reversed with <b>vitamin K</b> plus a rapid agent; this is the only statement that names warfarin reversal agents. With the INR already <b>1.3</b> (below 1.5), surgery can proceed without further reversal.</p><ul><li>The best approach is to <b>stop warfarin before any elective procedure</b>. In emergencies: <b>vitamin K</b>, a rapid reversal agent such as <b>plasma</b> (contains the different factors) or <b>prothrombin complex concentrate (PCC)</b>, <b>cryoprecipitate</b>, <b>recombinant factor VIIa</b>, or factor concentrate (elderly patients, intracranial hemorrhage).</li></ul><p class=\"rx-why\"><b>Why not the others: Protamine sulfate is effective for rapid reversal</b> — protamine reverses heparin. <b>Check for aPTT levels and reverse anticoagulation as indicated</b> — warfarin is monitored with PT/INR. <b>Stop warfarin 7 days before surgery</b> — for elective cases warfarin is stopped 5 days before; this is an emergency.</p><p class=\"rx-pearl\"><i>Emergency warfarin reversal: vitamin K + PCC/plasma.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "1.5",
+   "4.0",
+   "5",
+   "concentrate",
+   "different",
+   "excessive",
+   "hemorrhage",
+   "intracranial",
+   "k-dependent",
+   "monitored",
+   "procedure",
+   "prothrombin",
+   "recombinant",
+   "situations",
+   "statement"
+  ]
+ },
+ "25S2-2": {
+  "rx": "<p class=\"rx-star\">★ <b>Fresh frozen plasma</b> — DIC <b>consumes clotting factors</b>; the underlying cause is treated first, and if the patient bleeds, FFP replaces the consumed factors (sometimes with platelets).</p><div class=\"rx-tbl\"><table><thead><tr><th>Disorder</th><th>Treatment</th></tr></thead><tbody><tr><td><b>DIC</b></td><td><b>Treat the underlying cause</b> (source control most important), maintain perfusion; if bleeding, <b>FFP</b> and sometimes platelets</td></tr><tr><td>HIT</td><td><b>Discontinue heparin</b></td></tr><tr><td>TTP</td><td><b>Plasmapheresis</b>; platelet transfusion is <b>contraindicated</b></td></tr><tr><td>ITP (primary immune thrombocytopenia)</td><td>Platelet transfusion</td></tr><tr><td>Coagulopathy of liver disease</td><td>Platelet transfusion, <b>FFP</b> (all coagulation factors), cryoprecipitate</td></tr><tr><td>Trauma-induced coagulopathy</td><td>Platelet transfusion, FFP, cryoprecipitate</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Fresh whole blood</b> is not a concentrated source of factors; component therapy is preferred. <b>Platelet concentrate</b> is added for severe thrombocytopenia but does not replace factors. <b>Packed red blood cell</b> replaces oxygen-carrying capacity, not factors.</p><p class=\"rx-pearl\"><i>DIC: treat the cause; FFP if bleeding.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "coagulation",
+   "coagulopathy",
+   "concentrated",
+   "contraindicated",
+   "cryoprecipitate",
+   "discontinue",
+   "disorders",
+   "disseminated",
+   "heparin-induced",
+   "idiopathic",
+   "important",
+   "intravascular",
+   "oxygen-carrying",
+   "perfusion",
+   "plasmapheresis",
+   "platelets",
+   "preferred",
+   "sometimes",
+   "thrombocytopenia",
+   "thrombocytopenic",
+   "thrombotic",
+   "transfusion",
+   "trauma-induced",
+   "treatment",
+   "treatments",
+   "underlying"
+  ]
+ },
+ "25S2-38": {
+  "rx": "<p class=\"rx-star\">★ <b>Preformed cytokines in donated blood and recipient antibodies reacting with donated antibodies caused the fever</b> — a rise of <b>more than 1 °C</b> with no dyspnea, no rash and a <b>negative Coombs</b> test is a <b>febrile nonhemolytic reaction</b>, and these are its postulated causes.</p><ul><li>Febrile nonhemolytic reactions are <b>fairly common</b>. <b>Leukocyte-reduced</b> products greatly reduce their incidence; pretreatment with <b>acetaminophen</b> reduces their severity.</li></ul><p class=\"rx-why\"><b>Why not the others: Bacterial contamination in blood products is the most common cause of fever after blood transfusion</b> — contamination causes sepsis-like reactions; a simple 1 °C fever is usually febrile nonhemolytic. <b>The use of leukocyte-reduced blood has increased the incidence of nonhemolytic transfusion reactions</b> — it greatly reduces them. <b>Antihistamine prophylaxis could have prevented the post-transfusion fever</b> — antihistamines prevent allergic reactions, not febrile ones.</p><p class=\"rx-pearl\"><i>Fever &gt;1 °C, Coombs negative, nothing else = febrile nonhemolytic reaction.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "acetaminophen",
+   "associated",
+   "etiologies",
+   "leukocyte",
+   "postulated",
+   "pretreatment",
+   "reduction",
+   "sepsis-like",
+   "temperature",
+   "urticaria"
+  ]
+ },
+ "25S2-53": {
+  "rx": "<p class=\"rx-star\">★ <b>Petechiae</b> — typical of <b>platelet</b> (primary hemostasis) disorders, so they are the exception; <b>coagulation factor</b> disorders bleed <b>deep and late</b>.</p><ul><li>Factor disorders cause <b>hemarthroses</b>, <b>muscle hematomas</b> and <b>delayed bleeding</b> after injury or surgery.</li></ul><p class=\"rx-why\"><b>Why not the others: Hemarthrosis</b>, <b>Delayed bleeding</b> and <b>Deep dissecting hematoma</b> are the typical bleeding of factor disorders such as hemophilia.</p><p class=\"rx-pearl\"><i>Petechiae = platelets; deep and delayed bleeding = clotting factors.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "clotting-factor",
+   "coagulation-factor",
+   "disorders",
+   "exception",
+   "hemarthroses",
+   "hematomas",
+   "hemophilia",
+   "hemostasis"
+  ]
+ },
+ "25S2-62": {
+  "rx": "<p class=\"rx-star\">★ <b>Vascular constriction</b> — the <b>earliest response</b> to vessel injury, a local contraction of smooth muscle then reinforced by platelets.</p><ul><li>It is more pronounced in vessels with <b>medial smooth muscle</b>, depends on local contraction, varies with the degree of injury, and is subsequently linked to <b>platelet plug</b> formation.</li></ul><p class=\"rx-why\"><b>Why not the others: Platelet plug formation</b> is the second event. <b>Formation of fibrin</b> is the third, stabilizing the plug. <b>Fibrinolysis</b> is the fourth, limiting and later removing the clot.</p><p class=\"rx-pearl\"><i>Hemostasis order: vasoconstriction → platelet plug → fibrin → fibrinolysis.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "contraction",
+   "dependent",
+   "platelets",
+   "pronounced",
+   "reinforced",
+   "stabilizes",
+   "subsequently",
+   "vasoconstriction"
+  ]
+ },
+ "25S2-66": {
+  "rx": "<p class=\"rx-star\">★ <b>Bernard-Soulier syndrome</b> — a defect in the <b>GP Ib/IX/V receptor for vWF</b> impairs platelet <b>adhesion</b> to the subendothelium; platelets are characteristically <b>large</b> and the count often <b>low</b>, with mucosal bleeding.</p><ul><li>Bleeding is treated with <b>transfusion of normal platelets</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Hemophilia A</b> and <b>Hemophilia B</b> are factor VIII and IX deficiencies with normal platelets. <b>Von Willebrand's disease</b> is a vWF defect with platelets of normal size.</p><p class=\"rx-pearl\"><i>Giant platelets + low count + adhesion defect = Bernard–Soulier.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "characteristically",
+   "deficiencies",
+   "functional",
+   "necessary",
+   "subendothelium",
+   "transfusion"
+  ]
+ },
+ "25L3b-1": {
+  "rx": "<div class=\"rx-note\">Not covered in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Malignancy</b> — the samplex attributes a prolonged PTT in malignancy to <b>abnormal clotting-factor production</b> by malignant cells and a poorly regulated coagulation cascade.</p><ul><li>The procoagulant–anticoagulant imbalance also raises the risk of <b>thrombosis</b>. Cancer treatment can add to PTT prolongation — e.g., <b>chemotherapy-induced liver damage</b> impairing factor production.</li></ul><p class=\"rx-why\"><b>Why not the others: Acute biliary obstruction</b> reduces vitamin K absorption, which prolongs the PT first and is corrected by vitamin K. <b>Storage pool disease</b> is a platelet granule defect with normal PT and PTT. <b>Patient on clopidogrel</b> — an antiplatelet drug; clotting times are normal.</p><p class=\"rx-pearl\"><i>Malignancy can prolong the PTT (abnormal factors, liver damage from chemo).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "absorption",
+   "anticoagulant",
+   "antiplatelet",
+   "attributes",
+   "bloodstream",
+   "chemotherapy-induced",
+   "clotting-factor",
+   "coagulation",
+   "contribute",
+   "corrected",
+   "dysregulated",
+   "effectively",
+   "imbalance",
+   "increased",
+   "malignant",
+   "procoagulant",
+   "production",
+   "prolongation",
+   "regulated",
+   "thrombosis",
+   "treatment"
+  ]
+ },
+ "25L3b-12": {
+  "rx": "<div class=\"rx-note\">Protein C and S are also natural anticoagulants, but they act by inactivating Va and VIIIa rather than by inhibiting thrombin directly.</div><p class=\"rx-star\">★ <b>Heparin</b> — the samplex keys heparin acting through <b>antithrombin III</b>, a natural anticoagulant that inhibits <b>thrombin and factor Xa</b>.</p><ul><li>Heparin inhibits from <b>factor XII</b> down to the <b>common pathway</b>. For patients needing an alternative to the heparins, there is <b>hirudin</b> (a direct thrombin inhibitor).</li></ul><p class=\"rx-why\"><b>Why not the others: Protein C and S</b> inactivate factors Va and VIIIa rather than thrombin itself. <b>Thrombomodulin</b> binds thrombin and redirects it to activate protein C. <b>Alpha 2 antiplasmin</b> inhibits plasmin, not thrombin.</p><p class=\"rx-pearl\"><i>Heparin works through antithrombin III against thrombin and Xa.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "12",
+   "3",
+   "anticoagulants",
+   "antithrombin",
+   "fibrinolysis",
+   "inactivate",
+   "inactivating",
+   "inhibiting",
+   "molecular",
+   "redirects"
+  ]
+ },
+ "25L3b-24": {
+  "rx": "<p class=\"rx-star\">★ <b>Safely proceed with surgery</b> — warfarin has been stopped and the <b>INR is 1.3</b>, below the <b>1.5</b> considered safe, so no reversal or delay is needed.</p><ul><li>When to operate depends on the <b>type of procedure</b> (eye or brain surgery needs minimal bleeding) and on <b>coagulation studies</b>: aPTT &lt;1.3 in a heparinized patient and <b>INR &lt;1.5</b> on warfarin are safe for surgery.</li></ul><p class=\"rx-why\"><b>Why not the others: Delay the surgery for another week</b> is unnecessary. <b>Give Vit K prior to surgery</b> — no reversal is needed, and vitamin K would complicate re-anticoagulation of a prosthetic valve. <b>Transfuse FFP</b> — no reversal is needed.</p><p class=\"rx-pearl\"><i>INR &lt;1.5 = safe to operate.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.5",
+   "anticoagulation",
+   "coagulation",
+   "considered",
+   "dangerous",
+   "heparinized",
+   "indication",
+   "procedure",
+   "prosthetic-valve",
+   "re-anticoagulating",
+   "unnecessary"
+  ]
+ },
+ "25L3b-48": {
+  "rx": "<p class=\"rx-star\">★ <b>Activation of protein C and S</b> — in coagulopathy of trauma, <b>activated protein C</b> (with protein S) inactivates factors <b>Va and VIIIa</b>, which drives further bleeding.</p><ul><li><b>Thrombin</b> is the most important enzyme of the cascade, and the most potent mechanism of thrombin inhibition is the <b>APC system</b>: APC forms a complex with its cofactor <b>protein S</b> on a phospholipid surface and cleaves Va and VIIIa, so they can no longer form the <b>TF–VIIa</b> or <b>prothrombinase</b> complexes.</li></ul><p class=\"rx-why\"><b>Why not the others: Activation of fibrinolysis</b> — hyperfibrinolysis is also a mechanism in the trans, but the keyed answer is the protein C pathway. <b>Increased level of anti-plasmin</b> would reduce fibrinolysis and favor clotting. <b>Decreased level of platelets</b> — platelet dysfunction occurs, but the count is not the keyed cause.</p><p class=\"rx-pearl\"><i>Trauma coagulopathy bleeding: activated protein C (+ S) cleaves Va and VIIIa.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activated",
+   "antiplasmin",
+   "coagulation",
+   "coagulopathy",
+   "complexes",
+   "dysfunction",
+   "formation",
+   "hyperfibrinolysis",
+   "important",
+   "inactivates",
+   "inhibition",
+   "mechanism",
+   "participate",
+   "phospholipid",
+   "pro-thrombinase"
+  ]
+ },
+ "25L3b-49": {
+  "rx": "<p class=\"rx-star\">★ <b>Requiring 10 units of BT</b> — massive transfusion is classically <b>10 or more units</b> of blood <b>within 24 hours</b>.</p><ul><li>Candidates: patients who are <b>unstable</b>, or who receive 1–2 units of RBC and do not respond rapidly.</li></ul><p class=\"rx-why\"><b>Why not the others: FFP is need aside from BT</b> and <b>Additional platelet concentrate</b> are components of the massive transfusion protocol (1:1:1), not its definition. <b>More than 4 units of BT</b> is below the 10-unit definition.</p><p class=\"rx-pearl\"><i>Massive transfusion = ≥10 units in 24 h.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2",
+   "24",
+   "candidates",
+   "classically",
+   "components"
+  ]
+ },
+ "25L3b-53": {
+  "rx": "<p class=\"rx-star\">★ <b>Treat the underlying cause</b> — the consumptive cycle of DIC continues until the <b>trigger</b> (sepsis, trauma) is removed; components are replaced only when the patient bleeds.</p><ul><li>DIC is intravascular activation of coagulation with <b>loss of localization</b>, from many causes; it can damage the microvasculature and, if severe, cause <b>organ dysfunction</b>.</li><li>Pathophysiology: excessive thrombin → <b>microthrombi</b> → consumption of factors and platelets (<b>consumptive coagulopathy</b>) → diffuse bleeding.</li><li>Diagnosis: <b>thrombocytopenia</b>, prolonged PT, <b>low fibrinogen</b>, elevated fibrin markers (<b>FDPs, D-dimer</b>, soluble fibrin monomers), and an <b>underlying condition</b> that predisposes to DIC.</li><li>Treatment: treat the cause, maintain adequate perfusion; if bleeding, give <b>FFP</b> (to replace the consumed factors) and sometimes platelets.</li></ul><p class=\"rx-why\"><b>Why not the others: Give platelet concentrate</b> and <b>Blood transfusion</b> are supportive only; they are consumed while the trigger persists. <b>High dose of antibiotics</b> treats one cause (sepsis) but not every cause of DIC, and source control matters more than dose.</p><p class=\"rx-pearl\"><i>DIC: stop the trigger; replace components only for bleeding.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activation",
+   "coagulopathy",
+   "components",
+   "condition",
+   "consumption",
+   "consumptive",
+   "continues",
+   "depletion",
+   "diagnosis",
+   "diagnostic",
+   "different",
+   "dysfunction",
+   "excessive",
+   "fibrinogen",
+   "formation",
+   "high-dose",
+   "localization",
+   "microthrombus",
+   "microvasculature",
+   "originate",
+   "pathophysiology",
+   "perfusion",
+   "platelets",
+   "predisposes",
+   "prolonged",
+   "prothrombin",
+   "sometimes",
+   "sufficiently",
+   "supportive",
+   "thrombocytopenia",
+   "treatment",
+   "triggering"
+  ]
+ },
+ "25L3b-55": {
+  "rx": "<p class=\"rx-star\">★ <b>Cholangitis</b> — biliary obstruction keeps <b>bile salts</b> out of the gut, so fat-soluble <b>vitamin K</b> is malabsorbed and factors II, VII, IX and X fall; giving vitamin K corrects the PT.</p><ul><li>Bile salts are needed to absorb vitamin K and the other <b>fat-soluble vitamins</b>, and absorption is very low in severe lipid malabsorption. Periodic <b>IM or IV</b> vitamin K is therefore needed in chronic <b>cholestasis</b>, including <b>primary biliary cholangitis</b> (Sultana, Komai &amp; Shirakawa, 2021, The role of vitamin K in cholestatic liver disease, Nutrients 13(8):2515, doi 10.3390/nu13082515).</li></ul><p class=\"rx-why\"><b>Why not the others: Liver cirrhosis</b> — the problem is failed factor synthesis, so vitamin K does little. <b>Nephrolithiasis</b> has no effect on vitamin K. <b>Malignancy</b> bleeds from marrow infiltration, DIC or other mechanisms vitamin K does not correct.</p><p class=\"rx-pearl\"><i>Vitamin K helps cholestasis (malabsorption), not cirrhosis (synthesis failure).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "10.3390",
+   "13",
+   "13082515",
+   "2021",
+   "2515",
+   "8",
+   "absorption",
+   "administration",
+   "cholestasis",
+   "cholestatic",
+   "essential",
+   "fat-soluble",
+   "generally",
+   "infiltration",
+   "intramuscularly",
+   "intravenously",
+   "malabsorbed",
+   "malabsorption",
+   "mechanisms",
+   "necessary",
+   "nutrients",
+   "obstruction",
+   "preventing",
+   "shirakawa",
+   "supplementation",
+   "syndromes",
+   "synthesis",
+   "therefore"
+  ]
+ },
+ "25L3b-58": {
+  "rx": "<p class=\"rx-star\">★ <b>Easy bruisability</b> — vWF mediates <b>platelet adhesion</b>, so vWD bleeds like a <b>platelet disorder</b>: mucocutaneous bleeding and easy bruising.</p><ul><li>Per the trans, <b>hematoma</b> is characteristic of <b>coagulation</b> disorders and rare in vascular/platelet disorders; mild vWD presents with easy bruisability, not spontaneous hematoma.</li></ul><p class=\"rx-why\"><b>Why not the others: Easy fatigability</b> is not a bleeding manifestation. <b>Spontaneous hematoma</b> — deep hematoma is typical of factor disorders. <b>Hematemesis</b> is a GI bleed, not the typical presentation of mild vWD.</p><p class=\"rx-pearl\"><i>vWD = platelet-type bleeding (bruising, mucosa).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "according",
+   "characteristic",
+   "coagulation",
+   "coagulation-factor",
+   "disorders",
+   "manifestation",
+   "mucocutaneous",
+   "presentation"
+  ]
+ },
+ "25L3a-33": {
+  "rx": "<div class=\"rx-note\">vWD types are not in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Type III</b> — type III vWD has virtually <b>no vWF to release</b>, so <b>desmopressin</b> (which releases stored vWF) does not work; these patients need <b>vWF concentrate</b> or cryoprecipitate.</p><ul><li>vWF makes platelets adhere to subendothelial collagen and <b>carries factor VIII</b>; its deficiency gives platelet-type bleeding. vWD is the <b>most common congenital bleeding disorder</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>vWD type</th><th>Defect</th><th>Treatment</th></tr></thead><tbody><tr><td>Type I</td><td>Quantitative</td><td><b>Desmopressin acetate (DDAVP)</b></td></tr><tr><td>Type II</td><td>Qualitative</td><td>Plasma replacement</td></tr><tr><td><b>Type III</b></td><td>Total (quantitative and qualitative)</td><td>Usually <b>unresponsive</b>; may need vWF concentrate</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Type I</b> is a partial quantitative deficiency that responds well to desmopressin. <b>Type II</b> is qualitative, with variable response. <b>Type IV</b> is not a recognized type.</p><p class=\"rx-pearl\"><i>Type III vWD doesn't respond to DDAVP.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "adherence",
+   "characteristic",
+   "concentrate",
+   "congenital",
+   "cryoprecipitate",
+   "deficiency",
+   "dysfunction",
+   "hemophilia",
+   "qualitative",
+   "quantitative",
+   "recognized",
+   "replacement",
+   "responsible",
+   "sometimes",
+   "subendothelial",
+   "treatment",
+   "virtually",
+   "vwf-containing"
+  ]
+ },
+ "24S2a-40": {
+  "rx": "<div class=\"rx-note\">Not covered in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Intramural hematoma</b> — <b>over-anticoagulation with warfarin</b> is the leading cause of non-traumatic (spontaneous) <b>intestinal intramural hematoma</b>.</p><ul><li>Slow hemorrhage from terminal arteries in the <b>submucosa</b> separates the layers of the intestinal wall. It occurs in about <b>1 per 2,500</b> anticoagulated patients per year (Abdel Samie &amp; Theilmann, 2012, Expert Rev Gastroenterol Hepatol 6(5):553–559, doi 10.1586/egh.12.33).</li></ul><p class=\"rx-why\"><b>Why not the others: Retroperitoneal hematoma</b>, <b>Rectum sheath hematoma</b> and <b>Intraabdominal hematoma</b> all occur on anticoagulation, but the samplex names intramural hematoma as the most common cause of abdominal pain.</p><p class=\"rx-pearl\"><i>Anticoagulated patient with abdominal pain → think intramural bowel hematoma.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "10.1586",
+   "12.33",
+   "2012",
+   "2500",
+   "5",
+   "553",
+   "559",
+   "6",
+   "anticoagulant",
+   "anticoagulated",
+   "characterized",
+   "detection",
+   "gastroenterology",
+   "haematoma",
+   "hemorrhage",
+   "hepatology",
+   "intestinal",
+   "intra-abdominal",
+   "management",
+   "non-traumatic",
+   "over-anticoagulation",
+   "secondary",
+   "separates",
+   "separation",
+   "spontaneous",
+   "submucosa",
+   "theilmann"
+  ]
+ },
+ "24L3a-27": {
+  "rx": "<p class=\"rx-star\">★ <b>Do not bleed spontaneously</b> — this fits <b>mild</b> hemophilia (5–30%), which bleeds only with trauma or surgery; <b>severe</b> hemophilia (&lt;1%) does bleed spontaneously.</p><ul><li><b>Moderate</b> deficiency (1–5%) can be symptomatic, but spontaneous bleeding does not happen; less bleeding during surgery.</li><li><b>Factor XI deficiency (hemophilia C)</b>: <b>autosomal recessive</b>, spontaneous bleeding is rare; treated with <b>fresh frozen plasma</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Plasma factor levels are between 1% and 5%</b> describes only moderate disease. <b>Sex-linked dominant disorder</b> — hemophilia is sex-linked recessive. <b>Females are affected almost exclusively</b> — males are.</p><p class=\"rx-pearl\"><i>Hemophilia A/B: X-linked recessive, males; spontaneous bleeding only when severe.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "30",
+   "autosomal",
+   "condition",
+   "deficiency",
+   "describes",
+   "inherited",
+   "recessive",
+   "spontaneous",
+   "symptomatic",
+   "treatment"
+  ]
+ },
+ "24L3a-32": {
+  "rx": "<div class=\"rx-note\">Autologous transfusion is not in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>11</b> — for <b>autologous</b> (pre-donated) transfusion before elective surgery, the minimum <b>hemoglobin is about 11 g/dL</b>.</p><ul><li>The patient is transfused with their <b>own blood</b>, possible for <b>elective</b> procedures; advantage: it minimizes <b>hemolytic reactions</b>.</li><li>Up to <b>5 units</b> may be drawn. Minimum requirements: <b>Hb &gt;11 g/dL</b>, <b>Hct &gt;34%</b>; first draw <b>40 days</b> before surgery, last draw <b>3 days</b> before.</li></ul><p class=\"rx-why\"><b>Why not the others: 12</b>, <b>13</b> and <b>14</b> are higher than the samplex minimum; 11 g/dL already qualifies.</p><p class=\"rx-pearl\"><i>Autologous donation: Hb &gt;11, Hct &gt;34%, draws from 40 to 3 days pre-op.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "3",
+   "34",
+   "40",
+   "5",
+   "advantage",
+   "extracted",
+   "hematocrit",
+   "hemolytic",
+   "minimizes",
+   "pre-donated",
+   "procedures",
+   "reactions",
+   "requirements",
+   "transfused",
+   "undergoing"
+  ]
+ },
+ "24L3a-40": {
+  "rx": "<p class=\"rx-star\">★ <b>Normally removed by the spleen if not consumed in a clotting reaction</b> — aging platelets are removed by the <b>spleen</b>; their average life span is <b>7–10 days</b>.</p><ul><li>Platelets are <b>anucleate</b> fragments of megakaryocytes; the normal count is <b>150,000–400,000/µL</b>, and up to <b>30%</b> may be sequestered in the spleen.</li><li>Roles: forming the <b>hemostatic plug</b> and contributing to <b>thrombin</b> formation. Platelets do not normally adhere to each other or to the vessel wall, but form a plug when vascular disruption occurs.</li></ul><p class=\"rx-why\"><b>Why not the others: They are nucleated fragments of megakaryocytes</b> — they are anucleate. <b>Normal circulating number range between 10,000 to 150,000/uL</b> — normal is 150,000–400,000/µL. <b>Average life span of 120 days</b> is the red cell life span.</p><p class=\"rx-pearl\"><i>Platelets: anucleate, 150–400k/µL, live 7–10 days, removed by the spleen.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "00",
+   "30",
+   "400",
+   "7",
+   "anucleate",
+   "cessation",
+   "contributes",
+   "disruption",
+   "formation",
+   "hemostatic",
+   "sequestered"
+  ]
+ },
+ "24L3a-42": {
+  "rx": "<p class=\"rx-star\">★ <b>Stop anticoagulants</b> — for an <b>elective</b> operation the anticoagulant is stopped ahead of time (warfarin about <b>5 days</b> before, with INR below 1.5) so the patient does not bleed.</p><ul><li><b>Warfarin</b> inhibits <b>vitamin K epoxide reductase</b>, lowering vitamin K and the clotting ability of factors II, VII, IX and X, which greatly affects coagulation. To avoid excessive surgical bleeding its effect must be reversed, and the best way is to stop it before any elective procedure.</li></ul><p class=\"rx-why\"><b>Why not the others: Request INR</b> only checks the effect; the drug must still be stopped. <b>Make meticulous hemostasis</b> is always needed but cannot overcome anticoagulation. <b>Give preoperative FFP</b> is for urgent reversal, not elective cases where there is time to stop the drug.</p><p class=\"rx-pearl\"><i>Elective surgery on anticoagulants: stop the drug in advance.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.5",
+   "5",
+   "abilities",
+   "anticoagulant",
+   "anticoagulation",
+   "coagulation",
+   "excessive",
+   "operation",
+   "procedure",
+   "reductase"
+  ]
+ },
+ "24L3a-48": {
+  "rx": "<p class=\"rx-star\">★ <b>Va/Vx</b> — the <b>prothrombinase complex</b> is factor <b>Xa with its cofactor Va</b> (and <b>Ca²⁺</b> on a phospholipid surface); it converts <b>prothrombin to thrombin</b>. (The choice is printed \"Va/Vx\", meaning Va/Xa.)</p><ul><li><b>Common pathway</b>: both the intrinsic and extrinsic pathways activate <b>factor X</b>. Xa, with Va, converts <b>factor II</b> to thrombin; thrombin converts <b>factor I (fibrinogen)</b> to fibrin, which binds platelets into a stable clot, and activates <b>factor XIII</b>, which helps form the fibrin clot.</li></ul><p class=\"rx-why\"><b>Why not the others: TF-VIIa</b> is the extrinsic tenase. <b>VIIa/IXa</b> is not a recognized complex. <b>VIIIa-IXa</b> is the intrinsic tenase, which activates factor X.</p><p class=\"rx-pearl\"><i>Prothrombinase = Xa + Va + Ca²⁺.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activates",
+   "activation",
+   "contributes",
+   "extrinsic",
+   "fibrinogen",
+   "formation",
+   "fva-fxa-ca",
+   "initiated",
+   "intrinsic",
+   "phospholipid",
+   "platelets",
+   "prothrombin",
+   "recognized"
+  ]
+ },
+ "24L3b-3": {
+  "rx": "<p class=\"rx-star\">★ <b>Platelet aggregation</b> — in the <b>second wave</b> of aggregation, a <b>release reaction</b> discharges <b>ADP, Ca²⁺, serotonin, TXA₂ and α-granule proteins</b>.</p><p class=\"rx-why\"><b>Why not the others: Vasoconstriction</b> is a smooth-muscle response. <b>Coagulation</b> is the clotting-factor cascade. <b>Fibrinolysis</b> is clot breakdown by plasmin.</p><p class=\"rx-pearl\"><i>α-granule release = second wave of platelet aggregation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "breakdown",
+   "clotting-factor",
+   "discharged",
+   "discharges",
+   "including",
+   "serotonin",
+   "smooth-muscle",
+   "substances"
+  ]
+ },
+ "24L3b-17": {
+  "rx": "<div class=\"rx-warn\">⚠ Printed key. None of the four choices is vitamin K–dependent; the samplex links tissue factor to factor VII, the vitamin K–dependent extrinsic factor whose deficiency in malabsorption prolongs the PT.</div><p class=\"rx-star\">★ <b>Tissue factor</b> — keyed through its partner <b>factor VII</b>: tissue factor, exposed on the endothelium, binds circulating factor VII (extrinsic pathway).</p><ul><li>Vitamin K deficiency (e.g., malabsorption) lowers the clotting ability of factors <b>II, VII, IX and X</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Fibrinogen</b>, <b>Factor V</b> and <b>vWF</b> are not vitamin K–dependent.</p><p class=\"rx-pearl\"><i>Vitamin K–dependent: II, VII, IX, X — malabsorption prolongs the PT.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abilities",
+   "circulating",
+   "deficiency",
+   "endothelium",
+   "extrinsic"
+  ]
+ },
+ "24L3b-23": {
+  "rx": "<p class=\"rx-star\">★ <b>PT, APTT</b> — the liver synthesizes all clotting factors <b>except vWF</b> (made in the subendothelium), so cirrhosis <b>prolongs both PT and aPTT</b>.</p><ul><li><b>Thrombocytopenia</b> is common, secondary to <b>hypersplenism</b>; humoral coagulation function is impaired.</li><li>Treatment: <b>platelet transfusion</b>, <b>FFP</b>, cryoprecipitate.</li></ul><p class=\"rx-why\"><b>Why not the others: PT, hemoglobin</b> and <b>APTT, hemoglobin, platelet</b> — hemoglobin is not elevated in cirrhosis. <b>APTT and platelet</b> — platelets are usually low from hypersplenism.</p><p class=\"rx-pearl\"><i>Cirrhosis: long PT and aPTT, low platelets.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "coagulation",
+   "coagulopathy",
+   "cryoprecipitate",
+   "hemostasis",
+   "hypersplenism",
+   "platelets",
+   "prolonged",
+   "responsible",
+   "secondary",
+   "subendothelial",
+   "synthesis",
+   "synthesizes",
+   "thrombocytopenia",
+   "transfusion",
+   "treatment"
+  ]
+ },
+ "24L3b-28": {
+  "rx": "<p class=\"rx-star\">★ <b>1</b> — <b>severe</b> hemophilia is a plasma factor level <b>below 1%</b> and causes <b>spontaneous bleeding</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Factor level</th><th>Severity</th><th>Clinical picture</th></tr></thead><tbody><tr><td>5–30%</td><td>Mild</td><td>May be asymptomatic</td></tr><tr><td>1–5%</td><td>Moderate</td><td>Can be symptomatic, but no spontaneous bleeding; less bleeding during surgery</td></tr><tr><td><b>&lt;1%</b></td><td><b>Severe</b></td><td><b>Spontaneous bleeding</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: 4</b>, <b>3</b> and <b>2</b> are all in the moderate range (1–5%).</p><p class=\"rx-pearl\"><i>Severe hemophilia = &lt;1% factor = spontaneous bleeding.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "30",
+   "5",
+   "asymptomatic",
+   "deficiency",
+   "manifestations",
+   "spontaneous",
+   "symptomatic"
+  ]
+ },
+ "24L3b-30": {
+  "rx": "<p class=\"rx-star\">★ <b>Factor VIII</b> — <b>vWF carries and protects factor VIII</b> in plasma, so in vWD factor VIII levels can also fall.</p><ul><li>vWF is responsible for <b>platelet adherence</b> to subendothelial collagen; because it carries factor VIII, factor VIII deficiency is sometimes associated with <b>von Willebrand's disease (vWD)</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Factor IX</b>, <b>Factor X</b> and <b>Fibrinogen</b> are not carried by vWF.</p><p class=\"rx-pearl\"><i>vWF carries factor VIII.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "adherence",
+   "hemophilia",
+   "responsible",
+   "sometimes",
+   "subendothelial",
+   "willebrand"
+  ]
+ },
+ "24L3b-42": {
+  "rx": "<p class=\"rx-star\">★ <b>7</b> — patients with <b>normovolemic anemia</b> and no cardiac risk or large expected blood loss are managed without transfusion; most healthy patients tolerate <b>hemoglobin down to about 7 g/dL</b> (7–9 g/dL).</p><ul><li>When to transfuse — consider: <b>ischemic heart disease</b> (cardiac output affected), the estimated <b>magnitude of blood loss</b> during surgery, and whether pre-operative transfusion would improve or worsen the outcome.</li></ul><p class=\"rx-why\"><b>Why not the others: 8</b>, <b>9</b> and <b>10</b> are thresholds used for patients with cardiac disease or major expected blood loss, not for patients without comorbidities.</p><p class=\"rx-pearl\"><i>No comorbidities: transfuse below Hb 7 g/dL.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anticipated",
+   "estimated",
+   "improving",
+   "magnitude",
+   "normovolemic",
+   "potential",
+   "pre-operative",
+   "significant",
+   "thresholds",
+   "tolerating",
+   "transfuse",
+   "worsening"
   ]
  }
 }
