@@ -8285,6 +8285,428 @@
   "choices": {
    "D": "Myocardial infarction"
   },
-  "note": "The samplex choice had the drug table’s column headers pasted into it; trimmed to “Myocardial infarction”."
+  "note": "The samplex choice had the drug table’s column headers pasted into it; trimmed to “Myocardial infarction”.",
+  "rx": "<p class=\"rx-star\">★ <b>Local anesthetic systemic toxicity</b> — a <b>continuous block</b> accumulates drug, and the cardiovascular phase of <b>LAST</b> brings <b>arrhythmia</b>, hypotension and bradycardia.</p><ul><li>LAST happens when the drug is absorbed into the bloodstream and reaches toxic levels, affecting the <b>CNS</b> and the cardiovascular system, up to <b>cardiac arrest</b>.</li><li><b>Bupivacaine</b> is the most cardiotoxic local anesthetic.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Hypersensitivity reaction</b> is rare, usually due to preservatives or metabolites, and presents as anaphylaxis (more often skin or respiratory), not isolated arrhythmia. <b>Severe anxiety attack</b> can cause tachycardia, but not a severe arrhythmia after a local anesthetic. <b>Myocardial infarction</b> is possible in a surgical patient, but without ECG changes or chest pain, LAST is the likelier explanation.</p><p class=\"rx-pearl\"><i>Arrhythmia during a continuous block = think LAST.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "accumulates",
+   "accumulation",
+   "affecting",
+   "anaphylaxis",
+   "arrhythmias",
+   "bloodstream",
+   "bradycardia",
+   "bupivacaine",
+   "cardiotoxic",
+   "cardiovascular",
+   "complication",
+   "dermatological",
+   "high-yield",
+   "hypotension",
+   "increasing",
+   "lonizatio",
+   "manifestations",
+   "metabolites",
+   "particularly",
+   "possibility",
+   "preservatives",
+   "rationalization",
+   "reactions",
+   "respiratory",
+   "suggestive",
+   "tachycardia",
+   "techniques"
+  ]
+ },
+ "F28-38": {
+  "rx": "<p class=\"rx-star\">★ <b>2-4-5-3-1</b> — least to most sensitive is the reverse of the blockade order: <b>motor</b>, proprioception, touch and pressure, pain and temperature, then <b>sympathetic</b>.</p><ul><li>Fibers are blocked according to their susceptibility, which depends on <b>diameter</b>, <b>myelination</b> and <b>firing frequency</b>.</li><li>Most to least sensitive: <b>sympathetic &gt; pain/temperature &gt; touch/pressure &gt; proprioception &gt; motor</b> (1 &gt; 3 &gt; 5 &gt; 4 &gt; 2), so autonomic goes before sensory before motor.</li><li>Least to most is the reverse: 2 (motor), 4 (proprioception), 5 (light touch and deep pressure), 3 (pain and temperature), 1 (sympathetic).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1-3-5-4-2</b> is the most-to-least order, the reverse of what is asked. <b>2-4-3-1-5</b> and <b>3-5-4-2-1</b> put the fibers out of sequence.</p><p class=\"rx-pearl\"><i>Blocked first: sympathetic. Blocked last: motor.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetics",
+   "autonomic",
+   "correctly",
+   "explanation",
+   "frequency",
+   "high-yield",
+   "most-to-least",
+   "myelination",
+   "rationalization",
+   "represents",
+   "susceptibility",
+   "typically"
+  ]
+ },
+ "F28-77": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — <b>vasoconstrictors</b> must not be added at sites supplied by <b>end arteries</b>, which have no collateral circulation.</p><ul><li><b>Epinephrine</b> slows local anesthetic absorption and prolongs the block, but in the <b>fingers, toes, nose or ears</b> the vasoconstriction can cut off blood flow, causing <b>tissue ischemia</b> and possibly <b>necrosis</b>.</li><li>So lidocaine with epinephrine is not suitable for repairing a finger laceration.</li></ul><p class=\"rx-why\"><b>Why not True: True would treat the longer block as a free gain, but the trans forbids epinephrine at these sites because of the ischemia risk.</b></p><p class=\"rx-pearl\"><i>No epinephrine in fingers, toes, nose or ears.</i></p>",
+  "also_rx": {
+   "F28-77": ""
+  },
+  "rx_src": [
+   "absorption",
+   "circulation",
+   "collateral",
+   "complications",
+   "explanation",
+   "fingertips",
+   "high-yield",
+   "potentially",
+   "therefore",
+   "vasoconstriction",
+   "vasoconstrictors"
+  ]
+ },
+ "F28-22": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Administer intravenous benzodiazepine</b> — seizure control with IV <b>benzodiazepines</b> is one of the three pillars of treating <b>LAST</b>, after circulation, airway and breathing.</p><ul><li>Seizures from local anesthetic systemic toxicity are stopped first with an IV benzodiazepine, after securing the airway; <b>lipid emulsion</b> follows, and <b>CPR</b> is only for arrest.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Give intravenous lipid emulsion therapy</b> is the next step, aimed at cardiotoxicity, after the airway is secured and the seizure stopped. <b>Begin chest compressions</b> is for cardiac arrest, which this patient does not have. <b>Intubate</b> supports the airway but does not stop the seizure.</p><p class=\"rx-pearl\"><i>LAST seizure: airway, then IV benzodiazepine, then lipid emulsion.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "benzodiazepines",
+   "breathing",
+   "cardiotoxicity",
+   "circulation",
+   "intubation"
+  ]
+ },
+ "F28-23": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Begin intravenous lipid emulsion therapy</b> — after <b>CAB</b> and seizure control, <b>20% lipid emulsion</b> (intralipid) binds the local anesthetic and reverses cardiac instability.</p><ul><li>It is the specific treatment of <b>LAST</b>; calcium, bicarbonate and vasopressin are not first-line.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Administer intravenous calcium gluconate</b> and <b>Start sodium bicarbonate infusion</b> are not in the trans algorithm; bicarbonate is used to hasten the onset of a block, not to treat toxicity. <b>Give vasopressin boluses</b> is not named; hypotension is managed with cardiopulmonary support and vasopressors alongside lipid emulsion.</p><p class=\"rx-pearl\"><i>LAST: CAB, benzodiazepine, then 20% lipid emulsion.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "20",
+   "algorithm",
+   "alongside",
+   "cardiopulmonary",
+   "first-line",
+   "hypotension",
+   "instability",
+   "intralipid",
+   "vasopressors"
+  ]
+ },
+ "F28-24": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Slower onset because of increased ionized fraction</b> — bupivacaine is a <b>weak base</b>, so in an acidic field more of it is <b>ionized</b> and cannot cross the nerve membrane.</p><ul><li>Less <b>un-ionized</b> drug crosses the nerve membrane, so efficacy falls and the <b>onset is delayed</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Faster onset because of increased non-ionized fraction</b> reverses the chemistry; acidosis lowers, not raises, the unionized fraction. <b>Prolonged duration due to decreased systemic absorption</b> is wrong because acidosis does not reduce systemic absorption. <b>Reduced toxicity due to trapping of ionized form in tissues</b> is wrong because acidosis increases toxicity rather than reducing it.</p><p class=\"rx-pearl\"><i>Acidic tissue = more ionized drug = slower, weaker block.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "chemistry",
+   "increases",
+   "un-ionized",
+   "unionized"
+  ]
+ },
+ "F28-25": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Prolonged duration of action</b> — <b>procaine</b> is an <b>ester</b> hydrolyzed by plasma <b>pseudocholinesterase</b>, so a deficiency of the enzyme slows its breakdown.</p><ul><li>The drug lingers, which prolongs its action and raises the <b>toxicity risk</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Reduced potency</b> does not follow; potency comes from lipid solubility, not metabolism. <b>Reduced risk of allergy</b> is the opposite; ester metabolism gives PABA, and true anaphylaxis is commoner with esters. <b>Faster CNS toxicity</b> is the wrong word for it; toxicity risk rises because the drug lingers, but the deficiency does not speed its onset.</p><p class=\"rx-pearl\"><i>Pseudocholinesterase deficiency = esters last longer.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anaphylaxis",
+   "breakdown",
+   "cholinesterase",
+   "hydrolysed",
+   "hydrolyzed",
+   "metabolism",
+   "solubility"
+  ]
+ },
+ "F28-27": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Earlier recovery of motor function</b> — recovery is the <b>reverse of blockade</b>, so motor function returns first while the <b>sensory block</b> is still present.</p><ul><li>This <b>differential blockade</b> lets the patient move his legs while still <b>numb</b> below the waist.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Local anesthetic systemic toxicity</b> would give tinnitus, circumoral numbness, seizures or arrhythmia, not moving legs without sensation. <b>Transient neurologic injury</b> lasts days to weeks and is not the expected course two hours after a block. <b>Lesser affinity of local anesthetic to the sensory nerves</b> is the opposite; sensory fibers are blocked earlier and for longer than motor.</p><p class=\"rx-pearl\"><i>Motor comes back first; sensation comes back later.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "arrhythmia",
+   "circumoral",
+   "differential",
+   "sensation"
+  ]
+ },
+ "F28-28": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>High CNS penetration due to lipid solubility</b> — bupivacaine is highly <b>lipid soluble</b>, so it reaches the <b>CNS</b> readily.</p><ul><li><b>Tinnitus</b> and <b>circumoral numbness</b> are the early excitatory signs of rising blood levels: CNS toxicity.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Rapid hepatic metabolism</b> would lower, not raise, blood levels; amides are metabolized slowly by hepatic P-450. <b>Ester hydrolysis producing PABA</b> applies to esters such as procaine, not to bupivacaine, an amide. <b>Slow diffusion across nerve sheath</b> would delay the block, not cause systemic symptoms.</p><p class=\"rx-pearl\"><i>Tinnitus and circumoral numbness = early local anesthetic CNS toxicity.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "450",
+   "excitatory",
+   "metabolized"
+  ]
+ },
+ "F28-29": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>It is less cardiotoxic.</b> — <b>bupivacaine</b> is the most cardiotoxic local anesthetic and is resistant to resuscitation; <b>ropivacaine</b>, the S-enantiomer, is the less cardiotoxic alternative for prolonged blocks.</p><ul><li>Ropivacaine is an <b>amide</b>, with a similar onset and a <b>less dense motor block</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It produces denser motor block.</b> is not an advantage of ropivacaine; the dense motor block belongs to bupivacaine. <b>It has faster onset.</b> is not the trans difference between them. <b>It is metabolized by plasma cholinesterase.</b> is wrong; ropivacaine is an amide, metabolized by the liver.</p><p class=\"rx-pearl\"><i>Ropivacaine = bupivacaine with less cardiotoxicity.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "alternative",
+   "anesthetic",
+   "difference",
+   "prolonged",
+   "resistant",
+   "resuscitation",
+   "s-enantiomer"
+  ]
+ },
+ "F28-70": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>False</b> — smaller fibers are more sensitive, so the largest fiber, <b>A</b> (<b>12–20 µm</b>), is blocked <b>later</b> than fiber B.</p><ul><li>Larger, <b>myelinated</b> fibers are blocked later; the large, fast-conducting <b>Aα</b> fibers are the least sensitive.</li></ul><p class=\"rx-why\"><b>Why not True: True would make the biggest myelinated fiber the first to go, while the trans has the large Aα fibers as the least sensitive.</b></p><p class=\"rx-pearl\"><i>Biggest fiber = blocked last.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "12",
+   "20",
+   "fast-conducting",
+   "myelinated",
+   "sensitive"
+  ]
+ },
+ "F28-71": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>True</b> — fiber <b>E</b> (myelinated, under <b>3 µm</b>) is blocked before fiber <b>F</b> (unmyelinated, <b>0.4–1.2 µm</b>).</p><ul><li>Among fibers of similar size, a <b>myelinated</b> fiber is more sensitive than an unmyelinated one, and the small unmyelinated <b>C fibers</b> are relatively resistant.</li></ul><p class=\"rx-why\"><b>Why not False: False would make the unmyelinated fiber the more sensitive, against the trans rule that myelinated fibers are blocked more readily than unmyelinated ones of similar diameter.</b></p><p class=\"rx-pearl\"><i>Small myelinated fibers are blocked before unmyelinated C fibers.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0.4",
+   "1.2",
+   "3",
+   "equivalent",
+   "myelinated",
+   "relatively",
+   "resistant",
+   "unmyelinated"
+  ]
+ },
+ "F28-72": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>False</b> — the last fiber blocked is the largest, most resistant one, fiber <b>A</b> (<b>12–20 µm</b>), which carries <b>motor</b> function.</p><ul><li>Motor paralysis appears <b>last</b> because it is carried by the large fibers; fiber F is not the most resistant.</li></ul><p class=\"rx-why\"><b>Why not True: True would make the tiny unmyelinated fiber the most resistant, but motor block, carried by the large fibers, comes last.</b></p><p class=\"rx-pearl\"><i>Last to be blocked: the large motor fibers.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "12",
+   "20",
+   "myelinated",
+   "paralysis",
+   "resistant",
+   "unmyelinated"
+  ]
+ },
+ "F28-76": {
+  "rx": "<div class=\"rx-note\">Check: the trans attributes the longer duration to protein binding and slow diffusion into blood, not specifically to sequestration in neural tissue. ✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>True</b> — increased plasma <b>protein binding</b> goes with a <b>longer duration</b>, because the drug diffuses away slowly and stays at its site of action.</p><ul><li>Protein binding prolongs the duration mainly by binding to <b>sodium-channel proteins</b> in the nerve membrane.</li><li>Protein binding and <b>lipid solubility</b> are the two determinants of duration.</li></ul><p class=\"rx-why\"><b>Why not False: False would deny that protein binding is one of the two determinants of duration.</b></p><p class=\"rx-pearl\"><i>Higher protein binding = longer block.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "attributes",
+   "determinants",
+   "diffusion",
+   "increased",
+   "sequestration",
+   "sodium-channel",
+   "solubility",
+   "specifically"
+  ]
+ },
+ "F27-20": {
+  "rx": "<p class=\"rx-star\">★ <b>Drug remains in ionized form, reducing diffusion across nerve membranes</b> — a pKa far above <b>pH 7.4</b> leaves less of the <b>unionized</b> form, and only that form crosses the nerve membrane.</p><ul><li>Local anesthetics are <b>weak bases</b> present in ionized and non-ionized forms; the <b>pKa</b> is the pH at which the two are equal.</li><li>The non-ionized form is <b>lipid soluble</b> and crosses the nerve membrane to its site of action inside the cell; the ionized form crosses poorly, so less drug gets in and the onset is <b>delayed</b>.</li><li>In <b>inflamed tissue</b> the same applies: more lidocaine is ionized, so it works less well.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Faster absorption into the bloodstream, increasing systemic effects</b> is not what pKa governs; slower membrane penetration would if anything slow absorption. <b>Increases lipophilicity, increasing drug diffusion across nerve membranes</b> is wrong; pKa is about ionization, while lipophilicity sets potency and duration. <b>Enhances protein binding, prolonging the duration of action</b> is wrong; protein binding relates to duration, not to onset.</p><p class=\"rx-pearl\"><i>High pKa = more ionized at body pH = slower onset.</i></p>",
+  "also_rx": {
+   "F27-77": ""
+  },
+  "rx_src": [
+   "7.4",
+   "anesthetics",
+   "determined",
+   "difficulty",
+   "explanation",
+   "generally",
+   "high-yield",
+   "increased",
+   "influence",
+   "ionization",
+   "lipid-soluble",
+   "lipophilic",
+   "necessarily",
+   "non-ionized",
+   "penetration",
+   "pharmacokinetics",
+   "physiological",
+   "proportion",
+   "rationalization",
+   "resulting",
+   "solubility",
+   "unionized"
+  ]
+ },
+ "F27-21": {
+  "rx": "<p class=\"rx-star\">★ <b>Tetracaine</b> — an <b>ester</b>, broken down by plasma <b>pseudocholinesterase</b>, so liver disease matters less.</p><ul><li><b>Amides</b> (lidocaine, ropivacaine, bupivacaine) are metabolized by the liver (hepatic microsomal <b>P-450</b>); esters (tetracaine, procaine, chloroprocaine) mainly in the plasma.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Lidocaine</b>, <b>Ropivacaine</b> and <b>Bupivacaine</b> are amides metabolized heavily by the liver; in hepatic failure they are cleared slowly and may cause toxicity, so they are used with caution or avoided.</p><p class=\"rx-pearl\"><i>Liver disease: prefer an ester local anesthetic.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "450",
+   "amide-type",
+   "anesthetics",
+   "chloroprocaine",
+   "dependent",
+   "dysfunction",
+   "elimination",
+   "ester-type",
+   "explanation",
+   "high-yield",
+   "metabolism",
+   "metabolized",
+   "microsomal",
+   "primarily",
+   "pseudocholinesterase",
+   "rationalization",
+   "significant"
+  ]
+ },
+ "F27-22": {
+  "rx": "<p class=\"rx-star\">★ <b>causing vasoconstriction, reducing local blood flow and slowing absorption.</b> — epinephrine counteracts the <b>vasodilation</b> of local anesthetics, so the drug stays at the nerve longer and <b>peak plasma levels</b> fall.</p><ul><li>The lower peak plasma concentration also <b>reduces toxicity</b>.</li><li>In an <b>epidural block</b> the same vasoconstriction keeps the drug around the nerve roots and <b>prolongs the block</b>; it does not speed the onset (<b>bicarbonate</b> does), the level of the block depends on volume and concentration, and its effect is mainly on sensory and sympathetic, not motor, block duration.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>increasing the pH at the site, enhancing ionization.</b> is not an epinephrine effect; bicarbonate is the additive that raises pH to hasten onset. <b>increasing systemic absorption, leading to a higher plasma concentration.</b> is the opposite of what it does. <b>inhibiting plasma esterases, slowing the breakdown of the anesthetic.</b> is not a property of epinephrine.</p><p class=\"rx-pearl\"><i>Epinephrine = vasoconstriction = longer block and less toxicity.</i></p>",
+  "also_rx": {
+   "F27-39": ""
+  },
+  "rx_src": [
+   "affecting",
+   "anesthetics",
+   "bicarbonate",
+   "circulation",
+   "concentrated",
+   "counteracts",
+   "explanation",
+   "high-yield",
+   "increased",
+   "injection",
+   "mechanism",
+   "prolonged",
+   "rationalization",
+   "significantly",
+   "solutions",
+   "vasoconstrictor",
+   "vasodilation"
+  ]
+ },
+ "F27-24": {
+  "rx": "<p class=\"rx-star\">★ <b>Drug Z</b> — duration follows <b>plasma protein binding</b>, and Z has the highest at <b>80%</b>.</p><ul><li>Duration is set mainly by <b>protein binding</b> and <b>lipid solubility</b>: highly bound drugs stay at the nerve longer.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>pKa</th><th>Protein binding</th></tr></thead><tbody><tr><td>X</td><td>9.1</td><td>6%</td></tr><tr><td>Y</td><td><b>8.2</b> (lowest)</td><td>65%</td></tr><tr><td>Z</td><td>8.6</td><td><b>80%</b> (highest)</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Drug X</b> has the lowest protein binding (6%), so the shortest duration. <b>Drug Y</b> is between the two at 65%.</p><p class=\"rx-pearl\"><i>Most protein bound = longest acting.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "6",
+   "65",
+   "80",
+   "associated",
+   "determined",
+   "explanation",
+   "high-yield",
+   "indicating",
+   "influences",
+   "primarily",
+   "rationalization",
+   "respectively",
+   "significantly",
+   "solubility",
+   "suggesting"
+  ]
+ },
+ "F27-25": {
+  "rx": "<p class=\"rx-star\">★ <b>Drug Y</b> — onset follows <b>pKa</b>: the closer to <b>pH 7.4</b>, the more <b>non-ionized</b> drug and the faster the onset; Y has the lowest at <b>8.2</b>.</p><ul><li>Onset depends on pKa and lipid solubility; the non-ionized form crosses nerve membranes quickly.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>pKa</th><th>Protein binding</th></tr></thead><tbody><tr><td>X</td><td>9.1</td><td>6%</td></tr><tr><td>Y</td><td><b>8.2</b> (lowest)</td><td>65%</td></tr><tr><td>Z</td><td>8.6</td><td><b>80%</b> (highest)</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Drug X</b> has the highest pKa (9.1), so the most ionized drug and the slowest onset. <b>Drug Z</b>, at 8.6, is between the two.</p><p class=\"rx-pearl\"><i>Lowest pKa = fastest onset.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "7.4",
+   "8.2",
+   "8.6",
+   "9.1",
+   "contributes",
+   "determined",
+   "explanation",
+   "high-yield",
+   "membranes",
+   "non-ionized",
+   "penetration",
+   "physiologic",
+   "physiological",
+   "predicting",
+   "primarily",
+   "proportion",
+   "rationalization",
+   "solubility",
+   "unionized"
+  ]
+ },
+ "F27-26": {
+  "rx": "<div class=\"rx-note\">Check: the inference from protein binding to potency is not stated in the ANE 06 trans, which ties potency to lipid solubility.</div><p class=\"rx-star\">★ <b>Drug Z</b> — potency follows <b>lipid solubility</b>, which the table does not give directly, but it tracks with the high <b>protein binding</b> and long duration Z shows.</p><ul><li>More lipid-soluble drugs penetrate the nerve membrane more easily and reach their site of action (voltage-gated <b>sodium channels</b> inside the cell) at lower concentrations.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>pKa</th><th>Protein binding</th></tr></thead><tbody><tr><td>X</td><td>9.1</td><td>6%</td></tr><tr><td>Y</td><td><b>8.2</b> (lowest)</td><td>65%</td></tr><tr><td>Z</td><td>8.6</td><td><b>80%</b> (highest)</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Drug X</b> has the lowest protein binding, so the lowest lipid solubility by the same reasoning. <b>Drug Y</b> is intermediate. The pKa column does not decide potency; pKa governs onset.</p><p class=\"rx-pearl\"><i>Potency = lipid solubility.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "06",
+   "concentrations",
+   "correlates",
+   "determined",
+   "explanation",
+   "high-yield",
+   "inference",
+   "intermediate",
+   "lipid-soluble",
+   "penetrate",
+   "presumably",
+   "primarily",
+   "rationalization",
+   "reasoning",
+   "solubility",
+   "suggesting",
+   "typically",
+   "voltage-gated"
+  ]
+ },
+ "F27-27": {
+  "rx": "<p class=\"rx-star\">★ <b>Decrease in blood pressure, loss of sensation in the lower extremities, inability to move legs</b> — blockade goes <b>autonomic</b>, then <b>sensory</b>, then <b>motor</b>.</p><ul><li>Fibers are blocked in order of sensitivity, which depends on <b>diameter</b> and myelination.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Order</th><th>Fibers</th><th>Effect</th></tr></thead><tbody><tr><td>1</td><td><b>Sympathetic</b> (small, lightly myelinated B fibers)</td><td>Vasodilation, <b>↓ blood pressure</b></td></tr><tr><td>2</td><td>Pain and temperature (Aδ and unmyelinated C fibers)</td><td>Loss of pain and temperature</td></tr><tr><td>3</td><td>Touch and pressure</td><td>Loss of touch and pressure</td></tr><tr><td>4</td><td><b>Motor</b> (large, heavily myelinated Aα)</td><td>Inability to move</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Inability to move legs, loss of sensation in the lower extremities, decrease in blood pressure</b> and <b>Decrease in blood pressure, inability to move legs, loss of sensation in the lower extremities</b> put motor block before sensory loss, but motor block appears last. <b>Loss of sensation in the lower extremities, inability to move legs, decrease in blood pressure</b> starts with sensory loss, but the sympathetic fibers are the most sensitive and go first.</p><p class=\"rx-pearl\"><i>Spinal block: BP falls first, legs move last.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "autonomic",
+   "explanation",
+   "high-yield",
+   "incorrect",
+   "myelinated",
+   "myelination",
+   "paralysis",
+   "rationalization",
+   "sensations",
+   "sensitive",
+   "sensitivity",
+   "sequences",
+   "sympathetic",
+   "temperature",
+   "typically",
+   "unmyelinated",
+   "vasodilation"
+  ]
+ },
+ "F27-78": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — higher <b>lipid solubility</b> means greater <b>potency</b>, and the direct <b>toxic effects</b> increase with potency as well.</p><ul><li>Lipid solubility lets the drug penetrate the nerve membrane and reach the intracellular <b>sodium channels</b>.</li><li>After systemic absorption it also accumulates more readily in lipid-rich tissues such as the <b>brain and heart</b>, raising the risk of systemic toxicity.</li></ul><p class=\"rx-why\"><b>Why not False: False would separate potency from toxicity, but the trans lists increased potency among the factors that increase toxicity.</b></p><p class=\"rx-pearl\"><i>More lipid soluble = more potent = more toxic.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "absorption",
+   "accumulate",
+   "explanation",
+   "high-yield",
+   "increased",
+   "increasing",
+   "intracellular",
+   "lipid-rich",
+   "penetrate",
+   "potentially"
+  ]
+ },
+ "F27-79": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — <b>pKa</b> governs <b>onset</b> (a lower pKa gives a faster onset); <b>potency</b> is set by <b>lipid solubility</b>.</p><ul><li>There is no direct correlation between pKa and lipid solubility, nor between a higher pKa and higher potency; some high-pKa drugs (slower onset) are quite potent because of high lipid solubility.</li></ul><p class=\"rx-why\"><b>Why not True: True would collapse two separate properties: the trans keeps pKa for onset and lipid solubility for potency.</b></p><p class=\"rx-pearl\"><i>pKa → onset; lipid solubility → potency.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "correlation",
+   "determinant",
+   "determined",
+   "explanation",
+   "high-yield",
+   "physiological",
+   "primarily",
+   "properties"
+  ]
+ },
+ "F27-80": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — local anesthetics act by blocking <b>voltage-gated sodium channels</b>, and the same block in the <b>heart</b> and <b>CNS</b> gives the signs of systemic toxicity.</p><ul><li>These channels are critical in all excitable tissue: cardiac conduction and contractility, and neuronal activity.</li><li>Toxic systemic levels cause <b>arrhythmias</b>, <b>seizures</b> and CNS depression.</li></ul><p class=\"rx-why\"><b>Why not False: False would ignore that the trans names sodium channels, along with potassium and calcium channels and other targets, as the sites behind the toxic effects.</b></p><p class=\"rx-pearl\"><i>Sodium channel block in the heart and brain = systemic toxicity.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "absorption",
+   "arrhythmias",
+   "conduction",
+   "contractility",
+   "depression",
+   "excitable",
+   "explanation",
+   "high-yield",
+   "particularly",
+   "potassium",
+   "potential",
+   "preventing",
+   "propagation",
+   "therapeutic",
+   "voltage-gated"
+  ]
  }
 }
