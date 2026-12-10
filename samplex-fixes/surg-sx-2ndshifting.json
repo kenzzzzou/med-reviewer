@@ -7442,7 +7442,20 @@
    "causative",
    "hepatocellular",
    "nasopharyngeal"
-  ]
+  ],
+  "row": [
+   "L",
+   "A viral carcinogen that is a risk factor in developing Kaposi’s sarcoma.",
+   [
+    "Hepatitis B virus",
+    "Human herpes virus 8",
+    "Human immunodeficiency virus",
+    "Epstein Barr virus"
+   ],
+   1,
+   "<div class=\"rx-warn\">⚠ Two choices fit this stem. Schwartz 11E Table 10-6 (p. 328) lists both <b>HIV type 1</b> and <b>Human herpes virus 8</b> under Kaposi’s sarcoma, and the 2026 Surgical Oncology trans (p. 8) lists only <b>HIV type 1</b>. This samplex (26C4-34) keyed HHV-8; the 25S2-71 version, which had no HHV-8 option, keyed HIV.</div><p class=\"rx-star\">★ <b>Human herpes virus 8</b> — <b>HHV-8</b> is the causative virus of <b>Kaposi sarcoma</b>; <b>HIV</b> is the main risk factor because it lets HHV-8 cause disease.</p><ul><li>Schwartz 11E Table 10-6, selected viral carcinogens (p. 328): <b>HIV type 1</b> → Kaposi’s sarcoma, cervical cancer, non-Hodgkin’s lymphoma; <b>HHV-8</b> → Kaposi’s sarcoma.</li><li>The 2026 trans (most common carcinogens, p. 8) lists the viral ones as <b>hepatitis B and C</b> (hepatocellular carcinoma), <b>HPV 16 and 18</b> (cervical, vulvar, vaginal, penile, anal and oropharyngeal cancer) and <b>HIV type 1</b> (Kaposi’s sarcoma, cervical cancer, non-Hodgkin’s lymphoma).</li><li>If <b>HHV-8</b> is offered, pick it: it is the causative virus. If it is not (as in 25S2-71), pick <b>HIV</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C4-34.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Hepatitis B virus</b> causes hepatocellular carcinoma. <b>Human immunodeficiency virus</b> is listed for Kaposi’s sarcoma in both sources and was keyed in 25S2-71, but it is the risk factor; HHV-8 is the causative virus. <b>Epstein Barr virus</b> causes Burkitt lymphoma, Hodgkin’s disease and nasopharyngeal carcinoma.</p><p class=\"rx-pearl\"><i>Kaposi sarcoma = HHV-8 (cause) + HIV (risk factor); no HHV-8 option → HIV.</i></p><div class=\"rx-also\"><b>Also asked as:</b><ul><li><span class=\"rx-tag\">25S2-71</span> The virus is linked to Kaposis’s sarcoma is: → <b>Human immunodeficiency virus</b></li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 2 sets: 26C4-34 · 25S2-71</span></div>"
+  ],
+  "why": "GitHub issue #20 (2026-12-10): rechecked against Schwartz 11E Table 10-6 (lists HIV-1 and HHV-8) and the 2026 Surgical Oncology trans p. 8 (lists HIV-1 only); samplex key HHV-8 kept with a warning; trans references added."
  },
  "28S2-27": {
   "rx": "<p class=\"rx-star\">★ <b>Cancer Antigen 19-9</b> — CA 19-9 is the marker of <b>pancreatic cancer</b>, used to track progression and recurrence; a raised level with suspicious imaging makes the diagnosis highly likely.</p><ul><li>CA 19-9 tracks the <b>progression</b> and <b>recurrence</b> of pancreatic cancer, and a raised level with suspicious imaging makes the diagnosis highly likely.</li><li><b>CEA</b> marks colorectal cancer, <b>CA 15-3</b> advanced breast cancer, and <b>AFP</b> hepatocellular carcinoma and germ cell tumors.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Marker</th><th>Use</th></tr></thead><tbody><tr><td>PSA</td><td>Prostatitis, BPH; <b>prostate cancer</b> — treatment effect and recurrence</td></tr><tr><td>CEA</td><td>Primary <b>colorectal</b> cancer and benign conditions; <b>preoperative</b> → prognostic; <b>postoperative</b> → detects recurrence</td></tr><tr><td>AFP</td><td><b>Hepatocellular carcinoma</b> or germ cell tumor; with diagnostic imaging, a raised AFP is enough to call HCC; about <b>60% sensitive</b>; used to screen high-risk populations, with CT/MRI to confirm</td></tr><tr><td><b>CA 19-9</b></td><td><b>Pancreatic cancer</b> — progression of disease</td></tr><tr><td>CA 15-3</td><td>Advanced or metastatic <b>breast</b> cancer</td></tr><tr><td>CA 27-29</td><td>Breast, colon, stomach, kidney, lung, ovary, pancreas, uterus and liver cancer</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Carcinoembryonic antigen</b> — colorectal cancer. <b>Cancer Antigen 15-3</b> — breast cancer. <b>Alpha-Fetoprotein</b> — hepatocellular carcinoma and germ cell tumors.</p><p class=\"rx-pearl\"><i>CA 19-9 = pancreas.</i></p>",
