@@ -488,6 +488,23 @@
     ". Which of",
     "Which of"
    ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>Ability to swallow</b> — it shows the recovery of <b>protective airway reflexes</b> and the neuromuscular coordination needed to prevent <b>aspiration</b> once the tube is out.</p><ul><li>Return of <b>pharyngeal reflexes</b> such as swallowing is the sign that the patient can protect the airway.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Spontaneous breathing</b> shows adequate ventilation, not airway protection. <b>Adequate blood pressure and stable heart rate</b> is a general criterion, not a protective reflex. <b>Follows commands</b> shows wakefulness and neuromuscular recovery, but swallowing is the reflex that guards against aspiration.</p><p class=\"rx-pearl\"><i>Swallowing back = airway protected = safe to extubate.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "aspiration",
+   "coordination",
+   "criterion",
+   "indicates",
+   "necessary",
+   "neuromuscular",
+   "pharyngeal",
+   "protection",
+   "protective",
+   "rationalization",
+   "swallowing",
+   "ventilation",
+   "wakefulness"
   ]
  },
  "S25-31": {
@@ -496,6 +513,29 @@
     "I n which",
     "In which"
    ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>thyroidectomy</b> — surgery on the neck next to the <b>trachea</b> needs a secure airway, which is <b>general endotracheal anesthesia</b>.</p><ul><li>Benefits of the <b>ETT</b>: it keeps the airway patent, allows suctioning of the airway, speeds delivery of high concentrations of <b>oxygen</b>, provides a route for drugs, and, with a cuff, can protect the airway from <b>aspiration</b>.</li><li>Complications: trauma to the oropharynx, <b>incorrect placement</b> in the esophagus or right bronchus, and prolonged interruptions in compressions and ventilations.</li><li>It used to be considered the optimal way to manage the airway during <b>cardiac arrest</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>removal of ingrown toenail</b> is minor surgery done under local anesthesia. <b>below the knee amputation</b> and <b>appendectomy</b> are lower limb and lower abdominal surgery, which can be done under neuraxial (spinal) anesthesia.</p><p class=\"rx-pearl\"><i>Neck surgery beside the trachea = general endotracheal anesthesia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abdominal",
+   "aspiration",
+   "below-knee",
+   "complications",
+   "compressions",
+   "concentrations",
+   "considered",
+   "esophagus",
+   "incorrect",
+   "interruptions",
+   "neuraxial",
+   "oropharynx",
+   "placement",
+   "potentially",
+   "prolonged",
+   "protecting",
+   "suctioning",
+   "ventilations",
+   "watermark"
   ]
  },
  "S25-53": {
@@ -504,6 +544,16 @@
     "FIve-point",
     "Five-point"
    ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>Epigastric</b> — start over the <b>stomach</b>: gurgling there means <b>esophageal intubation</b>, before listening at the 2 bases and 2 apices.</p><ul><li><b>5-point auscultation</b>: watch for chest rise, start at the epigastric area, then squeeze the bag and listen for breath sounds over the chest.</li><li>Breath sounds should be equal in the 2 lung bases and 2 apices; louder sounds on the right suggest the tube is in the <b>right bronchus</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Apex of the lung</b> and <b>Base of the lung</b> come after the epigastrium in the 5-point sequence. <b>Right mid-axillary</b> is not one of the five points named in the trans.</p><p class=\"rx-pearl\"><i>5-point auscultation starts at the epigastrium.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "5",
+   "epigastrium",
+   "esophageal",
+   "intubation",
+   "listening"
   ]
  },
  "S29-12": {
@@ -7877,6 +7927,358 @@
    "technique",
    "ventilating",
    "ventilation"
+  ]
+ },
+ "S29-49": {
+  "rx": "<p class=\"rx-star\">★ <b>Respiratory arrest</b> — after induction the patient is <b>unconscious</b> and <b>apneic</b> but still has a <b>palpable pulse</b>, the induced respiratory arrest of general anesthesia.</p><ul><li>A patient is in respiratory arrest when <b>unconscious or asleep</b> and apneic (not moving) <b>but with a palpable pulse</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-49.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Cardiac arrest</b> means no pulse, but the pulse is palpable. <b>Laryngospasm</b> is a reflex closure of the cords in a lightly anesthetized patient, not the expected apnea after induction. <b>Malignant hyperthermia</b> is a hypermetabolic crisis with rising temperature, not simple apnea.</p><p class=\"rx-pearl\"><i>Apneic with a pulse = respiratory arrest; no pulse = cardiac arrest.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetized",
+   "hypermetabolic",
+   "incorrect",
+   "temperature"
+  ]
+ },
+ "S29-50": {
+  "rx": "<p class=\"rx-star\">★ <b>Insert an oropharyngeal or nasopharyngeal airway adjunct</b> — if ventilation is still not possible after the maneuvers, the <b>tongue</b> may be too big to displace, so an adjunct is the next step.</p><ul><li>The <b>OPA</b> moves the tongue forward; the <b>NPA</b> bypasses the tongue.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-49.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Proceed directly to emergency endotracheal intubation</b> is done once the <b>neuromuscular blocking agent</b> has been given, not as the next step here. <b>Increase the manual ventilation delivery rate</b> has no effect, since the patient is still not ventilated after the maneuvers failed. <b>Apply firm cricoid pressure</b> would not help the patient.</p><p class=\"rx-pearl\"><i>Head tilt-chin lift not enough = add an OPA or NPA.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "accomplished",
+   "administration",
+   "incorrect",
+   "maneuvers",
+   "manoeuvres",
+   "neuromuscular",
+   "ventilated"
+  ]
+ },
+ "S29-54": {
+  "rx": "<p class=\"rx-star\">★ <b>Nasopharyngeal airway</b> — <b>nasal polyposis</b> is a contraindication to the NPA, which has to pass through the <b>nose</b>.</p><ul><li>Polyposis is the most specific contraindication to the <b>NPA</b>, along with major epistaxis and midface fracture.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-54.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Jaw thrust maneuver</b> and <b>Head tilt-chin lift maneuver</b> open the airway without entering the nose. <b>Oropharyngeal airway</b> goes through the mouth, though in a semi-conscious patient it may provoke gagging; the polyps are the specific bar to the NPA.</p><p class=\"rx-pearl\"><i>Nasal polyps = avoid the NPA.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "conducting",
+   "contraindicated",
+   "contraindication",
+   "incorrect"
+  ]
+ },
+ "S29-62": {
+  "rx": "<p class=\"rx-star\">★ <b>Ramped position aligning the external auditory meatus with the sternal notch</b> — in obesity the head, neck and trunk are raised to open the space between the <b>chin and chest</b>.</p><ul><li>It is particularly useful in <b>obese patients</b>, whose excess <b>adipose tissue</b> around the neck, chest and upper body can make airway visualization difficult.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-62.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Trendelenburg position with the head lowered relative to the trunk</b> does not improve the view in obese patients and can worsen respiratory mechanics. <b>Standard sniffing position using a single flat pillow</b> suits many patients, but one pillow may be insufficient in obesity, where ramping is preferred. <b>Flat supine position with the neck fully extended</b> does not compensate for the excess upper-body tissue and may make the view worse.</p><p class=\"rx-pearl\"><i>Obese patient: ramp until the ear canal lines up with the sternal notch.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "adequately",
+   "compensate",
+   "difficult",
+   "head-down",
+   "incorrect",
+   "insufficient",
+   "mechanics",
+   "particularly",
+   "preferred",
+   "respiratory",
+   "upper-body"
+  ]
+ },
+ "S29-64": {
+  "rx": "<p class=\"rx-star\">★ <b>Inhalational volatile anesthetics</b> — after placement is confirmed, the ETT is attached to the circuit and the inhaled agent (e.g. <b>sevoflurane</b>) is turned on for <b>maintenance</b>.</p><ul><li>Maintenance keeps the patient <b>unconscious</b>, without pain or awareness, during surgery.</li><li>The volatile agent is given through the <b>anesthesia machine</b> and reaches the patient through the <b>breathing circuit</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-62.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Intermittent boluses of neuromuscular blockers alone</b> cause paralysis but no unconsciousness or analgesia; a paralyzed patient can stay conscious. <b>Repeated boluses of intravenous induction agents alone</b> are not the typical method; IV agents maintain anesthesia as <b>TIVA</b>, not as repeated boluses alone. <b>Supplemental 100% oxygen without anesthetic agents</b> supports oxygenation but does not keep the patient unconscious or prevent awareness.</p><p class=\"rx-pearl\"><i>Induce with IV, intubate, then maintain with a volatile agent.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "13",
+   "administered",
+   "analgesia",
+   "awareness",
+   "breathing",
+   "confirmed",
+   "conscious",
+   "delivered",
+   "described",
+   "experience",
+   "incorrect",
+   "intubation",
+   "maintenance",
+   "oxygenation",
+   "paralysis",
+   "paralyzed",
+   "sevoflurane",
+   "successful",
+   "technique",
+   "techniques",
+   "unconscious",
+   "unconsciousness"
+  ]
+ },
+ "S29-65": {
+  "rx": "<p class=\"rx-star\">★ <b>The nose and the mouth</b> — the mask must cover both to make an adequate <b>seal</b> and allow <b>positive-pressure ventilation</b>.</p><ul><li>The mask’s pointed end sits over the <b>bridge of the nose</b> and the rounded end covers the <b>chin</b>, so it encloses both.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-65.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>The nose and the upper forehead</b> leaves the mouth uncovered, so ventilation cannot be delivered. <b>The mouth and the chin only</b> leaves the nose uncovered, so air leaks. <b>The eyes and the nose</b> leaves the mouth uncovered and may press on the eyes.</p><p class=\"rx-pearl\"><i>Face mask: bridge of the nose to the chin, covering nose and mouth.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "6",
+   "delivered",
+   "incorrect",
+   "positive-pressure",
+   "unnecessary"
+  ]
+ },
+ "S29-71": {
+  "rx": "<p class=\"rx-star\">★ <b>Confirm return of protective airway reflexes</b> — before the tube comes out, the patient must be able to <b>maintain and protect</b> their own airway.</p><ul><li>Once the vaporizer is off, the patient must be <b>awake</b>, with <b>spontaneous respiration</b> and the return of pharyngeal reflexes such as <b>swallowing</b>.</li><li>Extubation requires assessing airway reflexes, ventilation, oxygenation and <b>neuromuscular recovery</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-65.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Transport the patient while intubated</b> suits selected patients who need continued mechanical ventilation, not one who has recovered. <b>Administer a small dose of IV sedative</b> would further depress consciousness and breathing, delaying recovery and raising the aspiration risk. <b>Remove the endotracheal tube immediately</b> is premature; spontaneous breathing alone does not mean the patient can protect the airway.</p><p class=\"rx-pearl\"><i>Extubate only when awake, breathing and swallowing.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "adequately",
+   "anesthesia",
+   "anesthesiologist",
+   "anesthetic",
+   "aspiration",
+   "assessment",
+   "consciousness",
+   "continued",
+   "extubation",
+   "guarantee",
+   "incorrect",
+   "increasing",
+   "mechanical",
+   "neuromuscular",
+   "oxygenation",
+   "pharyngeal",
+   "potentially",
+   "recovered",
+   "respiration",
+   "respiratory",
+   "routinely",
+   "sedatives",
+   "swallowing",
+   "vaporizer",
+   "ventilation"
+  ]
+ },
+ "S29-72": {
+  "rx": "<p class=\"rx-star\">★ <b>Endotracheal tube</b> — thyroid surgery with <b>traction on the upper trachea</b> needs a secure, <b>definitive airway</b> inside the trachea.</p><ul><li>The ETT allows <b>controlled ventilation</b> and oxygen delivery throughout surgery and keeps the airway patent during surgical manipulation.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-72.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Simple face mask</b> gives supplemental oxygen but does not secure or protect the airway. <b>Nasal cannula</b> gives supplemental oxygen but no definitive airway and no controlled ventilation. <b>Supraglottic airway</b> sits above the glottis and does not give the same protection and security during tracheal manipulation.</p><p class=\"rx-pearl\"><i>Surgery that moves the trachea = ETT.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesia",
+   "controlled",
+   "definitive",
+   "incorrect",
+   "maintains",
+   "manipulation",
+   "positioned",
+   "protected",
+   "protection",
+   "supplemental",
+   "throughout",
+   "ventilation"
+  ]
+ },
+ "S29-87": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — adequate <b>mask ventilation</b> must be confirmed before a long-acting <b>neuromuscular blocking agent</b> is given.</p><ul><li>Otherwise the patient may face <b>prolonged paralysis</b> if ventilation turns out to be difficult.</li><li>The NMBA is given only once you see <b>chest rise</b> and ventilation is secured.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-72.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would paralyze the patient before knowing the airway can be rescued, the reverse of the trans sequence (mask ventilation, then NMBA).</b></p><p class=\"rx-pearl\"><i>Check that you can ventilate, then paralyze.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "administering",
+   "confirmed",
+   "difficult",
+   "paralysis",
+   "paralyzed",
+   "prolonged",
+   "ventilated",
+   "ventilation"
+  ]
+ },
+ "S28-83": {
+  "rx": "<div class=\"rx-note\">Check: the specific use of opioids in tonsillectomy is not in the ANE 04 trans.</div><p class=\"rx-star\">★ <b>To provide intraoperative analgesia.</b> — opioids act on <b>opioid receptors</b> to give pain relief, the <b>analgesic</b> part of balanced general anesthesia alongside <b>sevoflurane</b>.</p><ul><li>Sevoflurane gives unconsciousness; the opioid adds the <b>pain relief</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-83.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>To reduce risk for emergence delirium.</b> is not the main reason; opioids are given for pain. <b>To eliminate airway reflexes during extubation.</b> would be unsafe, since reflexes must return before the tube comes out. <b>To prevent laryngospasm after extubation.</b> is not their role.</p><p class=\"rx-pearl\"><i>Opioid in balanced anesthesia = analgesia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "04",
+   "alongside",
+   "analgesic",
+   "eliminating",
+   "preventing",
+   "receptors"
+  ]
+ },
+ "P27a-10": {
+  "rx": "<p class=\"rx-star\">★ <b>prevent airway obstruction.</b> — an OPA that is too small does not reach the <b>angle of the jaw</b> and fails to lift the tongue, and one that is too big can push the <b>tongue</b> back and block the airway.</p><ul><li>A wrongly sized adjunct either fails to secure the airway or causes <b>discomfort and gagging</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>minimize airway discomfort.</b> is not the aim; an OPA is used only in an unconscious patient with no gag reflex. <b>inhibit gag reflex.</b> is not something the airway does; a gag reflex is a contraindication. <b>avoid vomiting and regurgitation.</b> depends on the reflexes, not the size.</p><p class=\"rx-pearl\"><i>Right-sized OPA = tongue lifted, airway open.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "contraindication",
+   "primarily",
+   "something",
+   "unconscious"
+  ]
+ },
+ "P27a-18": {
+  "rx": "<p class=\"rx-star\">★ <b>Switch to 2-person using V-E clamp technique</b> — for long bag-mask ventilation the <b>V-E</b> grip is more comfortable to keep up, and a second person squeezes the bag.</p><ul><li>When a single provider has difficulty, switching to <b>two persons</b> lets one hold the mask while the other squeezes the bag, improving <b>ventilation effectiveness</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Provide a slower rate of ventilation</b> and <b>Deliver lower tidal volume breaths</b> under-ventilate; the rate stays at 10 to 12 breaths a minute with breaths that make the chest rise. <b>Use smaller bag-mask devicea</b> does not help the mask seal or rescuer fatigue.</p><p class=\"rx-pearl\"><i>Long bag-mask ventilation: two people, V-E grip.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "10",
+   "12",
+   "comfortable",
+   "difficulty",
+   "effectiveness",
+   "improving",
+   "switching",
+   "techniques",
+   "two-person",
+   "under-ventilate"
+  ]
+ },
+ "P27a-22": {
+  "rx": "<p class=\"rx-star\">★ <b>III.</b> — in Cormack-Lehane <b>grade III</b> only the <b>epiglottis</b> is seen and no part of the <b>glottic opening</b>.</p><ul><li>The <b>Cormack-Lehane</b> grading evaluates the laryngeal view at direct laryngoscopy and helps assess how difficult intubation will be.</li><li><b>Grade IV</b> indicates a difficult intubation and typically needs more advanced airway techniques.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Grade</th><th>What is seen</th></tr></thead><tbody><tr><td><b>I</b></td><td>100% of the glottic opening, including the vocal cords, and the epiglottis</td></tr><tr><td><b>II</b></td><td>Only the <b>posterior</b> part of the glottic opening</td></tr><tr><td><b>III</b></td><td>The epiglottis, but <b>no part of the glottic opening</b></td></tr><tr><td><b>IV</b></td><td>Only the <b>base of the tongue</b>; neither glottis nor epiglottis</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>“I.”</b> shows the whole glottic opening. <b>“II.”</b> shows only its posterior part. <b>“IV.”</b> shows neither the glottis nor the epiglottis, only the base of the tongue.</p><p class=\"rx-pearl\"><i>Epiglottis only = grade III.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "100",
+   "classified",
+   "cormack-lehane",
+   "difficult",
+   "difficulty",
+   "including",
+   "indicating",
+   "intubation",
+   "management",
+   "posterior",
+   "techniques",
+   "typically"
+  ]
+ },
+ "P27b-50": {
+  "rx": "<p class=\"rx-star\">★ <b>Head tilt-chin lift</b> — in a patient without suspected <b>cervical spine injury</b>, it is the initial and most <b>basic maneuver</b> to open the airway, before any device.</p><ul><li>It lifts the <b>tongue</b> away from the back of the throat, clearing the airway.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Supraglottic airway insertion</b> is an advanced airway that needs training. <b>Oropharyngeal airway insertion</b> and <b>Nasopharyngeal airway insertion</b> are adjuncts used only if the maneuvers fail to open the airway.</p><p class=\"rx-pearl\"><i>Open the airway with a maneuver first, then add devices.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "manoeuvres",
+   "rationalization",
+   "suspected"
+  ]
+ },
+ "S25-48": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — in obesity the <b>ramp position</b>, an <b>OPA or NPA</b> and the <b>two-hand technique</b> each help mask ventilation.</p><ul><li>Obese patients may need a <b>ramped position</b> to open the space between the chin and the chest and to align the <b>sternal notch</b> with the external auditory meatus.</li><li>Adjuncts move a large tongue forward (OPA) or bypass it (NPA), and two hands are used when the patient is hard to ventilate.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Placing the head and torso in the RAMP position</b>, <b>Using oropharyngeal or nasopharyngeal airway</b> and <b>Utilizing the two-hand technique</b> are each correct but incomplete on their own.</p><p class=\"rx-pearl\"><i>Obese and hard to bag: ramp, adjunct, two hands.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "incomplete",
+   "positioning",
+   "preparation",
+   "ventilate"
+  ]
+ },
+ "S25-50": {
+  "rx": "<p class=\"rx-star\">★ <b>Less risk for bronchospasm</b> — the LMA does not <b>irritate the airway</b>, unlike an ETT, which is a stimulus for bronchospasm in a <b>hyper-reactive airway</b>.</p><ul><li>Clinically important features of <b>LMA</b> use: it is easily placed <b>blindly</b>, gives less hemodynamic response, a lower risk of bronchospasm and lower peak inspiratory pressures, but it <b>does not protect against aspiration</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Less hemodynamic response</b> and <b>Easily positioned</b> are true LMA features but are not the reason it suits a reactive airway. <b>Higher peak inspiratory pressure</b> is wrong; higher pressures are possible with an ETT, lower with an LMA.</p><p class=\"rx-pearl\"><i>Reactive airway: LMA, because it does not trigger bronchospasm.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "aspiration",
+   "clinically",
+   "important",
+   "pressures",
+   "watermark"
+  ]
+ },
+ "S25-52": {
+  "rx": "<p class=\"rx-star\">★ <b>True vocal cords</b> — the vocal cords, seen as an <b>inverted letter V</b>, must be visualized before the tube passes through the glottic opening.</p><ul><li>They are seen under direct vision: <b>direct laryngoscopy</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>False vocal cord</b> is not the landmark the tube passes. <b>Trachea</b> is where the tube ends up, not what you see first. <b>Epiglottis</b> is lifted by the blade; seeing it alone (grade III) is not enough to place the tube.</p><p class=\"rx-pearl\"><i>See the cords (inverted V), then pass the tube.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "laryngoscopy",
+   "visualizing"
+  ]
+ },
+ "S25-58": {
+  "rx": "<p class=\"rx-star\">★ <b>12 every minute</b> — the rate is <b>1 breath every 5–6 seconds</b> (<b>10–12 breaths/minute</b>) for any device, basic or advanced airway, and any age.</p><ul><li>The same rate applies with a bag-mask or after an <b>advanced airway</b> is in place.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>One every 10 seconds</b> is 6 a minute, too slow. <b>20 per minute</b> and <b>One every second</b> are too fast and risk hyperventilation.</p><p class=\"rx-pearl\"><i>Any airway, any age: 1 breath every 5–6 seconds.</i></p>",
+  "also_rx": {
+   "S25-91": ""
+  },
+  "rx_src": [
+   "1",
+   "5",
+   "6",
+   "9",
+   "hyperventilation",
+   "ventilation"
+  ]
+ },
+ "S25-70": {
+  "rx": "<div class=\"rx-warn\">⚠ Check this key: the ANE 05 trans lists coughing among the returning pharyngeal reflexes that are checked before extubation, so “can cough out secretions” is also a criterion; the key stays as printed.</div><p class=\"rx-star\">★ <b>can cough out secretions</b> — as printed, this is the exception; see the warning above.</p><ul><li>A patient can be extubated right after surgery and emergence if <b>awake</b>, <b>following commands</b>, with <b>stable vital signs</b>, breathing spontaneously, and <b>fully recovered from neuromuscular blockers</b> (Karmarkar &amp; Varshney, 2008, Tracheal extubation).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>stable vital signs</b>, <b>spontaneous respiration</b> and <b>follows simple commands</b> are all extubation criteria in the samplex list and the ANE 05 trans, so none is the exception.</p><p class=\"rx-pearl\"><i>Extubation: awake, obeying, stable, breathing, reversed.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "036",
+   "05",
+   "10.1093",
+   "2008",
+   "214",
+   "220",
+   "6",
+   "8",
+   "bjaceaccp",
+   "breathing",
+   "continuing",
+   "criterion",
+   "education",
+   "emergence",
+   "exception",
+   "extubated",
+   "immediately",
+   "karmarkar",
+   "neuromuscular",
+   "pharyngeal",
+   "recovered",
+   "returning",
+   "spontaneously"
+  ]
+ },
+ "S25-88": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — the ETT may be <b>difficult to place</b> and <b>needs more training</b>; the <b>LMA</b> is the one placed easily and blindly.</p><ul><li>Clinically important features of <b>ETT</b> use: it may be <b>difficult to place</b> and needs more training, requires a <b>deeper level of anesthesia</b>, is a stimulus for bronchospasm, can give high peak inspiratory pressures, and <b>protects against aspiration</b>.</li></ul><p class=\"rx-why\"><b>Why not True: True would swap the features of the two advanced airways.</b></p><p class=\"rx-pearl\"><i>ETT: more training and a deeper plane; LMA: easy and blind.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesia",
+   "aspiration",
+   "bronchospasm",
+   "clinically",
+   "difficult",
+   "important",
+   "inspiratory",
+   "pressures"
+  ]
+ },
+ "S25-89": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — endotracheal intubation <b>requires a deeper level of anesthesia</b> than placing an <b>LMA</b> or another less invasive device.</p><ul><li>Clinically important features of <b>ETT</b> use: it may be <b>difficult to place</b> and needs more training, requires a <b>deeper level of anesthesia</b>, is a stimulus for bronchospasm, can give high peak inspiratory pressures, and <b>protects against aspiration</b>.</li></ul><p class=\"rx-why\"><b>Why not False: False would ignore that the ETT passes the vocal cords and is more stimulating, so it needs the deeper plane.</b></p><p class=\"rx-pearl\"><i>ETT needs a deeper plane than an LMA.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "aspiration",
+   "bronchospasm",
+   "clinically",
+   "difficult",
+   "important",
+   "inspiratory",
+   "pressures"
+  ]
+ },
+ "S25-90": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — <b>muscle relaxants</b> are not required for intubation, but they greatly improve <b>intubating conditions</b> and reduce upper airway injury.</p><ul><li>They are frequently used to facilitate endotracheal intubation at induction.</li><li>Short-acting <b>depolarizing</b> relaxants are closely linked to postoperative <b>myalgias</b>, <b>malignant hyperthermia</b>, hyperkalemia and increased intracranial or intraocular pressure (Hanci, Anesth Pain Med 2012: intubation without relaxants using remifentanil or alfentanil).</li></ul><p class=\"rx-why\"><b>Why not True: True would make relaxants a must, but the trans says they only improve conditions.</b></p><p class=\"rx-pearl\"><i>Relaxants help intubation but are not mandatory.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "10.5812",
+   "2012",
+   "210",
+   "22287523.3599",
+   "24904800",
+   "3",
+   "4018699",
+   "administration",
+   "alfentanil",
+   "anesthesia",
+   "comparison",
+   "conditions",
+   "depolarizing",
+   "facilitate",
+   "frequently",
+   "hyperkalemia",
+   "hyperthermia",
+   "increased",
+   "induction",
+   "intracranial",
+   "intraocular",
+   "intubating",
+   "intubation",
+   "malignant",
+   "postoperative",
+   "relaxants",
+   "remifentanil",
+   "short-acting"
   ]
  }
 }
