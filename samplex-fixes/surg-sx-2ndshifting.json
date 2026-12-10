@@ -1653,29 +1653,60 @@
  "28C3-22": {
   "rx": "<p class=\"rx-star\">★ <b>Metabolic acidosis</b> — hypoperfused tissues switch to <b>anaerobic metabolism</b> and build up <b>lactic acid</b>, which the failing liver clears poorly, so blood pH falls.</p><ul><li>Circulatory shock is inadequate blood flow that damages tissues: prolonged hypoperfusion → inadequate oxygen delivery → hypoxia → anaerobic metabolism → <b>lactic acid</b>. <b>Lactic acidosis</b> is the hallmark acid–base disturbance of shock: more acid is produced and less is cleared.</li><li>Normally the <b>liver</b> converts lactic acid to pyruvic acid and then to glucose by <b>gluconeogenesis</b>; in shock the liver is not working optimally, so lactate builds up, pH drops, and the acidosis damages cells further.</li><li>It is an <b>increased anion gap</b> metabolic acidosis from <b>endogenous acid production</b> (Schwartz Table 3-9); exogenously administered acid gives a <b>normal anion gap</b> metabolic acidosis. One version keys it as <b>uncompensated</b> metabolic acidosis.</li><li>Other causes of metabolic acidosis: impaired <b>renal function</b> (kidneys cannot excrete H⁺), <b>diabetic ketoacidosis</b>, loss of alkali via GI (pancreatic) secretions, and ingested acids — <b>ethylene glycol, salicylate, methanol</b>.</li><li>Treatment: <b>restore perfusion with volume resuscitation</b> rather than correcting the pH with exogenous bicarbonate; with adequate perfusion the liver rapidly metabolizes lactate and pH returns to normal.</li></ul><p class=\"rx-why\"><b>Why not the others: Respiratory acidosis</b> — patients in shock hyperventilate and blow off CO₂. <b>Respiratory alkalosis</b> — the tachypnea is compensation, not the main disturbance. <b>Mixed alkalosis</b> — the dominant process is acid accumulation.</p><div class=\"rx-tbl\"><table><thead><tr><th>Disorder</th><th>Mechanism and causes</th><th>Notes</th></tr></thead><tbody><tr><td>Respiratory acidosis</td><td>CO₂ retention from <b>decreased alveolar ventilation</b>: inadequate ventilation or airway obstruction, depressed respiratory center, COPD</td><td>Compensation is renal, so it is <b>delayed</b></td></tr><tr><td>Metabolic alkalosis</td><td>Loss of fixed acid (<b>persistent vomiting</b>) or gain of HCO₃⁻ (renal retention; diuretics, antacids); worsened by <b>K⁺ depletion</b></td><td>↓Cl⁻, ↓K⁺; urinary bicarbonate rises at first; aldosterone-driven Na⁺ reabsorption raises K⁺ excretion, and the hypokalemia makes the kidney excrete H⁺ despite alkalosis — <b>paradoxic aciduria</b></td></tr><tr><td>Respiratory alkalosis</td><td><b>Hyperventilation</b> (↓pCO₂): pain, anxiety, CNS disorder (stroke, seizure)</td><td>Acute hypocapnia drives K⁺ and PO₄ into cells and increases Ca binding to albumin → hypokalemia, hypophosphatemia, hypocalcemia: arrhythmias, paresthesia, muscle cramps, seizures</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Shock = lactic, high anion gap metabolic acidosis — treat with perfusion, not bicarbonate.</i></p>",
   "also_rx": {
-   "27C3-26": "",
-   "26C3-16": "",
-   "25S1-60": "",
-   "25S1-6": "",
-   "25L2a-45": "",
-   "25L2b-15": "",
-   "25L2b-50": ""
+   "24S1a-76": ""
   },
   "rx_src": [
-   "2",
+   "3",
+   "9",
    "accumulation",
+   "administered",
+   "aldosterone-driven",
    "anaerobic",
-   "clearance",
+   "arrhythmias",
+   "bicarbonate",
+   "circulatory",
    "compensation",
+   "correcting",
+   "decreased",
+   "depletion",
+   "depressed",
+   "diuretics",
+   "endogenous",
+   "excretion",
+   "exogenous",
+   "exogenously",
+   "gluconeogenesis",
    "hyperventilate",
+   "hyperventilation",
+   "hypocalcemia",
+   "hypocapnia",
+   "hypokalemia",
    "hypoperfused",
+   "hypophosphatemia",
    "inadequate",
    "increased",
+   "increases",
+   "ketoacidosis",
+   "mechanism",
    "metabolism",
-   "producing",
+   "metabolizes",
+   "obstruction",
+   "optimally",
+   "pancreatic",
+   "paradoxic",
+   "paresthesia",
+   "perfusion",
+   "persistent",
    "production",
+   "reabsorption",
+   "resuscitation",
+   "retention",
+   "salicylate",
+   "secretions",
    "tachypnea",
-   "therefore"
+   "treatment",
+   "uncompensated",
+   "ventilation"
   ]
  },
  "28C3-34": {
@@ -1732,29 +1763,85 @@
  "28S2-16": {
   "rx": "<p class=\"rx-star\">★ <b>Obstructive shock</b> — a <b>mechanical obstruction</b> (tension pneumothorax, cardiac tamponade) impedes filling or ejection, so cardiac output falls although the myocardium is normal; <b>CVP is raised</b>.</p><ul><li>It is a form of cardiogenic shock from a <b>mechanical impediment to circulation</b> — physical obstruction of the inflow of blood to the great vessels or the heart itself — giving depressed cardiac output rather than primary cardiac failure. The barrier limits the inflow of blood into the heart.</li><li><b>Pericardial tamponade</b>: enough fluid accumulates in the pericardial sac to obstruct blood flow to the ventricle, with <b>muffled heart tones</b> and <b>neck vein distension</b>.</li><li>Neurogenic shock, by contrast, is diminished perfusion from <b>loss of vasomotor tone</b> to peripheral arterial beds, usually after spinal cord injury from vertebral fractures of the <b>cervical or high thoracic</b> region that disrupt sympathetic regulation.</li><li>Septic shock, by contrast, is dysfunction of the endothelium and vasculature from circulating inflammatory mediators and cells (or prolonged severe hypoperfusion): smooth muscle fails to constrict, giving peripheral vasodilation, hypotension and <b>resistance to vasopressors</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28S2-16.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-31.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Cardiogenic shock</b> — pump failure of the myocardium itself, most often from acute MI. <b>Septic shock</b> and <b>neurogenic shock</b> — vasodilatory shocks with low SVR, not obstruction.</p><p class=\"rx-pearl\"><i>Obstructive shock = normal pump, blocked filling or outflow, high CVP.</i></p>",
   "also_rx": {
-   "24L2-40": "",
-   "27C3-31": "<p>(no key printed; read from its rationale)</p>",
-   "28S2-16": "<p><i>(25L2b-47: answer key only; choices not released)</i></p>"
+   "28S2-16": "",
+   "27C3-31": "<p><i>No key printed; the key was read from its rationale.</i></p>",
+   "26C3-2": "<ul><li>Common causes: <b>tension pneumothorax</b>, <b>cardiac tamponade</b>, <b>pulmonary embolism</b>, <b>IVC obstruction</b> and <b>increased intrathoracic pressure</b>.</li></ul>",
+   "25L2b-47": ""
   },
   "rx_src": [
+   "accumulates",
+   "circulating",
+   "circulation",
+   "constrict",
+   "depressed",
+   "diminished",
+   "distension",
+   "endothelium",
+   "fractures",
+   "hypoperfusion",
+   "hypotension",
+   "impediment",
+   "inflammatory",
    "mechanical",
+   "mediators",
    "myocardium",
+   "perfusion",
+   "pericardial",
+   "peripheral",
    "pneumothorax",
+   "prolonged",
+   "regulation",
+   "resistance",
+   "sympathetic",
    "tamponade",
-   "vasodilatory"
+   "vasculature",
+   "vasodilation",
+   "vasodilatory",
+   "vasomotor",
+   "vasopressors",
+   "ventricle",
+   "vertebral"
   ]
  },
  "28C3-26": {
   "rx": "<p class=\"rx-star\">★ <b>Neurogenic shock</b> — spinal cord injury cuts <b>sympathetic outflow</b>, so there is vasodilation (<b>warm, dry skin</b>) with hypotension, and no reflex tachycardia, hence the <b>bradycardia</b>.</p><ul><li>Hypotension is associated with <b>bradycardia</b> because the disrupted sympathetic discharge abolishes reflex tachycardia; the extremities are <b>warm</b> from loss of peripheral vasoconstriction.</li><li>Supporting findings: <b>motor and sensory deficits</b> indicative of a spinal cord injury and radiographic evidence of a <b>vertebral column fracture</b>. Spinal anesthesia gives little diagnostic difficulty: it causes motor and sensory deficits without the preceding symptoms.</li><li>Other shocks look different. Ordinary clinical shock shows agitation, <b>cool clammy extremities</b>, tachycardia, weak or absent peripheral pulses and hypotension. Septic shock shows enhanced cardiac output, peripheral vasodilation, fever, leukocytosis, hyperglycemia and tachycardia; its vasodilation is partly from upregulated <b>inducible nitric oxide synthase (iNOS or NOS 2)</b> in the vessel wall.</li><li>Obstructive shock (tamponade): muffled heart tones may be hard to appreciate in a busy trauma center, and JVD and CVP may be diminished by coexistent bleeding.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-26.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Hypovolemic shock</b> — tachycardia with cold, clammy skin. <b>Septic shock</b> — tachycardia with flushed skin and fever in a patient with infection. <b>Cardiogenic shock</b> — tachycardia, cold clammy skin and signs of heart failure.</p><p class=\"rx-pearl\"><i>Trauma + hypotension + bradycardia + warm dry skin = neurogenic shock.</i></p>",
   "also_rx": {
-   "24L2-38": "",
-   "25L2b-18": ""
+   "27C3-36": "<ul><li>Loss of vasoconstrictor impulses raises <b>vascular capacitance</b>, which lowers venous return and cardiac output.</li><li>Other signs of the cord injury: <b>loss of bladder control</b> and <b>paralysis distal to the injury</b>.</li></ul>",
+   "26C3-4": "<figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-4.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "25L2a-46": "<p class=\"rx-star\">★ <b>Bradycardia and cardiac dysrhythmias</b> — acute spinal cord injury may cause bradycardia, hypotension, <b>cardiac dysrhythmias</b>, reduced cardiac output and decreased peripheral vascular resistance.</p><ul><li>Patients with <b>complete motor injuries</b> are over <b>five times</b> more likely to need vasopressors for neurogenic shock than those with incomplete lesions.</li><li>In spinal cord injury from <b>penetrating wounds</b>, <b>blood loss</b> rather than a neurogenic cause is the main etiology of shock (<b>74%</b>).</li></ul>"
   },
   "rx_src": [
+   "2",
+   "abolishes",
+   "agitation",
+   "anesthesia",
+   "appreciate",
+   "associated",
+   "coexistent",
+   "diagnostic",
+   "different",
+   "difficulty",
+   "diminished",
+   "discharge",
+   "disrupted",
+   "extremities",
+   "hyperglycemia",
+   "indicative",
+   "inducible",
    "infection",
+   "leukocytosis",
+   "obstructive",
+   "peripheral",
+   "preceding",
+   "radiographic",
+   "supporting",
    "sympathetic",
    "tachycardia",
-   "vasodilation"
+   "tamponade",
+   "upregulated",
+   "vasoconstriction",
+   "vasodilation",
+   "vertebral"
   ]
  },
  "28C3-35": {
@@ -1888,17 +1975,35 @@
  "28C3-37": {
   "rx": "<p class=\"rx-star\">★ <b>High cardiac output, low systemic vascular resistance</b> — inflammatory mediators cause peripheral vasodilation (<b>low SVR</b>), and the heart compensates with a <b>higher cardiac index</b>, so the skin is <b>warm and flushed</b> early.</p><ul><li>Early septic shock: ↓SVR (vessels dilate) → ↑CO (the heart pumps faster and harder), warm flushed skin, <b>normal or low preload</b> and <b>normal or low PCWP</b>.</li><li>Vasodilatory shock = markedly decreased vascular resistance and increased venous capacitance with a compensatory <b>increased cardiac index</b>; \"cardiac index is increased in which shock?\" → <b>septic</b>. Septic shock findings: enhanced cardiac output, peripheral vasodilation, fever, leukocytosis or leukopenia, hyperglycemia, tachycardia.</li><li>In distributive (vasodilatory) shock — anaphylaxis and sepsis — heart rate rises and stroke volume falls; in spinal shock stroke volume can be normal early on. CVP is diminished in most.</li><li>Also keyed: \"Hemodynamic change seen in septic shock\" → <b>increased cardiac output</b> (26C3-15, 25L2a-33).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-40.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-40_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Low cardiac output, high SVR</b> is the pattern of hypovolemic or cardiogenic shock. <b>High preload and afterload</b> — afterload is low in septic shock. <b>Elevated pulmonary capillary wedge pressure</b> is a sign of cardiogenic shock.</p><p class=\"rx-pearl\"><i>Warm septic shock: high CO, low SVR, low or normal PCWP.</i></p>",
   "also_rx": {
-   "27C3-40": "",
-   "24L2-41": ""
+   "26C3-15": "<ul><li>Cardiac output is high because of <b>compensatory tachycardia</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-15.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "25L2a-33": ""
   },
   "rx_src": [
+   "15",
+   "2",
+   "25",
+   "26",
+   "3",
+   "33",
+   "anaphylaxis",
+   "capacitance",
    "cardiogenic",
    "compensates",
+   "compensatory",
+   "decreased",
+   "diminished",
+   "distributive",
+   "hyperglycemia",
    "hypovolemic",
+   "increased",
    "inflammatory",
+   "leukocytosis",
+   "leukopenia",
    "mediators",
    "peripheral",
-   "vasodilation"
+   "tachycardia",
+   "vasodilation",
+   "vasodilatory"
   ]
  },
  "28S2-50": {
@@ -1966,7 +2071,10 @@
  },
  "28C3-27": {
   "rx": "<p class=\"rx-star\">★ <b>Widespread endothelial injury with capillary leak</b> — septic shock results from dysfunction of the <b>endothelium and vasculature</b> caused by circulating <b>inflammatory mediators and cells</b> (or by prolonged, severe hypoperfusion), giving vasodilation and capillary leak.</p><ul><li>The trigger in septic shock is <b>PAMPs</b> (pathogen-associated molecular patterns); in traumatic shock it is DAMPs. Hypotension results from failure of the vascular smooth muscle to <b>constrict</b> appropriately.</li><li>Every version keys <b>endothelial injury and damage</b> (26C3-17, 25L2a-30, and 25L2b-32, which had the answer key only, no choices).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-27.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-27_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Excess catecholamine release</b> is a compensatory response in all shock. <b>Loss of sympathetic tone</b> is neurogenic shock. <b>Coronary hypoperfusion</b> relates to cardiogenic shock.</p><p class=\"rx-pearl\"><i>Septic shock = endothelial injury from inflammatory mediators → vasodilation and leak.</i></p>",
-  "also_rx": {},
+  "also_rx": {
+   "26C3-17": "<ul><li>Features: <b>peripheral vasodilation</b> with hypotension and <b>resistance to vasopressors</b>.</li></ul>",
+   "25L2a-30": "<ul><li>Sepsis causes severe <b>endothelial cell dysfunction</b> that dysregulates hemostasis and vascular reactivity and causes tissue edema; this failure is considered central to the progression to <b>organ failure</b>.</li></ul>"
+  },
   "rx_src": [
    "17",
    "2",
@@ -1976,7 +2084,6 @@
    "30",
    "32",
    "appropriately",
-   "associated",
    "cardiogenic",
    "circulating",
    "compensatory",
@@ -1988,9 +2095,8 @@
    "mediators",
    "molecular",
    "neurogenic",
-   "pathophysiology",
+   "pathogen-associated",
    "prolonged",
-   "secondary",
    "traumatic",
    "vasculature",
    "vasodilation"
@@ -2487,10 +2593,11 @@
  },
  "25S1-62": {
   "rx": "<p class=\"rx-star\">★ <b>Neurogenic</b> — loss of sympathetic tone dilates <b>both arteries and veins</b> (universal dilatation); venous capacitance rises, venous return and cardiac output fall, and without sympathetic drive the heart cannot compensate.</p><ul><li>Neurogenic shock is diminished perfusion from <b>loss of vasomotor tone</b> to peripheral arterial beds — ablation of vascular sympathetic tone on both the arterial and venous sides: increased venous capacitance, decreased peripheral resistance.</li><li>Hypoperfusion is <b>minimal</b>, with infrequent sequelae. Pitfall: in surgical patients the shock may be due to undetected <b>concomitant hypovolemia</b>.</li><li>Diagnosis: hypotension with <b>bradycardia</b> (no reflex tachycardia from disrupted sympathetic discharge), <b>warm extremities</b> (loss of peripheral vasoconstriction), almost always motor and sensory deficits of a spinal cord injury, and in trauma or tumor a vertebral column fracture on imaging. Spinal anesthesia gives little difficulty: motor and sensory deficits without the preceding symptoms.</li></ul><p class=\"rx-why\"><b>Why not the others: Hypovolemic</b> — low output with vasoconstriction, not vasodilation. <b>Cardiogenic</b> — low output with marked vasoconstriction. <b>Septic</b> — vasodilation with a high cardiac output in the early (warm) phase.</p><p class=\"rx-pearl\"><i>Vasodilation + LOW output = neurogenic; vasodilation + HIGH output = early septic.</i></p>",
-  "also_rx": {},
+  "also_rx": {
+   "24S1a-72": "<ul><li>This paper's other options were <b>vasoconstriction with low cardiac output</b>, <b>vasoconstriction with high cardiac output</b> and <b>vasodilation with a varied cardiac output</b>; the hemodynamic table (CVP, PCWP, SvO₂, SVR) shows neurogenic shock with vasodilation and a low output.</li></ul>"
+  },
   "rx_src": [
    "anesthesia",
-   "associated",
    "bradycardia",
    "capacitance",
    "compensate",
@@ -2507,16 +2614,12 @@
    "hypotension",
    "hypovolemia",
    "increased",
-   "indicative",
    "infrequent",
-   "manifests",
    "perfusion",
-   "radiographic",
-   "reflexive",
+   "preceding",
    "resistance",
    "sympathetic",
    "tachycardia",
-   "undergoing",
    "undetected",
    "universal",
    "vasoconstriction",
@@ -2583,16 +2686,21 @@
  "28S2-5": {
   "rx": "<p class=\"rx-star\">★ <b>1500 cc</b> — hypotension (90/60), a heart rate of 120 and <b>confusion</b> are <b>class III</b> hemorrhage (30–40%, 1500–2000 mL), so the loss is <b>at least 1500 mL</b>.</p><ul><li>No key letter is printed for this item in the samplex; the key shown was read from its own rationale. In a confused patient, the estimated blood loss is at least <b>1500–2000 cc</b>; the 2028 version (confused, pale, PR 125, BP 90/60) keys about <b>1750 mL</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Parameter</th><th>Class I</th><th>Class II</th><th>Class III</th><th>Class IV</th></tr></thead><tbody><tr><td>Blood pressure</td><td>Normal</td><td>Orthostatic</td><td><b>Hypotension</b></td><td>Severe hypotension</td></tr><tr><td>CNS symptoms</td><td>Normal</td><td>Anxious</td><td><b>Confused</b></td><td>Obtunded</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: 4000 cc</b> and <b>3000 cc</b> would be class IV (more than 40%), with an obtunded patient and severe hypotension. <b>2000 cc</b> is the top of class III, more than the minimum the findings require.</p><p class=\"rx-pearl\"><i>Confused + hypotensive = class III = at least 1500 mL lost.</i></p>",
   "also_rx": {
-   "28S2-5": ""
+   "24S1a-48": "<ul><li>Hypotension, marked tachycardia (pulse above <b>110–120 bpm</b>) and confusion may not appear until more than <b>1500 mL</b> has been lost.</li><li>Blood loss by class: I <b>&lt;750 mL</b> (&lt;15%), II <b>750–1500 mL</b> (15–30%), III <b>1500–2000 mL</b> (30–40%), IV <b>&gt;2000 mL</b> (&gt;40%); heart rate &lt;100, &gt;100, &gt;120, &gt;140.</li><li>This version's rationale places the patient in class III and uses the <b>upper limit, 2000 mL</b>.</li></ul>"
   },
   "rx_src": [
+   "125",
+   "1750",
+   "2028",
    "30",
    "40",
    "confusion",
    "estimated",
    "hemorrhage",
    "hypotension",
+   "hypotensive",
    "orthostatic",
+   "parameter",
    "rationale"
   ]
  },
@@ -3673,30 +3781,38 @@
  "27C3-16": {
   "rx": "<p class=\"rx-star\">★ <b>Discontinue Aspirin one week before surgery</b> — aspirin <b>irreversibly</b> inhibits platelet COX-1 (acetylation of prostaglandin synthase), stopping <b>thromboxane A₂</b> production, and the affected platelets must age out (life span <b>7–10 days</b>).</p><ul><li>In any surgical patient, ask about <b>antiplatelet drugs</b>, which greatly affect hemostasis; about <b>5–7 days</b> should pass from stopping the drug to an elective procedure. In an emergency there is no choice but to proceed.</li><li>The problem is not the <b>number</b> of platelets but the <b>quality of plug formation</b>.</li><li>Drugs that interfere with platelet function: <b>aspirin, clopidogrel, prasugrel</b>, dipyridamole and <b>GP IIb/IIIa inhibitors</b>. Aspirin, clopidogrel and prasugrel all inhibit platelets irreversibly; clopidogrel and prasugrel by selective inhibition of <b>ADP-induced</b> aggregation.</li><li><b>Vitamin K</b> reverses anticoagulants affecting factors II, VII, IX and X (warfarin), not platelets, so it has no role for aspirin.</li><li>Other versions key the same: delay elective surgery a week; withhold for at least 7 days (also before an elective cholecystectomy, 24L3b-5).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Discontinue Aspirin for at least 3 days</b> is too short; the aspirin-exposed platelets are still circulating. <b>Request a platelet count</b> — the count is normal; the defect is plug quality. <b>Request coagulation studies</b> — PT and aPTT test clotting factors, which aspirin does not affect.</p><p class=\"rx-pearl\"><i>Stop aspirin 7 days before elective surgery (platelet life span 7–10 days).</i></p>",
   "also_rx": {
-   "26C3-24": "",
-   "25L3b-51": "",
-   "24S2a-37": "",
-   "24S2b-49": ""
+   "24L3b-5": "<ul><li>Antiplatelet drugs by target: <b>aspirin</b> blocks <b>COX-1</b> and lowers thromboxane (TXA₂) production; <b>clopidogrel</b> and dipyridamole act on <b>ADP</b> and inhibit platelet activation; <b>abciximab</b>, eptifibatide and tirofiban block <b>GP IIb/IIIa</b>, preventing fibrinogen binding and platelet aggregation.</li></ul>"
   },
   "rx_src": [
    "1",
    "10",
-   "2",
+   "24",
    "5",
    "7",
-   "anti-platelet",
+   "acetylation",
+   "adp-induced",
+   "affecting",
+   "aggregation",
+   "anticoagulants",
    "antiplatelet",
-   "approximately",
+   "aspirin-exposed",
+   "cholecystectomy",
    "circulating",
-   "dysfunctional",
+   "clopidogrel",
+   "dipyridamole",
+   "emergency",
    "formation",
    "hemostasis",
-   "important",
+   "inhibition",
+   "inhibitors",
+   "interfere",
    "irreversibly",
-   "performed",
    "platelets",
+   "prasugrel",
    "procedure",
    "production",
+   "prostaglandin",
+   "selective",
    "thromboxane"
   ]
  },
@@ -3802,16 +3918,21 @@
  "27C3-34": {
   "rx": "<p class=\"rx-star\">★ <b>20,000</b> — <b>spontaneous hemorrhage</b> occurs when the platelet count falls <b>below 20,000/µL</b> (normal 150,000–400,000/µL).</p><ul><li>Thresholds: bleeding complications rise with <b>major surgery below 50,000/µL</b> and with <b>minor procedures below 30,000/µL</b>.</li><li>A count <b>above 1,000,000/µL</b> may be associated with bleeding or thrombotic complications.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-34.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L3b-5.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: 50,000</b> is the threshold for major surgery, not spontaneous bleeding. <b>40,000</b> is still enough to prevent spontaneous bleeding; bleeding is provoked by trauma or surgery. <b>30,000</b> is the threshold for minor procedures.</p><p class=\"rx-pearl\"><i>Platelets: &lt;50k major surgery risk, &lt;30k minor surgery risk, &lt;20k spontaneous bleeding.</i></p>",
   "also_rx": {
-   "25L3b-5": ""
+   "25L3a-23": "",
+   "24S2b-14": "<ul><li>Counts of <b>20,000–50,000/µL</b> predispose to bleeding with even minor trauma; below <b>20,000/µL</b> spontaneous bleeding may occur; below <b>5,000/µL</b> severe spontaneous bleeding is more likely (Ashcraft's Pediatric Surgery).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S2b-14.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>"
   },
   "rx_src": [
+   "1",
    "150",
    "400",
    "associated",
    "complications",
    "hemorrhage",
    "platelets",
-   "procedures"
+   "procedures",
+   "threshold",
+   "thresholds",
+   "thrombotic"
   ]
  },
  "28S2-18": {
@@ -4191,14 +4312,15 @@
  "26C3-38": {
   "rx": "<p class=\"rx-star\">★ <b>Immediately</b> — warfarin can be restarted at once after surgery because it takes about <b>5 days</b> to reach a therapeutic <b>INR of 2.0–3.0</b>.</p><ul><li><b>Pre-op</b>: stop warfarin <b>5 days</b> before surgery and check that the <b>INR is &lt;1.5</b>.</li><li><b>Post-op</b>: restart immediately; INR 2.0–3.0 is the therapeutic level at which warfarin is an effective anticoagulant.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-38.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: 3 days after</b>, <b>After 5 day</b> and <b>7 days post-operatively</b> each add an unnecessary delay; since warfarin takes about 5 days to work anyway, waiting only lengthens the time the patient is unprotected.</p><p class=\"rx-pearl\"><i>Warfarin: stop 5 days pre-op (INR &lt;1.5), restart immediately post-op.</i></p>",
   "also_rx": {
-   "25L3b-9": ""
+   "24L3a-43": ""
   },
   "rx_src": [
    "1.5",
    "2.0",
    "3.0",
+   "anticoagulant",
+   "effective",
    "lengthens",
-   "operation",
    "therapeutic",
    "unnecessary",
    "unprotected"
@@ -4430,12 +4552,24 @@
   ]
  },
  "26C3-37": {
-  "rx": "<p class=\"rx-star\">★ <b>Desmopressin</b> — in mild (<b>type I</b>) von Willebrand disease, desmopressin (DDAVP) releases stored <b>vWF</b> and raises <b>factor VIII</b>, usually enough to control bleeding.</p><ul><li>vWF makes platelets adhere to <b>subendothelial collagen</b> and <b>carries factor VIII</b> (which is why factor VIII deficiency is sometimes associated with vWD). Its deficiency gives a bleeding disorder of the <b>platelet-dysfunction</b> type; vWD is the <b>most common congenital bleeding disorder</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>vWD type</th><th>Defect</th><th>Treatment</th></tr></thead><tbody><tr><td>Type I</td><td>Quantitative</td><td><b>Desmopressin acetate (DDAVP)</b></td></tr><tr><td>Type II</td><td>Qualitative</td><td>Plasma replacement</td></tr><tr><td>Type III</td><td>Total (quantitative and qualitative)</td><td>Usually unresponsive; may need <b>vWF concentrate</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-37.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Hemodialysis</b> has no role in vWD. <b>Fresh Frozen Plasma</b> contains little vWF and is not the preferred product. <b>Cryoprecipitate</b> supplies vWF but is kept for severe disease or desmopressin failure.</p><p class=\"rx-pearl\"><i>Mild (type I) vWD → desmopressin.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>Desmopressin</b> — in mild (<b>type I</b>) von Willebrand disease, desmopressin (DDAVP) releases stored <b>vWF</b> and raises <b>factor VIII</b>, usually enough to control bleeding.</p><ul><li>Von Willebrand factor makes platelets adhere to <b>subendothelial collagen</b> and <b>carries factor VIII</b> (which is why factor VIII deficiency is sometimes associated with vWD). Its deficiency gives a bleeding disorder of the <b>platelet-dysfunction</b> type; vWD is the <b>most common congenital bleeding disorder</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>vWD type</th><th>Defect</th><th>Treatment</th></tr></thead><tbody><tr><td>Type I</td><td>Quantitative</td><td><b>Desmopressin acetate (DDAVP)</b></td></tr><tr><td>Type II</td><td>Qualitative</td><td>Plasma replacement</td></tr><tr><td>Type III</td><td>Total (quantitative and qualitative)</td><td>Usually unresponsive; may need <b>vWF concentrate</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-37.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Hemodialysis</b> has no role in vWD. <b>Fresh Frozen Plasma</b> contains little vWF and is not the preferred product. <b>Cryoprecipitate</b> supplies vWF but is kept for severe disease or desmopressin failure.</p><p class=\"rx-pearl\"><i>Mild (type I) vWD → desmopressin.</i></p>",
   "also_rx": {
    "24L3b-22": ""
   },
   "rx_src": [
-   "preferred"
+   "associated",
+   "concentrate",
+   "congenital",
+   "deficiency",
+   "platelet-dysfunction",
+   "platelets",
+   "preferred",
+   "qualitative",
+   "quantitative",
+   "replacement",
+   "sometimes",
+   "subendothelial",
+   "unresponsive"
   ]
  },
  "28S2-26": {
@@ -5115,22 +5249,16 @@
   ]
  },
  "28C3-4": {
-  "rx": "<p class=\"rx-star\">★ <b>von Willebrand factor (vWF)</b> — the liver makes all the coagulation factors <b>except vWF</b>, which comes from the <b>endothelium and subendothelium</b>, so it is the least likely to be deficient in cirrhosis.</p><ul><li>vWF is a large <b>glycoprotein</b> that carries <b>factor VIII</b> and mediates <b>platelet adhesion</b> to exposed subendothelium and aggregation under <b>high shear</b>.</li><li><b>Von Willebrand's disease</b> — a quantitative or qualitative defect in vWF — is the <b>most common congenital bleeding disorder</b>, with platelet-type bleeding: easy bruising and <b>mucosal bleeding</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Factor II (Prothrombin)</b>, <b>Factor VII</b> and <b>Fibrinogen (Factor I)</b> are all made in the liver, so they fall in end-stage liver disease.</p><p class=\"rx-pearl\"><i>Every clotting factor is hepatic except vWF.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>von Willebrand factor (vWF)</b> — the liver makes all the coagulation factors <b>except vWF</b>, which comes from the <b>endothelium and subendothelium</b>, so it is the least likely to be deficient in cirrhosis.</p><ul><li>Von Willebrand factor is a large <b>glycoprotein</b> that carries <b>factor VIII</b> and mediates <b>platelet adhesion</b> to exposed subendothelium and aggregation under <b>high shear</b>.</li><li><b>Von Willebrand's disease</b> — a quantitative or qualitative defect in vWF — is the <b>most common congenital bleeding disorder</b>, with platelet-type bleeding: easy bruising and <b>mucosal bleeding</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Factor II (Prothrombin)</b>, <b>Factor VII</b> and <b>Fibrinogen (Factor I)</b> are all made in the liver, so they fall in end-stage liver disease.</p><p class=\"rx-pearl\"><i>Every clotting factor is hepatic except vWF.</i></p>",
   "also_rx": {},
   "rx_src": [
    "aggregation",
-   "characteristic",
-   "characterized",
    "coagulation",
-   "conditions",
    "congenital",
-   "disorders",
    "endothelium",
    "glycoprotein",
-   "important",
-   "responsible",
-   "subendothelium",
-   "synthesizes"
+   "platelet-type",
+   "subendothelium"
   ]
  },
  "28C3-5": {
@@ -5558,27 +5686,22 @@
   ]
  },
  "25L3a-33": {
-  "rx": "<div class=\"rx-note\">vWD types are not in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Type III</b> — type III vWD has virtually <b>no vWF to release</b>, so <b>desmopressin</b> (which releases stored vWF) does not work; these patients need <b>vWF concentrate</b> or cryoprecipitate.</p><ul><li>vWF makes platelets adhere to subendothelial collagen and <b>carries factor VIII</b>; its deficiency gives platelet-type bleeding. vWD is the <b>most common congenital bleeding disorder</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>vWD type</th><th>Defect</th><th>Treatment</th></tr></thead><tbody><tr><td>Type I</td><td>Quantitative</td><td><b>Desmopressin acetate (DDAVP)</b></td></tr><tr><td>Type II</td><td>Qualitative</td><td>Plasma replacement</td></tr><tr><td><b>Type III</b></td><td>Total (quantitative and qualitative)</td><td>Usually <b>unresponsive</b>; may need vWF concentrate</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Type I</b> is a partial quantitative deficiency that responds well to desmopressin. <b>Type II</b> is qualitative, with variable response. <b>Type IV</b> is not a recognized type.</p><p class=\"rx-pearl\"><i>Type III vWD doesn't respond to DDAVP.</i></p>",
+  "rx": "<div class=\"rx-note\">vWD types are not in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Type III</b> — type III vWD has virtually <b>no vWF to release</b>, so <b>desmopressin</b> (which releases stored vWF) does not work; these patients need <b>vWF concentrate</b> or cryoprecipitate.</p><ul><li>Von Willebrand factor makes platelets adhere to subendothelial collagen and <b>carries factor VIII</b>; its deficiency gives platelet-type bleeding. vWD is the <b>most common congenital bleeding disorder</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>vWD type</th><th>Defect</th><th>Treatment</th></tr></thead><tbody><tr><td>Type I</td><td>Quantitative</td><td><b>Desmopressin acetate (DDAVP)</b></td></tr><tr><td>Type II</td><td>Qualitative</td><td>Plasma replacement</td></tr><tr><td><b>Type III</b></td><td>Total (quantitative and qualitative)</td><td>Usually <b>unresponsive</b>; may need vWF concentrate</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Type I</b> is a partial quantitative deficiency that responds well to desmopressin. <b>Type II</b> is qualitative, with variable response. <b>Type IV</b> is not a recognized type.</p><p class=\"rx-pearl\"><i>Type III vWD doesn't respond to DDAVP.</i></p>",
   "also_rx": {},
   "rx_src": [
-   "adherence",
-   "characteristic",
    "concentrate",
    "congenital",
    "cryoprecipitate",
    "deficiency",
-   "dysfunction",
-   "hemophilia",
+   "platelet-type",
+   "platelets",
    "qualitative",
    "quantitative",
    "recognized",
    "replacement",
-   "responsible",
-   "sometimes",
    "subendothelial",
    "treatment",
-   "virtually",
-   "vwf-containing"
+   "virtually"
   ]
  },
  "24S2a-40": {
@@ -5616,19 +5739,18 @@
   ]
  },
  "24L3a-27": {
-  "rx": "<p class=\"rx-star\">★ <b>Do not bleed spontaneously</b> — this fits <b>mild</b> hemophilia (5–30%), which bleeds only with trauma or surgery; <b>severe</b> hemophilia (&lt;1%) does bleed spontaneously.</p><ul><li><b>Moderate</b> deficiency (1–5%) can be symptomatic, but spontaneous bleeding does not happen; less bleeding during surgery.</li><li><b>Factor XI deficiency (hemophilia C)</b>: <b>autosomal recessive</b>, spontaneous bleeding is rare; treated with <b>fresh frozen plasma</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Plasma factor levels are between 1% and 5%</b> describes only moderate disease. <b>Sex-linked dominant disorder</b> — hemophilia is sex-linked recessive. <b>Females are affected almost exclusively</b> — males are.</p><p class=\"rx-pearl\"><i>Hemophilia A/B: X-linked recessive, males; spontaneous bleeding only when severe.</i></p>",
-  "also_rx": {},
+  "rx": "<p class=\"rx-star\">★ <b>Do not bleed spontaneously</b> — this fits <b>mild</b> hemophilia (5–30%), which may be asymptomatic and bleeds only with trauma or surgery; <b>severe</b> hemophilia (&lt;1%) does bleed spontaneously.</p><ul><li><b>Moderate</b> deficiency (1–5%) can be symptomatic, but spontaneous bleeding does not happen; less bleeding during surgery.</li><li><b>Hemophilia C</b> (factor XI deficiency) is <b>autosomal recessive</b>; spontaneous bleeding is rare, and it is treated with <b>fresh frozen plasma</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Plasma factor levels are between 1% and 5%</b> describes only moderate disease. <b>Sex-linked dominant disorder</b> — hemophilia is sex-linked recessive. <b>Females are affected almost exclusively</b> — males are.</p><p class=\"rx-pearl\"><i>Hemophilia A/B: X-linked recessive, males; spontaneous bleeding only when severe.</i></p>",
+  "also_rx": {
+   "24L3a-28": ""
+  },
   "rx_src": [
    "30",
    "autosomal",
-   "condition",
    "deficiency",
    "describes",
-   "inherited",
    "recessive",
    "spontaneous",
-   "symptomatic",
-   "treatment"
+   "symptomatic"
   ]
  },
  "24L3a-32": {
@@ -5753,24 +5875,23 @@
   ]
  },
  "24L3b-28": {
-  "rx": "<p class=\"rx-star\">★ <b>1</b> — <b>severe</b> hemophilia is a plasma factor level <b>below 1%</b> and causes <b>spontaneous bleeding</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Factor level</th><th>Severity</th><th>Clinical picture</th></tr></thead><tbody><tr><td>5–30%</td><td>Mild</td><td>May be asymptomatic</td></tr><tr><td>1–5%</td><td>Moderate</td><td>Can be symptomatic, but no spontaneous bleeding; less bleeding during surgery</td></tr><tr><td><b>&lt;1%</b></td><td><b>Severe</b></td><td><b>Spontaneous bleeding</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: 4</b>, <b>3</b> and <b>2</b> are all in the moderate range (1–5%).</p><p class=\"rx-pearl\"><i>Severe hemophilia = &lt;1% factor = spontaneous bleeding.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>1</b> — <b>severe</b> hemophilia is a plasma factor level <b>below 1%</b> and causes <b>spontaneous bleeding</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Factor level</th><th>Severity</th><th>Clinical picture</th></tr></thead><tbody><tr><td>5–30%</td><td>Mild</td><td>May be asymptomatic</td></tr><tr><td>1–5%</td><td>Moderate</td><td>Can be symptomatic, but no spontaneous bleeding; less bleeding during surgery</td></tr><tr><td><b>&lt;1%</b></td><td><b>Severe</b></td><td><b>Spontaneous bleeding</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others:</b> “4”, “3” and “2” are all in the <b>moderate</b> range (1–5%).</p><p class=\"rx-pearl\"><i>Severe hemophilia = &lt;1% factor = spontaneous bleeding.</i></p>",
   "also_rx": {},
   "rx_src": [
    "30",
    "5",
    "asymptomatic",
-   "deficiency",
-   "manifestations",
    "spontaneous",
    "symptomatic"
   ]
  },
  "24L3b-30": {
-  "rx": "<p class=\"rx-star\">★ <b>Factor VIII</b> — <b>vWF carries and protects factor VIII</b> in plasma, so in vWD factor VIII levels can also fall.</p><ul><li>vWF is responsible for <b>platelet adherence</b> to subendothelial collagen; because it carries factor VIII, factor VIII deficiency is sometimes associated with <b>von Willebrand's disease (vWD)</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Factor IX</b>, <b>Factor X</b> and <b>Fibrinogen</b> are not carried by vWF.</p><p class=\"rx-pearl\"><i>vWF carries factor VIII.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>Factor VIII</b> — <b>vWF carries and protects factor VIII</b> in plasma, so in vWD factor VIII levels can also fall.</p><ul><li>Von Willebrand factor is responsible for <b>platelet adherence</b> to subendothelial collagen; because it carries factor VIII, factor VIII deficiency is sometimes associated with <b>von Willebrand's disease (vWD)</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Factor IX</b>, <b>Factor X</b> and <b>Fibrinogen</b> are not carried by vWF.</p><p class=\"rx-pearl\"><i>vWF carries factor VIII.</i></p>",
   "also_rx": {},
   "rx_src": [
    "adherence",
-   "hemophilia",
+   "associated",
+   "deficiency",
    "responsible",
    "sometimes",
    "subendothelial",
@@ -5796,7 +5917,7 @@
   ]
  },
  "27C4-70": {
-  "rx": "<div class=\"rx-warn\">⚠ All five exams key 'CDK2 is activated', but the trans quoted in these rationales says the opposite: DNA damage raises p53, which induces p21; p21 binds and blocks cyclin–CDK2, holding the cell in G1 for repair, or the cell undergoes apoptosis. The ANS column keeps the printed key; expect it as printed.</div><p class=\"rx-star\">★ <b>Activation of CDK2 protein</b> — the printed key in all five exams; by the trans, DNA damage instead <b>raises p53</b>, which induces <b>p21</b>, and p21 <b>blocks cyclin–CDK2</b> so the cell is held at the <b>G1 checkpoint</b> for repair, with apoptosis if repair fails.</p><ul><li>The <b>cell cycle</b> is the series of events producing two daughter cells, regulated by <b>cyclins and cyclin-dependent kinases (CDKs)</b> that control transitions between phases. <b>Positive cues</b> (e.g., growth factors) increase their activity; <b>negative cues</b> (e.g., DNA damage) decrease it. These regulatory molecules respond to cues from <b>tumor suppressor genes</b> and <b>proto-oncogenes</b>. CDKs are targets of cancer drugs: <b>CDK inhibition</b> stops cell growth.</li><li>Mutations or altered expression of these genes lead to <b>unregulated growth and proliferation</b> (genome instability, a hallmark of cancer).</li><li><b>p53</b> regulates cell-cycle progression and apoptosis in the stress response after ionizing or UV irradiation, chemotherapy, acidosis, growth factor deprivation or hypoxia. It binds DNA and induces transcription of the <b>21 kD protein p21</b>, which binds G1 cyclin and CDK2 — the drivers past the G1 checkpoint — and blocks them, preventing entry into <b>S phase</b> and DNA replication.</li></ul><p class=\"rx-why\"><b>Why not the others: Activation of apoptosis and cell death</b> follows only if the damage cannot be repaired; the first response is arrest. <b>Delay in the G2 phase of the cell cycle</b> — the G2 checkpoint can hold a damaged cell, but the classic response is G1 arrest. <b>Acceleration of the S phase</b> is the opposite; replication is halted so the damage is not copied.</p><p class=\"rx-pearl\"><i>DNA damage → p53 → p21 → CDK2 blocked → G1 arrest (expect the printed key \"CDK2 activated\").</i></p>",
+  "rx": "<div class=\"rx-warn\">⚠ All five exams key 'CDK2 is activated', but the trans quoted in these rationales says the opposite: DNA damage raises p53, which induces p21; p21 binds and blocks cyclin–CDK2, holding the cell in G1 for repair, or the cell undergoes apoptosis. The ANS column keeps the printed key; expect it as printed.</div><p class=\"rx-star\">★ <b>Activation of CDK2 protein</b> — the printed key in all five exams; by the trans, DNA damage instead <b>raises p53</b>, which induces <b>p21</b>, and p21 <b>blocks cyclin–CDK2</b> so the cell is held at the <b>G1 checkpoint</b> for repair, with apoptosis if repair fails.</p><ul><li>The <b>cell cycle</b> is the series of events producing two daughter cells, regulated by <b>cyclins and cyclin-dependent kinases (CDKs)</b> that control transitions between phases. <b>Positive cues</b> (e.g., growth factors) increase their activity; <b>negative cues</b> (e.g., DNA damage) decrease it. These regulatory molecules respond to cues from <b>tumor suppressor genes</b> and <b>proto-oncogenes</b>. CDKs are targets of cancer drugs: <b>CDK inhibition</b> stops cell growth.</li><li>Mutations or altered expression of these genes lead to <b>unregulated growth and proliferation</b> (genome instability, a hallmark of cancer).</li><li>The <b>p53</b> protein regulates cell-cycle progression and apoptosis in the stress response after ionizing or UV irradiation, chemotherapy, acidosis, growth factor deprivation or hypoxia. It binds DNA and induces transcription of the <b>21 kD protein p21</b>, which binds G1 cyclin and CDK2 — the drivers past the G1 checkpoint — and blocks them, preventing entry into <b>S phase</b> and DNA replication.</li></ul><p class=\"rx-why\"><b>Why not the others: Activation of apoptosis and cell death</b> follows only if the damage cannot be repaired; the first response is arrest. <b>Delay in the G2 phase of the cell cycle</b> — the G2 checkpoint can hold a damaged cell, but the classic response is G1 arrest. <b>Acceleration of the S phase</b> is the opposite; replication is halted so the damage is not copied.</p><p class=\"rx-pearl\"><i>DNA damage → p53 → p21 → CDK2 blocked → G1 arrest (expect the printed key \"CDK2 activated\").</i></p>",
   "also_rx": {
    "26C4-37": "",
    "25L4a-18": "",
@@ -5808,15 +5929,32 @@
    "21",
    "53",
    "activated",
+   "cell-cycle",
    "checkpoint",
+   "chemotherapy",
+   "cyclin-dependent",
+   "deprivation",
+   "expression",
    "inhibition",
-   "inhibitors",
-   "malignancy",
-   "production",
+   "instability",
+   "irradiation",
+   "molecules",
+   "mutations",
+   "preventing",
+   "producing",
+   "progression",
+   "proliferation",
+   "proto-oncogenes",
    "rationales",
    "regulated",
+   "regulates",
+   "regulatory",
    "replication",
-   "undergoes"
+   "suppressor",
+   "transcription",
+   "transitions",
+   "undergoes",
+   "unregulated"
   ]
  },
  "27C4-72": {
@@ -5855,15 +5993,18 @@
   ]
  },
  "27C4-73": {
-  "rx": "<p class=\"rx-star\">★ <b>No residual tumor should remain</b> — oncologic resection is <b>en bloc</b> removal of the primary tumor with <b>negative margins</b> (no cancer cells at the cut edge) and the draining lymph nodes.</p><ul><li>It is the <b>definitive treatment for solid tumors</b>: the edge of the removed tissue contains no cancer cells, so all cancer has been removed — no <b>microscopic or macroscopic</b> cancer left behind.</li></ul><p class=\"rx-why\"><b>Why not the others: Microscopic margins are acceptable</b> — a microscopically positive margin is an incomplete resection. <b>Positive margins can be managed with radiation</b> — radiation is an adjunct, not a substitute for clear margins. <b>Macroscopic positive margins are permissible</b> — gross residual tumor is never the goal of curative resection.</p><p class=\"rx-pearl\"><i>Oncologic resection = en bloc, negative margins (R0).</i></p>",
-  "also_rx": {},
+  "rx": "<p class=\"rx-star\">★ <b>No residual tumor should remain</b> — oncologic resection is <b>en bloc</b> removal of the primary tumor with <b>negative margins</b> (no cancer cells at the cut edge) and the draining lymph nodes.</p><ul><li>It is the <b>definitive treatment for solid tumors</b> and the primary goal of surgical therapy: the edge of the removed tissue contains no cancer cells, so all cancer has been removed — no <b>microscopic or macroscopic</b> cancer left behind. Negative surgical margins are the <b>surgical gold standard</b>.</li><li>Margins are taken <b>away from the tumor</b>, with adequate normal tissue; even in an excisional biopsy, normal tissue is included.</li><li>The lymph node basins should be sampled appropriately or resected entirely, but <b>not all cancers need lymph node dissection</b>: <b>sarcomas</b> rarely spread to nodes (they spread hematogenously), while most <b>carcinomas</b> need surgical removal of the nodes.</li></ul><p class=\"rx-why\"><b>Why not the others: Microscopic margins are acceptable</b> — a microscopically positive margin is an incomplete resection. <b>Positive margins can be managed with radiation</b> — radiation is an adjunct, not a substitute for clear margins. <b>Macroscopic positive margins are permissible</b> — gross residual tumor is never the goal of curative resection.</p><p class=\"rx-pearl\"><i>Oncologic resection = en bloc, negative margins (R0).</i></p>",
+  "also_rx": {
+   "26C4-26": "",
+   "25L4a-1": "",
+   "25L4b-45": "",
+   "24S2b-18": ""
+  },
   "rx_src": [
+   "0",
    "definitive",
    "incomplete",
-   "indicates",
-   "management",
    "microscopically",
-   "post-operative",
    "substitute",
    "treatment"
   ]
@@ -6178,37 +6319,32 @@
   ]
  },
  "26C4-33": {
-  "rx": "<p class=\"rx-star\">★ <b>p53</b> — the most important <b>tumor suppressor gene</b>; its loss or mutation is the most common genetic change in solid tumors, removing cell-cycle checkpoints, DNA repair and apoptosis.</p><ul><li>In solid tumors, the most common changes are <b>loss of tumor suppressor genes</b>: loss or mutation of p53 → loss of <b>cell-cycle checkpoints</b> and of the ability to arrest and repair DNA damage → accumulated <b>genetic instability</b> and mutations.</li><li>p53 acts as a <b>transcription factor</b> for genes that induce cell-cycle arrest and regulates progression and <b>apoptosis</b> under stress; its loss lets cells with new mutations survive inappropriately.</li><li>Tumor growth depends not only on <b>increased proliferation</b> but also on <b>decreased apoptosis</b> (evading growth suppressors and resisting programmed cell death).</li></ul><p class=\"rx-why\"><b>Why not the others: Cyclin</b> is a normal cell-cycle regulator. <b>Rb1</b> is a tumor suppressor best known in retinoblastoma. <b>RAS</b> is an oncogene mutated in many cancers, but less often than p53.</p><p class=\"rx-pearl\"><i>p53 = most commonly mutated gene in solid tumors.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>p53</b> — the most important <b>tumor suppressor gene</b>; its loss or mutation is the most common genetic change in solid tumors, removing cell-cycle checkpoints, DNA repair and apoptosis.</p><ul><li>In solid tumors, the most common changes are <b>loss of tumor suppressor genes</b>: loss or mutation of p53 → loss of <b>cell-cycle checkpoints</b> and of the ability to arrest and repair DNA damage → accumulated <b>genetic instability</b> and mutations.</li><li>The p53 protein acts as a <b>transcription factor</b> for genes that induce cell-cycle arrest and regulates progression and <b>apoptosis</b> under stress; its loss lets cells with new mutations survive inappropriately.</li><li>Tumor growth depends not only on <b>increased proliferation</b> but also on <b>decreased apoptosis</b> (evading growth suppressors and resisting programmed cell death).</li></ul><p class=\"rx-why\"><b>Why not the others: Cyclin</b> is a normal cell-cycle regulator. <b>Rb1</b> is a tumor suppressor best known in retinoblastoma. <b>RAS</b> is an oncogene mutated in many cancers, but less often than p53.</p><p class=\"rx-pearl\"><i>p53 = most commonly mutated gene in solid tumors.</i></p>",
   "also_rx": {
    "25L4a-9": "",
    "24L4b-16": ""
   },
   "rx_src": [
-   "3",
-   "3.3",
+   "accumulated",
    "apoptosis",
-   "ccumulation",
    "cell-cycle",
    "checkpoints",
    "decreased",
-   "dependent",
-   "effectively",
-   "following",
    "important",
-   "inappropriate",
+   "inappropriately",
    "increased",
    "instability",
-   "mechanisms",
    "mutations",
    "programmed",
+   "progression",
    "proliferation",
+   "regulates",
    "regulator",
-   "replicative",
    "resisting",
    "retinoblastoma",
    "suppressor",
    "suppressors",
-   "triggering"
+   "transcription"
   ]
  },
  "28S2-57": {
@@ -6618,13 +6754,18 @@
   ]
  },
  "25S2-3": {
-  "rx": "<p class=\"rx-star\">★ <b>PSA</b> — PSA is used to <b>evaluate treatment</b> and to <b>detect recurrence</b> after treatment of <b>prostate cancer</b>.</p><ul><li>PSA also rises in <b>prostatitis</b> and <b>benign prostatic hyperplasia</b>, so it is not cancer-specific.</li></ul><p class=\"rx-why\"><b>Why not the others: AFP</b> — liver and germ cell tumors. <b>CEA</b> — primary colorectal cancer and benign conditions. <b>CA 19-9</b> — pancreatic cancer.</p><p class=\"rx-pearl\"><i>Prostate cancer recurrence → PSA.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>PSA</b> — PSA is used to <b>evaluate treatment</b> and to <b>detect recurrence</b> after treatment of <b>prostate cancer</b>.</p><ul><li>PSA also rises in <b>prostatitis</b> and <b>benign prostatic hyperplasia</b>, so it is not cancer-specific.</li><li><b>AFP</b> is about <b>60% sensitive</b> for hepatocellular cancer; a raised AFP with a diagnostic imaging finding of liver cancer is enough to call it HCC, and it is specific enough to <b>screen</b> high-risk populations, in conjunction with liver CT or MRI to confirm the diagnosis.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Serum tumor marker</th><th>Conditions</th></tr></thead><tbody><tr><td><b>PSA</b></td><td>Prostatitis, BPH; prostate cancer — <b>treatment effect and recurrence</b></td></tr><tr><td><b>CEA</b> (carcinoembryonic antigen)</td><td>Primary <b>colorectal</b> cancer and benign conditions; preoperative → prognostic; postoperative → detection of recurrence</td></tr><tr><td><b>AFP</b> (alpha-fetoprotein)</td><td>Primary <b>liver</b> cancer or a <b>germ cell</b> tumor (ovary or testis)</td></tr><tr><td><b>CA 19-9</b></td><td><b>Pancreatic</b> cancer — progression of disease</td></tr><tr><td><b>CA 15-3</b></td><td>Advanced or metastatic <b>breast</b> cancer</td></tr><tr><td><b>CA 27-29</b></td><td>Breast, colon, stomach, kidney, lung, ovary, pancreas, uterus and liver cancer</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: AFP</b> — liver and germ cell tumors. <b>CEA</b> — primary colorectal cancer and benign conditions. <b>CA 19-9</b> — pancreatic cancer.</p><p class=\"rx-pearl\"><i>Prostate cancer recurrence → PSA.</i></p>",
   "also_rx": {
    "24S2a-68": ""
   },
   "rx_src": [
+   "cancer-specific",
    "colorectal",
+   "conditions",
+   "hyperplasia",
    "pancreatic",
+   "prostatic",
+   "prostatitis",
    "recurrence"
   ]
  },
@@ -6791,25 +6932,21 @@
   ]
  },
  "25S2-55": {
-  "rx": "<div class=\"rx-note\">The term is not in the four SUR PS transes; the samplex text is the source.</div><p class=\"rx-star\">★ <b>Bystander effect</b> — even cells <b>not directly irradiated</b> appear to be at risk of malignant transformation, through signals from irradiated neighbors.</p><ul><li>Beyond direct mutagenesis, radiation induces <b>genomic instability</b> that persists for at least <b>30 generations</b>, so irradiated cells stay at risk of new mutations for several generations.</li></ul><p class=\"rx-why\"><b>Why not the others: Field effect</b> — many cells in one organ undergo the initiating event at once; it is not about unirradiated neighbors. <b>Gompertzian effect</b> describes tumor growth kinetics (fast early, slowing as the tumor enlarges). <b>Radiation effect</b> is a generic term, not the named phenomenon.</p><p class=\"rx-pearl\"><i>Bystander effect = radiation risk to non-irradiated neighbor cells.</i></p>",
-  "also_rx": {},
+  "rx": "<div class=\"rx-note\">The 2024 SE2 version (24S2a-79) prints B as its key, but its own rationale line says “A. CORRECT ANSWER” (field effect). The quoted Schwartz text describes cells that were not directly irradiated still being at risk, which is the bystander effect, so B is kept. The term is not in the four SUR PS transes; the samplex text is the source.</div><p class=\"rx-star\">★ <b>Bystander effect</b> — even cells <b>not directly irradiated</b> appear to be at risk of malignant transformation, through signals from irradiated neighbors.</p><ul><li>Beyond direct mutagenesis, radiation induces <b>genomic instability</b> that persists for at least <b>30 generations</b>, so irradiated cells stay at risk of new mutations for several generations.</li></ul><p class=\"rx-why\"><b>Why not the others: Field effect</b> — many cells in one organ undergo the initiating event at once (usually <b>deletions of tumor-suppressor genes</b> or amplification or mutation of oncogenes), giving a field of increased malignant potential; it is not about unirradiated neighbors. <b>Gompertzian effect</b> describes tumor growth kinetics: growth is slowest at the start and end of a period and rapid in the middle. <b>Radiation effect</b> is a generic term, not the named phenomenon; radiation therapy is delivered mainly as high-energy photons (<b>gamma rays</b> from a radioactive nucleus, <b>X-rays</b> made electronically by a linear accelerator) and charged particles (electrons).</p><p class=\"rx-pearl\"><i>Bystander effect = radiation risk to non-irradiated neighbor cells.</i></p>",
+  "also_rx": {
+   "24S2a-79": ""
+  },
   "rx_src": [
    "30",
-   "carcinogenesis",
-   "constitute",
-   "contribute",
    "describes",
-   "developing",
    "generations",
    "initiating",
    "instability",
    "irradiated",
-   "irradiation",
    "mutagenesis",
    "mutations",
    "neighbors",
-   "primaries",
-   "therefore",
+   "non-irradiated",
    "unirradiated"
   ]
  },
