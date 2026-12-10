@@ -8708,5 +8708,626 @@
    "therapeutic",
    "voltage-gated"
   ]
+ },
+ "F28-33": {
+  "rx": "<div class=\"rx-note\">The versions offer different choices, so the keyed answer differs between them; each key fits its own option list.</div><p class=\"rx-star\">★ <b>Antiplatelet drugs</b> — coagulopathy and antiplatelet or anticoagulant therapy are <b>absolute contraindications</b> to a neuraxial block because of the risk of a <b>spinal or epidural hematoma</b>.</p><ul><li>The needle is placed near the spinal cord, and bleeding there can cause an epidural hematoma with <b>neurological deficits</b>.</li><li>Antiplatelet drugs (e.g. <b>aspirin</b>, <b>clopidogrel</b>) inhibit platelet aggregation; they and the anticoagulants are the classes managed carefully or stopped before neuraxial procedures.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Steroids</b> and <b>Narcotics</b> do not affect clotting. <b>NSAIDS</b> affect platelets, but the bleeding risk with neuraxial blocks is generally considered lower than with dedicated antiplatelet agents or anticoagulants, though guidelines exist for their use.</p><p class=\"rx-pearl\"><i>Stop antiplatelets and anticoagulants before a neuraxial block.</i></p>",
+  "also_rx": {
+   "F28-33": "<p class=\"rx-star\">★ <b>Vitamin K antagonist</b> — an anticoagulant (warfarin), stopped before an epidural block for the same hematoma risk.</p>"
+  },
+  "rx_src": [
+   "aggregation",
+   "analgesics",
+   "anesthesia",
+   "antagonist",
+   "anticoagulant",
+   "anticoagulants",
+   "antiplatelets",
+   "carefully",
+   "clopidogrel",
+   "coagulopathy",
+   "complications",
+   "considered",
+   "contraindicates",
+   "contraindications",
+   "dedicated",
+   "different",
+   "explanation",
+   "generally",
+   "guidelines",
+   "high-yield",
+   "medications",
+   "neuraxial",
+   "neurological",
+   "placement",
+   "platelets",
+   "primarily",
+   "procedures",
+   "rationalization",
+   "significant",
+   "significantly",
+   "structures",
+   "surrounding"
+  ]
+ },
+ "F28-34": {
+  "rx": "<p class=\"rx-star\">★ <b>L4 vertebral body.</b> — <b>Tuffier’s line</b> (the intercristal line), across the highest point of both <b>iliac crests</b>, marks L4 for the lumbar approach.</p><ul><li>It intersects the spine at the <b>L4 vertebral body</b> or the <b>L4-L5 interspace</b>, a key landmark for lumbar neuraxial procedures.</li><li>The inferior tip of the <b>scapula</b> marks <b>T7</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>L2-L3 interspace.</b> and <b>L3-L4 Interspace.</b> are above the line. <b>L5 vertebral body.</b> is below it.</p><p class=\"rx-pearl\"><i>Iliac crests = L4 (Tuffier’s line); scapular tip = T7.</i></p>",
+  "also_rx": {
+   "F28-34": "<p class=\"rx-star\">★ <b>Superior border of posterior iliac crests</b> — the line across the top of the iliac crests identifies the L4-L5 space.</p>"
+  },
+  "rx_src": [
+   "7",
+   "anatomical",
+   "approximates",
+   "connecting",
+   "explanation",
+   "high-yield",
+   "intercristal",
+   "intersects",
+   "neuraxial",
+   "performing",
+   "procedures",
+   "providing",
+   "rationalization",
+   "typically"
+  ]
+ },
+ "F28-35": {
+  "rx": "<p class=\"rx-star\">★ <b>L1-2</b> — the adult spinal cord ends at <b>L1-L2</b> (the <b>conus medullaris</b>), so the spinal needle must go in below that level.</p><ul><li>Insertion at or above L1-L2 (T11-T12, T12-L1, L1-L2) risks <b>direct trauma</b> to the spinal cord in adults.</li><li>Spinal anesthesia is safely done at <b>L2-L3, L3-L4 or L4-L5</b>, where only the <b>cauda equina</b> floats in CSF.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>L3-4</b>, <b>L4-5</b> and <b>L5-S1</b> are all below the termination of the adult cord, so they are safe sites for lumbar puncture.</p><p class=\"rx-pearl\"><i>Adult cord ends at L1-L2: spinal needle below it.</i></p>",
+  "also_rx": {
+   "F27-63": "",
+   "F28-35": "<p class=\"rx-star\">★ <b>L1-L2</b> — an epidural needle stops in the epidural space without puncturing the dura, so this level is possible for an epidural but not for a spinal.</p>",
+   "F28-45": "<p class=\"rx-star\">★ <b>Possible direct trauma to the conus medullaris</b> — a needle placed too high, where landmarks were hard to feel, can hit the end of the cord.</p>"
+  },
+  "rx_src": [
+   "explanation",
+   "high-yield",
+   "insertion",
+   "interspaces",
+   "medullaris",
+   "performed",
+   "rationalization",
+   "termination",
+   "typically",
+   "vertebral"
+  ]
+ },
+ "F28-36": {
+  "rx": "<p class=\"rx-star\">★ <b>Paraspinous muscle</b> — the <b>median</b> (midline) approach passes between the spinous processes, while the <b>paramedian</b> needle goes lateral to the midline through the paraspinous muscle.</p><ul><li>Median approach layers: skin, subcutaneous tissue, <b>supraspinous ligament</b>, <b>interspinous ligament</b>, <b>ligamentum flavum</b>, then the epidural space.</li><li>The paramedian approach bypasses the midline ligaments.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Interspinous ligament</b>, <b>Supraspinous ligament</b> and <b>Ligamentum flavum</b> are midline structures crossed in the median approach.</p><p class=\"rx-pearl\"><i>Median: through the ligaments. Paramedian: through the muscle, skipping the supraspinous and interspinous ligaments.</i></p>",
+  "also_rx": {
+   "F28-36": "<p class=\"rx-star\">★ <b>Supraspinous and interspinous ligaments</b> — the paramedian needle passes lateral to them and enters through the paraspinous muscle to the ligamentum flavum.</p>"
+  },
+  "rx_src": [
+   "bypassing",
+   "explanation",
+   "high-yield",
+   "inserting",
+   "ligaments",
+   "processes",
+   "rationalization",
+   "structures",
+   "subcutaneous"
+  ]
+ },
+ "F28-43": {
+  "rx": "<p class=\"rx-star\">★ <b>Post-dural puncture headache</b> — the hallmark is a <b>positional</b> headache, worse sitting or standing and relieved lying flat, starting <b>12–72 hours</b> after the dural puncture.</p><ul><li>It is caused by <b>CSF leakage</b> through the dural puncture, which lowers CSF pressure.</li><li>Female sex and younger age are risk factors; elderly and obese patients have a lower risk, and ethnicity is not a primary factor.</li><li>It is often resistant to standard analgesics (<b>NSAIDs</b>, paracetamol), and the diagnosis is primarily <b>clinical</b>, from the positional headache.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Spinal Hematoma</b> presents with back pain, progressive neurologic deficit and bowel or bladder dysfunction, not a positional headache. <b>Migraine</b> is not positional and is not tied to the puncture. <b>Subarachnoid hemorrhage</b> is sudden, severe and not relieved by lying down.</p><p class=\"rx-pearl\"><i>Headache worse upright, better lying flat after a spinal = PDPH.</i></p>",
+  "also_rx": {
+   "F27-71": ""
+  },
+  "rx_src": [
+   "12",
+   "72",
+   "cerebrospinal",
+   "characteristic",
+   "complication",
+   "condition",
+   "decreased",
+   "description",
+   "dysfunction",
+   "explanation",
+   "high-yield",
+   "immediately",
+   "improving",
+   "life-threatening",
+   "migraines",
+   "neurologic",
+   "neurological",
+   "positional",
+   "presentation",
+   "presenting",
+   "progressive",
+   "rationalization",
+   "typically",
+   "worsening"
+  ]
+ },
+ "F28-40": {
+  "rx": "<p class=\"rx-star\">★ <b>Entry into the epidural space</b> — the <b>loss of resistance</b> (or the hanging drop) marks the epidural space, just past the dense <b>ligamentum flavum</b>.</p><ul><li>Advancing through the ligamentum flavum meets significant resistance; on entering the epidural space (a potential space with fat and blood vessels) it suddenly drops, and <b>air or saline</b> injects easily.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Accidental intravascular placement</b> shows up as blood in the hub or systemic toxicity after injection. <b>Dural puncture</b> gives free flow of <b>CSF</b>, the end point of a spinal, not an epidural. <b>Incorrect needle placement</b> is the opposite; loss of resistance is the expected confirmatory sign.</p><p class=\"rx-pearl\"><i>Loss of resistance after the ligamentum flavum = epidural space.</i></p>",
+  "also_rx": {
+   "F28-40": ""
+  },
+  "rx_src": [
+   "appearance",
+   "cerebrospinal",
+   "confirmatory",
+   "containing",
+   "decreases",
+   "explanation",
+   "high-yield",
+   "identified",
+   "indicated",
+   "indicates",
+   "injection",
+   "ligamentum",
+   "potential",
+   "rationalization",
+   "resistant",
+   "significant",
+   "suboptimal",
+   "technique"
+  ]
+ },
+ "F28-49": {
+  "rx": "<p class=\"rx-star\">★ <b>umbilicus.</b> — hip surgery needs a sensory level of <b>T10</b>, and T10 is the <b>umbilical dermatome</b>.</p><ul><li>The level is tested with <b>pin-prick</b> and corresponds to the blocked dermatome; T10 covers many infra-umbilical and pelvic operations.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>hypogastric area.</b> (about T12-L1), <b>inguinal ligament.</b> (L1) and <b>iliac fossa.</b> (about T12-L1) are below T10, so the block would be too low; T4 is the nipple line and T6 the xiphoid.</p><p class=\"rx-pearl\"><i>Hip surgery: block to T10, the umbilicus.</i></p>",
+  "also_rx": {
+   "F28-49": ""
+  },
+  "rx_src": [
+   "1",
+   "10",
+   "12",
+   "4",
+   "6",
+   "abdominal",
+   "corresponds",
+   "dermatome",
+   "dermatomes",
+   "explanation",
+   "high-yield",
+   "infra-umbilical",
+   "innervated",
+   "insufficient",
+   "performed",
+   "procedures",
+   "rationalization",
+   "sufficient",
+   "surgeries",
+   "typically",
+   "umbilical"
+  ]
+ },
+ "F28-42": {
+  "rx": "<p class=\"rx-star\">★ <b>Almost complete</b> — able to move the <b>feet</b> but not the <b>knees</b> is Bromage 2, almost complete (66%) block.</p><ul><li>The <b>Bromage scale</b> grades motor block of the lower limbs after regional anesthesia.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Bromage</th><th>Block</th><th>Movement</th></tr></thead><tbody><tr><td>0</td><td><b>None</b> (0%)</td><td>Full movement of legs, knees and feet</td></tr><tr><td>1</td><td><b>Partial</b></td><td>Cannot raise the extended leg; moves knees and feet</td></tr><tr><td>2</td><td><b>Almost complete</b> (66%)</td><td>Cannot move knees; moves feet</td></tr><tr><td>3</td><td><b>Complete</b></td><td>Cannot move feet or knees</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Complete</b> is unable to move feet or knees. <b>Partial</b> is unable to raise the extended leg but able to move the knees and feet. <b>No block</b> is full movement of the legs, knees and feet.</p><p class=\"rx-pearl\"><i>Feet move, knees don’t = Bromage 2.</i></p>",
+  "also_rx": {
+   "F28-42": "<p class=\"rx-star\">★ <b>Bromage 0</b> — flexing the knees and fully moving the legs and feet means no motor block (0%).</p>"
+  },
+  "rx_src": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "66",
+   "definition",
+   "description",
+   "explanation",
+   "extremities",
+   "high-yield",
+   "perfectly",
+   "rationalization",
+   "typically"
+  ]
+ },
+ "F28-26": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Blockade of preganglionic sympathetic fibers</b> — sympathectomy of the <b>T5-L1</b> outflow causes <b>vasodilation</b> and <b>venous pooling</b>, so a hypovolemic patient loses the vasoconstriction they depend on.</p><ul><li><b>Severe hypovolemia</b> is an absolute contraindication to spinal anesthesia for this reason: the hypotension is exaggerated.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Slow metabolism of amide anesthetics</b> does not cause hypotension. <b>Predominance of parasympathetic activity</b> describes the result of the sympathetic block rather than the mechanism; the trans attributes the hypotension to the loss of vasomotor tone. <b>Stimulation of RAAS</b> would raise, not lower, blood pressure.</p><p class=\"rx-pearl\"><i>Hypovolemia + spinal = profound hypotension from the sympathetic block.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "5",
+   "anesthesia",
+   "attributes",
+   "contraindication",
+   "describes",
+   "hypovolemic",
+   "mechanism",
+   "sympathectomy",
+   "vasoconstriction",
+   "vasodilation",
+   "vasomotor"
+  ]
+ },
+ "F28-30": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>T6</b> — gynecologic and intestinal surgery needs a sensory level of <b>T6</b>, the <b>xiphoid</b>.</p><ul><li>A total abdominal hysterectomy needs about T6 to cover <b>peritoneal handling</b> of the lower abdominal viscera.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>T4</b> is the nipple line, the level for upper abdominal surgery, higher than needed. <b>T8</b> is not one of the trans levels. <b>T10</b>, the umbilicus, is the level for vaginal delivery, hip surgery and TURP, too low for a hysterectomy.</p><p class=\"rx-pearl\"><i>Hysterectomy: block to T6 (xiphoid).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "gynecologic",
+   "intestinal",
+   "peritoneal",
+   "umbilicus"
+  ]
+ },
+ "F28-31": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Thyroidectomy</b> — a neuraxial block gives anesthesia from about <b>T4</b> downwards, so <b>neck surgery</b> needs general anesthesia.</p><ul><li>Neuraxial blocks suit <b>lower abdominal</b>, perineal and <b>lower limb</b> surgery.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Knee replacement</b> is lower limb surgery, covered by lumbar levels. <b>Cesarian section</b> is one of the trans indications for spinal anesthesia. <b>Hemorrhoidectomy</b> is perianal surgery, done with a saddle block at S2 to S5.</p><p class=\"rx-pearl\"><i>Neuraxial block = below the nipple line; neck surgery needs general anesthesia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2",
+   "4",
+   "5",
+   "abdominal",
+   "anesthesia",
+   "downwards",
+   "hemorrhoids",
+   "indications"
+  ]
+ },
+ "F28-32": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>mild spine deformity</b> — only a <b>severe</b> deformity, such as marked scoliosis, is a relative contraindication, because the needle is then hard to place.</p><ul><li><b>Severe aortic stenosis</b>, <b>acute hypovolemia</b> and <b>raised intracranial pressure</b> are absolute contraindications.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>severe aortic stenosis</b> is absolute; the heart cannot compensate for the hypotension. <b>acute hypovolemia</b> is absolute because of profound hypotension. <b>intracranial hypertension</b> is absolute because of the risk of herniation when CSF pressure is suddenly released.</p><p class=\"rx-pearl\"><i>Mild deformity is fine; severe AS, hypovolemia and raised ICP are not.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "compensate",
+   "contraindication",
+   "contraindications",
+   "herniation",
+   "hypotension",
+   "scoliosis"
+  ]
+ },
+ "F28-37": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Slight Trendelenburg</b> — a <b>hyperbaric</b> solution sinks, so a <b>head-down</b> tilt spreads it cephalad to the <b>T4</b> level a cesarean section needs.</p><ul><li>Baricity and position after injection decide where a hyperbaric drug settles: head down spreads it up, head up keeps it low.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Fowler’s</b> is head up, which lets a hyperbaric drug settle caudad. <b>Lateral</b> concentrates the block on the dependent side instead of raising its level. <b>Reverse Trendelenburg</b> is also head up, so the block would stay too low.</p><p class=\"rx-pearl\"><i>Hyperbaric drug + head down = higher block.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "4",
+   "concentrates",
+   "dependent",
+   "head-down"
+  ]
+ },
+ "F28-39": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Sympathetic cardioaccelerator fibers at T1-T4</b> — a block reaching <b>T4</b> removes them, so <b>vagal tone</b> is unopposed and the heart rate falls.</p><ul><li>The cardioaccelerator sympathetic fibers arise from <b>T1–T4</b>; their block gives <b>bradycardia</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Parasympathetic outflow tract (S2-S4)</b> is not blocked by a T4 level, and blocking it would not slow the heart. <b>Sympathetic preganglionic fibers at T5-L1</b> is the outflow whose block causes hypotension through vasodilation, not bradycardia. <b>Unmyelinated type C fibers</b> carry pain, not cardiac acceleration.</p><p class=\"rx-pearl\"><i>High block to T1–T4 = bradycardia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "acceleration",
+   "bradycardia",
+   "hypotension",
+   "unopposed",
+   "vasodilation"
+  ]
+ },
+ "F28-41": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Volume</b> — in epidural anesthesia a larger <b>volume</b> of the same concentration blocks <b>more segments</b>, so it raises the level from T10 to T6.</p><ul><li>Epidural spread depends mainly on the volume injected; concentration affects how <b>dense</b> the block is, and <b>baricity</b> matters for spinal, not epidural, blocks.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Concentration</b> makes the motor and sensory block more profound but does not spread it further. <b>Baricity</b> matters in the subarachnoid space, not the epidural space. <b>pH</b> is not one of the trans factors affecting epidural blockade.</p><p class=\"rx-pearl\"><i>Epidural: volume sets the height; concentration sets the density.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "affecting",
+   "anesthesia",
+   "subarachnoid"
+  ]
+ },
+ "F28-44": {
+  "rx": "<div class=\"rx-warn\">⚠ Check this key: a hyperbaric solution settles caudad in the head-up position (Fowler’s or reverse Trendelenburg), which is the trans maneuver for stopping cephalad spread; neck flexion is not in the trans. The key stays as printed.</div><div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Supine with neck flexion</b> — as printed; see the warning above.</p><ul><li>A high block from a <b>hyperbaric</b> drug is limited by keeping the solution from spreading further <b>cephalad</b>: the patient lies supine with the <b>head raised</b> and the neck flexed.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Trendelenburg</b> is head down, which spreads a hyperbaric drug cephalad and would worsen the high block. <b>Reverse Trendelenburg</b> is the head-up position the trans uses to settle a hyperbaric drug caudad, which is why the key is flagged above. <b>Supine with raised lower extremities</b> also tips the solution towards the head.</p><p class=\"rx-pearl\"><i>High block with a hyperbaric drug: get the head up.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "manoeuvre"
+  ]
+ },
+ "F28-46": {
+  "rx": "<div class=\"rx-note\">Check: the trans describes flexion opening the interlaminar space; it does not say the sitting position is chosen for obesity in particular. ✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Stretches the skin and widens the interspinous spaces</b> — flexing the lumbar spine or arching the back maximizes the <b>target area</b> between two spinous processes.</p><ul><li>The sitting position with the back flexed opens the <b>interspinous spaces</b> and makes the <b>midline</b> easier to find, especially in <b>obese</b> patients.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Decreases CSF pressure, making needle insertion easier</b> is not a trans reason for sitting. <b>Reduces the risk of hypotension after the block</b> is not true; the sitting position does not protect against the sympathetic block. <b>Minimizes the spread of local anesthetic in the subarachnoid space</b> depends on baricity and on the position kept after injection, not on the position used for the puncture.</p><p class=\"rx-pearl\"><i>Obese patient: sit and flex to find the midline.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "describes",
+   "especially",
+   "injection",
+   "interlaminar",
+   "maximizes",
+   "particular",
+   "processes",
+   "sympathetic"
+  ]
+ },
+ "F28-47": {
+  "rx": "<div class=\"rx-note\">Check: meningitis and epidural abscess as the named outcomes are not spelled out in the ANE 07 contraindication list. ✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Infection at the site of puncture can lead to meningitis</b> — <b>infection at the injection site</b> is an absolute contraindication, because the needle can carry organisms into the <b>spinal canal</b>.</p><ul><li>Organisms carried into the CSF can cause <b>meningitis</b> or an <b>epidural abscess</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Fever will reduce the spread of the local anesthetic</b> is not a trans factor; spread depends on dose, baricity and position. <b>She likely to develop back pain after the procedure</b> describes a common benign side effect, not the reason for the contraindication. <b>She might be uncomfortable during the block</b> is not a contraindication.</p><p class=\"rx-pearl\"><i>Infected skin over the puncture site = no neuraxial block.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "07",
+   "contaminants",
+   "contraindication",
+   "discomfort",
+   "injection",
+   "introduced",
+   "neuraxial",
+   "organisms"
+  ]
+ },
+ "F28-48": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Sitting using a hyperbaric solution</b> — a <b>hyperbaric</b> drug sinks to the dependent part, so sitting lets it settle in the <b>lumbosacral segments</b> the knee needs; the patient is then laid supine.</p><ul><li>A hyperbaric solution sinks to the <b>dependent</b> side and a <b>hypobaric</b> one floats to the non-dependent side.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Right lateral decubitus using a hyperbaric solution</b> makes the block denser on the right, the wrong side for a left knee. <b>Left lateral decubitus using a hypobaric solution</b> is wrong twice over: a hypobaric drug floats to the non-dependent side, here the right. <b>Sitting using a hypobaric solution</b> lets the drug float cephalad, away from the operative segments.</p><p class=\"rx-pearl\"><i>Hyperbaric sinks, hypobaric floats.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "dependent",
+   "levelling",
+   "lumbosacral",
+   "non-dependent",
+   "operative"
+  ]
+ },
+ "F28-50": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>A delta</b> — <b>A-delta</b> fibers carry the fast, <b>sharp pain</b> of the incision, so blocking them makes the surgery painless.</p><ul><li>The trans has them blocked after the <b>sympathetic</b> and <b>C fibers</b> but before the <b>motor</b> fibers.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>A alpha</b> carries motor and proprioception and is the last to be blocked. <b>A beta</b> carries muscle tone. <b>A gamma</b> is not the pain fiber; blocking motor fibers is not the aim of the block.</p><p class=\"rx-pearl\"><i>Pain from the incision travels in A-delta fibers.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "proprioception",
+   "sympathetic"
+  ]
+ },
+ "F28-51": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Autonomic block manifesting as hypotension</b> — <b>hypotension</b> is one of the spinal-anesthesia causes of <b>nausea and vomiting</b> the trans lists.</p><ul><li>The spinal <b>sympathetic block</b> causes hypotension, which reduces <b>brain perfusion</b> and commonly shows as nausea.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Sensory block at the lumbosacral segments</b> is the intended effect and does not cause nausea. <b>Motor block at the thoraco-lumbar area</b> does not either. <b>Autonomic block manifesting as tachycardia</b> is the wrong direction; the sympathetic block gives hypotension and bradycardia.</p><p class=\"rx-pearl\"><i>Nausea after a spinal: check the blood pressure.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "bradycardia",
+   "direction",
+   "perfusion",
+   "spinal-anesthesia",
+   "sympathetic",
+   "thoracolumbar"
+  ]
+ },
+ "F28-52": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Intravenous sedation</b> — with an adequate block in place, an anxious patient is managed with <b>reassurance</b> and IV <b>sedation</b> or anxiolytics.</p><ul><li>Converting to <b>general anesthesia</b> is unnecessary, and IM sedation is slow and unreliable.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>General inhalational anesthesia</b> and <b>General intravenous anesthesia</b> turn a working regional block into a general anesthetic, which anxiety does not need. <b>Intramuscular sedation</b> is slower and less titratable than the IV route.</p><p class=\"rx-pearl\"><i>Anxious under a good spinal: IV sedation, not GA.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "anxiolytics",
+   "converting",
+   "distressed",
+   "reassurance",
+   "titratable",
+   "unnecessary",
+   "unreliable"
+  ]
+ },
+ "F27-28": {
+  "rx": "<p class=\"rx-star\">★ <b>56 year-old for dilatation and curettage.</b> — <b>D&amp;C</b> is a lower pelvic, gynecologic procedure, well inside the range of a <b>spinal block</b> (gynecologic surgery, T6).</p><ul><li>Spinal anesthesia suits procedures <b>below the diaphragm</b>, particularly <b>infra-umbilical</b> surgery.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>36 year-old with hypertension for pinning of fractured fingers of the right hand.</b> is upper limb surgery, outside the T4-downwards range of a spinal. <b>44 year-old with schizophrenia for emergency appendectomy.</b> involves a patient who may not cooperate with positioning and keeping still, a relative contraindication, so sedation or general anesthesia may be needed. <b>73 year-old with DM type 2 for debridement of diabetic foot and lumbosacral ulcers.</b> has infected skin over the puncture area, an absolute contraindication, and the debridement may be extensive and prolonged.</p><p class=\"rx-pearl\"><i>Spinal fits short, cooperative, below-the-umbilicus surgery.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "4",
+   "6",
+   "appropriate",
+   "comorbidities",
+   "consideration",
+   "contraindication",
+   "cooperate",
+   "depending",
+   "diaphragm",
+   "downwards",
+   "explanation",
+   "extensive",
+   "extremity",
+   "gynecologic",
+   "gynecological",
+   "high-yield",
+   "indication",
+   "infra-umbilical",
+   "particularly",
+   "performed",
+   "positioning",
+   "potentially",
+   "procedure",
+   "procedures",
+   "prolonged",
+   "rationalization",
+   "remaining",
+   "requiring",
+   "specifics",
+   "surgeries",
+   "techniques",
+   "uncooperative",
+   "well-suited"
+  ]
+ },
+ "F27-33": {
+  "rx": "<p class=\"rx-star\">★ <b>baricity of the local anesthetic.</b> — spread depends on the <b>dose</b> injected, the <b>baricity</b> of the solution and the <b>position</b> of the patient during and just after injection.</p><ul><li>Baricity is the density relative to <b>CSF</b>; with gravity and position it decides where the drug moves in the subarachnoid space.</li><li>Other factors: volume, speed and site of injection, and patient height, age, CSF volume and anatomy; raised <b>intra-abdominal pressure</b> reduces CSF volume and enhances spread.</li><li>Patient <b>gender and ethnicity</b> have little or no predictable influence on the spread.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>length of the spinal needle.</b> relates to reaching the subarachnoid space, not to spread. <b>gender of the patient.</b> is not one of the trans factors. <b>position of the patient before injection.</b> is close but not the factor; it is the position during and just after injection that moves the drug.</p><p class=\"rx-pearl\"><i>Spinal spread: dose, baricity, position after injection.</i></p>",
+  "also_rx": {
+   "F27-64": ""
+  },
+  "rx_src": [
+   "affecting",
+   "beforehand",
+   "cerebrospinal",
+   "characteristics",
+   "determinant",
+   "dictating",
+   "explanation",
+   "high-yield",
+   "influenced",
+   "influential",
+   "physiological",
+   "positioning",
+   "prolonged",
+   "rationalization",
+   "significant",
+   "subarachnoid"
+  ]
+ },
+ "F27-35": {
+  "rx": "<p class=\"rx-star\">★ <b>Fowler's</b> — a <b>hyperbaric</b> solution settles <b>caudad</b> in the head-up position, pooling at the <b>sacral roots</b> (S2 to S5) that perianal surgery needs.</p><ul><li>A hyperbaric drug is denser than CSF, so gravity takes it down to the sacral segments when the patient sits or semi-sits.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Trendelenburg</b> is head down, which spreads a hyperbaric drug cephalad, away from the sacrum. <b>Left lateral decubitus</b> and <b>Right lateral decubitus</b> make the block denser on one side, which does not help a midline perianal procedure.</p><p class=\"rx-pearl\"><i>Perianal surgery with a hyperbaric drug: sit the patient up (saddle block).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "5",
+   "appropriate",
+   "cerebrospinal",
+   "concentrate",
+   "dependent",
+   "explanation",
+   "high-yield",
+   "influenced",
+   "positions",
+   "primarily",
+   "procedure",
+   "procedures",
+   "providing",
+   "rationalization",
+   "semi-sitting",
+   "significantly",
+   "unilaterally"
+  ]
+ },
+ "F27-37": {
+  "rx": "<p class=\"rx-star\">★ <b>Dura mater</b> — the epidural needle stops in the <b>epidural space</b>, just outside the dura; piercing the dura would make it a <b>spinal</b>.</p><ul><li>Midline layers: skin, subcutaneous tissue, <b>supraspinous ligament</b>, interspinous ligament, <b>ligamentum flavum</b>, then the epidural space; the dura is the next layer.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Ligamentum flavum</b>, <b>Interspinous ligament</b> and <b>Supraspinous ligament</b> are all crossed on the way in, before the epidural space.</p><p class=\"rx-pearl\"><i>Epidural: stop before the dura.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesia",
+   "correctly",
+   "encountered",
+   "explanation",
+   "high-yield",
+   "ligaments",
+   "performed",
+   "performing",
+   "punctured",
+   "rationalization",
+   "subcutaneous",
+   "traverses"
+  ]
+ },
+ "F27-40": {
+  "rx": "<p class=\"rx-star\">★ <b>Thoracic (T1-T12) vertebrae, lumbar (L1-L5) vertebrae and sacral (S1-S5) vertebrae</b> — the <b>epidural space</b> runs from the <b>foramen magnum</b> to the <b>sacral hiatus</b>, so any interspace can be used.</p><ul><li>Epidurals can be cervical, thoracic, lumbar or <b>caudal</b> (sacral), matched to the surgical site or the area needing analgesia.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Lumbar (L1-L5) vertebrae</b>, <b>Thoracic (T1-T12) vertebrae and lumbar (L1-L5) vertebrae</b> and <b>Lumbar (L1-L5) vertebrae and sacral (S1-S5) Vertebrae</b> each leave out part of a space that runs the length of the column; unlike a spinal, an epidural is not limited to below L1-L2.</p><p class=\"rx-pearl\"><i>Epidural: any level, from cervical to caudal.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "analgesia",
+   "corresponding",
+   "depending",
+   "dermatomal",
+   "distributions",
+   "explanation",
+   "high-yield",
+   "interspace",
+   "performed",
+   "procedures",
+   "rationalization",
+   "requiring",
+   "sacrococcygeal",
+   "significant"
+  ]
+ },
+ "F27-62": {
+  "rx": "<p class=\"rx-star\">★ <b>Last intake of anti-platelet drug 1 day ago</b> — a patient still on an <b>antiplatelet</b> is at risk of a <b>spinal hematoma</b>, an absolute contraindication.</p><ul><li>Contraindications to spinal anesthesia: <b>patient refusal</b>, coagulopathy or anticoagulant/antiplatelet therapy, <b>infection at the injection site</b>, severe hypovolemia, raised intracranial pressure and certain neurological diseases.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Severe pain on hip flexion</b> makes positioning hard but is not a contraindication. <b>History of uncontrolled diabetes</b> raises surgical risk but does not bar the block. <b>Skin infection over the upper back</b> is not at the puncture site; only an infection over the lower back, where the needle goes for a hip, would be.</p><p class=\"rx-pearl\"><i>Recent antiplatelet = no spinal (hematoma risk).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "anticoagulation",
+   "antiplatelet",
+   "coagulopathy",
+   "comorbidity",
+   "complication",
+   "contraindication",
+   "contraindications",
+   "difficult",
+   "explanation",
+   "high-yield",
+   "hypovolemia",
+   "increased",
+   "increases",
+   "increasing",
+   "injection",
+   "insertion",
+   "intracranial",
+   "neurological",
+   "positioning",
+   "rationalization",
+   "significantly"
+  ]
+ },
+ "F27-65": {
+  "rx": "<p class=\"rx-star\">★ <b>Left lateral decubitus</b> — a <b>hyperbaric</b> solution sinks to the <b>dependent</b> side, so lying on the left for 3 to 5 minutes gives a denser block over the <b>left hip</b>.</p><ul><li>Gravity pools the drug around the nerve roots of the dependent side; a <b>hypobaric</b> solution would need the opposite side down.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Fowler's</b> and <b>Trendelenburg</b> change the height of the block (caudad or cephalad), not its side. <b>Right lateral decubitus</b> would concentrate the drug on the right, the non-operative side; that position is used with a hypobaric solution when the left is to be blocked.</p><p class=\"rx-pearl\"><i>Hyperbaric drug: operative side down.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "5",
+   "anesthetics",
+   "cerebrospinal",
+   "concentrate",
+   "concentrates",
+   "dependent",
+   "explanation",
+   "high-yield",
+   "hypobaric",
+   "influenced",
+   "injecting",
+   "non-operative",
+   "positioning",
+   "procedure",
+   "providing",
+   "rationalization",
+   "resulting",
+   "semi-sitting",
+   "significantly",
+   "subarachnoid",
+   "supplying",
+   "unilateral"
+  ]
+ },
+ "F27-66": {
+  "rx": "<div class=\"rx-note\">Check: the trans lists skin, subcutaneous tissue, supraspinous ligament, interspinous ligament, epidural space and dura, without naming the subdural and arachnoid layers.</div><p class=\"rx-star\">★ <b>1-2-5-3-4</b> — past the ligamentum flavum the needle enters the <b>epidural space</b>, pierces the <b>dura</b>, crosses the <b>subdural space</b> and the arachnoid, and reaches the <b>subarachnoid space</b> with its CSF.</p><ul><li>The dura mater is tough and fibrous; beneath it is the potential subdural space, then the delicate <b>arachnoid mater</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>3-4-1-2-5</b> starts inside the subarachnoid space, before the dura has been crossed. <b>1-2-3-4-5</b> puts the arachnoid before the subdural space. <b>2-1-3-4-5</b> puts the dura before the epidural space, the reverse of the approach from outside.</p><p class=\"rx-pearl\"><i>Epidural space, dura, subdural space, arachnoid, subarachnoid space (CSF).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "advancing",
+   "cerebrospinal",
+   "explanation",
+   "high-yield",
+   "interspinous",
+   "penetrating",
+   "potential",
+   "rationalization",
+   "subcutaneous",
+   "supraspinous"
+  ]
+ },
+ "F27-67": {
+  "rx": "<p class=\"rx-star\">★ <b>sympathetic, sensory, motor.</b> — the <b>sympathetic</b> fibers are the most sensitive and are blocked two or more dermatomes above the sensory level; <b>motor</b> block comes last.</p><ul><li>Sympathetic block (falling <b>blood pressure</b>) comes first, then <b>sensory</b> block (pain, temperature, touch), then motor block, which needs a higher concentration.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>motor, sensory, sympathetic.</b> and <b>motor, sympathetic, sensory.</b> put motor first, but the large A-alpha motor fibers are the last to be blocked. <b>sensory, motor, sympathetic.</b> puts sensory before sympathetic, but the autonomic level always runs ahead of the sensory one.</p><p class=\"rx-pearl\"><i>Block order: sympathetic, sensory, motor.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "affecting",
+   "anesthetics",
+   "autonomic",
+   "concentration",
+   "decreased",
+   "dermatomes",
+   "different",
+   "explanation",
+   "high-yield",
+   "rationalization",
+   "sensitivities",
+   "sensitivity",
+   "temperature"
+  ]
+ },
+ "F27-70": {
+  "rx": "<p class=\"rx-star\">★ <b>blood transfusion.</b> — hypotension after a spinal comes from <b>sympathetic block</b> (vasodilation and decreased <b>venous return</b>), not from blood loss.</p><ul><li>Management restores <b>intravascular volume</b> and vascular tone: IV fluids (1 to 2 L of NSS or LRS), <b>vasopressors</b> (ephedrine or phenylephrine) and leg elevation.</li><li>Transfusion is for significant <b>blood loss</b>, not for block-induced hypotension without bleeding.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>intravenous fluid boluses.</b> is the first measure. <b>vasopressor administration.</b> constricts the vessels and is used especially when fluids are contraindicated. <b>leg elevation above the level of the heart.</b> promotes venous return and preload. All three are trans measures; only transfusion is not.</p><p class=\"rx-pearl\"><i>Spinal hypotension: fluids, vasopressors, legs up; not blood.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2",
+   "administering",
+   "circulating",
+   "circulation",
+   "constrict",
+   "contraindicated",
+   "decreased",
+   "elevating",
+   "ephedrine",
+   "explanation",
+   "high-yield",
+   "increases",
+   "increasing",
+   "intravascular",
+   "management",
+   "phenylephrine",
+   "positioning",
+   "rationalization",
+   "significant",
+   "sympathetic",
+   "trendelenburg",
+   "typically",
+   "vasodilation",
+   "vasopressors"
+  ]
  }
 }
