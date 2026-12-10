@@ -59,7 +59,17 @@
    "B": "Agent B",
    "C": "Agent C",
    "D": "Agent D"
-  }
+  },
+  "rx": "<p class=\"rx-star\">★ <b>Agent A</b> — it has the highest <b>blood:gas</b> coefficient (<b>1.5</b>), so it is the most <b>soluble in blood</b> and the slowest to reach anesthesia.</p><ul><li>The more soluble an agent is in blood, the slower its <b>alveolar and brain partial pressures</b> rise, and the <b>slower the induction</b>.</li><li>The <b>boiling points</b> in the table do not decide the onset.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-21.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-21_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Agent B</b>, <b>Agent C</b> and <b>Agent D</b> have lower coefficients (1.0, 0.72 and 0.5), so they are less soluble in blood and their partial pressures rise faster; agent D is the fastest.</p><p class=\"rx-pearl\"><i>Highest blood:gas coefficient = slowest induction.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0.5",
+   "0.72",
+   "1.0",
+   "1.5",
+   "coefficient",
+   "pressures"
+  ]
  },
  "C28A-1": {
   "rx": "<div class=\"rx-warn\">⚠ Check this key: the ANE 01 trans lists severe disease with functional limitation, poorly controlled DM and alcohol dependence each as ASA 3, which fits ASA 3; ASA 4 needs disease that is a constant threat to life.</div><p class=\"rx-star\">★ <b>4</b> — the samplex keys ASA 4 for severe COPD with uncontrolled DM and alcohol dependence.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-78.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-1.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>“1”</b> and <b>“2”</b> — each of these conditions is at least ASA 3. <b>“3”</b> is what the trans examples give for each condition on its own.</p><p class=\"rx-pearl\"><i>Severe disease with functional limitation = ASA 3; constant threat to life = ASA 4.</i></p>",
@@ -311,19 +321,41 @@
   ]
  },
  "C28B-23": {
-  "rat": [
-   [
-    "chronic ethanol (C) and hypernatremia (D) as factors that increase MAC too, as the samplex note says for D; only B does not fit.",
-    "chronic ethanol and hypernatremia as factors that increase MAC too, as the samplex note says for hypernatremia; only hypothyroidism does not fit."
-   ]
+  "rx": "<div class=\"rx-warn\">⚠ The trans lists chronic ethanol and hypernatremia as factors that increase MAC too (the 2028 trans says both cocaine and hypernatremia increase MAC); only hypothyroidism does not fit. The key stays as printed.</div><p class=\"rx-star\">★ <b>Cocaine use</b> — <b>excitatory drugs</b> such as cocaine <b>increase MAC</b>.</p><ul><li><b>Cocaine</b>, acute <b>amphetamines</b> and <b>ephedrine</b> are the excitatory drugs that raise MAC.</li><li>Acute <b>ethanol</b> lowers MAC while chronic use raises it; amphetamines are the reverse (acute raises, chronic lowers).</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Factor</th><th>↑ MAC</th><th>↓ MAC</th></tr></thead><tbody><tr><td>Age</td><td><b>6 months</b></td><td><b>Increased age</b></td></tr><tr><td>Ethanol</td><td><b>Chronic</b></td><td><b>Acute</b></td></tr><tr><td>Amphetamines</td><td><b>Acute</b></td><td><b>Chronic</b></td></tr><tr><td>Other drugs</td><td>Excitatory drugs: <b>cocaine</b>, ephedrine</td><td>IV anesthetics, benzodiazepines, alpha-2 agonists, opioids, local anesthetics, lithium, verapamil</td></tr><tr><td>Electrolytes</td><td><b>Hypernatremia</b></td><td>Hyponatremia, hypercalcemia</td></tr><tr><td>Temperature</td><td>Hyperthermia below 42 °C</td><td><b>Hypothermia</b>; hyperthermia above 42 °C</td></tr><tr><td>Other</td><td>Increased metabolism, <b>red hair</b></td><td>Hypercarbia</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Hypothyroidism</b> is not among the trans factors that increase MAC. <b>Chronic alcohol use</b> increases MAC per the trans; it is acute ethanol that decreases it. <b>Hypernatremia</b> increases MAC per the trans; hyponatremia decreases it. Chronic alcohol use and hypernatremia are second valid answers, which is why the key is flagged above.</p><p class=\"rx-pearl\"><i>Excitatory drugs, chronic alcohol, hypernatremia, red hair and youth raise MAC.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "42",
+   "6",
+   "according",
+   "amphetamines",
+   "anesthetics",
+   "benzodiazepines",
+   "decreases",
+   "ephedrine",
+   "excitatory",
+   "hypercalcemia",
+   "hypercarbia",
+   "hyperthermia",
+   "hyponatremia",
+   "hypothermia",
+   "increased",
+   "increases",
+   "metabolism",
+   "verapamil"
   ]
  },
  "P27a-84": {
-  "rat": [
-   [
-    "<b>C: 1 = 2 (both",
-    "<b>1 = 2 (both"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>1 = 2</b> — vol% is a percentage of <b>atmospheric pressure</b> (760 mmHg), so 2 vol% of any agent is about <b>15.2 mmHg</b>.</p><ul><li>Isoflurane and sevoflurane both give a partial pressure of <b>15.2 mmHg</b> at <b>2 volume %</b> (2% of 760 mmHg).</li><li>The agents differ in <b>potency</b> (MAC), not in the pressure a given vol% exerts.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> and <b>1 &lt; 2</b> would make the partial pressure depend on the agent, but at the same vol% it is the same.</p><p class=\"rx-pearl\"><i>Partial pressure = vol% × 760 mmHg, whatever the agent.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "15.2",
+   "760",
+   "atmospheric",
+   "concentration",
+   "percentage",
+   "pressures"
   ]
  },
  "F28-82": {
@@ -379,19 +411,37 @@
   ]
  },
  "S28-80": {
-  "rat": [
-   [
-    "<p>A. Cardiovascular</p>",
-    "<p><b>Cardiovascular</b></p>"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>Decreased venous return and myocardial depression</b> — inhaled agents are <b>cardiovascular depressants</b>: sevoflurane depresses contractility and lowers SVR, so blood pressure falls.</p><ul><li><b>Sevoflurane</b> mildly depresses <b>myocardial contractility</b>; systemic vascular resistance and arterial blood pressure decline slightly less than with <b>isoflurane</b> or <b>desflurane</b>.</li><li>It causes little, if any, rise in <b>heart rate</b>, so cardiac output is not maintained as well as with isoflurane or desflurane.</li><li>It may prolong the <b>QT interval</b> (clinical significance unknown); in infants, QT prolongation may show <b>60 min</b> after emergence.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Increased systemic vascular resistance</b> is the opposite; volatile agents lower SVR. <b>Reflex parasympathetic stimulation</b> is not the mechanism; the hypotension is a direct drug effect, not a vagal reflex. <b>Increased cardiac output</b> would raise, not lower, blood pressure; sevoflurane maintains cardiac output less well.</p><p class=\"rx-pearl\"><i>Volatile-agent hypotension = myocardial depression + vasodilation, a direct drug effect.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "60",
+   "anesthetic",
+   "cardiovascular",
+   "contractility",
+   "depressants",
+   "depresses",
+   "desflurane",
+   "emergence",
+   "following",
+   "isoflurane",
+   "maintained",
+   "maintains",
+   "mechanism",
+   "prolongation",
+   "significance"
   ]
  },
  "P27b-94": {
-  "rat": [
-   [
-    "<b>A. Induction with",
-    "<b>Induction with"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>1 &gt; 2</b> — induction with inhaled anesthetics is faster in a <b>2-year-old</b> than in a 20-year-old because of physiological differences.</p><ul><li>Children have a smaller <b>FRC</b> (less dilution) and fewer <b>binding proteins</b>.</li><li>A larger share of the <b>cardiac output</b> goes to the brain in children (<b>18%</b> vs 8%).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &lt; 2</b> reverses it; the 20-year-old is the slower of the two. <b>1 = 2</b> ignores these pediatric differences.</p><p class=\"rx-pearl\"><i>Younger patient = faster inhalational induction.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "18",
+   "8",
+   "differences",
+   "induction",
+   "pediatric",
+   "physiological",
+   "relatively"
   ]
  },
  "P27b-81": {
@@ -6703,6 +6753,514 @@
    "equilibrated",
    "functions",
    "insoluble"
+  ]
+ },
+ "S29-44": {
+  "rx": "<p class=\"rx-star\">★ <b>Accelerates the rate of alveolar partial pressure rise toward inspired concentration</b> — more <b>fresh gas flow</b> and <b>ventilation</b> raise FA/FI faster, which hastens the onset.</p><ul><li>Raising the rate at which the <b>alveolar partial pressure</b> rises toward the <b>inspired concentration</b> hastens the <b>onset of action</b>.</li><li>Expanding the <b>FRC</b> does the opposite: the air in the lungs dilutes the anesthetic (↑ FRC = ↑ dilution = ↓ onset).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-44.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Increases blood: gas solubility to allow rapid systemic dissolution</b> is wrong: a higher blood:gas solubility (the ratio) gives a <b>slower induction</b>; it should be decreased. <b>Reduces cardiac output to accelerate tissue distribution to fat stores</b> is wrong: a lower cardiac output does increase the delivery of anesthetic, but it is delivered to the <b>brain</b>, not distributed among fat stores. <b>Expands functional residual capacity to concentrate gas within alveoli</b> is wrong: a larger FRC dilutes the anesthetic and delays the onset.</p><p class=\"rx-pearl\"><i>Faster rise of FA/FI (more fresh gas flow and ventilation, lower blood:gas solubility, smaller FRC) = faster onset.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "anesthetics",
+   "decreasing",
+   "delivered",
+   "distributed",
+   "incorrect",
+   "ventilation"
+  ]
+ },
+ "S29-69": {
+  "rx": "<p class=\"rx-star\">★ <b>Adipose tissue slowly releases stored gas</b> — in an obese patient a long anesthetic loads the large <b>fat</b> compartment, which keeps feeding agent back into the blood at <b>emergence</b>.</p><ul><li><b>Sevoflurane</b> is a volatile anesthetic that distributes into the body tissues, including <b>adipose tissue</b>.</li><li>Obese patients have more adipose tissue, so after a <b>four-hour</b> case there is more stored agent to wash out slowly.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-44.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Hepatic metabolism produces active metabolites</b> is wrong: sevoflurane undergoes <b>limited hepatic metabolism</b> and is mostly eliminated unchanged through the lungs; active metabolites are not the primary explanation for delayed emergence. <b>Increased blood-gas solubility speeds initial uptake</b> is wrong: sevoflurane has a relatively <b>low blood-gas solubility</b>, allowing rapid induction and emergence, and higher solubility would generally slow changes in alveolar and brain concentrations, not speed initial uptake. <b>Reduced pulmonary surface area limits gas exhalation</b> is not the main pharmacokinetic mechanism of delayed emergence in obesity.</p><p class=\"rx-pearl\"><i>Obesity + long anesthetic = a fat depot that releases agent slowly = delayed emergence.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "compartment",
+   "concentrations",
+   "different",
+   "distribution",
+   "eliminated",
+   "explanation",
+   "generally",
+   "including",
+   "incorrect",
+   "induction",
+   "mechanism",
+   "pharmacokinetic",
+   "predominantly",
+   "relatively",
+   "responsible",
+   "unchanged"
+  ]
+ },
+ "S29-73": {
+  "rx": "<p class=\"rx-star\">★ <b>Excessive anesthetic depth</b> — sevoflurane causes <b>dose-dependent cardiovascular depression</b>, and a fall in BP and HR with minimal blood loss points to too deep a plane.</p><ul><li>An excessive sevoflurane concentration decreases <b>myocardial contractility</b> and causes <b>peripheral vasodilation</b>, giving <b>hypotension</b> and <b>bradycardia</b>.</li><li>The patient’s <b>2.5 vol%</b> is about <b>1.25 MAC</b>, taking the MAC of sevoflurane as <b>2.0 vol%</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-73.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Unrecognized surgical bleeding</b> can cause hypovolemia and hypotension, but the stem says surgical blood loss is minimal. <b>Onset of malignant hyperthermia</b> is a hypermetabolic reaction to triggering agents, with increased CO₂ production, <b>tachycardia</b>, muscle rigidity and hyperthermia; a sudden fall in BP and HR alone is not its typical picture. <b>Hypoxia from hypoventilation</b> can cause cardiovascular instability, but it would come with evidence of impaired oxygenation or ventilation.</p><p class=\"rx-pearl\"><i>Falling BP and HR on a steady volatile with no bleeding = too deep.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.25",
+   "2.0",
+   "accompanied",
+   "approximately",
+   "bradycardia",
+   "cardiovascular",
+   "characterized",
+   "concentration",
+   "contractility",
+   "decreased",
+   "depressants",
+   "depression",
+   "dose-dependent",
+   "explanation",
+   "generally",
+   "hypermetabolic",
+   "hypotension",
+   "hypovolemia",
+   "incorrect",
+   "increased",
+   "instability",
+   "myocardial",
+   "oxygenation",
+   "peripheral",
+   "presentation",
+   "production",
+   "resulting",
+   "secondary",
+   "specifically",
+   "tachycardia",
+   "triggering",
+   "vasodilation",
+   "ventilation"
+  ]
+ },
+ "S29-80": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — at <b>equilibrium</b> the partial pressure of the agent in the <b>alveoli</b> approaches that in arterial blood and the <b>brain</b>.</p><ul><li>What is in the alveoli reflects what is in the brain: <b>alveoli = arterial blood = brain</b>.</li><li>The brain partial pressure eventually equilibrates with the alveolar one, which lets the anesthetic act on the <b>central nervous system</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-80.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not False: False would deny that the brain equilibrates with the alveolar partial pressure, which is why the end-tidal reading is used to judge depth.</b></p><p class=\"rx-pearl\"><i>Alveolar partial pressure = brain partial pressure at equilibrium.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2029",
+   "anesthetic",
+   "approaches",
+   "end-tidal",
+   "equilibrates",
+   "equilibrium",
+   "eventually"
+  ]
+ },
+ "C29A-25": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &gt; 2</b> — <b>MAC-BAR</b> is 1.7–2.0 MAC, while <b>MAC-amnesia</b> is only about 0.25 MAC.</p><ul><li>Far more vol% is needed to <b>blunt the autonomic reflexes</b> than to abolish <b>recall</b>.</li><li>On the trans ladder, <b>MAC-amnesia</b> is the lowest value and <b>MAC-BAR</b> is near the top.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-80.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &lt; 2</b> reverses the order. <b>1 = 2</b> fails because the two end points sit at opposite ends of the ladder.</p><p class=\"rx-pearl\"><i>MAC-amnesia (about 0.25 MAC) is the lowest end point; MAC-BAR (1.7–2.0 MAC) is near the top.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0.25",
+   "1.7",
+   "2.0",
+   "autonomic",
+   "statement"
+  ]
+ },
+ "C29B-26": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>False</b> — <b>lipophilicity</b> sets <b>potency</b> (oil:gas coefficient, lower MAC), not the speed of onset.</p><ul><li>A more lipophilic agent is more <b>potent</b>, but lipid solubility does not speed the onset.</li><li>Onset is governed by <b>blood:gas solubility</b>, <b>ventilation</b>, <b>fresh gas flow</b> and <b>cardiac output</b>.</li></ul><p class=\"rx-why\"><b>Why not True: True would confuse potency with onset; a more lipophilic agent only needs a lower MAC.</b></p><p class=\"rx-pearl\"><i>Oil:gas = potency; blood:gas = onset.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "coefficient",
+   "lipophilic",
+   "solubility",
+   "ventilation"
+  ]
+ },
+ "C29B-28": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — a smaller <b>FRC</b> dilutes the inhaled agent less, so maximal exhalation before inhaling the anesthetic hastens <b>induction</b>.</p><ul><li>The <b>FRC</b> is inversely related to onset: the air left in the lungs <b>dilutes</b> the agent and slows the rise of its <b>alveolar concentration</b>.</li><li>Asking the patient to <b>exhale maximally</b> first leaves less air to dilute the first breaths of agent.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29B-28.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not False: False would ignore that the air left in the lungs dilutes the agent and slows the rise of its alveolar concentration.</b></p><p class=\"rx-pearl\"><i>↓ FRC = ↓ dilution = faster onset.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "concentration",
+   "induction",
+   "inversely"
+  ]
+ },
+ "C29B-30": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>True</b> — an <b>IV anesthetic</b> given alongside the inhaled agent adds a <b>rapidly acting hypnotic</b>.</p><ul><li>It also lowers the <b>inhaled requirement</b>, so the anesthetic effect comes on <b>sooner</b>.</li></ul><p class=\"rx-why\"><b>Why not False: False would ignore that the IV agent acts quickly and reduces how much inhaled agent is needed.</b></p><p class=\"rx-pearl\"><i>IV agent + inhaled agent = faster onset.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "alongside",
+   "fast-acting",
+   "requirement"
+  ]
+ },
+ "S28-81": {
+  "rx": "<p class=\"rx-star\">★ <b>Decrease anesthetic concentration.</b> — excessive depth is a <b>relative overdose</b>, so the direct fix is to turn the vaporizer down.</p><ul><li><b>Volatile anesthetics</b> (sevoflurane, desflurane, isoflurane) cause a <b>dose-dependent</b> fall in blood pressure through vasodilation (<b>decreased SVR</b>) and direct <b>myocardial depression</b>.</li><li>When hypotension is from excessive depth, the primary and most direct treatment is to <b>reduce the concentration</b> of the inhalational agent, which removes the cause of the cardiovascular depression.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Administer intravenous fluid rapidly.</b> treats hypovolemia and leaves the overdose in place. <b>Inform the surgeon to stop the procedure.</b> does not lower the anesthetic level and is not the anesthesiologist’s first step. <b>Stop the infusion of propofol.</b> does not apply; the excessive depth here is from the inhalational agent.</p><p class=\"rx-pearl\"><i>Too deep on a volatile: turn the vaporizer down first.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesiologist",
+   "anesthetics",
+   "cardiovascular",
+   "decreased",
+   "depression",
+   "desflurane",
+   "determined",
+   "dose-dependent",
+   "hypotension",
+   "hypovolemia",
+   "isoflurane",
+   "myocardial",
+   "sevoflurane",
+   "treatment",
+   "vaporizer",
+   "vasodilation"
+  ]
+ },
+ "S28-88": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — onset is read from the <b>blood:gas</b> coefficient, and this table gives only <b>MAC</b> and <b>oil:gas</b> values.</p><ul><li>The <b>onset of action</b> is set by the blood:gas partition coefficient; since it is not provided, the speed of onset cannot be compared between any of the agents.</li><li>The <b>oil:gas</b> coefficient reflects <b>potency</b> and has no effect on onset.</li></ul><p class=\"rx-why\"><b>Why not False: False would treat the oil:gas coefficient as a guide to onset.</b></p><p class=\"rx-pearl\"><i>No blood:gas values = no conclusion about onset.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "coefficient",
+   "determined",
+   "partition"
+  ]
+ },
+ "S28-89": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — the table shows the correct relationship: the higher the <b>oil:gas</b> coefficient, the more <b>potent</b> the agent and the <b>lower its MAC</b> (A: 40 and MAC 2.0; D: 10 and MAC 3.5).</p><ul><li>The oil:gas coefficient reflects <b>lipophilicity</b>, how lipid soluble the anesthetic is: the more lipid soluble, the more potent, and the more potent, the lower the MAC (<b>↑ lipophilicity = ↑ potency = ↓ MAC</b>).</li><li>Potency does <b>not affect the onset</b>; only the <b>blood:gas</b> coefficient (the solubility of the agent in blood) does.</li><li>A <b>lower blood:gas</b> coefficient means more insoluble and a <b>faster onset</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Coefficient</th><th>Reflects</th><th>Rule</th></tr></thead><tbody><tr><td><b>Blood:gas</b></td><td>Solubility in blood → <b>onset of action</b></td><td>More insoluble = faster onset</td></tr><tr><td><b>Oil:gas</b></td><td>Lipophilicity → <b>potency</b></td><td>More potent = lower MAC</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-89.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p><i>Physical properties of commonly used inhalational anesthetic agents.</i></p><p class=\"rx-why\"><b>Why not True: True would mean the table pairs a high oil:gas coefficient with a high MAC, but it does the opposite.</b></p><p class=\"rx-pearl\"><i>Blood:gas = onset; oil:gas = potency (higher oil:gas, lower MAC).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "10",
+   "2.0",
+   "22",
+   "3.5",
+   "40",
+   "anesthesia",
+   "anesthetic",
+   "blood-gas",
+   "inhalational",
+   "insoluble",
+   "lipophilicity",
+   "properties",
+   "solubility"
+  ]
+ },
+ "S28-98": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &lt; 2</b> — <b>MAC-BAR</b> is 1.7–2.0 MAC, while the <b>MAC for endotracheal intubation</b> in an adult is <b>3.0 MAC</b>, so intubation needs the higher vol% of agent B.</p><ul><li><b>MAC-EI</b> is the end-tidal concentration of an inhaled agent at which <b>50%</b> of patients can be intubated smoothly.</li><li>MAC-EI/MAC is <b>1.3</b> in children and <b>3.0</b> in adults; so high a MAC is dangerous, so in adults <b>opioids and muscle relaxants</b> are added to facilitate intubation.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses the trans ladder, where MAC-EI in the adult (3.0) is the highest value. <b>1 = 2</b> fails because the two end points have different MAC multiples.</p><p class=\"rx-pearl\"><i>MAC-EI in the adult (3.0 MAC) sits above MAC-BAR (1.7–2.0 MAC).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.3",
+   "1.7",
+   "11.5",
+   "2.0",
+   "3.0",
+   "50",
+   "anesthetics",
+   "concentration",
+   "dangerous",
+   "different",
+   "facilitate",
+   "intubated",
+   "multiples",
+   "relaxants"
+  ]
+ },
+ "C28B-21": {
+  "rx": "<div class=\"rx-warn\">⚠ “Inhibiting ligand binding at NMDA receptor” also fits the trans, which lists suppression of the excitatory NMDA receptor (antagonism, as with nitrous oxide) as a mechanism; the key stays as printed.</div><p class=\"rx-star\">★ <b>Increasing chloride conductance</b> — anesthetics open the chloride channel of the <b>GABA-A receptor</b> and potassium channels, which <b>hyperpolarizes</b> the cell so it is less excitable.</p><ul><li>Many general anesthetics (especially <b>intravenous agents</b> and inhalational GABAergic drugs) enhance GABA-A receptor activity, increasing <b>chloride influx</b> into neurons.</li><li>This hyperpolarizes the neuronal membrane, reducing excitability and causing the <b>CNS depression</b> behind anesthesia.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Suppressing the activity of GABA receptor</b> is the opposite; anesthetics enhance the inhibitory GABA receptors. <b>Blocking activity of glycine</b> is also the opposite; glycine receptors are inhibitory and are enhanced. <b>Inhibiting ligand binding at NMDA receptor</b> reduces excitation and is a listed anesthetic mechanism, which is why it is flagged above.</p><p class=\"rx-pearl\"><i>Anesthesia = more inhibition (GABA chloride current) or less excitation (NMDA block).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "anesthetics",
+   "antagonism",
+   "depression",
+   "especially",
+   "excitability",
+   "excitable",
+   "excitation",
+   "excitatory",
+   "gabaergic",
+   "hyperpolarizes",
+   "increased",
+   "inhalational",
+   "inhibitory",
+   "intravenous",
+   "mechanism",
+   "potassium",
+   "receptors",
+   "resulting",
+   "suppression"
+  ]
+ },
+ "P27a-31": {
+  "rx": "<div class=\"rx-note\">Check: sodium channel block as an inhaled-anesthetic mechanism is not in the ANE 03 trans, which names opening of chloride and potassium channels.</div><p class=\"rx-star\">★ <b>Inhibits sodium channel</b> — blocking sodium entry stops <b>action potentials</b>, leaving the neuron less excitable.</p><ul><li>Inhibiting <b>sodium channels</b> affects the action potentials of neurons (<b>targeting neuronal activity</b>).</li><li>Other considerations in designing an agent are its <b>safety profile</b> (the side effects of the mechanism), its <b>comparative efficacy</b> and safety against existing anesthetics, and continued <b>research and development</b> of mechanisms.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Blocks potassium channel</b> is the opposite of what anesthetics do; they open potassium channels to hyperpolarize the cell. <b>Opens calcium channel</b> would increase excitation and transmitter release. <b>Closes chloride channel</b> is the opposite; anesthetics open chloride channels.</p><p class=\"rx-pearl\"><i>A good anesthetic target lowers excitability: open Cl⁻ or K⁺ channels, or block Na⁺ entry.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "03",
+   "anesthesia",
+   "anesthetics",
+   "comparative",
+   "considerations",
+   "continuous",
+   "development",
+   "different",
+   "effective",
+   "effectiveness",
+   "essential",
+   "evaluating",
+   "excitable",
+   "excitation",
+   "exploration",
+   "hyperpolarize",
+   "inhaled-anesthetic",
+   "inhibition",
+   "mechanisms",
+   "pharmacological",
+   "potentials",
+   "properties",
+   "supported",
+   "targeting",
+   "transmitter",
+   "understanding"
+  ]
+ },
+ "P27a-33": {
+  "rx": "<p class=\"rx-star\">★ <b>exhaled gas.</b> — <b>alveolus = arterial blood = brain</b>, and the monitor reads the agent in exhaled gas in <b>real time</b>, without a blood draw.</p><ul><li><b>Rapid assessment</b> allows quick adjustments to anesthetic delivery.</li><li>Exhaled gas levels closely <b>reflect arterial concentrations</b>.</li><li>Sampling is <b>non-invasive</b>, and <b>continuous monitoring</b> of trends helps manage the anesthetic.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>arterial blood.</b> reflects the brain level too, but it needs a blood draw and is not the fastest. <b>venous blood</b> reflects tissue uptake, not the brain level. <b>urine.</b> has nothing to do with the real-time anesthetic level.</p><p class=\"rx-pearl\"><i>End-tidal (exhaled) agent = alveolar = brain concentration.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "adjustments",
+   "anesthesia",
+   "assessment",
+   "concentrations",
+   "continuous",
+   "correlation",
+   "effectively",
+   "monitoring",
+   "non-invasive",
+   "real-time",
+   "regarding",
+   "technique"
+  ]
+ },
+ "P27a-35": {
+  "rx": "<p class=\"rx-star\">★ <b>Agent A</b> — its <b>FA/FI</b> rises the highest in the first 30 minutes, so it is the <b>least blood-soluble</b> agent, with the fastest onset and the fastest <b>recovery</b>.</p><ul><li>A higher FA/FI ratio means the agent is <b>less soluble in blood</b>, so it equilibrates with the brain more rapidly and allows quicker recovery.</li><li>Agents more insoluble in blood, like agent A, stay in the alveoli and reach equal concentrations faster, which is critical for <b>minimizing recovery time</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>FA/FI in the first 30 min</th><th>Recovery</th></tr></thead><tbody><tr><td><b>A</b></td><td><b>Highest</b></td><td>Rapid onset, <b>fastest</b> recovery</td></tr><tr><td>B</td><td>Lower than A</td><td>Still effective; recovery delayed compared with A</td></tr><tr><td>D</td><td>Significantly lower than A and B</td><td><b>Slower</b> recovery</td></tr><tr><td>E</td><td><b>Lowest</b></td><td>Least suitable for quick recovery</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27a-35.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Agent B</b>, <b>Agent D</b> and <b>Agent E</b> have lower FA/FI curves, so they are more soluble in blood and slower to wash out, which would delay discharge.</p><p class=\"rx-pearl\"><i>Highest FA/FI curve = least soluble = fastest in and out.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "blood-soluble",
+   "concentration",
+   "concentrations",
+   "discharge",
+   "effective",
+   "equilibrate",
+   "facilitating",
+   "implications",
+   "indicating",
+   "insoluble",
+   "minimizing",
+   "resulting",
+   "significantly",
+   "signifies",
+   "therefore"
+  ]
+ },
+ "P27a-85": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &lt; 2</b> — the <b>blood:gas</b> coefficient is directly proportional to <b>solubility in blood</b>, so 0.8 is less soluble than 1.8.</p><ul><li>A <b>lower</b> blood:gas coefficient means <b>less solubility</b> and a <b>faster onset</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses the relationship. <b>1 = 2</b> would make the coefficient meaningless for solubility.</p><p class=\"rx-pearl\"><i>Higher blood:gas coefficient = more soluble in blood = slower onset.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "indicates",
+   "meaningless",
+   "proportional",
+   "relationship",
+   "therefore"
+  ]
+ },
+ "P27a-94": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — agent B boils at <b>50 °C</b>, above the <b>27 °C</b> room, so it is a <b>volatile liquid</b> in the vaporizer, not a gas.</p><ul><li>An agent is a liquid at room temperature when its <b>boiling point</b> is above the room temperature.</li></ul><p class=\"rx-why\"><b>Why not False: False would mean it is a gas at 27 °C, which happens only when the boiling point is at or below room temperature, as with agent D, which boils at 27 °C.</b></p><p class=\"rx-pearl\"><i>Boiling point above room temperature = liquid (volatile) agent.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "50",
+   "vaporizer"
+  ]
+ },
+ "P27a-95": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — the table gives only <b>MAC</b>, <b>blood:gas coefficient</b> and <b>boiling point</b>; none of these measures <b>cardiotoxicity</b> or nephrotoxicity.</p><ul><li>The answer rests solely on the table, which is very limited in the information it gives.</li><li>Actual cardiotoxicity and <b>nephrotoxicity</b> are complex and depend on many factors: the specific agent, the patient’s health and other medications.</li></ul><p class=\"rx-why\"><b>Why not True: True would read toxicity off potency or solubility data, which the table does not support.</b></p><p class=\"rx-pearl\"><i>Potency and solubility tables say nothing about organ toxicity.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "cardiotoxicity",
+   "coefficient",
+   "including",
+   "information",
+   "medications",
+   "nephrotoxicity",
+   "solubility"
+  ]
+ },
+ "P27b-98": {
+  "rx": "<div class=\"rx-warn\">⚠ Check this key. The trans puts MAC-awake (0.3 to 0.5 MAC) above MAC-amnesia (0.25 MAC), which gives 1 &gt; 2, not the printed 1 &lt; 2; the printed key would make amnesia need more agent than loss of response to command. The key stays as printed.</div><p class=\"rx-star\">★ <b>1 &lt; 2</b> — this is the printed key; by the trans, <b>MAC-awake</b> sits above <b>MAC-amnesia</b>, which would give 1 &gt; 2 (see the warning).</p><ul><li><b>MAC-awake</b> is about <b>0.3–0.5 MAC</b>: loss of response to command.</li><li><b>MAC-amnesia</b> is about <b>0.25 MAC</b>, the lowest value on the trans comparison ladder (MAC-amnesia &lt; MAC-awake).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27b-98.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> is what the trans order gives, so it is the likely correct answer. <b>1 = 2</b> fails because the trans gives the two end points different MAC multiples.</p><p class=\"rx-pearl\"><i>Trans ladder: MAC-amnesia (0.25 MAC) is below MAC-awake (0.3–0.5 MAC).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0.25",
+   "0.3",
+   "0.5",
+   "different",
+   "mac-amnesia",
+   "mac-awake",
+   "multiples"
+  ]
+ },
+ "C27A-25": {
+  "rx": "<div class=\"rx-warn\">⚠ The trans also lists suppression of the excitatory NMDA receptor as an anesthetic mechanism, so “Inhibiting NMDA receptors” also fits; the key stays as printed.</div><p class=\"rx-star\">★ <b>Activating GABA receptors</b> — this opens <b>chloride (Cl⁻) channels</b> and <b>hyperpolarizes</b> the cell.</p><ul><li>Anesthetics hyperpolarize neurons by <b>opening</b> Cl⁻ channels and <b>opening</b> K⁺ channels, not by closing them.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Inhibiting NMDA receptors</b> is marked wrong by the samplex, though the trans lists it (see the warning). <b>Closing chloride ion channels</b> is the reverse; chloride channels should open to hyperpolarize. <b>Closing potassium ion channels</b> is the reverse; K⁺ channels should open to hyperpolarize.</p><p class=\"rx-pearl\"><i>Anesthetics open Cl⁻ and K⁺ channels, so the cell hyperpolarizes.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "cl-channels",
+   "excitatory",
+   "hyperpolarize",
+   "hyperpolarizes",
+   "mechanism",
+   "suppression"
+  ]
+ },
+ "C27C-30": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &lt; 2</b> — immobility in 50% of subjects is <b>1 MAC</b> by definition, while smooth intubation needs more: <b>1.3 MAC</b> in children and <b>3.0 MAC</b> in adults.</p><ul><li><b>1 MAC</b> immobilizes 50% of patients; <b>1.3 MAC</b> immobilizes 99%.</li><li><b>1.7–2.0 MAC</b> is needed to blunt the autonomic responses to noxious stimuli.</li><li>This paper’s summary gives <b>1.3–1.5 MAC</b> as the recommended level for optimal smooth endotracheal intubation; either way it is above 1 MAC.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses the order; MAC-EI is always above 1 MAC. <b>1 = 2</b> would make intubation need no more agent than immobility to incision.</p><p class=\"rx-pearl\"><i>Smooth intubation needs more than 1 MAC.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.3",
+   "1.5",
+   "1.7",
+   "2.0",
+   "3.0",
+   "99",
+   "autonomic",
+   "conditions",
+   "definition",
+   "immobilizes",
+   "recommended",
+   "responses"
+  ]
+ },
+ "C27D-26": {
+  "rx": "<p class=\"rx-star\">★ <b>An increase in 1 is followed by a decrease in 2</b> — more <b>blood loss</b> shortens the <b>time to onset</b> of anesthesia.</p><ul><li>With a <b>low cardiac output</b>, less agent is taken up by the blood, so a higher concentration stays in the <b>alveoli</b>.</li><li>Blood loss reduces flow to peripheral areas, and the <b>brain</b>, a preferential-flow organ, takes up the agent faster, so the onset comes sooner.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>An increase in 1 is followed by an increase in 2</b> would mean bleeding slows induction, but reduced uptake raises the alveolar concentration. <b>An increase in 1 does not change 2</b> would mean cardiac output has no effect on onset, but it is one of the trans determinants of uptake.</p><p class=\"rx-pearl\"><i>↓ cardiac output (bleeding) = ↑ alveolar concentration = faster onset.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "concentration",
+   "decreasing",
+   "determinants",
+   "explanation",
+   "increased",
+   "induction",
+   "peripheral",
+   "preferential-flow",
+   "remaining"
+  ]
+ },
+ "C26A-30": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &gt; 2</b> — inhaled agents are <b>cardiovascular depressants</b>, and at around <b>2 MAC</b> the autonomic responses (including heart rate) are blunted.</p><ul><li>Heart rate is therefore <b>higher at 1 MAC</b> than at 3 MAC.</li><li>From <b>1.7 to 2.0 MAC</b>, the autonomic responses to noxious stimuli (<b>tachycardia</b>, hypertension) are blunted.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>MAC</th><th>Effect</th></tr></thead><tbody><tr><td><b>0.3–0.5 MAC</b></td><td>Prevents voluntary response in 50% of patients</td></tr><tr><td><b>1 MAC</b></td><td>Immobilizes 50% of patients</td></tr><tr><td><b>1.3 MAC</b></td><td>Immobilizes 99% of patients</td></tr><tr><td><b>1.7–2.0 MAC</b></td><td>Blunts the autonomic response</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>1 &lt; 2</b> would make a deeper plane raise the heart rate, but a higher MAC depresses and blunts it. <b>1 = 2</b> ignores the dose-dependent depression.</p><p class=\"rx-pearl\"><i>Above 1.7–2.0 MAC the heart-rate response is blunted.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0.3",
+   "0.5",
+   "1.3",
+   "1.7",
+   "10",
+   "2.0",
+   "50",
+   "99",
+   "autonomic",
+   "cardiovascular",
+   "depressants",
+   "depresses",
+   "depression",
+   "dose-dependent",
+   "hypertension",
+   "immobilize",
+   "including",
+   "involving",
+   "responses",
+   "summarized",
+   "tachycardia",
+   "voluntary"
+  ]
+ },
+ "C26B-28": {
+  "rx": "<p class=\"rx-star\">★ <b>An increase in 1 is followed by a decrease in 2</b> — <b>hypercarbia</b> is a trans factor that <b>decreases MAC</b>.</p><ul><li>PaCO₂ and the inhaled anesthetic requirement are <b>indirectly proportional</b>.</li><li>A rise in PaCO₂ raises the <b>CSF hydrogen ion</b> concentration and lowers the pH; this acidosis enhances the sensitivity of CNS receptors to anesthetic agents, so MAC falls.</li><li>The result is a <b>lower inhaled anesthetic requirement</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C26B-28.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>An increase in 1 is followed by an increase in 2</b> would make hypercarbia increase MAC, but it is listed among the factors that decrease MAC. <b>An increase in 1 does not change 2</b> would make PaCO₂ irrelevant to MAC.</p><p class=\"rx-pearl\"><i>↑ PaCO₂ = ↓ CSF pH = ↓ MAC.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "concentration",
+   "decreased",
+   "decreases",
+   "hypercarbia",
+   "increased",
+   "increases",
+   "indirectly",
+   "irrelevant",
+   "proportional",
+   "receptors",
+   "sensitivity"
+  ]
+ },
+ "S25-30": {
+  "rx": "<p class=\"rx-star\">★ <b>ryanodine receptor</b> — malignant hyperthermia is an <b>autosomal dominant</b> defect of the ryanodine receptor, the calcium-release channel of the skeletal muscle sarcoplasmic reticulum.</p><ul><li>It comes from mutations in the gene encoding <b>ryanodine receptor type 1 (RyR1)</b>.</li><li>It is triggered by drugs for general anesthesia: <b>inhalation (volatile) anesthetics</b> and the depolarizing muscle relaxant <b>succinylcholine</b>.</li><li>It causes a drastic, uncontrolled increase in <b>oxidative metabolism</b> in skeletal muscle, leading to respiratory collapse and death.</li><li><b>Dantrolene</b> is the drug of choice for a malignant hyperthermia crisis; an <b>ice bath</b> also helps lower the patient’s body temperature.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>nicotinic receptor</b> is where succinylcholine acts, but it is not the defective structure. <b>dihydropyridine receptor</b> is the voltage sensor linked to the ryanodine receptor, not the defect the trans names. <b>SERCA pump</b> takes calcium back up; the problem is uncontrolled release, not reuptake.</p><p class=\"rx-pearl\"><i>Malignant hyperthermia = RyR1 defect, triggered by volatiles and succinylcholine, treated with dantrolene.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "anesthesia",
+   "anesthetic",
+   "anesthetics",
+   "autosomal",
+   "calcium-release",
+   "dantrolene-",
+   "defective",
+   "depolarizing",
+   "inhalation",
+   "metabolism",
+   "mutations",
+   "oxidative",
+   "respiratory",
+   "reticulum",
+   "sarcoplasmic",
+   "structure",
+   "succinylcholine",
+   "temperature",
+   "triggered",
+   "uncontrolled"
+  ]
+ },
+ "S25-68": {
+  "rx": "<div class=\"rx-note\">Check: the order of emergence steps is not set out in the ANE 03 trans.</div><p class=\"rx-star\">★ <b>turn off the inhalational anesthetic</b> — washing out the agent is the <b>first step</b> at the end of surgery and comes before the other choices.</p><ul><li><b>Oxygen</b> is continued to wash out the agent and keep the patient oxygenated.</li><li><b>Extubation</b> comes once the patient is breathing and awake enough, and transfer to the <b>PACU</b> after that.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>extubate the patient immediately</b> comes only once the patient is breathing and awake enough. <b>transport the patient to the PACU</b> comes after emergence and extubation. <b>turn off the oxygen flowmeter</b> is wrong; oxygen is continued.</p><p class=\"rx-pearl\"><i>End of surgery: agent off, oxygen on, extubate when awake, then PACU.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "03",
+   "breathing",
+   "continued",
+   "emergence",
+   "extubation",
+   "oxygenated"
+  ]
+ },
+ "S25-77": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — the table gives no <b>renal data</b>, so agent A cannot be called safe in <b>renal impairment</b>.</p><ul><li>The trans notes that inhaled anesthetics decrease <b>renal blood flow</b>, <b>GFR</b> and <b>urine output</b>.</li><li>The table’s <b>MAC</b> is the alveolar concentration that prevents movement in 50% of patients in response to a standardized stimulus: a measure of potency, not of safety.</li></ul><p class=\"rx-why\"><b>Why not True: True would draw a safety claim that the table does not support.</b></p><p class=\"rx-pearl\"><i>MAC and partition coefficients say nothing about renal safety.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "50",
+   "anesthetics",
+   "concentration",
+   "conditioner",
+   "standardized"
+  ]
+ },
+ "L25A-6": {
+  "rx": "<p class=\"rx-star\">★ <b>Item 1 is equal to item 2</b> — <b>blood solubility</b> (blood:gas coefficient) decides the <b>onset</b>; <b>potency</b> is set by lipid solubility (oil:gas coefficient).</p><ul><li>The <b>blood:gas</b> coefficient (blood = the capillary in the respiratory system, gas = the gas in the alveoli) is directly proportional to solubility in blood and is a measure of onset.</li><li>The <b>oil:gas</b> coefficient reflects <b>lipophilicity</b>, how lipid soluble the anesthetic is; it is a measure of potency: the more potent, the <b>lower the MAC</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Item is greater than item 2</b> and <b>Item 2 is greater than item 1</b> would tie potency to blood solubility, mixing up the two coefficients.</p><p class=\"rx-pearl\"><i>Blood solubility → onset; lipid solubility → potency.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "capillary",
+   "coefficient",
+   "coefficients",
+   "lipophilicity",
+   "partition",
+   "proportional",
+   "respiratory",
+   "solubility",
+   "watermark"
+  ]
+ },
+ "L25A-13": {
+  "rx": "<p class=\"rx-star\">★ <b>Item 1 is equal to item 2</b> — <b>MAC-BAR</b> is <b>1.7–2.0 MAC</b>, which for an agent with MAC 3 is <b>5.1–6 vol%</b>; both 6 and 7 vol% reach it.</p><ul><li><b>MAC-BAR</b> (MAC–blunt autonomic response) is the concentration required to block the <b>autonomic reflexes</b> to nociceptive stimuli.</li><li>It is roughly <b>twice the MAC</b> of the agent.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Item 1 is greater than item 2</b> would make the lower concentration more likely to blunt. <b>Item 2 is greater than item 1</b> treats 7 vol% as more likely, but once MAC-BAR is reached the response is blocked at both.</p><p class=\"rx-pearl\"><i>MAC-BAR is about twice the MAC; above it, the autonomic response is blocked.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.7",
+   "2.0",
+   "5.1",
+   "mac-blunt",
+   "nociceptive"
   ]
  }
 }
