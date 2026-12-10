@@ -290,11 +290,24 @@
   ]
  },
  "S29-100": {
-  "rat": [
-   [
-    "its own rationale says “Relationship: A”",
-    "its own rationale says the relationship is direct (more of 1, more of 2)"
-   ]
+  "rx": "<div class=\"rx-warn\">⚠ C27D-29 is printed with key an increase in 1 is followed by a decrease in 2, but its own rationale says the relationship is direct (more of 1, more of 2), and every other paper agrees that a higher volume % means more cardiorespiratory depression. Learn the direct relationship: an increase in 1 is followed by an increase in 2.</div><p class=\"rx-star\">★ <b>1 &lt; 2</b> — inhaled anesthetics depress the heart and lungs in a <b>dose-dependent</b> way, so <b>6 vol%</b> carries more risk than 3 vol%.</p><ul><li>Volume % is <b>directly</b> related to the risk of cardiovascular depression.</li><li>A more concentrated agent (e.g. <b>5 vol%</b> vs 1 vol%) puts the patient to sleep faster, but with more danger of cardiovascular depression; vol% is the percent of atmospheric pressure.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-100.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses the dose–effect relationship. <b>1 = 2</b> ignores it.</p><p class=\"rx-pearl\"><i>Higher vol% = faster onset and more cardiorespiratory depression.</i></p>",
+  "also_rx": {
+   "S28-97": "<ul><li>During incision a patient can be immobile yet still show an autonomic response, because a <b>higher MAC</b> is needed to block it.</li><li>The most potent agent is <b>halothane</b>, which immobilizes 50% of patients at <b>0.75</b> (its MAC); the least potent is <b>nitrous oxide</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-97.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "P27b-97": "",
+   "C27D-29": "",
+   "C26B-27": ""
+  },
+  "rx_src": [
+   "27",
+   "29",
+   "anesthetics",
+   "cardiovascular",
+   "concentration",
+   "dose-dependent",
+   "increases",
+   "rationale",
+   "relationship",
+   "respiratory"
   ]
  },
  "C28B-23": {
@@ -6059,6 +6072,637 @@
    "propylene",
    "temazepam",
    "watermark"
+  ]
+ },
+ "S29-76": {
+  "rx": "<div class=\"rx-note\">Each paper prints its own agents table, so the agent letters and the True/False keys differ between versions — every version below carries its own table. Rule: potency is read from MAC — the lowest MAC is the most potent.</div><p class=\"rx-star\">★ <b>False</b> — potency is read from <b>MAC</b>, and the lowest MAC is the most potent: agent A (MAC 1), not D (MAC 4, the <b>least potent</b>).</p><ul><li><b>MAC</b> (minimum alveolar concentration) is the alveolar concentration at steady state, at 1 atm, that immobilizes <b>50%</b> of patients; abolishing the response in <b>99%</b> needs <b>1.3 MAC</b> (if 1 MAC is 2 vol%, then 2.6 vol%).</li><li>MAC measures <b>potency</b>, inversely: the lower the volume percent that immobilizes the patient, the <b>more potent</b> the agent (at 1 vol%, an agent that immobilizes 50% is more potent than one needing more).</li><li>Potency goes with <b>lipophilicity</b> (the <b>oil:gas</b> coefficient): ↑ lipophilicity, ↑ potency, ↓ MAC. The oil:gas coefficient does not affect the onset.</li><li>Onset is read from the <b>blood:gas</b> coefficient instead, which is directly proportional to blood solubility (a B/G of 0.6 acts faster than one of 1.4).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-76.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would make the agent with the highest MAC the most potent, but the higher the MAC, the lower the potency.</b></p><p class=\"rx-pearl\"><i>Lowest MAC = most potent = most lipid soluble.</i></p>",
+  "also_rx": {
+   "S28-86": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Oil:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2.0</td><td>40</td></tr><tr><td>B</td><td>2.5</td><td>30</td></tr><tr><td>C</td><td>3.0</td><td>20</td></tr><tr><td>D</td><td>3.5</td><td>10</td></tr></tbody></table></div>",
+   "C28B-26": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>15</td><td>1.8</td></tr></tbody></table></div>",
+   "C28B-28": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>15</td><td>1.8</td></tr></tbody></table></div>",
+   "F27-72": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1.8</td></tr><tr><td>B</td><td>5</td><td>1.6</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>20</td><td>1.2</td></tr></tbody></table></div>",
+   "P27a-93": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th><th>Boiling point</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td><td>100</td></tr><tr><td>B</td><td>5</td><td>1.2</td><td>50</td></tr><tr><td>C</td><td>10</td><td>1.4</td><td>37</td></tr><tr><td>D</td><td>50</td><td>1.6</td><td>27</td></tr></tbody></table></div>",
+   "P27b-86": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas Partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2.0</td><td>1</td></tr><tr><td>B</td><td>2.5</td><td>1.2</td></tr><tr><td>C</td><td>3.0</td><td>1.4</td></tr><tr><td>D</td><td>3.5</td><td>1.8</td></tr></tbody></table></div>",
+   "C27A-26": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div>",
+   "C27A-28": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div>",
+   "C27B-26": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div>",
+   "C27C-21": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2</td><td>1.8</td></tr><tr><td>B</td><td>4</td><td>1.6</td></tr><tr><td>C</td><td>6</td><td>1.4</td></tr><tr><td>D</td><td>8</td><td>1.2</td></tr></tbody></table></div>",
+   "C27D-21": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1.9</td></tr></tbody></table></div>",
+   "C27D-23": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1.9</td></tr></tbody></table></div>",
+   "C26B-21": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas Coefficient</th></tr></thead><tbody><tr><td>W</td><td>2.0</td><td>2.5</td></tr><tr><td>X</td><td>1.5</td><td>1.2</td></tr><tr><td>Y</td><td>1.0</td><td>1.4</td></tr><tr><td>Z</td><td>0.7</td><td>1.8</td></tr></tbody></table></div>",
+   "S25-74": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S25-74.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "L25A-26": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>8</td><td>1</td></tr><tr><td>B</td><td>6</td><td>1.2</td></tr><tr><td>C</td><td>4</td><td>1.4</td></tr><tr><td>D</td><td>2</td><td>1.8</td></tr></tbody></table></div>",
+   "L25C-1": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1.2</td></tr><tr><td>C</td><td>3</td><td>1.4</td></tr><tr><td>D</td><td>4</td><td>1.8</td></tr></tbody></table></div><div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas Coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1.2</td></tr><tr><td>C</td><td>3</td><td>1.4</td></tr><tr><td>D</td><td>4</td><td>1.8</td></tr></tbody></table></div>",
+   "L25D-1": "",
+   "F28-67": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>2.5</td></tr><tr><td>B</td><td>2</td><td>1.0</td></tr><tr><td>C</td><td>3</td><td>1.2</td></tr><tr><td>D</td><td>4</td><td>1.5</td></tr></tbody></table></div>",
+   "C28A-26": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>15</td><td>1.8</td></tr></tbody></table></div>",
+   "C28A-28": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>15</td><td>1.8</td></tr></tbody></table></div>",
+   "C26A-21": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas Coefficient</th></tr></thead><tbody><tr><td>K</td><td>1.0</td><td>2.0</td></tr><tr><td>L</td><td>1.5</td><td>1.5</td></tr><tr><td>M</td><td>2.0</td><td>1.0</td></tr><tr><td>N</td><td>2.5</td><td>1.8</td></tr></tbody></table></div>"
+  },
+  "rx_src": [
+   "1",
+   "4",
+   "inversely",
+   "proportional",
+   "therefore"
+  ]
+ },
+ "S29-78": {
+  "rx": "<div class=\"rx-note\">Each paper prints its own agents table, so the agent letters and the True/False keys differ between versions — every version below carries its own table. Rule: induction speed is read from the blood:gas coefficient — the lowest blood:gas coefficient gives the fastest induction.</div><p class=\"rx-star\">★ <b>True</b> — induction speed is read from the <b>blood:gas</b> coefficient; B (1.2) is less soluble in blood than C (1.4), so its alveolar and brain partial pressure rise <b>faster</b>.</p><ul><li>The <b>blood:gas</b> coefficient (blood = the pulmonary capillary, gas = the alveolar gas) is directly proportional to <b>solubility in blood</b> and reflects the <b>onset</b>.</li><li>A lower coefficient means less soluble in blood, so alveolar and brain partial pressure rise faster and <b>induction is faster</b> (a B/G of 0.6 puts the patient to sleep faster than one of 1.4).</li><li>Blood solubility depends on <b>albumin, globulin, triglycerides and cholesterol</b>, which act as molecular sinks that bind the agent: more soluble → slower action.</li></ul><p class=\"rx-why\"><b>Why not False: False would make the more soluble agent faster, but a higher blood:gas coefficient means slower induction.</b></p><p class=\"rx-pearl\"><i>Lowest blood:gas coefficient = least soluble in blood = fastest induction.</i></p>",
+  "also_rx": {
+   "C28B-29": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>15</td><td>1.8</td></tr></tbody></table></div>",
+   "F27-74": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1.8</td></tr><tr><td>B</td><td>5</td><td>1.6</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>20</td><td>1.2</td></tr></tbody></table></div>",
+   "P27a-92": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th><th>Boiling point</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td><td>100</td></tr><tr><td>B</td><td>5</td><td>1.2</td><td>50</td></tr><tr><td>C</td><td>10</td><td>1.4</td><td>37</td></tr><tr><td>D</td><td>50</td><td>1.6</td><td>27</td></tr></tbody></table></div>",
+   "P27b-88": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas Partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2.0</td><td>1</td></tr><tr><td>B</td><td>2.5</td><td>1.2</td></tr><tr><td>C</td><td>3.0</td><td>1.4</td></tr><tr><td>D</td><td>3.5</td><td>1.8</td></tr></tbody></table></div>",
+   "C27A-29": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div>",
+   "C27B-28": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div>",
+   "C27C-23": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2</td><td>1.8</td></tr><tr><td>B</td><td>4</td><td>1.6</td></tr><tr><td>C</td><td>6</td><td>1.4</td></tr><tr><td>D</td><td>8</td><td>1.2</td></tr></tbody></table></div>",
+   "C27D-24": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1.9</td></tr></tbody></table></div>",
+   "C26B-23": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas Coefficient</th></tr></thead><tbody><tr><td>W</td><td>2.0</td><td>2.5</td></tr><tr><td>X</td><td>1.5</td><td>1.2</td></tr><tr><td>Y</td><td>1.0</td><td>1.4</td></tr><tr><td>Z</td><td>0.7</td><td>1.8</td></tr></tbody></table></div>",
+   "S25-78": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S25-78.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "L25A-19": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>8</td><td>1</td></tr><tr><td>B</td><td>6</td><td>1.2</td></tr><tr><td>C</td><td>4</td><td>1.4</td></tr><tr><td>D</td><td>2</td><td>1.8</td></tr></tbody></table></div>",
+   "L25C-4": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1.2</td></tr><tr><td>C</td><td>3</td><td>1.4</td></tr><tr><td>D</td><td>4</td><td>1.8</td></tr></tbody></table></div><div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas Coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1.2</td></tr><tr><td>C</td><td>3</td><td>1.4</td></tr><tr><td>D</td><td>4</td><td>1.8</td></tr></tbody></table></div>",
+   "L25D-3": "",
+   "C28A-29": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>15</td><td>1.8</td></tr></tbody></table></div>",
+   "C26A-23": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas Coefficient</th></tr></thead><tbody><tr><td>K</td><td>1.0</td><td>2.0</td></tr><tr><td>L</td><td>1.5</td><td>1.5</td></tr><tr><td>M</td><td>2.0</td><td>1.0</td></tr><tr><td>N</td><td>2.5</td><td>1.8</td></tr></tbody></table></div>"
+  },
+  "rx_src": [
+   "1.2",
+   "1.4",
+   "77",
+   "anesthesia",
+   "blood-gas",
+   "coefficient",
+   "indicates",
+   "partition",
+   "resulting",
+   "solubility"
+  ]
+ },
+ "S29-79": {
+  "rx": "<div class=\"rx-note\">Each paper prints its own agents table, so the agent letters and the True/False keys differ between versions — every version below carries its own table. Rule: lipid solubility goes with potency — the lowest MAC (highest oil:gas coefficient) is the most lipid soluble.</div><p class=\"rx-star\">★ <b>True</b> — <b>lipid solubility</b> goes with potency: the most lipid-soluble agent is the most potent and has the <b>lowest MAC</b>, which is agent A (MAC 1).</p><ul><li><b>MAC</b> (minimum alveolar concentration) is the alveolar concentration at steady state, at 1 atm, that immobilizes <b>50%</b> of patients; abolishing the response in <b>99%</b> needs <b>1.3 MAC</b> (if 1 MAC is 2 vol%, then 2.6 vol%).</li><li>MAC measures <b>potency</b>, inversely: the lower the volume percent that immobilizes the patient, the <b>more potent</b> the agent (at 1 vol%, an agent that immobilizes 50% is more potent than one needing more).</li><li>Potency goes with <b>lipophilicity</b> (the <b>oil:gas</b> coefficient): ↑ lipophilicity, ↑ potency, ↓ MAC. The oil:gas coefficient does not affect the onset.</li><li>Onset is read from the <b>blood:gas</b> coefficient instead, which is directly proportional to blood solubility (a B/G of 0.6 acts faster than one of 1.4).</li><li>So the agent with the <b>highest MAC</b> is the least potent and has the <b>smallest oil:gas</b> coefficient.</li></ul><p class=\"rx-why\"><b>Why not False: False would ignore the rule that more lipophilic means more potent and a lower MAC.</b></p><p class=\"rx-pearl\"><i>Most lipid soluble = highest oil:gas = most potent = lowest MAC.</i></p>",
+  "also_rx": {
+   "F27-75": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1.8</td></tr><tr><td>B</td><td>5</td><td>1.6</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>20</td><td>1.2</td></tr></tbody></table></div>",
+   "P27a-90": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th><th>Boiling point</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td><td>100</td></tr><tr><td>B</td><td>5</td><td>1.2</td><td>50</td></tr><tr><td>C</td><td>10</td><td>1.4</td><td>37</td></tr><tr><td>D</td><td>50</td><td>1.6</td><td>27</td></tr></tbody></table></div>",
+   "P27b-89": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas Partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2.0</td><td>1</td></tr><tr><td>B</td><td>2.5</td><td>1.2</td></tr><tr><td>C</td><td>3.0</td><td>1.4</td></tr><tr><td>D</td><td>3.5</td><td>1.8</td></tr></tbody></table></div>",
+   "C27A-27": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div>",
+   "C27B-27": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div>",
+   "C27B-29": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div>",
+   "C27C-24": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2</td><td>1.8</td></tr><tr><td>B</td><td>4</td><td>1.6</td></tr><tr><td>C</td><td>6</td><td>1.4</td></tr><tr><td>D</td><td>8</td><td>1.2</td></tr></tbody></table></div>",
+   "C27D-22": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1.9</td></tr></tbody></table></div>",
+   "C26A-24": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas Coefficient</th></tr></thead><tbody><tr><td>K</td><td>1.0</td><td>2.0</td></tr><tr><td>L</td><td>1.5</td><td>1.5</td></tr><tr><td>M</td><td>2.0</td><td>1.0</td></tr><tr><td>N</td><td>2.5</td><td>1.8</td></tr></tbody></table></div>",
+   "C26B-24": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas Coefficient</th></tr></thead><tbody><tr><td>W</td><td>2.0</td><td>2.5</td></tr><tr><td>X</td><td>1.5</td><td>1.2</td></tr><tr><td>Y</td><td>1.0</td><td>1.4</td></tr><tr><td>Z</td><td>0.7</td><td>1.8</td></tr></tbody></table></div>",
+   "S25-76": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S25-76.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "L25A-33": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>8</td><td>1</td></tr><tr><td>B</td><td>6</td><td>1.2</td></tr><tr><td>C</td><td>4</td><td>1.4</td></tr><tr><td>D</td><td>2</td><td>1.8</td></tr></tbody></table></div>",
+   "L25C-3": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1.2</td></tr><tr><td>C</td><td>3</td><td>1.4</td></tr><tr><td>D</td><td>4</td><td>1.8</td></tr></tbody></table></div><div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas Coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1.2</td></tr><tr><td>C</td><td>3</td><td>1.4</td></tr><tr><td>D</td><td>4</td><td>1.8</td></tr></tbody></table></div>",
+   "L25D-2": "",
+   "F28-69": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>2.5</td></tr><tr><td>B</td><td>2</td><td>1.0</td></tr><tr><td>C</td><td>3</td><td>1.2</td></tr><tr><td>D</td><td>4</td><td>1.5</td></tr></tbody></table></div>"
+  },
+  "rx_src": [
+   "1",
+   "76",
+   "coefficient",
+   "considered",
+   "indicating",
+   "lipid-soluble",
+   "lipophilic",
+   "solubility",
+   "therefore"
+  ]
+ },
+ "S29-91": {
+  "rx": "<div class=\"rx-note\">Versions ask either the time to onset or the rapidity of onset, so the sign of the answer flips between them. Rule: a longer / larger breathing circuit slows the onset.</div><p class=\"rx-star\">★ <b>True</b> — a <b>shorter breathing circuit</b> has less volume to fill, so the anesthetic reaches the alveoli faster; circuit length is <b>inversely</b> related to rapidity of onset.</p><ul><li>A long or large circuit takes more time to fill before the agent reaches the lungs.</li><li>About <b>1 hour</b> into anesthesia, the circuit is already saturated, so its length no longer matters.</li><li>More <b>oxygen flow</b> fills the circuit faster and picks up more vapor (e.g. 4 vs 2 L/min); after about 1 hour the oxygen volume no longer matters either.</li><li><b>Rate of onset</b> (rate of induction) is the speed of effect; <b>time to onset</b> (induction time) is the wait before the effect, so the sign of the answer flips between the two wordings.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Increase in</th><th>Rapidity of onset</th><th>Relationship</th></tr></thead><tbody><tr><td>Volume of oxygen (flow)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Volume of anesthetic (vol%)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Alveolar (minute) ventilation</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Length or capacity of breathing circuit</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Cardiac output</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Solubility in blood (blood:gas)</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Alveolar–venous difference</td><td>Slower</td><td><b>Inverse</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-91.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not False: False would make circuit length irrelevant, but a longer circuit takes more time to fill before the agent reaches the lungs.</b></p><p class=\"rx-pearl\"><i>Shorter or smaller breathing circuit = faster onset (until it is saturated).</i></p>",
+  "also_rx": {
+   "C29A-26": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-26.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C29B-25": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29B-25.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "S28-44": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-44.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "S28-95": "",
+   "P27a-88": "",
+   "P27b-44": "",
+   "P27b-95": "",
+   "C27A-24": "",
+   "C27B-24": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27B-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C27C-26": "",
+   "C27D-27": "",
+   "S25-29": "",
+   "S25-92": "",
+   "L25A-34": "",
+   "L25C-34": "",
+   "L25D-38": ""
+  },
+  "rx_src": [
+   "concentration",
+   "decreases",
+   "inversely",
+   "irrelevant"
+  ]
+ },
+ "S29-77": {
+  "rx": "<div class=\"rx-note\">Each paper prints its own agents table, so the agent letters and the True/False keys differ between versions — every version below carries its own table. Rule: blood solubility is read from the blood:gas coefficient — the highest coefficient is the most soluble in blood.</div><p class=\"rx-star\">★ <b>False</b> — blood solubility is read from the <b>blood:gas</b> coefficient, and agent A has the lowest (0.8), so it is the <b>least soluble</b> in blood; D (1.6) is the most soluble.</p><ul><li>A higher blood:gas coefficient means <b>greater solubility in blood</b>; a lower one means more insoluble.</li><li>The <b>blood:gas</b> coefficient reflects solubility in blood (the onset); the <b>oil:gas</b> coefficient reflects lipid solubility (the potency).</li><li><b>MAC</b> is the alveolar concentration at steady state, at 1 atm, that immobilizes half of patients; it measures potency, not blood solubility.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-77.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would confuse the lowest MAC (potency) with blood solubility; they are different properties.</b></p><p class=\"rx-pearl\"><i>Highest blood:gas = most soluble in blood = slowest onset.</i></p>",
+  "also_rx": {
+   "S28-87": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Oil:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2.0</td><td>40</td></tr><tr><td>B</td><td>2.5</td><td>30</td></tr><tr><td>C</td><td>3.0</td><td>20</td></tr><tr><td>D</td><td>3.5</td><td>10</td></tr></tbody></table></div>",
+   "C28B-27": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>15</td><td>1.8</td></tr></tbody></table></div>",
+   "F27-73": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1.8</td></tr><tr><td>B</td><td>5</td><td>1.6</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>20</td><td>1.2</td></tr></tbody></table></div>",
+   "P27a-91": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th><th>Boiling point</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td><td>100</td></tr><tr><td>B</td><td>5</td><td>1.2</td><td>50</td></tr><tr><td>C</td><td>10</td><td>1.4</td><td>37</td></tr><tr><td>D</td><td>50</td><td>1.6</td><td>27</td></tr></tbody></table></div>",
+   "P27b-87": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas Partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2.0</td><td>1</td></tr><tr><td>B</td><td>2.5</td><td>1.2</td></tr><tr><td>C</td><td>3.0</td><td>1.4</td></tr><tr><td>D</td><td>3.5</td><td>1.8</td></tr></tbody></table></div>",
+   "C27C-22": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2</td><td>1.8</td></tr><tr><td>B</td><td>4</td><td>1.6</td></tr><tr><td>C</td><td>6</td><td>1.4</td></tr><tr><td>D</td><td>8</td><td>1.2</td></tr></tbody></table></div>",
+   "C26A-22": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas Coefficient</th></tr></thead><tbody><tr><td>K</td><td>1.0</td><td>2.0</td></tr><tr><td>L</td><td>1.5</td><td>1.5</td></tr><tr><td>M</td><td>2.0</td><td>1.0</td></tr><tr><td>N</td><td>2.5</td><td>1.8</td></tr></tbody></table></div>",
+   "C26B-22": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas Coefficient</th></tr></thead><tbody><tr><td>W</td><td>2.0</td><td>2.5</td></tr><tr><td>X</td><td>1.5</td><td>1.2</td></tr><tr><td>Y</td><td>1.0</td><td>1.4</td></tr><tr><td>Z</td><td>0.7</td><td>1.8</td></tr></tbody></table></div>",
+   "S25-75": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S25-75.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "L25C-2": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1.2</td></tr><tr><td>C</td><td>3</td><td>1.4</td></tr><tr><td>D</td><td>4</td><td>1.8</td></tr></tbody></table></div>",
+   "F28-68": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>2.5</td></tr><tr><td>B</td><td>2</td><td>1.0</td></tr><tr><td>C</td><td>3</td><td>1.2</td></tr><tr><td>D</td><td>4</td><td>1.5</td></tr></tbody></table></div>",
+   "C28A-27": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>15</td><td>1.8</td></tr></tbody></table></div>"
+  },
+  "rx_src": [
+   "0.8",
+   "1.6",
+   "blood-gas",
+   "coefficient",
+   "different",
+   "indicates",
+   "partition",
+   "properties",
+   "solubility"
+  ]
+ },
+ "S29-92": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — increasing <b>alveolar ventilation</b> (rate or tidal volume) makes <b>FA/FI</b> rise faster and speeds onset.</p><ul><li><b>Minute ventilation</b> = tidal volume × respiratory rate; it is <b>directly</b> related to the rate of induction.</li><li>More ventilation brings in more agent, so the alveolar concentration rises faster: increased uptake, and the anesthetic works faster.</li><li>Onset is directly proportional to <b>alveolar ventilation</b>, oxygen volume and anesthetic volume, and inversely to circuit length, <b>cardiac output</b>, blood solubility and the A–V difference.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Increase in</th><th>Rapidity of onset</th><th>Relationship</th></tr></thead><tbody><tr><td>Volume of oxygen (flow)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Volume of anesthetic (vol%)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Alveolar (minute) ventilation</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Length or capacity of breathing circuit</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Cardiac output</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Solubility in blood (blood:gas)</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Alveolar–venous difference</td><td>Slower</td><td><b>Inverse</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S25-75.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not False: False would ignore the direct relationship between alveolar ventilation and rapidity of onset in the trans.</b></p><p class=\"rx-pearl\"><i>More ventilation (rate or tidal volume) = faster onset.</i></p>",
+  "also_rx": {
+   "S29-96": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-96.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C29A-27": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-27.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C29B-21": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29B-21.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "S28-92": "<div class=\"rx-tbl\"><table><thead><tr><th>Properties (INC)</th><th>Rapidity of Onset</th><th>Relationship</th></tr></thead><tbody><tr><td>Volume of Oxygen (Flow)</td><td>Faster</td><td>Direct</td></tr><tr><td>Volume of Anesthetic (Vol%)</td><td>Faster</td><td>Direct</td></tr><tr><td>Length of Breathing Circuit</td><td>Slower</td><td>Inverse</td></tr><tr><td>Alveolar Ventilation</td><td>Faster</td><td>Direct</td></tr><tr><td>Cardiac Output</td><td>Slower</td><td>Inverse</td></tr><tr><td>Solubility in Blood</td><td>Slower</td><td>Inverse</td></tr><tr><td>A-V Difference</td><td>Slower</td><td>Inverse</td></tr></tbody></table></div>",
+   "C28A-25": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-25.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C28B-25": "",
+   "P27a-83": "",
+   "P27b-92": "",
+   "C27C-28": "",
+   "S25-95": "",
+   "L25A-20": "",
+   "L25D-32": "",
+   "C29B-29": ""
+  },
+  "rx_src": [
+   "concentration",
+   "increases",
+   "relationship"
+  ]
+ },
+ "S29-94": {
+  "rx": "<div class=\"rx-note\">Versions ask either the time to onset or the rapidity of onset, so the sign of the answer flips between them. Rule: a higher cardiac output slows the onset (more agent is carried away from the alveoli).</div><p class=\"rx-star\">★ <b>False</b> — a higher <b>cardiac output</b> takes more agent away from the alveoli, so the alveolar (and brain) partial pressure rises <b>more slowly</b>.</p><ul><li><b>Uptake</b> (alveoli → blood) = cardiac output × solubility × alveolar–venous difference; the <b>alveolar concentration</b> is ultimately the principal factor for onset (alveoli = blood = brain).</li><li>A <b>bleeding or hypotensive</b> patient (low output) goes to sleep faster: less blood perfuses the pulmonary capillaries, more agent stays in the alveoli, and the flow is directed preferentially to vital organs such as the brain.</li><li>With a normal output, uptake is high but the agent is delivered to all other tissues, which takes time to saturate the brain.</li><li><b>Rate of onset</b> (rate of induction) is the speed of effect; <b>time to onset</b> (induction time) is the wait before the effect, so the sign of the answer flips between the two wordings.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Increase in</th><th>Rapidity of onset</th><th>Relationship</th></tr></thead><tbody><tr><td>Volume of oxygen (flow)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Volume of anesthetic (vol%)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Alveolar (minute) ventilation</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Length or capacity of breathing circuit</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Cardiac output</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Solubility in blood (blood:gas)</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Alveolar–venous difference</td><td>Slower</td><td><b>Inverse</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-94.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would reverse the trans’s rule: cardiac output is inversely related to rapidity of onset; a bleeding patient with low output goes to sleep faster.</b></p><p class=\"rx-pearl\"><i>Higher cardiac output = slower onset; the bleeding patient sleeps faster.</i></p>",
+  "also_rx": {
+   "C29B-24": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29B-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "S28-91": "",
+   "P27a-86": "",
+   "P27b-91": "",
+   "C27C-27": "",
+   "C26A-26": "",
+   "C26B-26": "",
+   "L25C-33": ""
+  },
+  "rx_src": [
+   "concentration",
+   "increased",
+   "induction",
+   "inversely"
+  ]
+ },
+ "C29A-23": {
+  "rx": "<div class=\"rx-note\">Versions ask either the time to onset or the rapidity of onset, so the sign of the answer flips between them. Rule in these samplexes: the elderly go to sleep faster than young adults.</div><p class=\"rx-star\">★ <b>1 &lt; 2</b> — the <b>75-year-old</b> goes to sleep faster: a smaller <b>FRC</b>, fewer <b>binding proteins</b> and a lower cardiac output all speed induction.</p><ul><li>Elderly patients may have atelectasis or decreased lung volume.</li><li>They are often poorly nourished, with less <b>albumin</b> and other proteins to bind the agent, so more is free in the circulation; their lower <b>cardiac output</b> also helps.</li><li>Likewise <b>pediatric</b> patients sleep faster than adults (less plasma protein and cholesterol to bind the agent), and <b>lean</b> patients faster than obese ones (less cholesterol and adipose tissue).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-23.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses this. <b>1 = 2</b> ignores the effect of age on FRC, protein binding and cardiac output.</p><p class=\"rx-pearl\"><i>Elderly, children and lean patients go to sleep faster: fewer binding sites, more free agent.</i></p>",
+  "also_rx": {
+   "S28-94": "",
+   "P27a-87": "",
+   "C26A-28": "",
+   "C26B-25": "",
+   "S25-93": "",
+   "L25A-30": "",
+   "L25D-33": ""
+  },
+  "rx_src": [
+   "induction",
+   "samplexes"
+  ]
+ },
+ "S29-41": {
+  "rx": "<p class=\"rx-star\">★ <b>Blood: gas partition coefficient</b> — it reflects <b>solubility in blood</b> and so the onset: the <b>lower</b> it is, the faster the induction.</p><ul><li>Agents with a low blood:gas coefficient are less soluble in blood, so the alveolar partial pressure rises quickly toward the inspired concentration and equilibrates faster with the <b>brain</b>.</li><li>The same coefficient governs both the <b>onset and offset</b> of inhaled agents.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-41.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-41_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-41_3.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Minimum alveolar concentration (MAC-BAR)</b> is the concentration that blocks <b>autonomic responses</b> to painful stimulation; it does not measure the speed of induction. <b>Primary receptor mechanism of action</b> decides effects such as hypnosis and immobility, not the speed of onset. <b>Oil: gas partition coefficient</b> reflects lipid solubility and <b>potency</b>, not speed. (Boiling point and MAC, offered in other versions, are not measures of speed either.)</p><p class=\"rx-pearl\"><i>Speed of onset → look at the blood:gas coefficient (smaller = faster).</i></p>",
+  "also_rx": {
+   "S28-41": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-41.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C28B-24": "",
+   "F27-11": "",
+   "P27b-41": "",
+   "C27B-21": "",
+   "F28-12": ""
+  },
+  "rx_src": [
+   "autonomic",
+   "determine",
+   "determines",
+   "equilibration",
+   "immobility",
+   "incorrect",
+   "inversely",
+   "pharmacological",
+   "responses",
+   "solubility",
+   "stimulation"
+  ]
+ },
+ "S29-97": {
+  "rx": "<div class=\"rx-note\">Rule: hypothermia lowers MAC and hyperthermia raises it, so the answer depends on which temperature is listed first.</div><p class=\"rx-star\">★ <b>1 &lt; 2</b> — <b>hypothermia</b> at 35 °C decreases MAC, so MAC is lower at 35 °C than at 37 °C.</p><ul><li>MAC is higher at 37 °C than at 35 °C because rising temperature, <b>hyperthermia below 42 °C</b>, increases the MAC needed.</li><li>Factors that <b>increase MAC</b>: age around <b>6 months</b>, <b>chronic ethanol</b>, acute excitatory drugs (amphetamines, cocaine, ephedrine), <b>hypernatremia</b>, <b>hyperthermia</b> below 42 °C, increased metabolism and <b>red hair</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-97.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses the effect of temperature. <b>1 = 2</b> is wrong because temperature changes MAC: hypothermia lowers it, and hyperthermia below 42 °C raises it.</p><p class=\"rx-pearl\"><i>Cold lowers MAC; fever below 42 °C raises it.</i></p>",
+  "also_rx": {
+   "C29B-22": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29B-22.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C28A-22": "",
+   "C27A-23": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27A-23.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C26A-29": "",
+   "S25-97": "",
+   "L25C-37": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/L25C-37.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>"
+  },
+  "rx_src": [
+   "42",
+   "concentration",
+   "decreases",
+   "hyperthermia",
+   "hypothermia",
+   "increases"
+  ]
+ },
+ "C29A-21": {
+  "rx": "<div class=\"rx-note\">Versions ask either the time to onset or the rapidity of onset, so the sign of the answer flips between them. Rule: a higher fresh gas (oxygen) flow speeds the onset.</div><p class=\"rx-star\">★ <b>1 &lt; 2</b> — a higher <b>oxygen flow</b> (4 L/min) picks up more vapor and <b>fills the circuit faster</b>, so induction is quicker.</p><ul><li>Oxygen (fresh gas) flow is <b>directly</b> related to the rapidity of onset and <b>inversely</b> to the time to onset: a higher LPM means less time to onset.</li><li>About 1 hour into anesthesia, the circuit is already filled with anesthetic and the oxygen volume no longer matters.</li><li><b>Rate of onset</b> (rate of induction) is the speed of effect; <b>time to onset</b> (induction time) is the wait before the effect, so the sign of the answer flips between the two wordings.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses the direct relationship between oxygen flow and rapidity of induction. <b>1 = 2</b> ignores it.</p><p class=\"rx-pearl\"><i>Higher fresh gas flow = faster induction.</i></p>",
+  "also_rx": {
+   "C26A-25": "",
+   "C26B-29": "",
+   "L25A-14": "",
+   "L25D-34": "",
+   "C29A-21": "",
+   "C29B-27": ""
+  },
+  "rx_src": [
+   "4",
+   "associated",
+   "increased",
+   "relationship",
+   "therefore"
+  ]
+ },
+ "S29-42": {
+  "rx": "<p class=\"rx-star\">★ <b>Minimum alveolar concentration</b> — <b>MAC</b> is the standard measure of <b>potency</b>: the alveolar concentration at 1 atm that prevents movement to a surgical stimulus in <b>50%</b> of patients.</p><ul><li>A lower MAC means <b>greater potency</b>, because a smaller concentration produces the effect; the most potent agent has the lowest MAC.</li><li>For example, if a new agent at <b>2%</b> keeps 50% of a test population from moving at incision, its MAC is 2%.</li><li>Potency goes with <b>lipid solubility</b> (the oil:gas coefficient); it does not affect onset, which depends only on the <b>blood:gas</b> coefficient (lower = more insoluble = faster).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-42.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-42_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Molecular weight of the volatile liquid anesthetic</b> is a physical property, not the clinical measure of potency. <b>Rate of alveolar concentration rise</b> relates to the speed of induction, mainly through the blood:gas coefficient. <b>Blood: gas partition coefficient</b> measures solubility in blood and predicts the speed of induction, not potency.</p><p class=\"rx-pearl\"><i>Potency = MAC (lower MAC, more potent); speed = blood:gas.</i></p>",
+  "also_rx": {
+   "S28-42": "",
+   "C28A-24": "",
+   "F27-12": "",
+   "P27b-42": "",
+   "C27A-22": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27A-22.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>"
+  },
+  "rx_src": [
+   "50",
+   "anesthesia",
+   "atmosphere",
+   "incorrect",
+   "indicates",
+   "induction",
+   "influenced",
+   "primarily",
+   "solubility",
+   "standardized"
+  ]
+ },
+ "S28-90": {
+  "rx": "<div class=\"rx-note\">Each paper prints its own agents table, so the agent letters and the True/False keys differ between versions — every version below carries its own table. Safety (organ toxicity) is not in a MAC / partition-coefficient table, so “hard to decide which is safest” is True.</div><p class=\"rx-star\">★ <b>True</b> — a table of <b>MAC</b> and partition coefficients shows only <b>potency</b> and solubility; it says nothing about the agents’ effects on <b>muscle</b>, so their safety cannot be judged from it.</p><ul><li>MAC measures potency (inversely), and the <b>blood:gas</b> coefficient measures solubility in blood, which sets the onset.</li><li>Neither gives information about an agent’s specific organ effects or <b>safety</b>.</li><li>Example: a B/G of <b>0.6</b> (blood 6 / gas 10) is less soluble than <b>1.4</b> (blood 14 / gas 10), so it acts faster; albumin, globulin, triglycerides and cholesterol in blood bind the agent.</li></ul><p class=\"rx-why\"><b>Why not False: False would claim the table shows organ safety, but MAC and the partition coefficients give only potency and solubility.</b></p><p class=\"rx-pearl\"><i>Potency and solubility tables cannot tell which agent is safest.</i></p>",
+  "also_rx": {
+   "P27b-90": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas Partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2.0</td><td>1</td></tr><tr><td>B</td><td>2.5</td><td>1.2</td></tr><tr><td>C</td><td>3.0</td><td>1.4</td></tr><tr><td>D</td><td>3.5</td><td>1.8</td></tr></tbody></table></div>",
+   "C27B-30": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27B-30.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C27C-25": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>2</td><td>1.8</td></tr><tr><td>B</td><td>4</td><td>1.6</td></tr><tr><td>C</td><td>6</td><td>1.4</td></tr><tr><td>D</td><td>8</td><td>1.2</td></tr></tbody></table></div>",
+   "L25A-35": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>8</td><td>1</td></tr><tr><td>B</td><td>6</td><td>1.2</td></tr><tr><td>C</td><td>4</td><td>1.4</td></tr><tr><td>D</td><td>2</td><td>1.8</td></tr></tbody></table></div>",
+   "L25C-5": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas partition coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1.2</td></tr><tr><td>C</td><td>3</td><td>1.4</td></tr><tr><td>D</td><td>4</td><td>1.8</td></tr></tbody></table></div>"
+  },
+  "rx_src": [
+   "coefficients",
+   "partition",
+   "partition-coefficient",
+   "properties",
+   "solubility"
+  ]
+ },
+ "S28-93": {
+  "rx": "<div class=\"rx-note\">Versions ask either the time to onset or the rapidity of onset, so the sign of the answer flips between them. Rule: a higher weight / BMI slows the onset.</div><p class=\"rx-star\">★ <b>1 &gt; 2</b> — the <b>lean</b> patient (BMI 20) goes to sleep faster; the <b>obese</b> patient has more <b>cholesterol and fat</b> to bind the agent.</p><ul><li>Obese patients have more <b>molecular sinks</b> (cholesterol and adipose) that bind the agent, so less is free: ↑ weight → ↑ solubility in blood → ↓ induction rate → ↑ induction time.</li><li>By the same rule, <b>pediatric</b> and <b>elderly</b> patients sleep faster than normal adults (less albumin to bind the agent).</li><li>Other factors: a higher <b>cardiac output</b> or a longer breathing circuit slows induction; age beyond 60 speeds it.</li><li><b>Rate of onset</b> (rate of induction) is the speed of effect; <b>time to onset</b> (induction time) is the wait before the effect, so the sign of the answer flips between the two wordings.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &lt; 2</b> reverses this. <b>1 = 2</b> ignores the effect of body fat on the free anesthetic.</p><p class=\"rx-pearl\"><i>Higher BMI or weight = slower induction.</i></p>",
+  "also_rx": {
+   "P27a-89": "",
+   "P27b-93": "",
+   "L25A-7": "",
+   "L25C-35": "",
+   "L25D-37": ""
+  },
+  "rx_src": [
+   "affecting",
+   "anesthetic",
+   "cholesterol",
+   "coefficient",
+   "partition"
+  ]
+ },
+ "S28-96": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &lt; 2</b> — preventing movement takes <b>1 MAC</b>, but blunting the hypertension and tachycardia takes <b>MAC-BAR</b>, 1.7–2.0 MAC.</p><ul><li><b>1 MAC</b> abolishes the motor response (immobility) to a surgical incision in 50% of patients.</li><li><b>MAC-BAR</b> blocks the <b>autonomic reflexes</b> to nociceptive stimuli: roughly twice the MAC.</li><li><b>MAC-awake</b> (0.3–0.5 MAC) is the end-tidal concentration that prevents appropriate voluntary responses to spoken commands in 50%: the person is awake but cannot follow commands.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses the order MAC-BAR &gt; MAC &gt; MAC-awake. <b>1 = 2</b> is wrong because a patient can be immobile yet still have an autonomic response at 1 MAC.</p><p class=\"rx-pearl\"><i>MAC-BAR (1.7–2.0) &gt; MAC (1) &gt; MAC-awake (0.3–0.5).</i></p>",
+  "also_rx": {
+   "P27b-96": "",
+   "C26A-27": "<div class=\"rx-tbl\"><table><thead><tr><th>1 MAC</th><th></th><th></th><th></th></tr></thead><tbody><tr><td>1.3 MAC</td><td></td><td></td><td>Immobilize 99% of patient</td></tr><tr><td>0.3 to 0.5 MAC</td><td></td><td></td><td></td></tr><tr><td>1.7 to 2.0 MAC</td><td></td><td>Blunt the autonomic respon</td><td></td></tr></tbody></table></div>",
+   "S25-100": "",
+   "L25C-40": "",
+   "L25D-39": ""
+  },
+  "rx_src": [
+   "0.3",
+   "0.5",
+   "1.7",
+   "11.3",
+   "2.0",
+   "autonomic",
+   "mac-awake",
+   "preventing"
+  ]
+ },
+ "C28A-30": {
+  "rx": "<div class=\"rx-note\">Each paper prints its own agents table, so the agent letters and the True/False keys differ between versions — every version below carries its own table. A table with MAC and blood:gas values does tell potency, lipid solubility and blood solubility, so “hard to decide” is False for these.</div><p class=\"rx-star\">★ <b>False</b> — the table does show <b>lipid solubility</b>: it goes with potency, so the agent with the <b>lowest MAC</b> (A) is the most lipid soluble.</p><ul><li>MAC is a measure of <b>potency</b>: the lower the volume percent, the greater the potency.</li><li><b>Lipophilicity</b> (the oil:gas coefficient) reflects how lipid soluble the agent is: the more potent, the lower the MAC; it does not affect the onset.</li><li>The <b>blood:gas</b> coefficient is directly proportional to blood solubility: a lower value is more insoluble and puts the patient to sleep faster.</li></ul><p class=\"rx-why\"><b>Why not True: True would mean the table cannot tell, but MAC alone ranks the agents by potency and lipid solubility.</b></p><p class=\"rx-pearl\"><i>From a MAC column alone you can rank potency and lipid solubility.</i></p>",
+  "also_rx": {
+   "C27A-30": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood: Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>5</td><td>1.2</td></tr><tr><td>C</td><td>10</td><td>1.4</td></tr><tr><td>D</td><td>50</td><td>1.8</td></tr></tbody></table></div>",
+   "C27D-25": "<div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1.9</td></tr></tbody></table></div><div class=\"rx-tbl\"><table><thead><tr><th>Agents</th><th>MAC</th><th>Blood:Gas Coefficient</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1.2</td></tr><tr><td>C</td><td>3</td><td>1.4</td></tr><tr><td>D</td><td>4</td><td>1.8</td></tr></tbody></table></div>",
+   "L25D-4": ""
+  },
+  "rx_src": [
+   "1.4",
+   "1.8",
+   "10",
+   "15",
+   "anesthesia",
+   "anesthetic",
+   "anesthetics",
+   "coefficient",
+   "insoluble",
+   "partition",
+   "proportional",
+   "solubility"
+  ]
+ },
+ "S29-43": {
+  "rx": "<p class=\"rx-star\">★ <b>MAC decreases due to additive central nervous system depression</b> — <b>acute ethanol</b> is on the trans list of factors that <b>decrease MAC</b>.</p><ul><li>Acute ethanol adds its own CNS depression, so less <b>volatile anesthetic</b> is needed.</li><li><b>Chronic</b> ethanol use does the opposite and <b>increases</b> MAC.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-43.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>MAC remains unchanged because ethanol acts on distinct brain receptors</b> is wrong: MAC does change. <b>MAC increases due to acutely elevated cardiac output</b> and <b>MAC increases due to hepatic enzyme induction</b> are wrong: acute ethanol does not increase MAC.</p><p class=\"rx-pearl\"><i>Acute alcohol lowers MAC; chronic alcohol raises it.</i></p>",
+  "also_rx": {
+   "S28-43": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-43.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "P27b-43": "",
+   "C27B-23": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27B-23.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>"
+  },
+  "rx_src": [
+   "explanation",
+   "incorrect"
+  ]
+ },
+ "S29-98": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &gt; 2</b> — a smaller <b>alveolar–venous difference</b> (50 mmHg) means less <b>uptake</b> by the blood, so the alveolar concentration rises faster.</p><ul><li><b>Uptake</b> = cardiac output × blood solubility × alveolar–venous difference; the more uptake, the slower the alveolar concentration rises.</li><li>So the A–V difference is <b>inversely</b> related to the rapidity of onset (20 mmHg is faster than 50 mmHg in a version).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-98.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &lt; 2</b> reverses the inverse relationship between the A–V difference and rapidity of onset. <b>1 = 2</b> ignores it.</p><p class=\"rx-pearl\"><i>Bigger A–V difference = more uptake = slower onset.</i></p>",
+  "also_rx": {
+   "S29-99": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-99.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C29B-23": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29B-23.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "P27a-82": "",
+   "C27D-28": ""
+  },
+  "rx_src": [
+   "concentration",
+   "indicates",
+   "relationship"
+  ]
+ },
+ "C29A-24": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &gt; 2</b> — the agent with the lower <b>oil:gas</b> coefficient (40) is less lipid soluble, <b>less potent</b>, and so has the <b>higher MAC</b>.</p><ul><li>The <b>oil:gas</b> coefficient reflects <b>lipophilicity</b> and is a measure of <b>potency</b>: the higher it is, the more potent the agent and the <b>lower the MAC</b> (MAC is like an EC50: less drug is needed to make 50% unresponsive).</li><li>It does <b>not</b> affect the onset; onset depends on the <b>blood:gas</b> coefficient (more insoluble in blood = faster onset).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &lt; 2</b> reverses the rule that higher lipophilicity means a lower MAC. <b>1 = 2</b> ignores it.</p><p class=\"rx-pearl\"><i>Higher oil:gas = more potent = lower MAC.</i></p>",
+  "also_rx": {
+   "S28-99": "",
+   "P27b-99": "",
+   "L25D-35": ""
+  },
+  "rx_src": [
+   "lipophilicity"
+  ]
+ },
+ "C29A-29": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — a higher <b>vol%</b> of anesthetic is more concentrated and puts the patient to sleep faster (a <b>direct</b> relationship).</p><ul><li>The volume of anesthetic is directly proportional to the speed of onset: <b>5 vol%</b> puts the patient to sleep faster than 1 vol%.</li><li>Vol% is the percent of <b>atmospheric pressure</b>; a higher vol% also brings more risk of cardiovascular depression.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not False: False would ignore the trans’s rule that the volume of anesthetic is directly related to rapidity of onset.</b></p><p class=\"rx-pearl\"><i>More vol% = faster onset (and more depression).</i></p>",
+  "also_rx": {
+   "C27D-30": "",
+   "C26B-30": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C26B-30.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "L25A-38": ""
+  },
+  "rx_src": [
+   "concentrated",
+   "relationship"
+  ]
+ },
+ "F28-11": {
+  "rx": "<p class=\"rx-star\">★ <b>Largest oil:gas partition coefficient</b> — the more <b>lipid soluble</b> the agent, the <b>more potent</b> and the lower its <b>MAC</b>.</p><ul><li>↑ lipophilicity → ↑ potency → ↓ MAC; the <b>least potent</b> agent has the smallest oil:gas coefficient.</li><li>The <b>blood:gas</b> coefficient relates to solubility in blood: lower = more insoluble = <b>faster onset</b>; potency does not affect the onset.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Smallest molecular weight</b> does not measure potency. <b>Highest MAC value</b> means the least potent. <b>Fastest onset time</b> depends on the blood:gas coefficient, not potency.</p><p class=\"rx-pearl\"><i>Most potent = largest oil:gas = lowest MAC.</i></p>",
+  "also_rx": {
+   "C27B-22": "",
+   "S25-99": "",
+   "F28-11": ""
+  },
+  "rx_src": [
+   "insoluble",
+   "solubility"
+  ]
+ },
+ "S29-45": {
+  "rx": "<p class=\"rx-star\">★ <b>Activation of post-synaptic potassium or GABA-A chloride channels</b> — opening <b>chloride or potassium</b> channels <b>hyperpolarizes</b> the cell, so it is less excitable.</p><ul><li>Hyperpolarization inhibits the <b>action potential</b>, which induces anesthesia.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-45.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-45_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Antagonism of post-synaptic GABA-A receptor chloride channels</b> would prevent or minimize hyperpolarization. <b>Inhibition of background two-pore domain potassium channels</b> works the same wrong way, reducing hyperpolarization. <b>Activation of ionotropic NMDA glutamate receptor channels</b> causes <b>depolarization</b> from calcium and sodium influx; anesthetics act on NMDA receptors as antagonists.</p><p class=\"rx-pearl\"><i>Anesthesia = hyperpolarization: open K⁺ or GABA-A Cl⁻ channels, or block NMDA.</i></p>",
+  "also_rx": {
+   "S28-45": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-45.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "C27B-25": ""
+  },
+  "rx_src": [
+   "activating",
+   "antagonist",
+   "antagonizing",
+   "depolarization",
+   "excitable",
+   "hyperopolarization",
+   "hyperpolarization",
+   "incorrect",
+   "potential",
+   "principle",
+   "receptors"
+  ]
+ },
+ "P27a-34": {
+  "rx": "<div class=\"rx-warn\">⚠ Sodium 150 mmol/L (hypernatremia) is also on the trans list of factors that increase MAC; the key stays as printed.</div><p class=\"rx-star\">★ <b>Chronic alcoholism</b> — chronic ethanol use <b>increases MAC</b>: tolerance means higher concentrations are needed for the same effect.</p><ul><li>An <b>acutely intoxicated</b> patient needs a <b>lower</b> dose; a <b>chronic alcoholic</b> needs a higher dose from tolerance to sedatives and anesthetics, and may have <b>hepatic disease</b> that affects the choice of drugs.</li><li>Alcohol intake raises the risk of postoperative complications in all operations; a “social drinker” must still be asked how often (daily = chronic consumer).</li><li>Factors that <b>decrease MAC</b> include <b>anemia</b> (hemoglobin below 5.0 g/dL), <b>hypothermia</b> and old age; <b>hypernatremia</b> and high temperature increase it.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Body temperature = 42 °C</b> is at the cut-off where hyperthermia stops raising MAC and starts lowering it. <b>Hemoglobin = 5.0 g/dL</b> is anemia, which decreases MAC. <b>Plasma sodium = 150 mmol/L</b> — see the warning above.</p><p class=\"rx-pearl\"><i>Chronic alcohol ↑ MAC; acute alcohol ↓ MAC.</i></p>",
+  "also_rx": {
+   "S25-94": "",
+   "L25C-38": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/L25C-38.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>"
+  },
+  "rx_src": [
+   "5",
+   "adjustments",
+   "anesthesia",
+   "anesthetic",
+   "anesthetics",
+   "associated",
+   "concentrations",
+   "conditions",
+   "decreases",
+   "effective",
+   "electrolyte",
+   "generally",
+   "hypernatremia",
+   "hyperthermia",
+   "hypothermia",
+   "implications",
+   "increases",
+   "indicates",
+   "individuals",
+   "influencing",
+   "management",
+   "necessitating",
+   "pharmacodynamics",
+   "physiological",
+   "requirements",
+   "requiring",
+   "significant",
+   "significantly",
+   "temperatures",
+   "tolerance",
+   "transport",
+   "understanding",
+   "variables",
+   "well-recognized"
+  ]
+ },
+ "S25-96": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &lt; 2</b> — the <b>lipid-soluble</b> agent is <b>more potent</b> and so has the <b>lower MAC</b>.</p><ul><li>The <b>oil:gas</b> coefficient reflects <b>lipophilicity</b> and is a measure of <b>potency</b>: the higher it is, the more potent the agent and the <b>lower the MAC</b> (MAC is like an EC50: less drug is needed to make 50% unresponsive).</li><li>It does <b>not</b> affect the onset; onset depends on the <b>blood:gas</b> coefficient (more insoluble in blood = faster onset).</li><li>↑ lipophilicity → ↑ potency (no effect on induction rate), whereas ↑ blood solubility → ↓ rate of induction and ↑ induction time.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses the rule that more lipophilic means a lower MAC. <b>1 = 2</b> ignores it.</p><p class=\"rx-pearl\"><i>Lipid soluble = potent = low MAC.</i></p>",
+  "also_rx": {
+   "L25C-36": "",
+   "L25A-17": "<ul><li>This paper’s notes name <b>isoflurane</b> as the most lipid soluble, with the lowest MAC because it is the most potent (another paper names <b>halothane</b> the most potent).</li></ul>"
+  },
+  "rx_src": [
+   "anesthesia",
+   "coefficient",
+   "lipid-soluble",
+   "lipophilic",
+   "lipophilicity",
+   "partition"
+  ]
+ },
+ "S25-98": {
+  "rx": "<p class=\"rx-star\">★ <b>1 = 2</b> — <b>gender</b> is one of the factors that do <b>not affect MAC</b>.</p><ul><li>Factors that do not affect MAC: <b>gender</b>, <b>thyroid function</b> and <b>hyperkalemia</b>.</li><li>So the vol% needed for any effect (e.g. sympatholysis) is the same in males and females.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> and <b>1 &lt; 2</b> would need sex to change MAC, which it does not.</p><p class=\"rx-pearl\"><i>Gender, thyroid function and hyperkalemia do not change MAC.</i></p>",
+  "also_rx": {
+   "L25A-32": "",
+   "L25D-36": ""
+  },
+  "rx_src": [
+   "hyperkalemia",
+   "watermark"
+  ]
+ },
+ "S29-93": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — a faster <b>heart rate</b> raises <b>cardiac output</b>, which increases uptake from the alveoli and slows the rise in alveolar concentration.</p><ul><li>Increased cardiac activity may increase anesthetic <b>uptake</b> from the alveoli, so a faster heart rate does not speed induction.</li><li>Cardiac output is <b>inversely</b> related to the rapidity of onset.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-93.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would make a higher output speed induction, but the trans says increased cardiac output slows onset.</b></p><p class=\"rx-pearl\"><i>Higher HR/cardiac output = slower onset.</i></p>",
+  "also_rx": {
+   "C29A-28": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-28.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>"
+  },
+  "rx_src": [
+   "accelerate",
+   "concentration",
+   "increased",
+   "increases",
+   "induction",
+   "necessarily"
+  ]
+ },
+ "S29-95": {
+  "rx": "<div class=\"rx-note\">Check: temperature is listed in the trans only as a factor in MAC, not onset.</div><p class=\"rx-star\">★ <b>False</b> — raising <b>body temperature</b> does not speed the onset; <b>hyperthermia</b> below 42 °C raises <b>MAC</b>, so more agent is needed.</p><ul><li>Increasing body temperature is not a reliable way to accelerate induction.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-93.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would need temperature to speed uptake, which is not among the trans’s factors for rapidity of onset.</b></p><p class=\"rx-pearl\"><i>Temperature changes MAC, not the speed of onset.</i></p>",
+  "also_rx": {
+   "C29A-30": ""
+  },
+  "rx_src": [
+   "1",
+   "2",
+   "42",
+   "accelerating",
+   "hyperthermia",
+   "induction"
+  ]
+ },
+ "C29A-22": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &gt; 2</b> — the agent with the lower <b>blood:gas</b> coefficient (0.5) is <b>less soluble</b> in blood, so its onset is <b>faster</b>.</p><ul><li>A less soluble agent builds up quickly in the alveoli, so alveolar, blood and brain partial pressures rise faster.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-22.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &lt; 2</b> reverses the inverse relationship. <b>1 = 2</b> ignores it.</p><p class=\"rx-pearl\"><i>Lower blood:gas = faster onset.</i></p>",
+  "also_rx": {
+   "C27C-29": ""
+  },
+  "rx_src": [
+   "relationship"
+  ]
+ },
+ "S28-100": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &gt; 2</b> — <b>malignant hyperthermia</b> is triggered by <b>volatile anesthetics</b> and depolarizing muscle relaxants, not by IV anesthetics.</p><ul><li>MH is an uncommon <b>autosomal dominant</b> disorder of the <b>ryanodine receptor</b> (a calcium release channel).</li><li>Triggers cause uncontrollable <b>calcium release</b> from the sarcoplasmic reticulum → muscle contraction → drastic, uncontrolled rise in skeletal muscle oxidative metabolism → circulatory collapse → death.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &lt; 2</b> and <b>1 = 2</b> are wrong because IV anesthetics are not MH triggers.</p><p class=\"rx-pearl\"><i>MH triggers: volatile agents and succinylcholine (depolarizing relaxants).</i></p>",
+  "also_rx": {
+   "P27b-100": ""
+  },
+  "rx_src": [
+   "13.1",
+   "anesthesia",
+   "autosomal",
+   "circulatory",
+   "contraction",
+   "depolarizing",
+   "metabolism",
+   "oxidative",
+   "relaxants",
+   "reticulum",
+   "ryanodine",
+   "sarcoplasmic",
+   "triggered",
+   "uncontrollable",
+   "uncontrolled"
+  ]
+ },
+ "C28A-23": {
+  "rx": "<p class=\"rx-star\">★ <b>Inhibiting NMDA receptor</b> — <b>ketamine</b> and <b>nitrous oxide</b> work mainly by inhibiting the NMDA receptor, a major <b>excitatory</b> receptor of the CNS.</p><ul><li>Many general anesthetics <b>enhance</b> the GABA-A receptor, which opens the <b>chloride channel</b>, hyperpolarizes the neuron and reduces excitability.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Inhibiting GABA receptor</b> is the opposite: anesthetics enhance it. <b>Closing chloride ion channel</b> is the opposite: they open it. <b>Blocking potassium ion channel</b> would typically increase neuronal excitability, the opposite of anesthesia.</p><p class=\"rx-pearl\"><i>Anesthesia = block excitation (NMDA) or boost inhibition (GABA-A receptor).</i></p>",
+  "also_rx": {
+   "P27b-45": ""
+  },
+  "rx_src": [
+   "anesthetic",
+   "anesthetics",
+   "excitability",
+   "excitatory",
+   "hyperpolarization",
+   "inhibitory",
+   "primarily",
+   "typically"
+  ]
+ },
+ "P27a-32": {
+  "rx": "<p class=\"rx-star\">★ <b>Vaporizer</b> — it converts the <b>liquid anesthetic</b> into a gas that the <b>oxygen</b> picks up.</p><ul><li>Oxygen enters the vaporizer, vaporizes the anesthetic, and carries the desired concentration to the patient.</li><li>Vaporizers need proper <b>calibration</b> for accurate dosing and regular maintenance checks; designs differ with the agent.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Flowmeter</b> sets the oxygen flow. <b>Common gas outlet</b> carries the gas mixture to the circuit. <b>Canister for CO2 absorber</b> removes exhaled CO₂.</p><p class=\"rx-pearl\"><i>Liquid → gas happens in the vaporizer.</i></p>",
+  "also_rx": {
+   "P27b-83": ""
+  },
+  "rx_src": [
+   "calibration",
+   "concentration",
+   "depending",
+   "different",
+   "essential",
+   "functionality",
+   "functioning",
+   "maintenance",
+   "necessary",
+   "vaporizers",
+   "vaporizes"
+  ]
+ },
+ "L25C-39": {
+  "rx": "<p class=\"rx-star\">★ <b>1 &lt; 2</b> — a higher <b>FA/FI</b> at 5 minutes (0.9) means the alveolar concentration is rising faster toward the inspired, so <b>onset is faster</b>.</p><ul><li><b>FA</b> is the fraction of anesthetic in the alveoli and <b>FI</b> the fraction inspired; at the start FI is higher, because it is the source.</li><li>If the BP drops during surgery and the concentration is too high, FI can be lowered so the patient is not too deep; after surgery, with the machine off (FI = 0), FI is below FA and the agent diffuses back out as the patient emerges.</li><li><b>FA/FI = 1</b> means the drug is equilibrated (equal partial pressures); a drug that equilibrates in 10 minutes is more soluble in blood than one that does in 1 minute, while an <b>insoluble</b> agent builds up rapidly in the alveoli.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses this. <b>1 = 2</b> ignores that FA/FI rises faster with the faster agent.</p><p class=\"rx-pearl\"><i>Faster FA/FI rise = less soluble agent = faster onset.</i></p>",
+  "also_rx": {
+   "L25D-40": ""
+  },
+  "rx_src": [
+   "0",
+   "10",
+   "accumulate",
+   "anesthetic",
+   "concentration",
+   "direction",
+   "dispersed",
+   "equilibrated",
+   "functions",
+   "insoluble"
   ]
  }
 }
