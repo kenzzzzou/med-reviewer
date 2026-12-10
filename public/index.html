@@ -605,13 +605,21 @@
   @media(min-width:1100px){
     .wrap.wide-q{max-width:1320px}
     .wrap.wide-t{max-width:1320px}
-    .qsplit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
-    .qmedia{position:sticky;top:calc(var(--tbh,0px) + 14px);max-height:calc(100vh - var(--tbh,0px) - 28px);overflow:auto;overscroll-behavior:contain}
-    .qmedia .idpics{grid-template-columns:1fr;margin:0;gap:10px}
-    .qmedia .idpics img{height:auto;max-height:calc((100vh - var(--tbh,0px) - 110px)/2);min-height:180px}
-    .qmedia .idpics.one img,.qmedia .idpics figure:only-child img{max-height:calc(100vh - var(--tbh,0px) - 80px)}
-    .qbody>.qtext:first-child{margin-top:0}
+    /* :where(:not(.sp-off)…) = unless a question with ink was drawn in the one-column layout (see INK below); keeps specificity unchanged */
+    .qsplit:where(:not(.sp-off)){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+    .qmedia:where(:not(.sp-off)>*){position:sticky;top:calc(var(--tbh,0px) + 14px);max-height:calc(100vh - var(--tbh,0px) - 28px);overflow:auto;overscroll-behavior:contain}
+    .qmedia:where(:not(.sp-off)>*) .idpics{grid-template-columns:1fr;margin:0;gap:10px}
+    .qmedia:where(:not(.sp-off)>*) .idpics img{height:auto;max-height:calc((100vh - var(--tbh,0px) - 110px)/2);min-height:180px}
+    .qmedia:where(:not(.sp-off)>*) .idpics.one img,.qmedia:where(:not(.sp-off)>*) .idpics figure:only-child img{max-height:calc(100vh - var(--tbh,0px) - 80px)}
+    .qbody:where(:not(.sp-off)>*)>.qtext:first-child{margin-top:0}
   }
+  /* a question with ink drawn in the two-column layout keeps it on a narrower screen (scaled to fit) */
+  .qsplit.sp-on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+  .sp-on>.qmedia{position:sticky;top:calc(var(--tbh,0px) + 14px);max-height:calc(100vh - var(--tbh,0px) - 28px);overflow:auto;overscroll-behavior:contain}
+  .sp-on>.qmedia .idpics{grid-template-columns:1fr;margin:0;gap:10px}
+  .sp-on>.qmedia .idpics img{height:auto;max-height:calc((100vh - var(--tbh,0px) - 110px)/2);min-height:180px}
+  .sp-on>.qmedia .idpics.one img,.sp-on>.qmedia .idpics figure:only-child img{max-height:calc(100vh - var(--tbh,0px) - 80px)}
+  .sp-on>.qbody>.qtext:first-child{margin-top:0}
   .idpics.one{grid-template-columns:minmax(0,520px);justify-content:center}
   .idpics figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
   .idpics img{width:100%;height:320px;object-fit:contain;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:zoom-in}
@@ -839,6 +847,43 @@
     .resumeitem{padding:8px 0;gap:6px}
     .resume-btns .btn{padding:7px 12px;font-size:13px;min-width:0}
   }
+  /* ---------- pen drawing (INK): ink layer, layout lock, toolbar ---------- */
+  :root{--ik-k:#1d2733;--ik-r:#d92d20;--ik-b:#1266d4;--ik-g:#15803d;--ik-y:#ffd43b}
+  [data-theme="dark"]{--ik-k:#f1f5f9;--ik-r:#f87171;--ik-b:#60a5fa;--ik-g:#4ade80;--ik-y:#facc15}
+  .ink-host{position:relative}
+  .ink-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .ink-svg-hl{z-index:5;mix-blend-mode:multiply;opacity:.6}   /* light theme: text stays dark under the highlighter */
+  [data-theme="dark"] .ink-svg-hl{mix-blend-mode:normal;opacity:.3}
+  .ink-svg-pen{z-index:6}
+  .ik-p{stroke:none}
+  .ik-p.ik-k{fill:var(--ik-k)}.ik-p.ik-r{fill:var(--ik-r)}.ik-p.ik-b{fill:var(--ik-b)}.ik-p.ik-g{fill:var(--ik-g)}
+  .ik-h{fill:none;stroke:var(--ik-y);stroke-linecap:round;stroke-linejoin:round}
+  .ink-wrap{display:flow-root;overflow-x:clip}
+  .ink-locked{animation:none;transform-origin:0 0}
+  .rev-mini[open]>.ink-wrap>.qcard{border:0;box-shadow:none;margin:0}
+  .ink-drawing{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .ink-drawing,.ink-drawing *{cursor:crosshair!important}
+  .ink-erasing,.ink-erasing *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='10' fill='white' fill-opacity='.55' stroke='%23556' stroke-width='1.5'/%3E%3C/svg%3E") 12 12,cell!important}
+  .ink-capture,.ink-capture *{touch-action:none}   /* fingers draw: no scrolling or zooming on the card */
+  .ink-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:3px;padding:5px 6px;
+    background:var(--card);border:1px solid var(--border);border-radius:999px;box-shadow:0 6px 24px rgba(16,24,40,.18);
+    max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+  .ink-b{flex:0 0 auto;width:38px;height:38px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;position:relative;padding:0}
+  .ink-b:hover{background:var(--grey)}
+  .ink-b.on{background:var(--blue-l);box-shadow:inset 0 0 0 2px var(--blue)}
+  .ink-b:disabled{opacity:.3;cursor:default;background:transparent}
+  .ink-b:focus-visible,.ink-sw:focus-visible{outline:3px solid var(--blue-b);outline-offset:1px}
+  .ink-er{position:absolute;left:0;right:0;bottom:1px;font-size:8.5px;font-weight:800;color:var(--blue);line-height:1}
+  .ink-sw{flex:0 0 auto;width:30px;height:38px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:999px}
+  .ink-sw i{width:18px;height:18px;border-radius:50%;display:block;box-shadow:0 0 0 1px var(--border)}
+  .ink-sw.on i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--blue)}
+  .ik-sw-k{background:var(--ik-k)}.ik-sw-r{background:var(--ik-r)}.ik-sw-b{background:var(--ik-b)}.ik-sw-g{background:var(--ik-g)}
+  .ink-size i{width:18px;height:2.5px;border-radius:2px;background:var(--ink);display:block}
+  .ink-size.thick i{height:6px;border-radius:3px}
+  .ink-sep{flex:0 0 1px;align-self:stretch;margin:5px 3px;background:var(--border)}
+  .btn-flag.ink-tg.on{background:var(--blue-l);color:var(--blue);border-color:var(--blue)}
+  @media(max-width:600px){.ink-tg-l{display:none}.ink-bar{border-radius:20px}.ink-b{width:34px;height:34px;font-size:16px}.ink-sw{width:26px;height:34px}}
+  @media print{.ink-bar{display:none}}
 </style>
 <script>
 try{
@@ -973,6 +1018,537 @@ try{
     </div>
   </div>
 </div>
+
+<script>
+/* ================================================================
+   PEN DRAWING ("🖊️ Draw") — ink over a question with a stylus, mouse or finger.
+   - Each stroke is tied to the part of the question it was drawn on: the stem, a choice (by its ORIGINAL
+     letter, so it follows the choice when choices are shuffled), a photo, or a block of the rationalization.
+     When that part moves (a photo loads, the rationalization opens), the ink moves with it.
+   - Once a question has ink, its card keeps the width it had when you drew (scaled down on a narrower
+     screen), so rotating an iPad or resizing a window never rewraps the text under your marks.
+   - Stylus mode (once an Apple Pencil / S Pen / Surface Pen is seen): the stylus draws, fingers scroll and tap.
+     All-input mode (mouse, trackpad, finger, rubber-tip stylus): the pen tool draws with everything, ✋ scrolls.
+     If a browser takes the stylus for scrolling (pointercancel), that device switches to all-input mode.
+   - Stored on this device only, in IndexedDB "medrev-ink" (never in localStorage, so it can't crowd out
+     progress, and NOT synced: lines wrap differently on Apple / Windows / Android). Backup export/import carry it as "_ink".
+   Strokes are smoothed with perfect-freehand 1.2.3 — MIT License, Copyright (c) 2021 Stephen Ruiz Ltd
+   (https://github.com/steveruiz/perfect-freehand), inlined below unchanged apart from its export line.
+=============================================================== */
+const INK=(function(){
+"use strict";
+const PF=(function(){const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*(.5-n))}const{min:a}=Math;function o(e,t,n){let r=a(1,t/n);return a(1,e+(a(1,1-r)-e)*(r*.275))}function s(e){return[-e[0],-e[1]]}function c(e,t){return[e[0]+t[0],e[1]+t[1]]}function l(e,t,n){return e[0]=t[0]+n[0],e[1]=t[1]+n[1],e}function u(e,t){return[e[0]-t[0],e[1]-t[1]]}function d(e,t,n){return e[0]=t[0]-n[0],e[1]=t[1]-n[1],e}function f(e,t){return[e[0]*t,e[1]*t]}function p(e,t,n){return e[0]=t[0]*n,e[1]=t[1]*n,e}function m(e,t){return[e[0]/t,e[1]/t]}function h(e){return[e[1],-e[0]]}function g(e,t){let n=t[0];return e[0]=t[1],e[1]=-n,e}function ee(e,t){return e[0]*t[0]+e[1]*t[1]}function _(e,t){return e[0]===t[0]&&e[1]===t[1]}function v(e){return Math.hypot(e[0],e[1])}function y(e,t){let n=e[0]-t[0],r=e[1]-t[1];return n*n+r*r}function b(e){return m(e,v(e))}function x(e,t){return Math.hypot(e[1]-t[1],e[0]-t[0])}function S(e,t,n){let r=Math.sin(n),i=Math.cos(n),a=e[0]-t[0],o=e[1]-t[1],s=a*i-o*r,c=a*r+o*i;return[s+t[0],c+t[1]]}function C(e,t,n,r){let i=Math.sin(r),a=Math.cos(r),o=t[0]-n[0],s=t[1]-n[1],c=o*a-s*i,l=o*i+s*a;return e[0]=c+n[0],e[1]=l+n[1],e}function w(e,t,n){return c(e,f(u(t,e),n))}function te(e,t,n,r){let i=n[0]-t[0],a=n[1]-t[1];return e[0]=t[0]+i*r,e[1]=t[1]+a*r,e}function T(e,t,n){return c(e,f(t,n))}const E=[0,0],D=[0,0],O=[0,0];function k(e,n){let r=T(e,b(h(u(e,c(e,[1,1])))),-n),i=[],a=1/13;for(let n=a;n<=1;n+=a)i.push(S(r,e,t*2*n));return i}function A(e,n,r){let i=[],a=1/r;for(let r=a;r<=1;r+=a)i.push(S(n,e,t*r));return i}function j(e,t,n){let r=u(t,n),i=f(r,.5),a=f(r,.51);return[u(e,i),u(e,a),c(e,a),c(e,i)]}function M(e,n,r,i){let a=[],o=T(e,n,r),s=1/i;for(let n=s;n<1;n+=s)a.push(S(o,e,t*3*n));return a}function ne(e,t,n){return[c(e,f(t,n)),c(e,f(t,n*.99)),u(e,f(t,n*.99)),u(e,f(t,n))]}function N(e,t,n){return e===!1||e===void 0?0:e===!0?Math.max(t,n):e}function re(e,t,n){return e.slice(0,10).reduce((e,r)=>{let i=r.pressure;return t&&(i=o(e,r.distance,n)),(e+i)/2},e[0].pressure)}function P(e,n={}){let{size:r=16,smoothing:a=.5,thinning:f=.5,simulatePressure:m=!0,easing:_=e=>e,start:v={},end:b={},last:x=!1}=n,{cap:S=!0,easing:w=e=>e*(2-e)}=v,{cap:T=!0,easing:P=e=>--e*e*e+1}=b;if(e.length===0||r<=0)return[];let F=e[e.length-1].runningLength,I=N(v.taper,r,F),L=N(b.taper,r,F),R=(r*a)**2,z=[],B=[],V=re(e,m,r),H=i(r,f,e[e.length-1].pressure,_),U,W=e[0].vector,G=e[0].point,K=G,q=G,J=K,Y=!1;for(let n=0;n<e.length;n++){let{pressure:a}=e[n],{point:s,vector:h,distance:v,runningLength:b}=e[n],x=n===e.length-1;if(!x&&F-b<3)continue;f?(m&&(a=o(V,v,r)),H=i(r,f,a,_)):H=r/2,U===void 0&&(U=H);let S=b<I?w(b/I):1,T=F-b<L?P((F-b)/L):1;H=Math.max(.01,H*Math.min(S,T));let k=(x?e[n]:e[n+1]).vector,A=x?1:ee(h,k),j=ee(h,W)<0&&!Y,M=A!==null&&A<0;if(j||M){g(E,W),p(E,E,H);for(let e=0;e<=1;e+=.07692307692307693)d(D,s,E),C(D,D,s,t*e),q=[D[0],D[1]],z.push(q),l(O,s,E),C(O,O,s,t*-e),J=[O[0],O[1]],B.push(J);G=q,K=J,M&&(Y=!0);continue}if(Y=!1,x){g(E,h),p(E,E,H),z.push(u(s,E)),B.push(c(s,E));continue}te(E,k,h,A),g(E,E),p(E,E,H),d(D,s,E),q=[D[0],D[1]],(n<=1||y(G,q)>R)&&(z.push(q),G=q),l(O,s,E),J=[O[0],O[1]],(n<=1||y(K,J)>R)&&(B.push(J),K=J),V=a,W=h}let X=[e[0].point[0],e[0].point[1]],Z=e.length>1?[e[e.length-1].point[0],e[e.length-1].point[1]]:c(e[0].point,[1,1]),Q=[],$=[];if(e.length===1){if(!(I||L)||x)return k(X,U||H)}else{I||L&&e.length===1||(S?Q.push(...A(X,B[0],13)):Q.push(...j(X,z[0],B[0])));let t=h(s(e[e.length-1].vector));L||I&&e.length===1?$.push(Z):T?$.push(...M(Z,t,H,29)):$.push(...ne(Z,t,H))}return z.concat($,B.reverse(),Q)}const F=[0,0];function I(e){return e!=null&&e>=0}function L(e,t={}){let{streamline:i=.5,size:a=16,last:o=!1}=t;if(e.length===0)return[];let s=.15+(1-i)*.85,l=Array.isArray(e[0])?e:e.map(({x:e,y:t,pressure:r=n})=>[e,t,r]);if(l.length===2){let e=l[1];l=l.slice(0,-1);for(let t=1;t<5;t++)l.push(w(l[0],e,t/4))}l.length===1&&(l=[...l,[...c(l[0],r),...l[0].slice(2)]]);let u=[{point:[l[0][0],l[0][1]],pressure:I(l[0][2])?l[0][2]:.25,vector:[...r],distance:0,runningLength:0}],f=!1,p=0,m=u[0],h=l.length-1;for(let e=1;e<l.length;e++){let t=o&&e===h?[l[e][0],l[e][1]]:w(m.point,l[e],s);if(_(m.point,t))continue;let r=x(t,m.point);if(p+=r,e<h&&!f){if(p<a)continue;f=!0}d(F,m.point,t),m={point:t,pressure:I(l[e][2])?l[e][2]:n,vector:b(F),distance:r,runningLength:p},u.push(m)}return u[0].vector=u[1]?.vector||[0,0],u}function R(e,t={}){return P(L(e,t),t)}return R;})();
+const NS="http://www.w3.org/2000/svg";
+const SETK="medrevlocal-ink";                 /* per-device settings (medrevlocal-* is never synced or backed up) */
+const PEN=[2.6,5],HL=[16,26];                /* line widths: thin / thick */
+const MIN_SCALE=0.6;                          /* never shrink a card with ink below 60% */
+const COLORS={k:"Ink",r:"Red",b:"Blue",g:"Green"};
+const INTERACTIVE="button,a,input,textarea,select,summary,label,[role=button]";
+const S=Object.assign({tool:"pen",color:"k",size:0,er:"stroke",input:"",penSeen:false,intro:false},
+  (()=>{try{const v=JSON.parse(localStorage.getItem(SETK));return v&&typeof v==="object"?v:{};}catch(e){return {};}})());
+S.on=false;
+if(!["pen","hl","eraser","hand"].includes(S.tool))S.tool="pen";
+if(!COLORS[S.color])S.color="k";
+S.size=S.size===1?1:0;
+const saveSet=()=>{try{localStorage.setItem(SETK,JSON.stringify({tool:S.tool,color:S.color,size:S.size,er:S.er,input:S.input,penSeen:S.penSeen,intro:S.intro}));}catch(e){}};
+/* "pen" = only a stylus (or mouse) draws; "all" = fingers draw too. Unset = automatic: all until a stylus is seen. */
+const inputMode=()=>S.input||(S.penSeen?"pen":"all");
+const touchDevice=()=>(navigator.maxTouchPoints||0)>0;
+const now=()=>performance.now();
+const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100;
+const toast=msg=>{try{showToast(msg);}catch(e){}};
+
+/* ---------- storage: IndexedDB, all records cached in memory ---------- */
+const INKS=new Map();                         /* question key → {v, w (locked card width), sp (1 = two-column layout), s:[strokes], t} */
+const dirty=new Set();let db=null,flushT=0,warned=false,persistAsked=false;
+const okStroke=st=>st&&typeof st==="object"&&typeof st.a==="string"&&Array.isArray(st.p)&&st.p.length>=2&&st.p.every(Number.isFinite)&&(st.t==="p"||st.t==="h")&&Number.isFinite(st.z);
+const okRec=r=>r&&typeof r==="object"&&Array.isArray(r.s)&&Number.isFinite(r.w)&&r.w>0&&r.s.every(okStroke);
+function openDb(){
+  return new Promise((res,rej)=>{
+    if(!window.indexedDB){rej(new Error("no IndexedDB"));return;}
+    let rq;try{rq=indexedDB.open("medrev-ink",1);}catch(e){rej(e);return;}
+    rq.onupgradeneeded=()=>{if(!rq.result.objectStoreNames.contains("q"))rq.result.createObjectStore("q");};
+    rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);rq.onblocked=()=>rej(new Error("blocked"));
+  });
+}
+const ready=openDb().then(d=>{db=d;return new Promise(res=>{
+  try{
+    const cur=d.transaction("q","readonly").objectStore("q").openCursor();
+    cur.onsuccess=()=>{const c=cur.result;if(c){if(okRec(c.value)&&c.value.s.length)INKS.set(String(c.key),c.value);c.continue();}else res();};
+    cur.onerror=()=>res();
+  }catch(e){res();}
+});}).catch(()=>{db=null;}).then(()=>{if(remount)remount();});
+function warn(){if(warned)return;warned=true;toast(db?"⚠️ Couldn't save your drawing: this browser's storage is full.":"⚠️ This browser can't store drawings (private mode?). They'll be gone when you close the tab.");}
+function flush(){
+  clearTimeout(flushT);
+  if(!dirty.size)return Promise.resolve();
+  if(!db){dirty.clear();warn();return Promise.resolve();}
+  const keys=[...dirty];dirty.clear();
+  return new Promise(res=>{
+    try{
+      const tx=db.transaction("q","readwrite"),st=tx.objectStore("q");
+      for(const k of keys){const r=INKS.get(k);if(r&&r.s.length)st.put(r,k);else st.delete(k);}
+      tx.oncomplete=()=>res();tx.onerror=tx.onabort=()=>{warn();res();};
+    }catch(e){warn();res();}
+  });
+}
+function save(key){
+  dirty.add(key);clearTimeout(flushT);flushT=setTimeout(flush,400);
+  if(!persistAsked){persistAsked=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}}
+}
+addEventListener("pagehide",flush);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();});
+const hasInk=key=>{const r=INKS.get(key);return !!(r&&r.s.length);};
+const keyOf=q=>q&&Array.isArray(q._r)?q._r.join("|"):null;   /* same key as weakKey(): the question's source reference */
+
+/* ---------- undo / redo (per question, this visit only) ---------- */
+const UNDO=new Map(),REDO=new Map();
+const snap=key=>{const r=INKS.get(key);return r&&r.s.length?JSON.stringify(r):null;};
+const stack=(M,key)=>{let a=M.get(key);if(!a){a=[];M.set(key,a);}return a;};
+function pushUndo(key,before){const u=stack(UNDO,key);u.push(before);if(u.length>100)u.shift();REDO.delete(key);}
+function restore(key,s){
+  if(s)INKS.set(key,JSON.parse(s));else INKS.delete(key);
+  save(key);
+  mounts.forEach(m=>{if(m.key===key)schedule(m);});
+  updateBar();
+}
+function undo(){const m=cur();if(!m)return;const u=UNDO.get(m.key);if(!u||!u.length)return;stack(REDO,m.key).push(snap(m.key));restore(m.key,u.pop());}
+function redo(){const m=cur();if(!m)return;const r=REDO.get(m.key);if(!r||!r.length)return;stack(UNDO,m.key).push(snap(m.key));restore(m.key,r.pop());}
+function clearPage(){
+  const m=cur();if(!m||!hasInk(m.key))return;
+  pushUndo(m.key,snap(m.key));INKS.delete(m.key);REDO.delete(m.key);
+  save(m.key);schedule(m);updateBar();
+  toast("🗑 Page cleared. Tap ↶ to bring it back.");
+}
+
+/* ---------- mounting an ink layer on a question card ---------- */
+let mounts=[],remount=null,rafQ=new Set(),rafId=0;
+function prune(){mounts=mounts.filter(m=>{if(m.card.isConnected)return true;if(m.ro)m.ro.disconnect();return false;});}
+function mount(card,q,edit){
+  const key=keyOf(q);
+  if(!card||!key)return null;
+  const had=mounts.find(m=>m.card===card);if(had){schedule(had);return had;}
+  if(!edit&&!hasInk(key))return null;
+  const m={card,q,key,edit,wrap:null};
+  card.classList.add("ink-host");
+  const layer=cls=>{const v=document.createElementNS(NS,"svg");v.setAttribute("class","ink-svg "+cls);v.setAttribute("aria-hidden","true");const g=document.createElementNS(NS,"g");v.appendChild(g);card.appendChild(v);return [v,g];};
+  [m.svgHl,m.gHl]=layer("ink-svg-hl");   /* highlighter: its own layer, blended under the text */
+  [m.svg,m.gPen]=layer("ink-svg-pen");
+  if(window.ResizeObserver){m.ro=new ResizeObserver(()=>schedule(m));m.ro.observe(card);if(card.parentElement)m.ro.observe(card.parentElement);}
+  card.querySelectorAll("img").forEach(im=>{if(!im.complete)im.addEventListener("load",()=>schedule(m),{once:true});});
+  const qm=card.querySelector(".qmedia");   /* wide screens: the photo column is sticky and scrolls on its own, so its ink must follow */
+  if(qm){m.media=qm;qm.addEventListener("scroll",()=>schedule(m),{passive:true});}
+  mounts.push(m);
+  modeClasses(m);
+  layout(m);
+  return m;
+}
+addEventListener("scroll",()=>{for(const m of mounts)if(m.media&&hasInk(m.key)&&getComputedStyle(m.media).position==="sticky")schedule(m);},{passive:true});
+function schedule(m){rafQ.add(m);if(!rafId)rafId=requestAnimationFrame(()=>{rafId=0;const q=[...rafQ];rafQ.clear();q.forEach(layout);});}
+function layout(m){if(!m.card.isConnected)return;lock(m);draw(m);}
+
+/* Layout lock: a card with ink is laid out at the width it had when the first stroke was drawn,
+   with the same one- or two-column photo layout, and scaled down (never up) to fit. */
+function lock(m){
+  const rec=INKS.get(m.key),card=m.card,sp=card.querySelector(".qsplit");
+  const host=m.wrap||card.parentElement,avail=host?host.clientWidth:0;
+  /* on a much narrower screen (a phone) shrinking would make the text unreadable: lay it out normally instead */
+  const on=!!(rec&&rec.s.length)&&!(avail>0&&avail/rec.w<MIN_SCALE);
+  if(!on){
+    if(m.wrap){card.style.width=card.style.transform=card.style.marginLeft=card.style.marginRight="";m.wrap.style.height="";card.classList.remove("ink-locked");}
+    if(sp)sp.classList.remove("sp-on","sp-off");
+    return;
+  }
+  if(!m.wrap){
+    const w=document.createElement("div");w.className="ink-wrap";
+    card.parentNode.insertBefore(w,card);w.appendChild(card);m.wrap=w;
+    if(m.ro)m.ro.observe(w);
+  }
+  if(sp&&m.edit){sp.classList.toggle("sp-on",rec.sp===1);sp.classList.toggle("sp-off",rec.sp!==1);}
+  card.classList.add("ink-locked");
+  card.style.width=rec.w+"px";
+  const s=avail>0?Math.min(1,avail/rec.w):1;
+  if(s<0.999){
+    card.style.transform="scale("+s+")";card.style.marginLeft=card.style.marginRight="0";
+    const cs=getComputedStyle(card);
+    m.wrap.style.height=(parseFloat(cs.marginTop)+card.offsetHeight*s+parseFloat(cs.marginBottom))+"px";
+  }else{
+    card.style.transform="";card.style.marginLeft=card.style.marginRight="auto";m.wrap.style.height="";
+  }
+}
+
+/* screen ↔ ink coordinates: px inside the card, before any scaling */
+function frame(m){
+  const cr=m.card.getBoundingClientRect(),s=m.card.offsetWidth?cr.width/m.card.offsetWidth:1,sr=m.svg.getBoundingClientRect();
+  return {s:s>0?s:1,x:sr.left,y:sr.top};
+}
+function anchors(m,F){
+  F=F||frame(m);
+  const A=new Map(),card=m.card,q=m.q;
+  const put=(id,el,img)=>{
+    const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+    let x=(r.left-F.x)/F.s,y=(r.top-F.y)/F.s,w=r.width/F.s,h=r.height/F.s;
+    if(img){   /* a photo: use the picture itself, not its letterboxed box */
+      const nw=el.naturalWidth,nh=el.naturalHeight,fit=getComputedStyle(el).objectFit;
+      if(nw&&nh&&(fit==="contain"||fit==="scale-down")){
+        let k=Math.min(w/nw,h/nh);if(fit==="scale-down")k=Math.min(k,1);
+        const cw=nw*k,ch=nh*k;x+=(w-cw)/2;y+=(h-ch)/2;w=cw;h=ch;
+      }
+    }
+    A.set(id,{x,y,w,h,img:!!img});
+  };
+  put("c",card);
+  const qt=card.querySelector(".qtext");if(qt)put("q",qt);
+  card.querySelectorAll(".opts .opt").forEach((el,k)=>{const o=Array.isArray(q._p)?q._p[k]:k;if(o!=null)put("o"+o,el);});
+  const seen={};
+  card.querySelectorAll("img").forEach(el=>{
+    const src=(el.getAttribute("src")||"").split(/[?#]/)[0].split("/").pop();if(!src)return;
+    const n=seen[src]=(seen[src]||0)+1;put("i:"+src+(n>1?"#"+n:""),el,true);
+  });
+  const ex=card.querySelector(".explain");
+  if(ex){put("xe",ex);const eb=ex.querySelector(".ex-body");if(eb){put("xb",eb);[...eb.children].forEach((el,i)=>put("x"+i,el));}}
+  return A;
+}
+function pick(A,x,y){   /* the smallest part of the question under the pen */
+  let best="c",ba=Infinity;
+  A.forEach((a,id)=>{if(id==="c")return;if(x>=a.x&&x<=a.x+a.w&&y>=a.y&&y<=a.y+a.h){const ar=a.w*a.h;if(ar<ba){ba=ar;best=id;}}});
+  return best;
+}
+
+/* ---------- drawing ---------- */
+const DC=new WeakMap();   /* stroke → its SVG path, computed once */
+function outlineD(pts){
+  if(!pts.length)return "";
+  const n=pts.length;let d="M"+r2(pts[0][0])+" "+r2(pts[0][1])+"Q";
+  for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];d+=r2(a[0])+" "+r2(a[1])+" "+r2((a[0]+b[0])/2)+" "+r2((a[1]+b[1])/2)+" ";}
+  return d+"Z";
+}
+function dOf(st,live){
+  const p=st.p;
+  if(st.t==="h"){let d="M"+p[0]+" "+p[1]+(p.length===2?" l0.01 0":"");for(let i=2;i<p.length;i+=2)d+=" L"+p[i]+" "+p[i+1];return d;}
+  const pts=[];for(let i=0,j=0;i<p.length;i+=2,j++)pts.push(st.r?[p[i],p[i+1],st.r[j]/100]:[p[i],p[i+1]]);
+  return outlineD(PF(pts,{size:st.z,thinning:st.r?0.6:0.45,smoothing:0.5,streamline:0.45,simulatePressure:!st.r,last:!live}));
+}
+function pathEl(st,a,d){
+  const p=document.createElementNS(NS,"path");
+  p.setAttribute("class",(st.t==="h"?"ik-h":"ik-p")+" ik-"+st.c);
+  if(st.t==="h")p.setAttribute("stroke-width",st.z);
+  place(p,st,a);p.setAttribute("d",d);
+  return p;
+}
+function place(p,st,a){const f=st.k&&a.img?a.w/st.k:1;p.setAttribute("transform","translate("+r2(a.x)+" "+r2(a.y)+")"+(f!==1?" scale("+Math.round(f*1e4)/1e4+")":""));}
+function draw(m){
+  m.gHl.textContent="";m.gPen.textContent="";
+  const rec=INKS.get(m.key);
+  if(rec&&rec.s.length){
+    const A=anchors(m);
+    for(const st of rec.s){
+      const a=A.get(st.a);if(!a||(!m.edit&&st.a==="c"))continue;   /* review list: a different card layout, so only ink tied to a part of the question */
+      let d=DC.get(st);if(!d){d=dOf(st,false);DC.set(st,d);}
+      (st.t==="h"?m.gHl:m.gPen).appendChild(pathEl(st,a,d));
+    }
+  }
+  if(act&&act.m===m&&act.el)(act.st.t==="h"?m.gHl:m.gPen).appendChild(act.el);
+}
+
+/* ---------- input ---------- */
+let act=null,liveRaf=0,lastPenDown=0,noClickUntil=0,noClickCard=null,synth=false;
+const cur=()=>{prune();for(let i=mounts.length-1;i>=0;i--)if(mounts[i].edit)return mounts[i];return null;};
+const hostOf=t=>{if(!t||!t.closest)return null;for(const m of mounts)if(m.edit&&m.card.isConnected&&m.card.contains(t))return m;return null;};
+function local(F,e){return [(e.clientX-F.x)/F.s,(e.clientY-F.y)/F.s];}
+function onDown(e){
+  const type=e.pointerType||"mouse";
+  if(type==="pen"){lastPenDown=now();if(!S.penSeen){S.penSeen=true;saveSet();refreshModes();}}
+  if(!S.on||act||!e.isPrimary)return;
+  const m=hostOf(e.target);if(!m)return;
+  let tool=S.tool;
+  if(type==="pen"&&((e.buttons&32)||(e.buttons&2)||e.button===5||e.button===2))tool="eraser";   /* Surface/Wacom eraser end, S Pen button */
+  else if(tool==="hand")return;
+  if(type==="touch"&&inputMode()==="pen")return;             /* stylus mode: fingers scroll and tap as usual */
+  if(type==="mouse"&&e.button!==0)return;
+  e.preventDefault();
+  try{m.card.setPointerCapture(e.pointerId);}catch(_){}
+  const F=frame(m),[x,y]=local(F,e);
+  act={m,id:e.pointerId,type,tool,F,cx:e.clientX,cy:e.clientY,t0:now(),moved:false,target:e.target};
+  if(tool==="eraser"){act.A=anchors(m,F);act.rad=type==="touch"?16:11;act.before=snap(m.key);act.changed=false;eraseAt(x,y);return;}
+  const A=anchors(m,F),id=pick(A,x,y),a=A.get(id)||{x:0,y:0,w:0,img:false};
+  act.ax=a.x;act.ay=a.y;
+  const hl=tool==="hl";
+  act.st={a:id,t:hl?"h":"p",c:hl?"y":S.color,z:(hl?HL:PEN)[S.size],p:[]};
+  if(a.img)act.st.k=r1(a.w);
+  act.pr=[];act.realP=false;
+  act.el=pathEl(act.st,{x:a.x,y:a.y,w:a.w,img:false},"");
+  (hl?m.gHl:m.gPen).appendChild(act.el);
+  addPts(e);
+}
+function addPts(e){
+  const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];
+  const list=evs.length?evs:[e],p=act.st.p;
+  for(const ev of list){
+    if(!act.moved&&Math.hypot(ev.clientX-act.cx,ev.clientY-act.cy)>4)act.moved=true;
+    const [x,y]=local(act.F,ev),px=r1(x-act.ax),py=r1(y-act.ay),n=p.length;
+    if(n&&Math.hypot(px-p[n-2],py-p[n-1])<0.9)continue;
+    p.push(px,py);
+    const pr=act.type==="pen"&&ev.pressure>0?ev.pressure:0.5;
+    if(act.type==="pen"&&pr!==0.5&&pr!==1)act.realP=true;   /* Apple Pencil (USB-C) and many styluses report no real pressure */
+    act.pr.push(pr);
+  }
+}
+function onMove(e){
+  if(!act||e.pointerId!==act.id)return;
+  e.preventDefault();
+  act.F=frame(act.m);
+  if(act.tool==="eraser"){
+    const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];
+    for(const ev of (evs.length?evs:[e])){const [x,y]=local(act.F,ev);eraseAt(x,y);}
+    if(Math.hypot(e.clientX-act.cx,e.clientY-act.cy)>4)act.moved=true;
+    return;
+  }
+  addPts(e);
+  if(!liveRaf)liveRaf=requestAnimationFrame(()=>{liveRaf=0;if(act&&act.el){if(act.realP)act.st.r=act.pr.map(v=>Math.round(v*100));else delete act.st.r;act.el.setAttribute("d",dOf(act.st,true));}});
+}
+function onUp(e){if(act&&e.pointerId===act.id)finish(e.type==="pointercancel");}
+function finish(cancel){
+  const a=act;act=null;
+  if(liveRaf){cancelAnimationFrame(liveRaf);liveRaf=0;}
+  try{a.m.card.releasePointerCapture(a.id);}catch(_){}
+  if(cancel&&a.type==="pen"&&inputMode()==="pen"&&now()-a.t0<800){   /* the browser took the stylus for scrolling → draw with everything on this device */
+    S.input="all";saveSet();refreshModes();
+    toast("This browser scrolls with the stylus, so the pen tool now draws with any touch. Use ✋ to scroll.");
+  }
+  noClickUntil=now()+600;noClickCard=a.m.card;
+  const isTap=!a.moved&&now()-a.t0<400&&!cancel;
+  if(isTap){   /* a tap on a choice or button still works while drawing */
+    const el=a.target&&a.target.closest&&a.target.closest(INTERACTIVE);
+    if(el&&a.m.card.contains(el)){
+      if(a.el)a.el.remove();
+      if(a.tool==="eraser"&&a.changed){pushUndo(a.m.key,a.before);save(a.m.key);updateBar();}
+      synth=true;
+      try{if(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))el.focus();else el.click();}finally{synth=false;}
+      return;
+    }
+  }
+  if(a.tool==="eraser"){if(a.changed){pushUndo(a.m.key,a.before);save(a.m.key);updateBar();}return;}
+  const st=a.st;
+  if(a.realP)st.r=a.pr.map(v=>Math.round(v*100));else delete st.r;
+  if(!st.p.length){if(a.el)a.el.remove();return;}
+  const key=a.m.key,before=snap(key);
+  let rec=INKS.get(key);
+  if(!rec||!rec.s.length){
+    const sp=a.m.card.querySelector(".qsplit");
+    rec={v:1,w:Math.round(a.m.card.offsetWidth),sp:sp&&getComputedStyle(sp).display==="grid"?1:0,s:[]};
+    INKS.set(key,rec);
+  }
+  rec.s.push(st);rec.t=Date.now();
+  pushUndo(key,before);save(key);
+  DC.set(st,dOf(st,false));
+  schedule(a.m);updateBar();
+}
+document.addEventListener("click",e=>{   /* a pen stroke that ends on a button must not press it */
+  if(synth||now()>noClickUntil)return;
+  const t=e.target;
+  if(t&&(!t.isConnected||(noClickCard&&noClickCard.contains(t)))){e.preventDefault();e.stopImmediatePropagation();}
+},true);
+document.addEventListener("pointerdown",onDown,{capture:true,passive:false});
+document.addEventListener("pointermove",onMove,{capture:true,passive:false});
+document.addEventListener("pointerup",onUp,true);
+document.addEventListener("pointercancel",onUp,true);
+/* While drawing is on: stop a stylus from scrolling or selecting text, and stop a resting palm from scrolling mid-stroke.
+   (Only registered while drawing is on, so normal scrolling stays smooth the rest of the time.) */
+function onTouchStart(e){
+  if(S.tool==="hand")return;
+  const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+  if((t.touchType==="stylus"||now()-lastPenDown<80)&&hostOf(e.target))e.preventDefault();
+}
+function onTouchMove(e){if(act&&e.cancelable)e.preventDefault();}
+let touchOn=false;
+function touchListeners(on){
+  if(on===touchOn)return;touchOn=on;
+  const f=on?"addEventListener":"removeEventListener";
+  document[f]("touchstart",onTouchStart,{capture:true,passive:false});
+  document[f]("touchmove",onTouchMove,{capture:true,passive:false});
+}
+
+/* ---------- eraser ---------- */
+function segDist(px,py,ax,ay,bx,by){
+  const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=t<0?0:t>1?1:t;
+  return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
+}
+function hits(p,x,y,r){
+  if(p.length===2)return Math.hypot(p[0]-x,p[1]-y)<=r;
+  for(let i=2;i<p.length;i+=2)if(segDist(x,y,p[i-2],p[i-1],p[i],p[i+1])<=r)return true;
+  return false;
+}
+function split(st,x,y,r){   /* the partial eraser: cut out what the eraser touches, keep the rest as separate strokes */
+  const p=st.p,n=p.length/2,gone=new Array(n).fill(false);let any=false;
+  for(let i=0;i<n;i++)if(Math.hypot(p[2*i]-x,p[2*i+1]-y)<=r){gone[i]=true;any=true;}
+  const cut=new Array(n).fill(false);
+  for(let i=1;i<n;i++)if(!gone[i]&&!gone[i-1]&&segDist(x,y,p[2*i-2],p[2*i-1],p[2*i],p[2*i+1])<=r){cut[i]=true;any=true;}
+  if(!any)return null;
+  const out=[];let run=[];
+  const flushRun=()=>{if(run.length>=2){const ns=Object.assign({},st,{p:[]});if(st.r)ns.r=[];run.forEach(i=>{ns.p.push(p[2*i],p[2*i+1]);if(st.r)ns.r.push(st.r[i]);});out.push(ns);}run=[];};
+  for(let i=0;i<n;i++){if(gone[i]){flushRun();continue;}if(cut[i])flushRun();run.push(i);}
+  flushRun();
+  return out;
+}
+function eraseAt(x,y){
+  const a=act,rec=INKS.get(a.m.key);if(!rec||!rec.s.length)return;
+  let changed=false;const out=[];
+  for(const st of rec.s){
+    const an=a.A.get(st.a);if(!an){out.push(st);continue;}
+    const f=st.k&&an.img?an.w/st.k:1,lx=(x-an.x)/f,ly=(y-an.y)/f,r=(a.rad+st.z/2)/f;
+    if(S.er==="part"&&st.p.length>2){const parts=split(st,lx,ly,r);if(parts){changed=true;out.push(...parts);}else out.push(st);}
+    else if(hits(st.p,lx,ly,r))changed=true;
+    else out.push(st);
+  }
+  if(!changed)return;
+  a.changed=true;
+  if(out.length)rec.s=out;else INKS.delete(a.m.key);
+  layout(a.m);
+}
+
+/* ---------- toolbar ---------- */
+let barEl=null;
+function bar(){
+  if(barEl)return barEl;
+  const d=document.createElement("div");
+  d.className="ink-bar";d.hidden=true;d.setAttribute("role","toolbar");d.setAttribute("aria-label","Drawing tools");
+  d.innerHTML=`<button class="ink-b" data-tool="pen" title="Pen" aria-label="Pen">🖊️</button>`+
+    `<button class="ink-b" data-tool="hl" title="Highlighter" aria-label="Highlighter">🖍️</button>`+
+    `<button class="ink-b" data-tool="eraser" title="Eraser. Tap it again to switch between erasing whole strokes and only what you touch." aria-label="Eraser">🧽<small class="ink-er"></small></button>`+
+    `<button class="ink-b" data-tool="hand" title="Hand: scroll and answer without drawing" aria-label="Hand (scroll)">✋</button>`+
+    `<span class="ink-sep"></span>`+
+    Object.entries(COLORS).map(([c,n])=>`<button class="ink-sw" data-color="${c}" title="${n}" aria-label="${n} ink"><i class="ik-sw-${c}"></i></button>`).join("")+
+    `<button class="ink-b ink-size" data-size title="Thin or thick lines" aria-label="Line thickness"><i></i></button>`+
+    `<span class="ink-sep"></span>`+
+    `<button class="ink-b" data-act="undo" title="Undo (Ctrl/⌘+Z)" aria-label="Undo">↶</button>`+
+    `<button class="ink-b" data-act="redo" title="Redo (Shift+Ctrl/⌘+Z)" aria-label="Redo">↷</button>`+
+    `<button class="ink-b" data-act="clear" title="Clear this page" aria-label="Clear this page">🗑</button>`+
+    `<button class="ink-b ink-finger" data-act="finger" title="Finger draws too" aria-label="Finger draws too">👆</button>`+
+    `<button class="ink-b ink-x" data-act="close" title="Stop drawing (I)" aria-label="Stop drawing">✕</button>`;
+  d.addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.tool){
+      const t=b.dataset.tool;
+      if(t==="eraser"&&S.tool==="eraser"){S.er=S.er==="part"?"stroke":"part";toast(S.er==="part"?"🧽 Eraser: only what you touch":"🧽 Eraser: whole strokes");}
+      S.tool=t;
+    }else if(b.dataset.color){S.color=b.dataset.color;if(S.tool!=="pen")S.tool="pen";}
+    else if(b.hasAttribute("data-size"))S.size=S.size?0:1;
+    else{
+      const a=b.dataset.act;
+      if(a==="undo")undo();else if(a==="redo")redo();else if(a==="clear")clearPage();
+      else if(a==="finger"){S.input=inputMode()==="all"?"pen":"all";toast(S.input==="all"?"👆 Fingers draw too. Use ✋ to scroll.":"👆 Only the stylus draws. Fingers scroll and tap.");}
+      else if(a==="close"){toggle(false);return;}
+    }
+    saveSet();refreshModes();
+  });
+  document.body.appendChild(d);barEl=d;
+  addEventListener("resize",placeBar);
+  return d;
+}
+function placeBar(){
+  if(!barEl||barEl.hidden)return;
+  const tb=document.getElementById("topbar");
+  const top=tb&&!tb.hidden?Math.max(0,tb.getBoundingClientRect().bottom):0;
+  barEl.style.top="calc("+Math.round(top+8)+"px + "+(top?"0px":"env(safe-area-inset-top)")+")";
+}
+function updateBar(){
+  if(!barEl)return;
+  barEl.querySelectorAll("[data-tool]").forEach(b=>{const on=b.dataset.tool===S.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+  barEl.querySelectorAll("[data-color]").forEach(b=>{const on=b.dataset.color===S.color&&S.tool==="pen";b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+  barEl.querySelector(".ink-er").textContent=S.er==="part"?"part":"";
+  const sz=barEl.querySelector("[data-size]");sz.classList.toggle("thick",S.size===1);sz.title=S.size?"Thick lines (tap for thin)":"Thin lines (tap for thick)";
+  const m=cur(),u=m&&UNDO.get(m.key),r=m&&REDO.get(m.key);
+  barEl.querySelector('[data-act="undo"]').disabled=!(u&&u.length);
+  barEl.querySelector('[data-act="redo"]').disabled=!(r&&r.length);
+  barEl.querySelector('[data-act="clear"]').disabled=!(m&&hasInk(m.key));
+  const fg=barEl.querySelector(".ink-finger");fg.hidden=!touchDevice();
+  const fon=inputMode()==="all";fg.classList.toggle("on",fon);fg.setAttribute("aria-pressed",fon);
+  fg.title=fon?"Fingers draw (tap so only the stylus draws)":"Only the stylus draws (tap so fingers draw too)";
+}
+function modeClasses(m){
+  if(!m.edit)return;
+  const drawing=S.on&&S.tool!=="hand";
+  m.card.classList.toggle("ink-drawing",drawing);
+  m.card.classList.toggle("ink-capture",drawing&&inputMode()==="all");   /* touch-action:none: fingers draw instead of scrolling */
+  m.card.classList.toggle("ink-erasing",drawing&&S.tool==="eraser");
+}
+function refreshModes(){prune();mounts.forEach(modeClasses);updateBar();}
+function syncBtns(){document.querySelectorAll("[data-ink-toggle]").forEach(b=>{b.classList.toggle("on",S.on);b.setAttribute("aria-pressed",S.on);});}
+function showBar(){
+  const m=cur(),on=S.on&&!!m;
+  if(on){bar().hidden=false;placeBar();updateBar();}else if(barEl)barEl.hidden=true;
+  touchListeners(on);
+}
+function toggle(on){
+  S.on=on===undefined?!S.on:!!on;
+  if(S.on&&S.tool==="hand")S.tool="pen";
+  if(!S.on&&act)finish(true);
+  refreshModes();syncBtns();showBar();
+  if(S.on&&!S.intro){
+    S.intro=true;saveSet();
+    toast(inputMode()==="pen"?"🖊️ Your stylus draws. Fingers still scroll and tap.":"🖊️ Draw with your mouse, finger or stylus. ✋ scrolls the page.");
+  }
+}
+function wire(root){(root||document).querySelectorAll("[data-ink-toggle]").forEach(b=>{b.onclick=()=>toggle();});syncBtns();}
+document.addEventListener("keydown",e=>{
+  const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return;
+  if([...document.querySelectorAll(".overlay")].some(o=>!o.hidden))return;
+  if(!cur())return;
+  const k=(e.key||"").toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&!e.altKey){
+    if(!S.on)return;
+    if(k==="z"){e.preventDefault();e.stopImmediatePropagation();if(e.shiftKey)redo();else undo();}
+    else if(k==="y"){e.preventDefault();e.stopImmediatePropagation();redo();}
+    return;
+  }
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(k==="i"){e.preventDefault();e.stopImmediatePropagation();toggle();}
+},true);
+
+/* ---------- public ---------- */
+function mountOne(card,q){prune();mount(card,q,true);wire();showBar();}
+return {
+  btn(q){return keyOf(q)?`<button class="btn-flag ink-tg${S.on?" on":""}" data-ink-toggle aria-pressed="${S.on}" title="Draw on this question with a stylus, mouse or finger (I)">🖊️<span class="ink-tg-l"> Draw</span></button>`:"";},
+  mountExam(){remount=()=>{const c=document.querySelector("#app .qcard:not(.rev)");if(c&&E&&E.items)mountOne(c,E.items[E.cur]);};remount();},
+  mountAnki(){remount=()=>{const c=document.querySelector("#app .qcard");if(c&&ANKI.cur)mountOne(c,ANKI.cur.item);};remount();},
+  mountReview(wrap){   /* the end-of-exam review list: your ink, read-only */
+    remount=()=>{prune();if(!wrap||!wrap.isConnected)return;
+      wrap.querySelectorAll(".qcard.rev").forEach(c=>{const b=c.querySelector("[data-report]");const q=b&&E.items[+b.dataset.report];if(q)mount(c,q,false);});
+      showBar();};
+    remount();
+  },
+  leave(){if(act)finish(true);prune();mounts.forEach(m=>m.ro&&m.ro.disconnect());mounts=[];remount=null;showBar();},
+  blockSwipe(e){   /* the swipe-to-next-question gesture must not fire while drawing */
+    if(act)return true;
+    if(!S.on||S.tool==="hand")return false;
+    const t=e&&e.touches&&e.touches[0];
+    if(t&&t.touchType==="stylus")return true;
+    if(now()-lastPenDown<120)return true;
+    return inputMode()==="all";
+  },
+  exportAll(){const o={};INKS.forEach((r,k)=>{if(r.s.length)o[k]=r;});return o;},
+  count(){let n=0;INKS.forEach(r=>{if(r.s.length)n++;});return n;},
+  clean(data){   /* validated copy of a backup file's "_ink" section, or null */
+    if(!data||typeof data!=="object"||Array.isArray(data))return null;
+    const o={};let n=0;
+    for(const [k,r] of Object.entries(data))if(typeof k==="string"&&k.length<300&&okRec(r)&&r.s.length){o[k]=r;n++;}
+    return n?o:null;
+  },
+  importAll(data,mode){   /* merge: add drawings for questions that have none here · replace: match the file */
+    return ready.then(()=>{
+      if(mode==="replace"){INKS.forEach((_,k)=>dirty.add(k));INKS.clear();}
+      let n=0;
+      for(const [k,r] of Object.entries(data||{})){if(mode!=="replace"&&hasInk(k))continue;INKS.set(k,r);dirty.add(k);n++;}
+      UNDO.clear();REDO.clear();
+      return flush().then(()=>n);
+    });
+  },
+  toggle,
+  isOn:()=>S.on
+};
+})();
+</script>
 
 <script><!-- DATA MODULARIZED -->
 /* ================================================================
@@ -2532,7 +3108,7 @@ function updateProgress(){
 
 /* ---------- ROUTER ---------- */
 function route(){
-  stopTimer();hideOverlays();app.classList.remove("wide","wide-q","wide-t");ANKI.active=false;
+  stopTimer();hideOverlays();app.classList.remove("wide","wide-q","wide-t");ANKI.active=false;INK.leave();
   if(E.id&&!E.done)saveAtt();
   document.getElementById("topbar").hidden=true;
   const h=location.hash||"#/";
@@ -2857,9 +3433,11 @@ function resetAllProgress(){ /* feature-2 · actually erase all medrev-* (theme 
 }
 
 function exportBackup(){ /* feature-2 · download every medrev-* key as .json */
-  const o=aggAllData();
-  if(!Object.keys(o).length){showToast("Nothing to back up yet.");return;}
-  const blob=new Blob([JSON.stringify(o,null,2)],{type:"application/json"});
+  const o=aggAllData(),ink=INK.exportAll(),nInk=Object.keys(ink).length;
+  if(!Object.keys(o).length&&!nInk){showToast("Nothing to back up yet.");return;}
+  let txt=JSON.stringify(o,null,2);
+  if(nInk)txt=txt.replace(/\n?}$/,(Object.keys(o).length?",":"")+'\n  "_ink": '+JSON.stringify(ink)+"\n}");   /* drawings (kept in IndexedDB, not localStorage), on one line */
+  const blob=new Blob([txt],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
   a.download="medreviewer-backup-"+new Date().toISOString().slice(0,10)+".json";
@@ -2868,7 +3446,7 @@ function exportBackup(){ /* feature-2 · download every medrev-* key as .json */
   showToast("💾 Backup exported.");
 }
 
-let PENDING_IMPORT=null;
+let PENDING_IMPORT=null,PENDING_INK=null;
 function importBackup(inp){ /* read + validate the file, then let the user choose Merge or Replace */
   const f=inp&&inp.files&&inp.files[0];if(!f)return;
   const rd=new FileReader();
@@ -2881,9 +3459,10 @@ function importBackup(inp){ /* read + validate the file, then let the user choos
         if(!/^medrev-[\w-]+$/.test(k)||typeof v!=="string")continue;
         clean[k]=v;if(k.indexOf("medrev-best-")===0)nBest++;if(k.indexOf("medrev-att-")===0)nAtt++;
       }
-      if(!Object.keys(clean).length)throw new Error("no app data");
-      PENDING_IMPORT=clean;
-      document.getElementById("importSummary").textContent="This file holds "+Object.keys(clean).length+" saved item(s): "+nBest+" best score(s) and "+nAtt+" in-progress attempt(s).";
+      const ink=INK.clean(data._ink),nInk=ink?Object.keys(ink).length:0;
+      if(!Object.keys(clean).length&&!nInk)throw new Error("no app data");
+      PENDING_IMPORT=clean;PENDING_INK=ink;
+      document.getElementById("importSummary").textContent="This file holds "+Object.keys(clean).length+" saved item(s): "+nBest+" best score(s) and "+nAtt+" in-progress attempt(s)"+(nInk?", plus drawings on "+nInk+" question"+(nInk===1?"":"s"):"")+".";
       document.getElementById("importOverlay").hidden=false;
     }catch(err){showToast("❌ Invalid backup file — pick a .json exported from this app.");}
   };
@@ -2891,7 +3470,7 @@ function importBackup(inp){ /* read + validate the file, then let the user choos
   inp.value="";
 }
 function applyImport(mode){
-  const data=PENDING_IMPORT;PENDING_IMPORT=null;
+  const data=PENDING_IMPORT,ink=PENDING_INK;PENDING_IMPORT=null;PENDING_INK=null;
   document.getElementById("importOverlay").hidden=true;if(!data)return;
   let n=0;
   keepForUndo("Backup "+(mode==="replace"?"replaced":"merged into")+" your progress",[...new Set([...backupKeys(),...Object.keys(data)])]);
@@ -2910,12 +3489,13 @@ function applyImport(mode){
     }catch(e){storageWarn();}
   }
   showToast("📥 "+(mode==="replace"?"Replaced":"Merged")+" — "+n+" entr"+(n===1?"y":"ies")+" updated.");
-  syncThen(()=>{location.hash="#/";location.reload();},500);
+  /* drawings: merge adds them for questions that have none here; replace makes them match the file (only if the file has drawings) */
+  (ink?INK.importAll(ink,mode):Promise.resolve()).then(()=>syncThen(()=>{location.hash="#/";location.reload();},500));
 }
 (function(){
   const hook=(id,fn)=>{const b=document.getElementById(id);if(b)b.addEventListener("click",fn);};
-  hook("importCloseBtn",()=>{PENDING_IMPORT=null;document.getElementById("importOverlay").hidden=true;});
-  hook("importCancelBtn",()=>{PENDING_IMPORT=null;document.getElementById("importOverlay").hidden=true;});
+  hook("importCloseBtn",()=>{PENDING_IMPORT=PENDING_INK=null;document.getElementById("importOverlay").hidden=true;});
+  hook("importCancelBtn",()=>{PENDING_IMPORT=PENDING_INK=null;document.getElementById("importOverlay").hidden=true;});
   hook("importMergeBtn",()=>applyImport("merge"));
   hook("importReplaceBtn",()=>applyImport("replace"));
 })();
@@ -3193,7 +3773,7 @@ function renderGuide(){
     <h3 style="font-size:15px;margin-top:18px">🛠 Session settings</h3>
     <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Tutor/Exam mode and the shuffle switches on each exam card are remembered. Exams you haven't set yet start with your most recent choice${LAUNCH._last?` (now: <b>${s.mode==="exam"?"📝 Exam":"📖 Tutor"}</b>${s.shuffleQ?" · shuffle questions":""}${s.shuffleO?" · shuffle choices":""})`:""}.</p>
     <h3 style="font-size:15px;margin-top:18px">⌨️ Shortcuts</h3>
-    <p style="font-size:13.5px;color:var(--muted);margin-top:4px">1–4 / A–D select · ← → or N / P move · Enter / Space next · F flag · X strike-out mode · Esc closes dialogs · on phones, swipe left/right to move between questions.</p>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:4px">1–4 / A–D select · ← → or N / P move · Enter / Space next · F flag · X strike-out mode · I draw on the question with a stylus, mouse or finger (🖊️ Draw) · Esc closes dialogs · on phones, swipe left/right to move between questions.</p>
     <h3 style="font-size:15px;margin-top:18px">🧠 Anki mode</h3>
     <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Spaced repetition over every exam: answer, then rate Again / Hard / Good / Easy, and each card is scheduled to come back right before you'd forget it. Finished exams update the schedule too. <a href="#/anki">Open Anki mode →</a></p>
     <h3 style="font-size:15px;margin-top:18px">🚩 Found a wrong question?</h3>
@@ -3722,6 +4302,7 @@ function renderExam(){
       ${flagged?`<span class="chip flag">🚩 Flagged</span>`:""}
     </div>
     <div style="display:flex;gap:10px;align-items:center">
+      ${INK.btn(q)}
       <button class="btn-flag" id="btnReport" title="Report a problem with this question (opens GitHub)">🛠 Report</button>
       <button class="btn-flag ${flagged?"on":""}" id="btnFlag">${flagged?"🚩 Marked":"🏳️ Mark"}</button>
       <div class="qnum">Item ${E.cur+1} <span class="of">of ${n}</span></div>
@@ -3764,6 +4345,7 @@ function renderExam(){
   a11yOpts();
   updateProgress();
   syncThemeBtns();
+  INK.mountExam();
   setTimeout(()=>prefetchPics(E.items[E.cur+1],E.items[E.cur+2],E.items[E.cur+3],E.items[E.cur-1]),150);
 }
 function a11yOpts(){ /* screen-reader state for the choices */
@@ -4010,6 +4592,7 @@ function renderReview(){
     return `<details class="rev-mini"><summary><span class="rm-n">${i+1}</span><span class="rm-ok">✓</span><span class="rm-q">${esc(String(q.q).replace(/<[^>]+>/g,""))}</span></summary>${reviewCard(i)}</details>`;}).join("")}`;
   wrap.querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>{E.filter=b.dataset.f;renderReview();});
   wrap.querySelectorAll("[data-report]").forEach(b=>b.onclick=()=>reportQuestion(+b.dataset.report));
+  INK.mountReview(wrap);
 }
 
 /* ================================================================
@@ -4450,7 +5033,7 @@ function renderAnkiCard(){
   </div>
   <div class="asession">
     <span>📚 ${ANKI.done} studied${ANKI.done?` · ${Math.round(ANKI.right/ANKI.done*100)}% right`:""} · ⏱ ${mins} min</span>
-    <span class="aflags">${ANKI.undo?`<button class="btn-flag" id="aUndo" title="Undo the last action (Z)">↶ Undo</button>`:""}<button class="btn-flag" id="aReport" title="Something wrong with this card? Opens a report I can fix">🛠 Report</button><button class="btn-flag" id="aBury" title="Hide this card until tomorrow. Its schedule doesn't change. (−)">⏭ Bury</button><button class="btn-flag" id="aSusp" title="Hide this card until you unsuspend it on the Anki Mode page (@)">⏸ Suspend</button></span>
+    <span class="aflags">${INK.btn(q)}${ANKI.undo?`<button class="btn-flag" id="aUndo" title="Undo the last action (Z)">↶ Undo</button>`:""}<button class="btn-flag" id="aReport" title="Something wrong with this card? Opens a report I can fix">🛠 Report</button><button class="btn-flag" id="aBury" title="Hide this card until tomorrow. Its schedule doesn't change. (−)">⏭ Bury</button><button class="btn-flag" id="aSusp" title="Hide this card until you unsuspend it on the Anki Mode page (@)">⏸ Suspend</button></span>
   </div>
   ${answered?"":`<p class="kbd">${isId?`<kbd>Enter</kbd> check · `:""}<kbd>1</kbd>–<kbd>4</kbd> answer · then <kbd>1</kbd>–<kbd>4</kbd> rate · <kbd>Z</kbd> undo · <kbd>−</kbd> bury · <kbd>@</kbd> suspend</p>`}`;
   app.querySelectorAll("[data-ai]").forEach(b=>{
@@ -4472,6 +5055,7 @@ function renderAnkiCard(){
     }
   }
   syncThemeBtns();
+  INK.mountAnki();
 }
 function ankiShowResult(){renderAnkiCard();scrollToExplain();const r=app.querySelector(".rate-b.rec")||app.querySelector(".rate-b.again");if(r&&window.matchMedia&&matchMedia("(pointer:fine)").matches)try{r.focus({preventScroll:true})}catch(e){}}
 function ankiChoose(i){
@@ -4670,12 +5254,12 @@ document.addEventListener("keydown",e=>{
   let x0=null,y0=0,t0=0,blocked=false;
   const live=()=>E.id&&!E.done&&!document.getElementById("topbar").hidden;
   app.addEventListener("touchstart",e=>{
-    if(!live()||e.touches.length!==1){x0=null;return;}
+    if(!live()||e.touches.length!==1||INK.blockSwipe(e)){x0=null;return;}
     const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();
     blocked=!!e.target.closest("table,pre,.explain-img-wrap,.rx-tbl,.rx-fig,input,textarea");
   },{passive:true});
   app.addEventListener("touchend",e=>{
-    if(x0===null||blocked||!live())return;
+    if(x0===null||blocked||!live()||INK.blockSwipe(e))return;
     const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
     if(Date.now()-t0>700||Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*0.5)return;
     try{if(String(window.getSelection()))return;}catch(err){}
