@@ -7467,7 +7467,18 @@
    "esophagus",
    "intubation",
    "right-sided"
-  ]
+  ],
+  "row": [
+   "L",
+   "Gurgling sounds heard over the epigastric region during manual inflation indicate that the endotracheal tube is positioned in the right mainstem bronchus. (T/F)",
+   [
+    "True",
+    "False"
+   ],
+   1,
+   "<p class=\"rx-star\">★ <b>False</b> — gurgling over the <b>epigastrium</b> means <b>esophageal intubation</b>: air is entering the stomach rather than the lungs.</p><ul><li>On <b>5-point auscultation</b>, no gurgling should be heard in the epigastric area; gurgling there means the tip is inside the esophagus, not the trachea. Correct it by deflating the cuff, removing the tube and <b>re-intubating</b>.</li><li>A <b>right mainstem</b> intubation instead gives louder breath sounds on the right; correct it by pulling the tube back a few centimeters until breath sounds are equal.</li><li>The tip of the tube must sit <b>above the carina</b>, before the bifurcation of the left and right bronchi.</li></ul><p class=\"rx-why\"><b>Why not True:</b> True would confuse the two tube errors: <b>epigastric gurgling</b> is esophageal, and <b>unequal (right-sided) breath sounds</b> are mainstem.</p><p class=\"rx-pearl\"><i>Epigastric gurgling = esophagus: reintubate. Louder right side = right mainstem: pull back.</i></p><div class=\"rx-also\"><b>Also asked as:</b><ul><li><span class=\"rx-tag\">P27b-72</span> Gurgling sounds heard over the epigastric area after intubation signify that the endotracheal tube is in the: → <b>Esophagus</b></li><li><span class=\"rx-tag\">P27b-74</span> After intubation, gurgling sounds were heard over the epigastric area, and no breath sounds over the lung fields. What is the most appropriate next step? → <b>Remove the tube and reintubate.</b></li><li><span class=\"rx-tag\">S25-54</span> After intubation, gurgling sounds were heard in the epigastric area. Which of the following is most likely? → <b>Endotracheal tube was in the esophagus</b></li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 3 sets: S29-90 · P27b-72 · P27b-74 · S25-54</span></div>"
+  ],
+  "why": "GitHub issue #15 (2026-12-10): stray fragment \"The following interventions will result to a more rapid\" removed from the stem; unrelated head-tilt/chin-lift picture removed; \"at the carina\" corrected to \"above the carina\"; P27b-72 answer \"D.\" written out."
  },
  "S28-47": {
   "rx": "<p class=\"rx-star\">★ <b>Remove blood &amp; secretions in the airway</b> — suction keeps the airway <b>patent</b> before bag-mask ventilation, most often of <b>saliva</b> and sometimes of <b>blood</b> in trauma.</p><ul><li>The main goal is to clear the airway of secretions that can <b>obstruct breathing</b>, so the patient can ventilate effectively.</li><li>Suctioning is not primarily meant to give medication, remove invisible foreign bodies or check for the <b>reflexes</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-47.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Deliver supplemental oxygen</b> is done by the mask or device, not by suction. <b>Stimulate cough and gag reflexes</b> is a side effect to avoid, not the aim. <b>Improve FRC and lung compliance</b> is not something oropharyngeal suction does.</p><p class=\"rx-pearl\"><i>Suction clears secretions and blood to keep the airway open.</i></p>",
