@@ -339,7 +339,14 @@
    "rationale",
    "relationship",
    "respiratory"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">C27D-29</span> Variation relationship: ● Write A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">C27D-29</span> Variation relationship (how does an increase in 1 affect 2?): "
+   ]
+  ],
+  "why": "Version line: the A/B/C shading instructions were shortened, since the answer is shown as text."
  },
  "C28B-23": {
   "rx": "<div class=\"rx-warn\">⚠ The trans lists chronic ethanol and hypernatremia as factors that increase MAC too (the 2028 trans says both cocaine and hypernatremia increase MAC); only hypothyroidism does not fit. The key stays as printed.</div><p class=\"rx-star\">★ <b>Cocaine use</b> — <b>excitatory drugs</b> such as cocaine <b>increase MAC</b>.</p><ul><li><b>Cocaine</b>, acute <b>amphetamines</b> and <b>ephedrine</b> are the excitatory drugs that raise MAC.</li><li>Acute <b>ethanol</b> lowers MAC while chronic use raises it; amphetamines are the reverse (acute raises, chronic lowers).</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Factor</th><th>↑ MAC</th><th>↓ MAC</th></tr></thead><tbody><tr><td>Age</td><td><b>6 months</b></td><td><b>Increased age</b></td></tr><tr><td>Ethanol</td><td><b>Chronic</b></td><td><b>Acute</b></td></tr><tr><td>Amphetamines</td><td><b>Acute</b></td><td><b>Chronic</b></td></tr><tr><td>Other drugs</td><td>Excitatory drugs: <b>cocaine</b>, ephedrine</td><td>IV anesthetics, benzodiazepines, alpha-2 agonists, opioids, local anesthetics, lithium, verapamil</td></tr><tr><td>Electrolytes</td><td><b>Hypernatremia</b></td><td>Hyponatremia, hypercalcemia</td></tr><tr><td>Temperature</td><td>Hyperthermia below 42 °C</td><td><b>Hypothermia</b>; hyperthermia above 42 °C</td></tr><tr><td>Other</td><td>Increased metabolism, <b>red hair</b></td><td>Hypercarbia</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Hypothyroidism</b> is not among the trans factors that increase MAC. <b>Chronic alcohol use</b> increases MAC per the trans; it is acute ethanol that decreases it. <b>Hypernatremia</b> increases MAC per the trans; hyponatremia decreases it. Chronic alcohol use and hypernatremia are second valid answers, which is why the key is flagged above.</p><p class=\"rx-pearl\"><i>Excitatory drugs, chronic alcohol, hypernatremia, red hair and youth raise MAC.</i></p>",
@@ -2420,7 +2427,10 @@
    "uncompensated",
    "undergoing",
    "underlying"
-  ]
+  ],
+  "choices": {
+   "D": "Cancel surgery indefinitely due to high perioperative risk."
+  }
  },
  "P27b-10": {
   "rx": "<p class=\"rx-star\">★ <b>Identifying bleeding or clotting disorders</b> — a history of <b>DVT</b> shows a tendency to clot, and an <b>epidural</b> needs needle placement near the spine, so both clotting risk and bleeding risk (spinal or epidural <b>hematoma</b>) must be assessed.</p><ul><li>Hemostatic status and the timing of <b>anticoagulants</b> decide the risk of a neuraxial block.</li><li>Preoperative hematologic assessment guides <b>thromboprophylaxis</b> and the suitability of regional techniques.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Determining the patient's nutritional status and iron levels</b> relates to anemia. <b>Assessing the risk of postoperative infection</b> is separate. <b>Evaluating electrolyte imbalances affecting cardiac function</b> is assessed biochemically. None is why the hematologic history matters before an epidural.</p><p class=\"rx-pearl\"><i>Before a neuraxial block: check bleeding and clotting status.</i></p>",
@@ -2944,7 +2954,14 @@
    "mallampati",
    "parameter",
    "suspected"
-  ]
+  ],
+  "stem": [
+   [
+    ">40kg/m 2 ,",
+    ">40 kg/m²,"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "C26B-8": {
   "rx": "<div class=\"rx-note\">Check: labor fasting rules are not in the ANE 01 trans.</div><p class=\"rx-star\">★ <b>Pizza and other fatty meals should be 8 hours before induction of anesthesia</b> — fatty meals, fried food and meat need an <b>8-hour</b> fast.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C26B-8.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Soymilk with cereal is allowed up to 2 hours prior to induction of anesthesia</b> — soymilk with cereal needs 6 hours. <b>Breastfeeding is allowed until induction of anesthesia</b> — breast milk needs 4 hours. <b>Patients in labor have the same NPO internal as non-pregnant patients</b> — pregnancy after 12–20 weeks raises the aspiration risk, so labor is not treated like a non-pregnant patient.</p><p class=\"rx-pearl\"><i>Fatty meal: 8 hours; nonhuman milk/light meal: 6; breast milk: 4; clear: 2.</i></p>",
@@ -3825,7 +3842,14 @@
    "injection",
    "originally",
    "topically"
-  ]
+  ],
+  "stem": [
+   [
+    "cocaine . (T/F)",
+    "cocaine. (T/F)"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "L25D-13": {
   "rx": "<p class=\"rx-star\">★ <b>Faucial pillars</b> — <b>class I</b> shows the entire palatal arch including <b>both faucial pillars</b> to their bases; <b>class II</b> shows only their upper part.</p><ul><li>The <b>Mallampati classification</b> examines the <b>size of the tongue</b> in relation to the oral cavity, and also reflects how far the patient can <b>open the mouth</b>.</li><li>The more the tongue obstructs the view of the pharyngeal structures, the <b>more difficult intubation</b> may be; it is scored <b>I to IV</b>.</li><li>Class III is a little difficult (laryngoscopic view “C”): the opening is hardly seen but the <b>epiglottis</b> is still visible, so lift the epiglottis and insert the tube.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Visible</th><th>Intubation</th></tr></thead><tbody><tr><td>I</td><td>Tonsils, uvula, hard and soft palate, entire palatal arch with <b>bilateral faucial pillars</b></td><td>Easiest; likely laryngoscopic view A</td></tr><tr><td>II</td><td>Hard and soft palate, tonsils halfway, <b>most of the uvula</b>, <b>upper part of the faucial pillars</b></td><td>—</td></tr><tr><td>III</td><td>Hard and soft palate, <b>base of the uvula</b></td><td>A little difficult; view C</td></tr><tr><td>IV</td><td><b>Hard palate only</b></td><td>Most difficult; view D</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/L25D-13.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Soft palate</b>, <b>Hard palate</b> and <b>Uvula</b> (mostly) are seen in both class I and class II, so they do not separate the two.</p><p class=\"rx-pearl\"><i>Mallampati I vs II: the whole faucial pillars are seen only in class I.</i></p>",
@@ -4851,7 +4875,14 @@
    "sympathomimetic",
    "tachycardia",
    "ventilation"
-  ]
+  ],
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "S29-31": {
   "rx": "<p class=\"rx-star\">★ <b>It possesses significant central sympathomimetic activity</b> — this is the false statement: dexmedetomidine inhibits presynaptic <b>norepinephrine release</b>, which is <b>sympatholytic</b>.</p><ul><li><b>Dexmedetomidine</b> is a centrally acting, selective <b>alpha-2 adrenergic agonist</b>.</li><li>It decreases sympathetic activity rather than stimulating it, giving sedation and analgesia and reducing the requirements for other anesthetics, including <b>inhalational agents</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-31.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It is safely used as an adjunctive agent during general anesthesia</b> — Dexmedetomidine is safely utilized as an adjunct to general anesthesia because it provides sedation and analgesia while reducing the requirements for other anesthetic agents. <b>It helps reduce the incidence of postoperative nausea and vomiting</b> — Dexmedetomidine decreases postoperative nausea and vomiting (PONV), as indicated in the reviewer's discussion of its effects. <b>It functions as a selective alpha-2 adrenergic agonist with analgesic properties</b> — Dexmedetomidine is a selective alpha-2 adrenergic receptor agonist with sedative and analgesic properties. It also reduces inhalational anesthetic requirements.</p><p class=\"rx-pearl\"><i>Dexmedetomidine is sympatholytic (alpha-2 agonist), not sympathomimetic.</i></p>",
@@ -4871,7 +4902,14 @@
    "stimulating",
    "sympathetic",
    "sympatholytic"
-  ]
+  ],
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "S29-32": {
   "rx": "<p class=\"rx-star\">★ <b>Above 60</b> — BIS values rise toward <b>100</b> as the patient wakes; <b>40–60</b> is the target during surgery.</p><ul><li>A BIS above 60 generally indicates a <b>lighter</b> anesthetic state and may reflect <b>emergence</b>.</li><li>As the patient awakens, the value keeps rising toward 100.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-32.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>51 to 60</b> — A BIS value of 51–60 is near the upper end of the commonly targeted intraoperative range, rather than the usual emergence range. <b>40 to 50</b> — A BIS value of 40–50 is within the recommended intraoperative anesthetic range, indicating an adequate depth of anesthesia. <b>Below 40</b> — A BIS value below 40 indicates a deeper level of anesthesia and is below the usual recommended intraoperative target.</p><p class=\"rx-pearl\"><i>BIS: below 40 too deep, 40–60 target, above 60 light or emerging.</i></p>",
@@ -4904,7 +4942,14 @@
    "providing",
    "requirements",
    "sympathetic"
-  ]
+  ],
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "S29-35": {
   "rx": "<p class=\"rx-star\">★ <b>Ketamine’s potent analgesic property is mediated via GABA receptor antagonism</b> — this is the false statement: ketamine is an <b>NMDA receptor antagonist</b> that also binds <b>opioid receptors</b>.</p><ul><li>Ketamine produces its analgesic and <b>dissociative</b> effects mainly through <b>noncompetitive antagonism</b> of NMDA receptors, which carry excitatory <b>glutamatergic</b> neurotransmission.</li><li>It does not act through GABA receptor antagonism.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-35.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-35_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-35_3.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Diazepam’s prolonged duration of action is due to active metabolites</b> — Diazepam has a prolonged duration of action because of its active metabolites, particularly desmethyldiazepam, which have similar pharmacological activity and longer elimination half-lives. <b>Midazolam’s rapid onset of action reflects its short arm-to-brain circulation time</b> — Midazolam has a rapid onset of action, with an IV onset of approximately 1–3 minutes. Its rapid onset is associated with its short arm-to-brain circulation time. <b>Propofol’s brief duration of action following a single bolus is driven by redistribution</b> — Propofol has a short duration of action following a single IV bolus primarily because of redistribution from the highly perfused brain to peripheral tissues, particularly muscle and fat, rather than immediate elimination from the body.</p><p class=\"rx-pearl\"><i>Ketamine = NMDA antagonist; diazepam lasts long from active metabolites; propofol wears off by redistribution.</i></p>",
@@ -4930,7 +4975,14 @@
    "pharmacological",
    "primarily",
    "receptors"
-  ]
+  ],
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "S29-36": {
   "rx": "<p class=\"rx-star\">★ <b>Lorazepam can be safely administered in the management of seizure disorders</b> — benzodiazepines are <b>anticonvulsants</b>.</p><ul><li><b>Lorazepam</b> enhances the inhibitory action of <b>GABA</b> at GABA-A receptors, so it can be used to manage seizure disorders.</li><li>Its onset is slower (about <b>5–10 minutes</b>) than midazolam’s (about <b>1–3 minutes</b>).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-36.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-36_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>IV diazepam is the ideal agent for short outpatient procedures</b> — Diazepam is not the ideal agent for short outpatient procedures because it has a relatively prolonged duration of action due to its active metabolites. Midazolam is preferred when rapid onset and shorter duration are desired. <b>IV diazepam is contraindicated in patients with elevated intracranial pressure</b> — Elevated intracranial pressure is not an absolute contraindication to diazepam. Benzodiazepines can be used in selected patients requiring sedation, although their respiratory and cardiovascular effects must be considered. <b>Lorazepam is the preferred agent for brief, non-invasive diagnostic procedures</b> — Lorazepam has a slower onset of action (approximately 5–10 minutes) compared with midazolam (approximately 1–3 minutes). Midazolam is therefore more suitable for brief, non-invasive diagnostic procedures requiring rapid anxiolysis and sedation.</p><p class=\"rx-pearl\"><i>All benzodiazepines are anticonvulsants; midazolam is the one for brief procedures.</i></p>",
@@ -4959,7 +5011,14 @@
    "requiring",
    "respiratory",
    "therefore"
-  ]
+  ],
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "S29-38": {
   "rx": "<p class=\"rx-star\">★ <b>Depth of anesthesia is reflected through shifts in autonomic and physiologic parameters</b> — the <b>physiologic monitor</b> (HR, BP, CO₂, SpO₂) is the most relied-on way to judge depth.</p><ul><li>Depth can be judged from changes in <b>heart rate</b>, <b>blood pressure</b>, respiratory rate and responsiveness to stimulation.</li><li>These changes let the anesthesiologist assess the patient’s response and <b>adjust the anesthetic</b> accordingly.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-38.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-38_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Hemodynamic stability is entirely independent of the depth of anesthesia</b> — Hemodynamic stability is related to anesthetic depth. General anesthesia can produce cardiovascular depression, hypotension, and bradycardia, particularly when the depth becomes excessive. <b>Long-term memory is affected to a greater extent than short-term memory</b> — Anterograde amnesia primarily affects the formation of new memories rather than indicating that long-term memory is affected more than short-term memory. <b>Surgical muscle relaxation can only be produced using neuromuscular blocking agents</b> — Muscle relaxation can be achieved through different anesthetic and pharmacological mechanisms. Although neuromuscular blocking agents are commonly used to produce profound muscle relaxation, they are not the only means of achieving reduced muscle activity.</p><p class=\"rx-pearl\"><i>Anesthetic depth shows in vital signs: read them and adjust.</i></p>",
@@ -4990,10 +5049,17 @@
    "respiratory",
    "responsiveness",
    "stimulation"
-  ]
+  ],
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "S29-39": {
-  "rx": "<p class=\"rx-star\">★ <b>B. It can be safely utilized as a complete standalone primary anesthetic technique</b> — <b>propofol</b> is commonly used in <b>total intravenous anesthesia</b>.</p><ul><li>In <b>TIVA</b>, general anesthesia is induced and maintained with intravenous agents, without inhalational anesthetics.</li><li>Propofol is often combined with other IV agents such as <b>opioids</b> to provide adequate hypnosis and analgesia.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-39.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It is an unsafe technique for surgical cases requiring endotracheal intubation</b> — TIVA is not inherently unsafe for surgical cases requiring endotracheal intubation. Intravenous anesthetic agents can be used to induce and maintain general anesthesia, including in patients requiring airway instrumentation. <b>C. It represents the preferred first-line approach for routine preoperative anxiolysis</b> — TIVA is a general anesthetic technique intended for the induction and maintenance of anesthesia, not simply for routine preoperative anxiolysis. Preoperative anxiolysis is more commonly achieved using sedative medications such as benzodiazepines. <b>D. Emergency airway equipment is unnecessary when performing short TIVA procedures</b> — Emergency airway equipment must always be readily available during anesthesia, including short TIVA procedures, because IV anesthetics can produce respiratory depression, apnea, and cardiovascular complications.</p><p class=\"rx-pearl\"><i>TIVA = induction and maintenance with IV agents only (propofol + opioid); airway equipment always ready.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>It can be safely utilized as a complete standalone primary anesthetic technique</b> — <b>propofol</b> is commonly used in <b>total intravenous anesthesia</b>.</p><ul><li>In <b>TIVA</b>, general anesthesia is induced and maintained with intravenous agents, without inhalational anesthetics.</li><li>Propofol is often combined with other IV agents such as <b>opioids</b> to provide adequate hypnosis and analgesia.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-39.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: It is an unsafe technique for surgical cases requiring endotracheal intubation</b> — TIVA is not inherently unsafe for surgical cases requiring endotracheal intubation. Intravenous anesthetic agents can be used to induce and maintain general anesthesia, including in patients requiring airway instrumentation. <b>It represents the preferred first-line approach for routine preoperative anxiolysis</b> — TIVA is a general anesthetic technique intended for the induction and maintenance of anesthesia, not simply for routine preoperative anxiolysis. Preoperative anxiolysis is more commonly achieved using sedative medications such as benzodiazepines. <b>Emergency airway equipment is unnecessary when performing short TIVA procedures</b> — Emergency airway equipment must always be readily available during anesthesia, including short TIVA procedures, because IV anesthetics can produce respiratory depression, apnea, and cardiovascular complications.</p><p class=\"rx-pearl\"><i>TIVA = induction and maintenance with IV agents only (propofol + opioid); airway equipment always ready.</i></p>",
   "also_rx": {},
   "rx_src": [
    "analgesia",
@@ -5015,7 +5081,19 @@
    "maintenance",
    "medications",
    "respiratory"
-  ]
+  ],
+  "choices": {
+   "B": "It can be safely utilized as a complete standalone primary anesthetic technique",
+   "C": "It represents the preferred first-line approach for routine preoperative anxiolysis",
+   "D": "Emergency airway equipment is unnecessary when performing short TIVA procedures"
+  },
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "The samplex printed the letters “B.”, “C.”, “D.” inside the choice text; removed because choices shuffle on the site. Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "S29-40": {
   "rx": "<p class=\"rx-star\">★ <b>Proceed normally with the surgical procedure</b> — <b>stable vital signs</b> and <b>no movement</b> on incision mean an adequate level of anesthesia.</p><ul><li>General anesthesia is meant to give <b>unconsciousness</b>, analgesia, <b>anterograde amnesia</b> and <b>immobility</b>.</li><li>A patient with stable vital signs who does not move at incision shows the expected effects, so surgery proceeds while the anesthesiologist keeps monitoring.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-39.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-40.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Call for assistance and prepare for cardiopulmonary resuscitation</b> — Cardiopulmonary resuscitation is indicated when the patient experiences cardiac or respiratory arrest, not when the patient demonstrates stable vital signs under general anesthesia. <b>Provide vigorous tactile stimulation to assess depth</b> — Vigorous tactile stimulation is unnecessary when the patient is appropriately anesthetized and the physiological parameters are stable. Such stimulation may also interfere with the surgical procedure. <b>Cancel the procedure due to anesthetic instability</b> — Stable vital signs and absence of movement do not indicate anesthetic instability. Instead, these findings are consistent with the desired effects of general anesthesia.</p><p class=\"rx-pearl\"><i>Stable vitals and no movement at incision = adequate anesthesia: carry on and keep monitoring.</i></p>",
@@ -6247,7 +6325,14 @@
    "inversely",
    "proportional",
    "therefore"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">C26B-21</span> Write A if the statement is True and B if False MAC Based on the table below, which of the following statements ● Measure of Potency are correct? ● The lower the volume percent of anesthetic that would immobilize the patient, the greater the potency. ● The more potent , the lower the MAC value . Blood:Gas coefficient ● Related to solubility ● Reflects onset of action ● Higher value = more soluble in blood (water soluble) = slower onset ● Lower value = more soluble in gas (lipid soluble) = faster onset Rationale : ● Agent Y (MAC = 1.0) is the most potent, not Agent W (MAC = 2.0) Agent W is the most potent. →",
+    "<span class=\"rx-tag\">C26B-21</span> True or false (based on the table): Agent W is the most potent. →"
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "S29-78": {
   "rx": "<div class=\"rx-note\">Each paper prints its own agents table, so the agent letters and the True/False keys differ between versions — every version below carries its own table. Rule: induction speed is read from the blood:gas coefficient — the lowest blood:gas coefficient gives the fastest induction.</div><p class=\"rx-star\">★ <b>True</b> — induction speed is read from the <b>blood:gas</b> coefficient; B (1.2) is less soluble in blood than C (1.4), so its alveolar and brain partial pressure rise <b>faster</b>.</p><ul><li>The <b>blood:gas</b> coefficient (blood = the pulmonary capillary, gas = the alveolar gas) is directly proportional to <b>solubility in blood</b> and reflects the <b>onset</b>.</li><li>A lower coefficient means less soluble in blood, so alveolar and brain partial pressure rise faster and <b>induction is faster</b> (a B/G of 0.6 puts the patient to sleep faster than one of 1.4).</li><li>Blood solubility depends on <b>albumin, globulin, triglycerides and cholesterol</b>, which act as molecular sinks that bind the agent: more soluble → slower action.</li></ul><p class=\"rx-why\"><b>Why not False: False would make the more soluble agent faster, but a higher blood:gas coefficient means slower induction.</b></p><p class=\"rx-pearl\"><i>Lowest blood:gas coefficient = least soluble in blood = fastest induction.</i></p>",
@@ -6279,7 +6364,14 @@
    "partition",
    "resulting",
    "solubility"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">C26B-23</span> Write A if the statement is True and B if False MAC Based on the table below, which of the following statements ● Measure of Potency are correct? ● The lower the volume percent of anesthetic that would immobilize the patient, the greater the potency. ● The more potent , the lower the MAC value . Blood:Gas coefficient ● Related to solubility ● Reflects onset of action ● Higher value = more soluble in blood (water soluble) = slower onset ● Lower value = more soluble in gas (lipid soluble) = faster onset Rationale : ● Agent Y (MAC = 1.0) is the most potent, not Agent W (MAC = 2.0) Induction of anesthesia is faster using agent Y than agent Z →",
+    "<span class=\"rx-tag\">C26B-23</span> True or false (based on the table): Induction of anesthesia is faster using agent Y than agent Z →"
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "S29-79": {
   "rx": "<div class=\"rx-note\">Each paper prints its own agents table, so the agent letters and the True/False keys differ between versions — every version below carries its own table. Rule: lipid solubility goes with potency — the lowest MAC (highest oil:gas coefficient) is the most lipid soluble.</div><p class=\"rx-star\">★ <b>True</b> — <b>lipid solubility</b> goes with potency: the most lipid-soluble agent is the most potent and has the <b>lowest MAC</b>, which is agent A (MAC 1).</p><ul><li><b>MAC</b> (minimum alveolar concentration) is the alveolar concentration at steady state, at 1 atm, that immobilizes <b>50%</b> of patients; abolishing the response in <b>99%</b> needs <b>1.3 MAC</b> (if 1 MAC is 2 vol%, then 2.6 vol%).</li><li>MAC measures <b>potency</b>, inversely: the lower the volume percent that immobilizes the patient, the <b>more potent</b> the agent (at 1 vol%, an agent that immobilizes 50% is more potent than one needing more).</li><li>Potency goes with <b>lipophilicity</b> (the <b>oil:gas</b> coefficient): ↑ lipophilicity, ↑ potency, ↓ MAC. The oil:gas coefficient does not affect the onset.</li><li>Onset is read from the <b>blood:gas</b> coefficient instead, which is directly proportional to blood solubility (a B/G of 0.6 acts faster than one of 1.4).</li><li>So the agent with the <b>highest MAC</b> is the least potent and has the <b>smallest oil:gas</b> coefficient.</li></ul><p class=\"rx-why\"><b>Why not False: False would ignore the rule that more lipophilic means more potent and a lower MAC.</b></p><p class=\"rx-pearl\"><i>Most lipid soluble = highest oil:gas = most potent = lowest MAC.</i></p>",
@@ -6310,7 +6402,14 @@
    "lipophilic",
    "solubility",
    "therefore"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">C26B-24</span> Write A if the statement is True and B if False MAC Based on the table below, which of the following statements ● Measure of Potency are correct? ● The lower the volume percent of anesthetic that would immobilize the patient, the greater the potency. ● The more potent , the lower the MAC value . Blood:Gas coefficient ● Related to solubility ● Reflects onset of action ● Higher value = more soluble in blood (water soluble) = slower onset ● Lower value = more soluble in gas (lipid soluble) = faster onset Rationale : ● Agent Y (MAC = 1.0) is the most potent, not Agent W (MAC = 2.0) Agent X is the most lipid soluble →",
+    "<span class=\"rx-tag\">C26B-24</span> True or false (based on the table): Agent X is the most lipid soluble →"
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "S29-91": {
   "rx": "<div class=\"rx-note\">Versions ask either the time to onset or the rapidity of onset, so the sign of the answer flips between them. Rule: a longer / larger breathing circuit slows the onset.</div><p class=\"rx-star\">★ <b>True</b> — a <b>shorter breathing circuit</b> has less volume to fill, so the anesthetic reaches the alveoli faster; circuit length is <b>inversely</b> related to rapidity of onset.</p><ul><li>A long or large circuit takes more time to fill before the agent reaches the lungs.</li><li>About <b>1 hour</b> into anesthesia, the circuit is already saturated, so its length no longer matters.</li><li>More <b>oxygen flow</b> fills the circuit faster and picks up more vapor (e.g. 4 vs 2 L/min); after about 1 hour the oxygen volume no longer matters either.</li><li><b>Rate of onset</b> (rate of induction) is the speed of effect; <b>time to onset</b> (induction time) is the wait before the effect, so the sign of the answer flips between the two wordings.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Increase in</th><th>Rapidity of onset</th><th>Relationship</th></tr></thead><tbody><tr><td>Volume of oxygen (flow)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Volume of anesthetic (vol%)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Alveolar (minute) ventilation</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Length or capacity of breathing circuit</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Cardiac output</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Solubility in blood (blood:gas)</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Alveolar–venous difference</td><td>Slower</td><td><b>Inverse</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-91.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not False: False would make circuit length irrelevant, but a longer circuit takes more time to fill before the agent reaches the lungs.</b></p><p class=\"rx-pearl\"><i>Shorter or smaller breathing circuit = faster onset (until it is saturated).</i></p>",
@@ -6337,7 +6436,18 @@
    "decreases",
    "inversely",
    "irrelevant"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">P27a-88</span> Variation Relationship: ● Shade A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">P27a-88</span> Variation relationship (how does an increase in 1 affect 2?): "
+   ],
+   [
+    "<span class=\"rx-tag\">C27D-27</span> Variation relationship: ● Write A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">C27D-27</span> Variation relationship (how does an increase in 1 affect 2?): "
+   ]
+  ],
+  "why": "Version line: the A/B/C shading instructions were shortened, since the answer is shown as text."
  },
  "S29-77": {
   "rx": "<div class=\"rx-note\">Each paper prints its own agents table, so the agent letters and the True/False keys differ between versions — every version below carries its own table. Rule: blood solubility is read from the blood:gas coefficient — the highest coefficient is the most soluble in blood.</div><p class=\"rx-star\">★ <b>False</b> — blood solubility is read from the <b>blood:gas</b> coefficient, and agent A has the lowest (0.8), so it is the <b>least soluble</b> in blood; D (1.6) is the most soluble.</p><ul><li>A higher blood:gas coefficient means <b>greater solubility in blood</b>; a lower one means more insoluble.</li><li>The <b>blood:gas</b> coefficient reflects solubility in blood (the onset); the <b>oil:gas</b> coefficient reflects lipid solubility (the potency).</li><li><b>MAC</b> is the alveolar concentration at steady state, at 1 atm, that immobilizes half of patients; it measures potency, not blood solubility.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-77.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would confuse the lowest MAC (potency) with blood solubility; they are different properties.</b></p><p class=\"rx-pearl\"><i>Highest blood:gas = most soluble in blood = slowest onset.</i></p>",
@@ -6365,7 +6475,14 @@
    "partition",
    "properties",
    "solubility"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">C26B-22</span> Write A if the statement is True and B if False MAC Based on the table below, which of the following statements ● Measure of Potency are correct? ● The lower the volume percent of anesthetic that would immobilize the patient, the greater the potency. ● The more potent , the lower the MAC value . Blood:Gas coefficient ● Related to solubility ● Reflects onset of action ● Higher value = more soluble in blood (water soluble) = slower onset ● Lower value = more soluble in gas (lipid soluble) = faster onset Rationale : ● Agent Y (MAC = 1.0) is the most potent, not Agent W (MAC = 2.0) Agent X is the most soluble in blood →",
+    "<span class=\"rx-tag\">C26B-22</span> True or false (based on the table): Agent X is the most soluble in blood →"
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "S29-92": {
   "rx": "<p class=\"rx-star\">★ <b>True</b> — increasing <b>alveolar ventilation</b> (rate or tidal volume) makes <b>FA/FI</b> rise faster and speeds onset.</p><ul><li><b>Minute ventilation</b> = tidal volume × respiratory rate; it is <b>directly</b> related to the rate of induction.</li><li>More ventilation brings in more agent, so the alveolar concentration rises faster: increased uptake, and the anesthetic works faster.</li><li>Onset is directly proportional to <b>alveolar ventilation</b>, oxygen volume and anesthetic volume, and inversely to circuit length, <b>cardiac output</b>, blood solubility and the A–V difference.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Increase in</th><th>Rapidity of onset</th><th>Relationship</th></tr></thead><tbody><tr><td>Volume of oxygen (flow)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Volume of anesthetic (vol%)</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Alveolar (minute) ventilation</td><td>Faster</td><td><b>Direct</b></td></tr><tr><td>Length or capacity of breathing circuit</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Cardiac output</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Solubility in blood (blood:gas)</td><td>Slower</td><td><b>Inverse</b></td></tr><tr><td>Alveolar–venous difference</td><td>Slower</td><td><b>Inverse</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S25-75.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not False: False would ignore the direct relationship between alveolar ventilation and rapidity of onset in the trans.</b></p><p class=\"rx-pearl\"><i>More ventilation (rate or tidal volume) = faster onset.</i></p>",
@@ -6407,7 +6524,14 @@
    "increased",
    "induction",
    "inversely"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">P27a-86</span> Variation Relationship: ● Shade A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">P27a-86</span> Variation relationship (how does an increase in 1 affect 2?): "
+   ]
+  ],
+  "why": "Version line: the A/B/C shading instructions were shortened, since the answer is shown as text."
  },
  "C29A-23": {
   "rx": "<div class=\"rx-note\">Versions ask either the time to onset or the rapidity of onset, so the sign of the answer flips between them. Rule in these samplexes: the elderly go to sleep faster than young adults.</div><p class=\"rx-star\">★ <b>1 &lt; 2</b> — the <b>75-year-old</b> goes to sleep faster: a smaller <b>FRC</b>, fewer <b>binding proteins</b> and a lower cardiac output all speed induction.</p><ul><li>Elderly patients may have atelectasis or decreased lung volume.</li><li>They are often poorly nourished, with less <b>albumin</b> and other proteins to bind the agent, so more is free in the circulation; their lower <b>cardiac output</b> also helps.</li><li>Likewise <b>pediatric</b> patients sleep faster than adults (less plasma protein and cholesterol to bind the agent), and <b>lean</b> patients faster than obese ones (less cholesterol and adipose tissue).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-23.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses this. <b>1 = 2</b> ignores the effect of age on FRC, protein binding and cardiac output.</p><p class=\"rx-pearl\"><i>Elderly, children and lean patients go to sleep faster: fewer binding sites, more free agent.</i></p>",
@@ -6423,7 +6547,14 @@
   "rx_src": [
    "induction",
    "samplexes"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">P27a-87</span> Variation Relationship: ● Shade A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">P27a-87</span> Variation relationship (how does an increase in 1 affect 2?): "
+   ]
+  ],
+  "why": "Version line: the A/B/C shading instructions were shortened, since the answer is shown as text."
  },
  "S29-41": {
   "rx": "<p class=\"rx-star\">★ <b>Blood: gas partition coefficient</b> — it reflects <b>solubility in blood</b> and so the onset: the <b>lower</b> it is, the faster the induction.</p><ul><li>Agents with a low blood:gas coefficient are less soluble in blood, so the alveolar partial pressure rises quickly toward the inspired concentration and equilibrates faster with the <b>brain</b>.</li><li>The same coefficient governs both the <b>onset and offset</b> of inhaled agents.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-41.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-41_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-41_3.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Minimum alveolar concentration (MAC-BAR)</b> is the concentration that blocks <b>autonomic responses</b> to painful stimulation; it does not measure the speed of induction. <b>Primary receptor mechanism of action</b> decides effects such as hypnosis and immobility, not the speed of onset. <b>Oil: gas partition coefficient</b> reflects lipid solubility and <b>potency</b>, not speed. (Boiling point and MAC, offered in other versions, are not measures of speed either.)</p><p class=\"rx-pearl\"><i>Speed of onset → look at the blood:gas coefficient (smaller = faster).</i></p>",
@@ -6540,6 +6671,19 @@
    "cholesterol",
    "coefficient",
    "partition"
+  ],
+  "stem": [
+   [
+    "(kg/m 2 )",
+    "(kg/m²)"
+   ]
+  ],
+  "why": "Version line: the A/B/C shading instructions were shortened, since the answer is shown as text.",
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">P27a-89</span> Variation Relationship: ● Shade A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">P27a-89</span> Variation relationship (how does an increase in 1 affect 2?): "
+   ]
   ]
  },
  "S28-96": {
@@ -6608,7 +6752,14 @@
    "concentration",
    "indicates",
    "relationship"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">C27D-28</span> Variation relationship: ● Write A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">C27D-28</span> Variation relationship (how does an increase in 1 affect 2?): "
+   ]
+  ],
+  "why": "Version line: the A/B/C shading instructions were shortened, since the answer is shown as text."
  },
  "C29A-24": {
   "rx": "<p class=\"rx-star\">★ <b>1 &gt; 2</b> — the agent with the lower <b>oil:gas</b> coefficient (40) is less lipid soluble, <b>less potent</b>, and so has the <b>higher MAC</b>.</p><ul><li>The <b>oil:gas</b> coefficient reflects <b>lipophilicity</b> and is a measure of <b>potency</b>: the higher it is, the more potent the agent and the <b>lower the MAC</b> (MAC is like an EC50: less drug is needed to make 50% unresponsive).</li><li>It does <b>not</b> affect the onset; onset depends on the <b>blood:gas</b> coefficient (more insoluble in blood = faster onset).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 &lt; 2</b> reverses the rule that higher lipophilicity means a lower MAC. <b>1 = 2</b> ignores it.</p><p class=\"rx-pearl\"><i>Higher oil:gas = more potent = lower MAC.</i></p>",
@@ -6631,7 +6782,14 @@
   "rx_src": [
    "concentrated",
    "relationship"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">C27D-30</span> Variation relationship: ● Write A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">C27D-30</span> Variation relationship (how does an increase in 1 affect 2?): "
+   ]
+  ],
+  "why": "Version line: the A/B/C shading instructions were shortened, since the answer is shown as text."
  },
  "F28-11": {
   "rx": "<p class=\"rx-star\">★ <b>Largest oil:gas partition coefficient</b> — the more <b>lipid soluble</b> the agent, the <b>more potent</b> and the lower its <b>MAC</b>.</p><ul><li>↑ lipophilicity → ↑ potency → ↓ MAC; the <b>least potent</b> agent has the smallest oil:gas coefficient.</li><li>The <b>blood:gas</b> coefficient relates to solubility in blood: lower = more insoluble = <b>faster onset</b>; potency does not affect the onset.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Smallest molecular weight</b> does not measure potency. <b>Highest MAC value</b> means the least potent. <b>Fastest onset time</b> depends on the blood:gas coefficient, not potency.</p><p class=\"rx-pearl\"><i>Most potent = largest oil:gas = lowest MAC.</i></p>",
@@ -7371,7 +7529,14 @@
    "suspected",
    "underwent",
    "vehicular"
-  ]
+  ],
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "S29-56": {
   "rx": "<p class=\"rx-star\">★ <b>Lift the mandible anteriorly to extend the neck and open the airway</b> — the <b>E</b> (middle, ring and little fingers) sits on the <b>bony part of the mandible</b>; the C seals the mask.</p><ul><li>In the <b>C-E clamp</b> (one-hand) technique, the <b>thumb and index finger</b> form a C on top of the mask and seal it over the face.</li><li>The <b>middle, ring and little fingers</b> form an E over the bony portion of the mandible to lift the jaw, extend the neck and open the airway, doing the head tilt-chin lift.</li><li><b>Lifting the jaw</b> is essential for airway patency; sealing the mask is important but secondary, pressing on the soft tissues is not advisable because it can obstruct the airway, and preventing vomiting is only an indirect benefit.</li><li>Keeping the tongue from falling back against the pharynx is a <b>secondary function</b> of the E fingers.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-56.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Create an airtight seal between the mask cushion and the face</b> is the job of the C fingers. <b>Prevent the tongue from falling backward against the pharynx</b> is only a secondary function of the E fingers. <b>Stabilize the upper border of the mask against the nasal bridge</b> is also the job of the C fingers.</p><p class=\"rx-pearl\"><i>C seals the mask; E lifts the jaw.</i></p>",
@@ -7543,7 +7708,14 @@
    "positioned",
    "saturation",
    "temporarily"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">P27a-28</span> Variation relationship: ● Write A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">P27a-28</span> "
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "S29-88": {
   "rx": "<p class=\"rx-star\">★ <b>False</b> — the LMA is a <b>supraglottic</b> device that sits above the glottis and does not seal the trachea like a <b>cuffed endotracheal tube</b>.</p><ul><li>It is relatively <b>contraindicated as a routine airway</b> in patients with a risk of <b>regurgitation</b> or active vomiting, or a large amount of <b>blood in the upper airway</b>.</li><li>So it is not the preferred device in a stab wound patient with <b>inadequate fasting</b>; a patient at risk needs an ETT.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-88.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would credit the LMA with the protection that only a cuffed tube inside the trachea gives.</b></p><p class=\"rx-pearl\"><i>LMA = no aspiration protection; a full stomach needs a cuffed ETT.</i></p>",
@@ -7582,7 +7754,14 @@
    "displaced",
    "intubation",
    "re-intubate"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">P27a-30</span> Variation relationship: ● Write A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">P27a-30</span> "
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "S28-85": {
   "rx": "<p class=\"rx-star\">★ <b>2,1,5,4,3</b> — <b>preoxygenate</b>, put the patient to sleep, check that <b>mask ventilation</b> works, give the <b>muscle relaxant</b>, then intubate.</p><ul><li>The full sequence is equipment preparation, patient preparation and positioning, <b>preoxygenation</b>, <b>induction</b> of general anesthesia, mask ventilation, administration of <b>neuromuscular blocking agents</b>, airway placement and confirmation, then maintenance of general anesthesia.</li><li>In agents, that is <b>oxygen → propofol → sevoflurane → neuromuscular blocking agent</b> (pre-oxygenation, propofol, muscle relaxant).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-85.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1,2,3,4,5</b> induces before preoxygenating and intubates before paralysis. <b>1,4,2,5,4</b> repeats a step and leaves out intubation. <b>5,2,1,4,3</b> checks ventilation before the patient is asleep; the check comes after induction and before the relaxant.</p><p class=\"rx-pearl\"><i>Oxygen, sleep, check ventilation, paralyze, intubate.</i></p>",
@@ -7672,6 +7851,19 @@
    "performed",
    "supraglottic",
    "visualizing"
+  ],
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it.",
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">P27a-26</span> Variation relationship: ● Write A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">P27a-26</span> "
+   ]
   ]
  },
  "S29-82": {
@@ -7784,7 +7976,14 @@
    "centimeters",
    "displaced",
    "esophageal"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">P27a-29</span> Variation relationship: ● Write A if increase in 1 is followed by an increase in 2. ● B if increase in 1 is followed by a decrease in 2. ● C if increase in 1 will NOT affect 2. ",
+    "<span class=\"rx-tag\">P27a-29</span> "
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "P27a-9": {
   "rx": "<p class=\"rx-star\">★ <b>Nasopharyngeal airway</b> — the NPA is suitable for <b>conscious</b>, semi-conscious and unconscious patients, even with an intact <b>gag reflex</b>.</p><ul><li>It relieves airway obstruction in a patient with an intact gag reflex, where the <b>oropharyngeal airway</b> is contraindicated because it elicits gagging.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Oropharyngeal airway</b> is contraindicated in a conscious or semi-conscious patient because it provokes gagging. <b>Laryngeal mask airway</b> and <b>Supraglottic airway</b> (the generic name of the LMA) are advanced airways placed after induction of anesthesia, not in an awake patient.</p><p class=\"rx-pearl\"><i>Awake or gag reflex intact = NPA, not OPA.</i></p>",
@@ -7981,7 +8180,14 @@
    "contraindicated",
    "contraindication",
    "incorrect"
-  ]
+  ],
+  "stem": [
+   [
+    " ?",
+    "?"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "S29-62": {
   "rx": "<p class=\"rx-star\">★ <b>Ramped position aligning the external auditory meatus with the sternal notch</b> — in obesity the head, neck and trunk are raised to open the space between the <b>chin and chest</b>.</p><ul><li>It is particularly useful in <b>obese patients</b>, whose excess <b>adipose tissue</b> around the neck, chest and upper body can make airway visualization difficult.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-62.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Trendelenburg position with the head lowered relative to the trunk</b> does not improve the view in obese patients and can worsen respiratory mechanics. <b>Standard sniffing position using a single flat pillow</b> suits many patients, but one pillow may be insufficient in obesity, where ramping is preferred. <b>Flat supine position with the neck fully extended</b> does not compensate for the excess upper-body tissue and may make the view worse.</p><p class=\"rx-pearl\"><i>Obese patient: ramp until the ear canal lines up with the sternal notch.</i></p>",
@@ -8209,7 +8415,14 @@
    "9",
    "hyperventilation",
    "ventilation"
-  ]
+  ],
+  "also_q": [
+   [
+    "<b>False 92 - 100, Quantitative Comparison: item 1 is more than item 2 item 2 is more than item 1 item 1 is equal to item 2</b>",
+    "<b>False</b>"
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "S25-70": {
   "rx": "<div class=\"rx-warn\">⚠ Check this key: the ANE 05 trans lists coughing among the returning pharyngeal reflexes that are checked before extubation, so “can cough out secretions” is also a criterion; the key stays as printed.</div><p class=\"rx-star\">★ <b>can cough out secretions</b> — as printed, this is the exception; see the warning above.</p><ul><li>A patient can be extubated right after surgery and emergence if <b>awake</b>, <b>following commands</b>, with <b>stable vital signs</b>, breathing spontaneously, and <b>fully recovered from neuromuscular blockers</b> (Karmarkar &amp; Varshney, 2008, Tracheal extubation).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>stable vital signs</b>, <b>spontaneous respiration</b> and <b>follows simple commands</b> are all extubation criteria in the samplex list and the ANE 05 trans, so none is the exception.</p><p class=\"rx-pearl\"><i>Extubation: awake, obeying, stable, breathing, reversed.</i></p>",
@@ -8306,7 +8519,6 @@
   "choices": {
    "D": "Myocardial infarction"
   },
-  "note": "The samplex choice had the drug table’s column headers pasted into it; trimmed to “Myocardial infarction”.",
   "rx": "<p class=\"rx-star\">★ <b>Local anesthetic systemic toxicity</b> — a <b>continuous block</b> accumulates drug, and the cardiovascular phase of <b>LAST</b> brings <b>arrhythmia</b>, hypotension and bradycardia.</p><ul><li>LAST happens when the drug is absorbed into the bloodstream and reaches toxic levels, affecting the <b>CNS</b> and the cardiovascular system, up to <b>cardiac arrest</b>.</li><li><b>Bupivacaine</b> is the most cardiotoxic local anesthetic.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Hypersensitivity reaction</b> is rare, usually due to preservatives or metabolites, and presents as anaphylaxis (more often skin or respiratory), not isolated arrhythmia. <b>Severe anxiety attack</b> can cause tachycardia, but not a severe arrhythmia after a local anesthetic. <b>Myocardial infarction</b> is possible in a surgical patient, but without ECG changes or chest pain, LAST is the likelier explanation.</p><p class=\"rx-pearl\"><i>Arrhythmia during a continuous block = think LAST.</i></p>",
   "also_rx": {},
   "rx_src": [
@@ -8337,7 +8549,8 @@
    "suggestive",
    "tachycardia",
    "techniques"
-  ]
+  ],
+  "why": "The samplex choice had the drug table’s column headers pasted into it; trimmed to “Myocardial infarction”."
  },
  "F28-38": {
   "rx": "<p class=\"rx-star\">★ <b>2-4-5-3-1</b> — least to most sensitive is the reverse of the blockade order: <b>motor</b>, proprioception, touch and pressure, pain and temperature, then <b>sympathetic</b>.</p><ul><li>Fibers are blocked according to their susceptibility, which depends on <b>diameter</b>, <b>myelination</b> and <b>firing frequency</b>.</li><li>Most to least sensitive: <b>sympathetic &gt; pain/temperature &gt; touch/pressure &gt; proprioception &gt; motor</b> (1 &gt; 3 &gt; 5 &gt; 4 &gt; 2), so autonomic goes before sensory before motor.</li><li>Least to most is the reverse: 2 (motor), 4 (proprioception), 5 (light touch and deep pressure), 3 (pain and temperature), 1 (sympathetic).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1-3-5-4-2</b> is the most-to-least order, the reverse of what is asked. <b>2-4-3-1-5</b> and <b>3-5-4-2-1</b> put the fibers out of sequence.</p><p class=\"rx-pearl\"><i>Blocked first: sympathetic. Blocked last: motor.</i></p>",

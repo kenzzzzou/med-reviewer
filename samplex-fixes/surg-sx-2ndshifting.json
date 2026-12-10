@@ -2057,7 +2057,11 @@
    "personnel",
    "seriously",
    "undertriage"
-  ]
+  ],
+  "choices": {
+   "D": "A 10-yr old child fully conscious, ambulatory, fell from a chair 1 hour ago and was brought to a private clinic"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "24L4a-47": {
   "choices": {
@@ -2239,7 +2243,14 @@
    "treatment",
    "uncompensated",
    "ventilation"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">25L2b-15</span> His cardiac output is 1L/min, and pain, tachycardia , muffled heart tones, jugular venous his central venous pressure is 22 cmH2O. distention and elevated central venous pressure The most likely diagnosis is: The amount of lactate produced by anaerobic respiration is an indirect marker of tissue hyperperfusion, cellular O2 debt and severity of shock. Beck's Triad ● Hypotension ● Venous distension ● Muffled heart sounds Schwartz’s Principles of Surgery, Chapter 5 Shock, page 135, 150 ",
+    "<span class=\"rx-tag\">25L2b-15</span> "
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "28C3-34": {
   "rx": "<p class=\"rx-star\">★ <b>Peripheral vasodilation secondary to inflammatory mediators</b> — a ruptured appendix with hypotension, <b>warm extremities</b> and <b>bounding pulses</b> is <b>septic (vasodilatory) shock</b>.</p><ul><li>Septic shock results from dysfunction of the <b>endothelium and vasculature</b> secondary to circulating <b>inflammatory mediators and cells</b>, or as a response to prolonged, severe hypoperfusion: the vascular smooth muscle fails to constrict.</li><li>Ruptured appendix → inflammatory mediators (<b>PAMPs</b> in septic shock; <b>DAMPs</b> in traumatic shock) → excessive vasodilation → hypotension with compensatory <b>tachycardia</b> and <b>resistance to vasopressors</b>. The vasculature becomes unresponsive to the autonomic system.</li><li>It is the most frequently encountered form of vasodilatory shock — the host response to systemic infection or to noninfectious systemic inflammation. Causes are many, mostly sudden and not obvious, and hypoperfusion may only be discernible once shock is severe.</li><li>Septic shock is generally a <b>warm shock</b>: extremities are initially <b>warm and flushed</b> from peripheral vasodilation, then pale and cool as shock progresses. Expect a bounding pulse, altered LOC, fever or hypothermia, and other signs of infection.</li><li>Its metabolic picture: <b>enhanced cardiac output</b>, peripheral vasodilation, fever, <b>leukocytosis or leukopenia</b>, hyperglycemia and tachycardia. Acute adrenal insufficiency and prolonged severe hypotension also cause vasodilatory shock.</li><li>The recurring case (acute appendicitis, conscious but incoherent): BP 80 palpatory = hypotensive, RR 26 = tachypnea, PR 110 = tachycardia, T 39 °C = febrile.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-34.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-38.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-18.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Loss of sympathetic tone</b> — neurogenic shock after spinal cord injury, with bradycardia. <b>Myocardial depression</b> — cardiogenic shock, with cold clammy skin and JVD. <b>Hemorrhage</b> — hypovolemic shock, with cold clammy skin and thready pulses.</p><p class=\"rx-pearl\"><i>Infection + warm extremities + bounding pulse = septic (vasodilatory) shock.</i></p>",
@@ -2429,7 +2440,14 @@
   "rx_src": [
    "infection",
    "obstructs"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">25L2b-23</span> (no key printed; read from its rationale) ★ Obstructive due to reduced filling of the right side of the heart NOTE that the PE findings are indicative of TENSION PNEUMOTHORAX : BP 60/40 = Hypotension Distended neck veins Absent breath sounds on the right on auscultation 5.4. OBSTRUCTIVE SHOCK ★ Reduced filling of the right side of the heart results in decreased cardiac output associated with increased central venous pressure ★ Mechanical obstruction prevents the heart from filling properly or pumping enough blood through the cardiovascular system Tension pneumothorax Cardiac tamponade Pulmonary embolus IVC obstruction Deep venous thrombosis Causes ○ Gravid uterus on IVC Neoplasm Increased intrathoracic pressure Excess positive end-expiratory pressure Identify the type of shock:",
+    "<span class=\"rx-tag\">25L2b-23</span> Identify the type of shock:"
+   ]
+  ],
+  "why": "Version line cleaned: its rationale notes had been pasted in front of the question."
  },
  "29C3-9": {
   "rx": "<p class=\"rx-star\">★ <b>Inadequate tissue oxygen delivery (hypoxia)</b> — whatever the cause, shock begins with <b>tissue hypoperfusion</b> and the resulting cellular energy deficit; the neuroendocrine and inflammatory responses follow from it.</p><ul><li>The first stage — also called <b>early, non-progressive, pre-shock</b> — can be difficult to recognize because symptoms are subtle or absent.</li><li>Stimulus: tissues receive insufficient oxygen and nutrients (<b>hypoxia</b>). Response: they switch from aerobic to <b>anaerobic metabolism</b>. Effect: <b>lactic acid</b> builds up as a byproduct.</li><li>Normally the liver converts lactic acid to pyruvic acid and then to glucose (<b>gluconeogenesis</b>); in shock the liver is not working optimally, so lactate builds up in the bloodstream, pH drops, and the acidosis damages cells further.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/29C3-9.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-17.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Vasodilation</b> causes some types of shock (septic, neurogenic) but is not the common first trigger. <b>Tachycardia</b> is a compensatory response to the hypoperfusion. <b>Lactate accumulation</b> is the consequence of anaerobic metabolism, which comes after the hypoxia.</p><p class=\"rx-pearl\"><i>The shock cascade starts with tissue hypoxia; lactate is its downstream marker.</i></p>",
@@ -2632,7 +2650,11 @@
    "traumatic",
    "vasculature",
    "vasodilation"
-  ]
+  ],
+  "choices": {
+   "D": "Coronary hypoperfusion"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "28C3-28": {
   "rx": "<p class=\"rx-star\">★ <b>Right atrial preload</b> — the CVP is a direct measure of the pressure in the <b>right atrium</b>; it shows how full the right side is (preload), falls in hypovolemia and rises in cardiogenic and obstructive shock.</p><ul><li>Normal value: <b>4–12 cm H₂O</b>.</li><li>Reduced filling of the right heart (obstructive shock) → decreased cardiac output with <b>increased CVP</b>.</li><li><b>PCWP</b>, by contrast, measures the volume that reaches the <b>left heart</b> and speaks about cardiac output.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-28.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Afterload</b> and <b>peripheral resistance</b> are reflected by the SVR. <b>Myocardial contractility</b> is reflected by the cardiac index, not the CVP.</p><p class=\"rx-pearl\"><i>CVP = right-sided preload (normal 4–12 cm H₂O).</i></p>",
@@ -2710,7 +2732,7 @@
   ]
  },
  "27C3-14": {
-  "rx": "<p class=\"rx-star\">★ <b>6 units of platelets and 6 units of plasma</b> — massive transfusion gives plasma, platelets and red cells in a <b>1:1:1 ratio</b> (plasma:platelets:RBCs), so 6 RBC units are matched by 6 FFP and 6 platelet units, to limit <b>dilutional coagulopathy</b>.</p><ul><li>In severe hemorrhage, blood products are given as packed RBCs, <b>fresh frozen plasma</b> and <b>platelet concentrate</b> in a 1:1:1 ratio; the number of RBC units should be matched with plasma and platelets.</li><li>The <b>Massive Transfusion Guideline</b> is started as soon as massive transfusion is anticipated. To be effective, the 1:1:1 ratio must start early — ideally with the <b>first 2 units</b> of RBCs — and <b>crystalloid infusion is minimized</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: 6 units of plasma and 3 units of platelets</b> and <b>3 units of plasma and platelets</b> break the 1:1:1 ratio. <b>No additional plasma or platelets</b> — red cells alone worsen dilutional coagulopathy.</p><p class=\"rx-pearl\"><i>Massive transfusion = 1:1:1 plasma:platelets:RBCs, started early, crystalloid minimized.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>6 units of platelets and 6 units of plasma</b> — massive transfusion gives plasma, platelets and red cells in a <b>1:1:1 ratio</b> (plasma:platelets:RBCs), so 6 RBC units are matched by 6 FFP and 6 platelet units, to limit <b>dilutional coagulopathy</b>.</p><ul><li>In severe hemorrhage, blood products are given as packed RBCs, <b>fresh frozen plasma</b> and <b>platelet concentrate</b> in a 1:1:1 ratio; the number of RBC units should be matched with plasma and platelets.</li><li>The <b>Massive Transfusion Guideline</b> is started as soon as massive transfusion is anticipated. To be effective, the 1:1:1 ratio must start early — ideally with the <b>first 2 units</b> of RBCs — and <b>crystalloid infusion is minimized</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: 6 units of plasma and 3 units of platelets</b> and <b>3 units of plasma and platelets</b> break the 1:1:1 ratio. <b>No additional plasma or platelets are needed</b> — red cells alone worsen dilutional coagulopathy.</p><p class=\"rx-pearl\"><i>Massive transfusion = 1:1:1 plasma:platelets:RBCs, started early, crystalloid minimized.</i></p>",
   "also_rx": {
    "25L3a-26": "",
    "24S2b-52": "",
@@ -2804,7 +2826,18 @@
    "normalize",
    "perfusion",
    "succeeding"
-  ]
+  ],
+  "also_q": [
+   [
+    "<span class=\"rx-tag\">25L2b-16</span> His cardiac output is 1L/min, and pain, tachycardia , muffled heart tones, jugular venous his central venous pressure is 22 cmH2O. distention and elevated central venous pressure The most likely diagnosis is: The amount of lactate produced by anaerobic respiration is an indirect marker of tissue hyperperfusion, cellular O2 debt and severity of shock. Beck's Triad ● Hypotension ● Venous distension ● Muffled heart sounds Schwartz’s Principles of Surgery, Chapter 5 Shock, page 135, 150 ",
+    "<span class=\"rx-tag\">25L2b-16</span> "
+   ],
+   [
+    "monitoring response to SWG#12: Chua B.N., Chua B.J., Chua C.A.P., Chua M.J., Co, Cledera fluid resuscitation?",
+    "monitoring response to fluid resuscitation?"
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "28C3-33": {
   "rx": "<p class=\"rx-star\">★ <b>Decreased peripheral vascular resistance with bradycardia</b> — loss of sympathetic tone causes vasodilation (<b>low SVR</b>), and without sympathetic drive there is <b>no reflex tachycardia</b>, a combination unique to neurogenic shock.</p><ul><li>Neurogenic shock is diminished tissue perfusion from <b>loss of vasomotor tone</b> to peripheral arterial beds. Losing vasoconstrictor impulses → <b>increased vascular capacitance</b> → decreased venous return → decreased cardiac output.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-33.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L2b-25.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Cool clammy skin</b> — neurogenic shock gives warm, dry skin. <b>Increased venous return</b> — venous capacitance rises and venous return falls. <b>Elevated CVP</b> — the CVP is low.</p><p class=\"rx-pearl\"><i>Low SVR + bradycardia + warm skin = neurogenic shock.</i></p>",
@@ -2875,7 +2908,7 @@
   "why": "GitHub issue #11 (2026-12-10): \"BP of 70, palpatory\" reworded to \"palpatory BP of 70 mmHg\" and explained."
  },
  "25S1-30": {
-  "rx": "<div class=\"rx-note\">PASG is not in the four SUR PS transes; this follows the samplex citation (Zippe, Burchard &amp; Gann, J Trauma 1985;25(10):923-32, doi 10.1097/00005373-198510000-00001, PMID 4046080).</div><p class=\"rx-star\">★ <b>Trendelenberg</b> — the pneumatic anti-shock garment aims to raise <b>cardiac output</b> by <b>augmenting venous return</b> from below the diaphragm, an effect expected to be similar to Trendelenburg positioning (head down, legs up) in hemorrhagic hypoperfusion.</p><ul><li>The <b>PASG</b> — also called the Military or Medical Antishock Trouser (<b>MAST</b>) — is a prehospital device for hypovolemic shock, mainly for transporting patients in hemorrhagic shock from trauma; it has also been used for nontraumatic hemorrhage (ruptured ectopic pregnancy, ruptured aortic aneurysm).</li><li>It applies circumferential pressure on the abdomen and lower extremities: it <b>increases peripheral vascular resistance</b> by pressurizing the arteries of the lower abdomen and legs (the main source of its BP rise), reduces vascular volume by compressing veins, returns blood to the central circulation (a small <b>autotransfusion</b> effect) and <b>immobilizes</b> the lower extremities and pelvis.</li><li>Its actions on the lower-extremity vasculature increase preload, afterload, stroke volume and cardiac output.</li><li>Not to be confused with the <b>Trendelenburg (Brodie–Trendelenburg) test</b> for incompetent venous valves: with the patient supine, the leg is raised 45° to empty the veins and the <b>great saphenous vein</b> is occluded; the patient stands and the superficial veins are watched, then the GSV compression is released. Sudden filling while the GSV is still occluded means incompetent <b>perforator and deep veins</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S1b-60.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S1b-60_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L2b-43.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Prone</b> does not augment venous return and hinders assessment. <b>Fowler's</b> and <b>Reverse Trendelenburg</b> are head-up positions that pool blood in the legs, the opposite of what is wanted.</p><p class=\"rx-pearl\"><i>PASG ≈ Trendelenburg: both push venous blood from the legs back to the heart.</i></p>",
+  "rx": "<div class=\"rx-note\">PASG is not in the four SUR PS transes; this follows the samplex citation (Zippe, Burchard &amp; Gann, J Trauma 1985;25(10):923-32, doi 10.1097/00005373-198510000-00001, PMID 4046080).</div><p class=\"rx-star\">★ <b>Trendelenburg</b> — the pneumatic anti-shock garment aims to raise <b>cardiac output</b> by <b>augmenting venous return</b> from below the diaphragm, an effect expected to be similar to Trendelenburg positioning (head down, legs up) in hemorrhagic hypoperfusion.</p><ul><li>The <b>PASG</b> — also called the Military or Medical Antishock Trouser (<b>MAST</b>) — is a prehospital device for hypovolemic shock, mainly for transporting patients in hemorrhagic shock from trauma; it has also been used for nontraumatic hemorrhage (ruptured ectopic pregnancy, ruptured aortic aneurysm).</li><li>It applies circumferential pressure on the abdomen and lower extremities: it <b>increases peripheral vascular resistance</b> by pressurizing the arteries of the lower abdomen and legs (the main source of its BP rise), reduces vascular volume by compressing veins, returns blood to the central circulation (a small <b>autotransfusion</b> effect) and <b>immobilizes</b> the lower extremities and pelvis.</li><li>Its actions on the lower-extremity vasculature increase preload, afterload, stroke volume and cardiac output.</li><li>Not to be confused with the <b>Trendelenburg (Brodie–Trendelenburg) test</b> for incompetent venous valves: with the patient supine, the leg is raised 45° to empty the veins and the <b>great saphenous vein</b> is occluded; the patient stands and the superficial veins are watched, then the GSV compression is released. Sudden filling while the GSV is still occluded means incompetent <b>perforator and deep veins</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S1b-60.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S1b-60_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L2b-43.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Prone</b> does not augment venous return and hinders assessment. <b>Fowler’s</b> and <b>Reverse Trendelenburg</b> are head-up positions that pool blood in the legs, the opposite of what is wanted.</p><p class=\"rx-pearl\"><i>PASG ≈ Trendelenburg: both push venous blood from the legs back to the heart.</i></p>",
   "also_rx": {
    "24S1b-60": "",
    "25L2b-43": ""
@@ -2902,7 +2935,11 @@
    "positions",
    "presumably",
    "therapeutic"
-  ]
+  ],
+  "choices": {
+   "B": "Trendelenburg"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "28S2-8": {
   "rx": "<p class=\"rx-star\">★ <b>Disruption of sympathetic tone</b> — spinal cord injury interrupts sympathetic outflow, so <b>arterial and venous tone</b> are lost; capacitance rises, venous return falls and the blood pressure drops.</p><ul><li>Neurogenic shock is <b>ablation of vascular sympathetic tone</b>: increased venous capacitance, decreased peripheral resistance, and decreased tissue perfusion from loss of vasomotor tone to peripheral arterial beds.</li><li>One version keys the pathophysiology as <b>unopposed parasympathetic discharge</b> (27C3-28); the 2028 version as loss of sympathetic tone giving profound <b>vasodilation and bradycardia</b> — a form of distributive shock.</li></ul><p class=\"rx-why\"><b>Why not the others: Increased parasympathetic</b> activity is unopposed and causes the bradycardia, but the fall in blood pressure comes from lost sympathetic tone. <b>Decreased plasma volume</b> is hypovolemic shock. <b>Increased sympathetic stimulation</b> is the opposite.</p><p class=\"rx-pearl\"><i>Neurogenic shock = lost sympathetic tone → vasodilation + bradycardia.</i></p>",
@@ -3023,7 +3060,11 @@
    "vasodilatory",
    "vasomotor",
    "vertebral"
-  ]
+  ],
+  "choices": {
+   "A": "Peripheral pooling due to extensive vasodilation"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "25S1-12": {
   "rx": "<p class=\"rx-star\">★ <b>Increased cardiac contractility</b> — catecholamines released in hemorrhagic shock increase <b>heart rate and contractility</b> to try to maintain output.</p><ul><li>Clinical picture: agitation, <b>cool clammy extremities</b>, tachycardia, weak or absent peripheral pulses (weak and thready — a sign of too little volume on the arterial side) and <b>hypotension</b>, the major manifestation.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25S1-12.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: High cardiac index</b> — the cardiac index is low because venous return is low. <b>Increased venous capacitance</b> — venoconstriction lowers capacitance to push blood back to the heart. <b>Central venous pressure is normal</b> — the CVP is low from loss of volume.</p><p class=\"rx-pearl\"><i>Hemorrhagic shock: low CI and CVP, high contractility and SVR.</i></p>",
@@ -3543,7 +3584,10 @@
    "compensatory",
    "rationale",
    "vasoconstriction"
-  ]
+  ],
+  "choices": {
+   "A": "Increased mixed venous O₂ saturation"
+  }
  },
  "27C3-20": {
   "rx": "<p class=\"rx-star\">★ <b>Hypotension, respiratory distress, jugular venous distension, absent breath sounds</b> — tension pneumothorax is presumed in a patient with <b>respiratory distress and hypotension</b> plus diminished breath sounds, hyperresonance, distended neck veins or tracheal deviation.</p><ul><li>Chest injury lets air accumulate between the <b>parietal and visceral pleura</b> through a <b>one-way valve</b>: air enters but cannot exit, compressing the lungs and heart and causing obstruction.</li><li>Signs and symptoms: respiratory distress, hypotension, <b>diminished breath sounds</b> over one hemithorax, <b>hyperresonance</b> to percussion on the affected side, <b>jugular venous distension</b>, and shift of mediastinal structures to the unaffected side with <b>tracheal deviation</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Hypotension, muffled heart sounds, jugular venous distension</b> is Beck's triad of cardiac tamponade. <b>Hypotension, wide pulse pressure, tachycardia</b> and <b>Hypotension, wide pulse pressure, jugular venous distension</b> — shock narrows the pulse pressure, and these sets leave out the chest findings of tension pneumothorax.</p><p class=\"rx-pearl\"><i>Tension pneumothorax = distress + hypotension + JVD + absent breath sounds (+ tracheal shift).</i></p>",
@@ -3595,7 +3639,7 @@
   ]
  },
  "25S1-11": {
-  "rx": "<div class=\"rx-note\">CVP targets are not in the four SUR PS transes, except the Surviving Sepsis target of 8 mmHg or more.</div><p class=\"rx-star\">★ <b>5-10 cm H20</b> — the normal <b>CVP is about 4–12 cm H₂O</b>, and resuscitation aims to bring a low CVP up into the normal range, showing that the right side is adequately filled.</p><ul><li>CVP is a direct measure of the pressure within the <b>right atrium</b>; a normal value indicates the right side is fully filled. (PCWP is the left-sided counterpart.)</li></ul><p class=\"rx-why\"><b>Why not the others: 1-5 cm H20</b> is low — the patient is still under-filled. <b>10-15 cm H20</b> and <b>15-20 cm H20</b> are high, risking fluid overload or pointing to a cardiac or obstructive cause.</p><p class=\"rx-pearl\"><i>Resuscitate to a CVP of about 5–10 cm H₂O.</i></p>",
+  "rx": "<div class=\"rx-note\">CVP targets are not in the four SUR PS transes, except the Surviving Sepsis target of 8 mmHg or more.</div><p class=\"rx-star\">★ <b>5-10 cm H₂O</b> — the normal <b>CVP is about 4–12 cm H₂O</b>, and resuscitation aims to bring a low CVP up into the normal range, showing that the right side is adequately filled.</p><ul><li>CVP is a direct measure of the pressure within the <b>right atrium</b>; a normal value indicates the right side is fully filled. (PCWP is the left-sided counterpart.)</li></ul><p class=\"rx-why\"><b>Why not the others: 1-5 cm H₂O</b> is low — the patient is still under-filled. <b>10-15 cm H₂O</b> and <b>15-20 cm H₂O</b> are high, risking fluid overload or pointing to a cardiac or obstructive cause.</p><p class=\"rx-pearl\"><i>Resuscitate to a CVP of about 5–10 cm H₂O.</i></p>",
   "also_rx": {},
   "rx_src": [
    "12",
@@ -3610,7 +3654,14 @@
    "resuscitation",
    "surviving",
    "under-filled"
-  ]
+  ],
+  "choices": {
+   "A": "1-5 cm H₂O",
+   "B": "5-10 cm H₂O",
+   "C": "10-15 cm H₂O",
+   "D": "15-20 cm H₂O"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "25S1-13": {
   "rx": "<div class=\"rx-note\">The urine output target is not in the four SUR PS transes; it comes from Schwartz via the samplex.</div><p class=\"rx-star\">★ <b>30</b> — adequate urine output in an adult is <b>0.5 mL/kg/hr</b>: 60 kg × 0.5 mL/kg/hr = <b>30 mL/hr</b>.</p><ul><li>Urine output is a reliable indicator of organ perfusion but takes time to quantitate. Targets: <b>0.5 mL/kg/hr</b> in an adult, <b>1 mL/kg/hr</b> in a child, <b>2 mL/kg/hr</b> in an infant under 1 year.</li></ul><p class=\"rx-why\"><b>Why not the others: 20</b> and <b>25</b> are below 0.5 mL/kg/hr for 60 kg. <b>65</b> is over 1 mL/kg/hr — the child target, not the minimum adequate output for an adult.</p><p class=\"rx-pearl\"><i>Urine output targets: adult 0.5, child 1, infant 2 mL/kg/hr.</i></p>",
@@ -4226,7 +4277,14 @@
    "hypotension",
    "measurements",
    "sometimes"
-  ]
+  ],
+  "stem": [
+   [
+    "CVP 2cmH20",
+    "CVP 2 cmH₂O"
+   ]
+  ],
+  "why": "Tidied the stem’s spacing (stray space before punctuation or a lost superscript)."
  },
  "24L2-36": {
   "rx": "<div class=\"rx-warn\">⚠ Printed key. The trans and Schwartz both show the SVR markedly increased in cardiogenic shock as compensation, so \"Increased systemic vascular resistance\" is in fact a characteristic; the samplex's own rationale also describes initial vasoconstriction. Check this key against your trans.</div><p class=\"rx-star\">★ <b>Increased systemic vascular resistance</b> — the samplex keys it as the exception.</p><ul><li>Cardiogenic shock is <b>circulatory pump failure</b>. There is <b>initial vasoconstriction</b> from the pump failure, but no effect on venous capacitance, since perfusion — not the vessels — is the main problem.</li></ul><p class=\"rx-why\"><b>Why not the others: Hypotension</b>, <b>Reduced cardiac index</b> and <b>Elevated pulmonary artery wedge pressure</b> are all diagnostic features of cardiogenic shock (SBP below 90 for 30 minutes, CI below 2.2, PAWP above 15).</p><p class=\"rx-pearl\"><i>Cardiogenic shock criteria: SBP &lt;90 for 30 min, CI &lt;2.2, PAWP &gt;15.</i></p>",
@@ -4525,7 +4583,14 @@
    "physiology",
    "platelets",
    "vasodilator"
-  ]
+  ],
+  "also_q": [
+   [
+    "platelet aggregator is: SWG #8: Briones, D.P., Briones, E., Bruel, Buenaventura, Buhay SWG #3: Amores, Ang, Anico, Aquino, E., Arban, Ariosa →",
+    "platelet aggregator is: →"
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "29C3-38": {
   "rx": "<div class=\"rx-note\">ITP treatment is not in the four SUR PS transes; this follows the samplex rationale.</div><p class=\"rx-star\">★ <b>Corticosteroids</b> — ITP is <b>immune-mediated platelet destruction</b>, so first-line therapy in newly diagnosed adults is corticosteroids to suppress the antibody response; <b>longer courses</b> are preferred over shorter ones.</p><ul><li><b>IVIG or anti-D immunoglobulin</b>: initial dose <b>1 g/kg</b> as a one-time dose, repeated if necessary.</li><li>Second-line and later options: <b>splenectomy</b>, <b>rituximab</b> (anti-CD20 monoclonal antibody), <b>thrombopoietin (TPO) receptor agonists</b>, immunosuppressive agents, combinations of first- and second-line therapies, and combination chemotherapy.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/29C3-38.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Intravenous immunoglobulin (IVIG)</b> raises the count quickly but is reserved for bleeding, urgent procedures or steroid failure. <b>Anti-D immunoglobulin</b> is an alternative in selected Rh-positive patients, not the mainstay. <b>Platelet transfusion</b> — transfused platelets are destroyed by the same antibodies, so they are kept for life-threatening bleeding.</p><p class=\"rx-pearl\"><i>Adult ITP: steroids first; IVIG for urgent rises; splenectomy, rituximab, TPO agonists later.</i></p>",
@@ -4818,7 +4883,12 @@
    "qualitative",
    "secondary",
    "thrombocytopenia"
-  ]
+  ],
+  "choices": {
+   "C": "Impaired platelet aggregation",
+   "D": "Von Willebrand factor deficiency"
+  },
+  "why": "The samplex printed choices C and D as one line (“Impaired platelet aggregation von D. Willebrand factor deficiency”); split back into two choices."
  },
  "29C3-23": {
   "rx": "<p class=\"rx-star\">★ <b>Inhibition of cyclooxygenase therefore blocking the formation of thromboxane</b> — aspirin <b>irreversibly acetylates platelet COX-1</b> (prostaglandin synthase), so <b>thromboxane A₂</b> is not made and platelet activation and aggregation are impaired.</p><ul><li>Aspirin (acetylsalicylic acid) is used widely in thromboembolic disease. Platelet cyclooxygenase is <b>irreversibly</b> inhibited by aspirin, <b>reversibly</b> blocked by NSAIDs, and not affected by <b>COX-2 inhibitors</b> — the basis of the bleeding risk before elective laparoscopic cholecystectomy.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Antiplatelet class</th><th>Mechanism</th><th>Examples / use</th></tr></thead><tbody><tr><td>Aspirin</td><td>Irreversible COX acetylation → no <b>TXA₂</b></td><td>Thromboembolic disease</td></tr><tr><td><b>ADP receptor antagonists</b></td><td>Block ADP (released by platelets for aggregation) at its receptor</td><td><b>Clopidogrel, ticlopidine, prasugrel</b>; treatment and prevention of ACS</td></tr><tr><td><b>Dipyridamole</b></td><td>Raises second messengers (<b>cAMP, cGMP</b>) → inhibits activation and aggregation</td><td>Secondary prevention after stroke, often with aspirin</td></tr><tr><td><b>GP IIb/IIIa antagonists</b></td><td>Block the receptor that binds fibrinogen in the last stage of plug formation</td><td><b>Abciximab, eptifibatide, tirofiban</b>; given IV, effective during PCI</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Inhibition of platelet formation</b> — aspirin does not reduce platelet numbers; it disables existing ones. <b>Increases cAMP through inhibition of phosphodiesterase</b> is dipyridamole. <b>Consumption of von Willebrand factor</b> is not an aspirin effect.</p><p class=\"rx-pearl\"><i>Aspirin = irreversible COX-1 block → no TXA₂.</i></p>",
@@ -5144,7 +5214,7 @@
   ]
  },
  "28S2-26": {
-  "rx": "<p class=\"rx-star\">★ <b>Hemophilia A</b> — the <b>sex-linked recessive</b> deficiency of clotting <b>factor VIII</b>, affecting males almost exclusively.</p><ul><li>Inherited deficiencies of all coagulation factors occur, but the three most frequent are <b>factor VIII</b> (hemophilia A, or von Willebrand's disease), <b>factor IX</b> (hemophilia B, <b>Christmas disease</b>) and <b>factor XI</b> deficiency.</li></ul><p class=\"rx-why\"><b>Why not the others: Hemophilia B</b> is factor IX deficiency (Christmas disease). <b>Von Willebrand's disease</b> is a defect of vWF, the carrier of factor VIII and mediator of platelet adhesion. <b>Bernard-Soulier syndrome</b> is a platelet GP Ib/IX/V receptor defect, not a factor deficiency.</p><p class=\"rx-pearl\"><i>VIII = hemophilia A; IX = hemophilia B (Christmas).</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>Hemophilia A</b> — the <b>sex-linked recessive</b> deficiency of clotting <b>factor VIII</b>, affecting males almost exclusively.</p><ul><li>Inherited deficiencies of all coagulation factors occur, but the three most frequent are <b>factor VIII</b> (hemophilia A, or von Willebrand's disease), <b>factor IX</b> (hemophilia B, <b>Christmas disease</b>) and <b>factor XI</b> deficiency.</li></ul><p class=\"rx-why\"><b>Why not the others: Hemophilia B</b> is factor IX deficiency (Christmas disease). <b>Von Willebrand’s disease</b> is a defect of vWF, the carrier of factor VIII and mediator of platelet adhesion. <b>Bernard-Soulier syndrome</b> is a platelet GP Ib/IX/V receptor defect, not a factor deficiency.</p><p class=\"rx-pearl\"><i>VIII = hemophilia A; IX = hemophilia B (Christmas).</i></p>",
   "also_rx": {
    "28S2-26": ""
   },
@@ -5199,7 +5269,11 @@
    "thrombocytopenia",
    "transfusion",
    "treatment"
-  ]
+  ],
+  "choices": {
+   "B": "Transfuse platelet concentrate intra-operatively"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "25L3b-50": {
   "rx": "<p class=\"rx-star\">★ <b>Exposed subendothelial layer releases thromboxane</b> — vasoconstriction is the <b>first response</b> to vessel injury, a local smooth-muscle contraction reinforced by vasoconstrictors such as <b>thromboxane A₂</b>.</p><ul><li>It is more pronounced in vessels with <b>medial smooth muscle</b>, depends on local contraction, varies with the degree of injury, and is subsequently linked to <b>platelet plug</b> formation.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Vasoconstrictor</th><th>Source and features</th></tr></thead><tbody><tr><td><b>Thromboxane A₂</b></td><td>From arachidonic acid of platelet membranes at the injury site; the most potent smooth-muscle vasoconstrictor (greater than endothelin); also drives aggregation</td></tr><tr><td><b>Endothelin</b></td><td>Synthesized by injured endothelium or subendothelium; potent vasoconstrictor</td></tr><tr><td><b>Serotonin (5-HT)</b></td><td>Released during platelet aggregation; potent vasoconstrictor</td></tr><tr><td>Bradykinin and fibrinopeptides</td><td>Part of the coagulation schema; contract vascular smooth muscle</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Aspirin can delay this process</b> — aspirin acts on platelet COX-1; the initial vasoconstriction is a local smooth-muscle contraction. <b>vWF is needed for this to happen</b> — vWF is for platelet adhesion. <b>Platelet is dependent on this process</b> — it is the reverse: platelets reinforce vasoconstriction through TXA₂ and serotonin.</p><p class=\"rx-pearl\"><i>Vasoconstriction comes first; TXA₂ is its strongest mediator.</i></p>",
@@ -6079,7 +6153,7 @@
   ]
  },
  "25S2-66": {
-  "rx": "<p class=\"rx-star\">★ <b>Bernard-Soulier syndrome</b> — a defect in the <b>GP Ib/IX/V receptor for vWF</b> impairs platelet <b>adhesion</b> to the subendothelium; platelets are characteristically <b>large</b> and the count often <b>low</b>, with mucosal bleeding.</p><ul><li>Bleeding is treated with <b>transfusion of normal platelets</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Hemophilia A</b> and <b>Hemophilia B</b> are factor VIII and IX deficiencies with normal platelets. <b>Von Willebrand's disease</b> is a vWF defect with platelets of normal size.</p><p class=\"rx-pearl\"><i>Giant platelets + low count + adhesion defect = Bernard–Soulier.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>Bernard-Soulier syndrome</b> — a defect in the <b>GP Ib/IX/V receptor for vWF</b> impairs platelet <b>adhesion</b> to the subendothelium; platelets are characteristically <b>large</b> and the count often <b>low</b>, with mucosal bleeding.</p><ul><li>Bleeding is treated with <b>transfusion of normal platelets</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Hemophilia A</b> and <b>Hemophilia B</b> are factor VIII and IX deficiencies with normal platelets. <b>Von Willebrand’s disease</b> is a vWF defect with platelets of normal size.</p><p class=\"rx-pearl\"><i>Giant platelets + low count + adhesion defect = Bernard–Soulier.</i></p>",
   "also_rx": {},
   "rx_src": [
    "characteristically",
@@ -6460,7 +6534,7 @@
   ]
  },
  "24L3b-28": {
-  "rx": "<p class=\"rx-star\">★ <b>1</b> — <b>severe</b> hemophilia is a plasma factor level <b>below 1%</b> and causes <b>spontaneous bleeding</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Factor level</th><th>Severity</th><th>Clinical picture</th></tr></thead><tbody><tr><td>5–30%</td><td>Mild</td><td>May be asymptomatic</td></tr><tr><td>1–5%</td><td>Moderate</td><td>Can be symptomatic, but no spontaneous bleeding; less bleeding during surgery</td></tr><tr><td><b>&lt;1%</b></td><td><b>Severe</b></td><td><b>Spontaneous bleeding</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others:</b> “4”, “3” and “2” are all in the <b>moderate</b> range (1–5%).</p><p class=\"rx-pearl\"><i>Severe hemophilia = &lt;1% factor = spontaneous bleeding.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>1</b> — <b>severe</b> hemophilia is a plasma factor level <b>below 1%</b> and causes <b>spontaneous bleeding</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Factor level</th><th>Severity</th><th>Clinical picture</th></tr></thead><tbody><tr><td>5–30%</td><td>Mild</td><td>May be asymptomatic</td></tr><tr><td>1–5%</td><td>Moderate</td><td>Can be symptomatic, but no spontaneous bleeding; less bleeding during surgery</td></tr><tr><td><b>&lt;1%</b></td><td><b>Severe</b></td><td><b>Spontaneous bleeding</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: “4”</b>, <b>“3”</b> and <b>“2”</b> are all in the <b>moderate</b> range (1–5%).</p><p class=\"rx-pearl\"><i>Severe hemophilia = &lt;1% factor = spontaneous bleeding.</i></p>",
   "also_rx": {},
   "rx_src": [
    "30",
@@ -7174,7 +7248,14 @@
    "prostatic",
    "prostatitis",
    "treatment"
-  ]
+  ],
+  "also_q": [
+   [
+    "is matched TWG 2: Alameda, Alcantara, Aldea, Aliling, Amandy TWG 6: Barretto, Baterna, Batalla, Baviera, Baysa correctly?",
+    "is matched correctly?"
+   ]
+  ],
+  "why": "Version line cleaned: text from a neighbouring item, notes or a student-group name list had been pasted into it."
  },
  "27C4-76": {
   "rx": "<p class=\"rx-star\">★ <b>Antimetabolites</b> — <b>cell-cycle-specific</b> drugs acting mainly in the <b>S phase</b> (DNA synthesis), with little effect on cells in <b>G0</b>, so they work best in tumors with a <b>high growth fraction</b>.</p><ul><li>They are <b>structural analogues</b> of metabolites used in DNA and RNA synthesis; substituting for <b>purines or pyrimidines</b>, they inhibit critical enzymes of nucleic acid synthesis. Types: <b>folate, purine and pyrimidine antagonists</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Cell-cycle specificity</th><th>Mechanism</th></tr></thead><tbody><tr><td>Alkylating agents</td><td><b>Nonspecific</b> (any phase)</td><td><b>Cross-link</b> the two DNA strands or damage DNA directly → no division, apoptosis if severe; classic alkylators, nitrosoureas, other DNA-binding agents</td></tr><tr><td>Antitumor antibiotics</td><td><b>Nonspecific</b></td><td>Products of microbial fermentation; interfere with DNA or RNA synthesis</td></tr><tr><td><b>Antimetabolites</b></td><td><b>S phase</b></td><td>Purine/pyrimidine substitutes blocking nucleic acid synthesis</td></tr><tr><td>Plant alkaloids</td><td>Specific</td><td><b>Vinca alkaloids</b> bind tubulin and block microtubule polymerization; <b>taxanes</b> over-stabilize microtubules, blocking mitosis; <b>epipodophyllotoxins</b> inhibit <b>topoisomerase II</b>, stopping the cycle in G1</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Alkylating agents</b> are phase-nonspecific. <b>Antitumor antibiotics</b> are mostly phase-nonspecific. <b>Plant alkaloids</b> act mainly in mitosis (spindle).</p><p class=\"rx-pearl\"><i>S-phase drugs = antimetabolites.</i></p>",
@@ -8523,7 +8604,7 @@
   ]
  },
  "24L4a-33": {
-  "rx": "<p class=\"rx-star\">★ <b>Colorectal cancer: CEA</b> — CEA is used for primary <b>colorectal cancer</b>, especially to monitor treatment and detect recurrence.</p><ul><li>The <b>APC</b> gene is the tumor suppressor behind <b>familial adenomatous polyposis</b>; the polyps start out benign and transform into colon cancer if left untreated.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L4a-33.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Prostate cancer: AFP</b> — prostate uses PSA. <b>Hepatocellular carcinoma: PSA</b> — HCC uses AFP. <b>Breast cancer: CA 19 - 9</b> — breast uses CA 15-3/CA 27-29; CA 19-9 is for pancreatic cancer.</p><p class=\"rx-pearl\"><i>CEA = colorectal; AFP = liver; PSA = prostate; CA 19-9 = pancreas.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>Colorectal cancer: CEA</b> — CEA is used for primary <b>colorectal cancer</b>, especially to monitor treatment and detect recurrence.</p><ul><li>The <b>APC</b> gene is the tumor suppressor behind <b>familial adenomatous polyposis</b>; the polyps start out benign and transform into colon cancer if left untreated.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L4a-33.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Prostate cancer: AFP</b> — prostate uses PSA. <b>Hepatocellular carcinoma: PSA</b> — HCC uses AFP. <b>Breast cancer: CA 19-9</b> — breast uses CA 15-3/CA 27-29; CA 19-9 is for pancreatic cancer.</p><p class=\"rx-pearl\"><i>CEA = colorectal; AFP = liver; PSA = prostate; CA 19-9 = pancreas.</i></p>",
   "rx_src": [
    "15",
    "27",
@@ -8539,7 +8620,11 @@
    "transformation",
    "treatment",
    "untreated"
-  ]
+  ],
+  "choices": {
+   "D": "Breast cancer: CA 19-9"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "24L4a-36": {
   "rx": "<p class=\"rx-star\">★ <b>Epithelial cells acquire the ability to migrate, invade &amp; metastasize because they are converted to invasive mesenchymal cells</b> — this is the <b>epithelial-to-mesenchymal transition</b>.</p><ul><li>Normal cells are cuboidal, stationary and bound to the ECM by <b>integrins</b> and other adhesion molecules (figure). Cancer cells lose these structural proteins, and with the recruitment of <b>immune cells</b> they undergo EMT.</li><li>The resulting mesenchymal-looking cells are stretched, function differently and become <b>more invasive</b>, moving into the surrounding tissue.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L4a-36.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>In-situ cancers are tumors in which the malignant cells have breached the basement membrane</b> — in situ means the basement membrane is <b>intact</b>; breaching it makes the cancer invasive. <b>Metastasis can arise several years after treatment of cancer applying the concept of “seed and soil” theory</b> — late metastasis is <b>dormancy</b>; seed and soil explains organ-specific spread. <b>Angiogenic switch occurs when the balance between pro- and anti-angiogenic factors tilt towards an anti-angiogenic outcome</b> — the switch happens when the balance tilts toward <b>pro-angiogenic</b> factors.</p><p class=\"rx-pearl\"><i>EMT makes epithelial cancer cells invasive.</i></p>",
@@ -8564,7 +8649,12 @@
    "structural",
    "surrounding",
    "transition"
-  ]
+  ],
+  "choices": {
+   "B": "In-situ cancers are tumors in which the malignant cells have breached the basement membrane",
+   "D": "Angiogenic switch occurs when the balance between pro- and anti-angiogenic factors tilt towards an anti-angiogenic outcome"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "24L4a-39": {
   "rx": "<div class=\"rx-warn\">⚠ By the usual classification H. pylori is an infectious (bacterial) carcinogen, and none of the choices is a classic physical carcinogen such as radiation or asbestos. The printed key is kept.</div><p class=\"rx-star\">★ <b>Helicobacter pylori infection</b> — the printed key follows the carcinogen table in the trans, which puts <b>H. pylori</b> in the <b>physical</b> column, with chronic inflammation as the mechanism.</p><div class=\"rx-tbl\"><table><thead><tr><th>Chemical</th><th>Physical</th><th>Viral/infectious</th></tr></thead><tbody><tr><td><b>Aflatoxin</b> — hepatocellular carcinoma</td><td><b>H. pylori</b> infection — gastritis and gastric ulcer</td><td><b>Hepatitis B and C</b> — hepatocellular carcinoma</td></tr><tr><td><b>Benzene</b> — acute non-lymphocytic leukemia</td><td><b>Asbestos fibers and silica</b> — lung and mesothelial cancer</td><td><b>HPV 16 and 18</b> — cervical, vulvar and vaginal, penile/anal, oropharyngeal cancer</td></tr><tr><td><b>Formaldehyde</b> — nasopharynx, leukemia</td><td><b>Ionizing and UV radiation</b> — skin cancer</td><td><b>HIV-1</b> — Kaposi sarcoma, cervical cancer, non-Hodgkin lymphoma</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Hepatitis C virus</b> and <b>Human Papillomavirus</b> are viral carcinogens (HCC; cervical and other anogenital/oropharyngeal cancers). <b>Cigarette smoking</b> is a chemical carcinogen.</p><p class=\"rx-pearl\"><i>Expect H. pylori under \"physical\" as printed; usually it is classed as infectious.</i></p>",
@@ -9319,7 +9409,12 @@
    "threatens",
    "transferred",
    "unconsciousness"
-  ]
+  ],
+  "choices": {
+   "A": "A multiply-injured adult male in a vehicular accident was brought to Philippine General Hospital",
+   "C": "A construction worker crushed by a collapsed wall with difficulty of breathing brought to a provincial hospital"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "25L4b-1": {
   "rx": "<p class=\"rx-star\">★ <b>Circulation</b> — hip pain with pain on <b>pelvic compression</b> is a pelvic fracture, and a BP of 70 systolic with a pulse of 140 is <b>hemorrhagic shock</b>; a pelvic fracture can hold at least 2 L of blood.</p><ul><li>Without obvious external bleeding, large amounts of blood can collect in <b>big bone fractures</b> (pelvis, femur) or in body cavities, causing hypovolemia and hypotension.</li><li>The fracture itself is the next priority, under disability.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th></th><th>Class I</th><th>Class II</th><th>Class III</th><th>Class IV</th></tr></thead><tbody><tr><td>Blood loss</td><td>Up to 15%</td><td>15–30%</td><td>30–40%</td><td><b>&gt;40%</b></td></tr><tr><td>Pulse rate</td><td>&lt;100</td><td>&gt;100</td><td>&gt;120</td><td><b>&gt;140</b></td></tr><tr><td>Blood pressure</td><td>Normal</td><td>Normal</td><td>Decreased</td><td>Decreased</td></tr><tr><td>Pulse pressure</td><td>Normal</td><td>Decreased</td><td>Decreased</td><td>Decreased</td></tr><tr><td>Respiratory rate</td><td>14–20</td><td>20–30</td><td>30–40</td><td>&gt;35</td></tr><tr><td>Urine output (mL/h)</td><td>&gt;30</td><td>20–30</td><td>5–15</td><td>Negligible</td></tr><tr><td>CNS status</td><td>Slightly anxious</td><td>Mildly anxious</td><td>Anxious, confused</td><td>Confused, lethargic</td></tr><tr><td>Fluid replacement</td><td>Crystalloid</td><td>Crystalloid</td><td>Crystalloid and blood</td><td>Crystalloid and blood</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Airway or Cervical pain</b> — she is alert and talking. <b>Breathing</b> — no breathing problem is described. <b>Disability or neurologic injury</b> — she is alert, with no neurologic deficit.</p><p class=\"rx-pearl\"><i>Pelvic fracture + hypotension + tachycardia = C problem (hemorrhage).</i></p>",
@@ -9389,7 +9484,11 @@
    "treatment",
    "unnecessary",
    "unsuccessful"
-  ]
+  ],
+  "choices": {
+   "D": "Look for bleeding vessel and clamp with a hemostat"
+  },
+  "why": "Cleaned the samplex’s choice text (typos or a heading pasted into it) on the site; same meaning."
  },
  "29C4-12": {
   "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank (✎), not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Start the Secondary Survey (Head-to-toe exam)</b> — once the primary survey is done, resuscitation is under way (with <b>normalizing vital signs</b>) and the ABCs have been reassessed, the <b>secondary survey</b> begins.</p><ul><li>The secondary survey is a complete <b>head-to-toe examination</b> with an <b>AMPLE history</b>.</li><li>The patient is <b>re-evaluated</b> (back to ABCDE) whenever he deteriorates.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Re-evaluate the patient's ABCDE status</b> — the ABCs are reassessed before the secondary survey starts and again whenever the patient deteriorates, but the next phase is the secondary survey. <b>Call the operating room team</b> — only if definitive surgical control is needed. <b>Obtain an extensive medical history (AMPLE)</b> — part of the secondary survey, not the whole step.</p><p class=\"rx-pearl\"><i>Primary survey + resuscitation done → secondary survey (AMPLE + head-to-toe).</i></p>",
