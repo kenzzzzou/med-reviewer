@@ -1027,23 +1027,37 @@
   ]
  },
  "25S2-15": {
-  "rat": [
-   [
-    "Choice A: ",
-    ""
-   ],
-   [
-    "Choice B: ",
-    ""
-   ],
-   [
-    "Choice C: ",
-    ""
-   ],
-   [
-    "Choice D: ",
-    ""
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>Glanzmann thrombasthenia</b> — a rare <b>autosomal recessive</b> disorder in which the platelet <b>GP IIb/IIIa</b> complex is lacking or dysfunctional, so platelets cannot bind fibrinogen and <b>aggregation</b> fails (the count may be normal).</p><div class=\"rx-tbl\"><table><thead><tr><th>Disorder</th><th>Defect</th><th>Effect</th></tr></thead><tbody><tr><td><b>Glanzmann thrombasthenia</b></td><td>GP IIb/IIIa lacking or dysfunctional</td><td>Faulty <b>activation and aggregation</b> → bleeding</td></tr><tr><td>Bernard–Soulier syndrome</td><td><b>GP Ib/IX/V</b> receptor for vWF</td><td>Faulty <b>adhesion</b> to subendothelium; treat bleeding with normal platelets</td></tr><tr><td>Gray platelet syndrome</td><td>Absent <b>α-granules</b>; macrothrombocytopenia</td><td>Gray platelets on smear; bleeding, <b>myelofibrosis</b>, splenomegaly (NCBI)</td></tr><tr><td>Storage pool disease</td><td>Loss of <b>dense granules</b> (ADP, ATP, Ca²⁺, phosphate) and α-granules</td><td><b>Most common</b> intrinsic platelet defect (dense granule type most prevalent); less ADP and serotonin for aggregation</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Bernard-Soulier syndrome</b> impairs adhesion, not aggregation. <b>Gray-platelet syndrome</b> is an α-granule (secretion) defect, not in the transes. <b>Storage pool disease</b> is a granule defect with decreased ADP release.</p><p class=\"rx-pearl\"><i>Glanzmann = GP IIb/IIIa = aggregation; Bernard–Soulier = GP Ib = adhesion.</i></p>",
+  "also_rx": {
+   "24S2a-21": ""
+  },
+  "rx_src": [
+   "2",
+   "adenosine",
+   "alpha-granule",
+   "characterized",
+   "decreased",
+   "deficiency",
+   "dysfunctional",
+   "fibrinogen",
+   "glycoprotein",
+   "inherited",
+   "inorganic",
+   "intrinsic",
+   "macrothrombocytopenia",
+   "myelofibrosis",
+   "necessary",
+   "peripheral",
+   "phosphate",
+   "platelets",
+   "prevalent",
+   "resulting",
+   "secretion",
+   "splenomegaly",
+   "subendothelium",
+   "subsequent",
+   "transfusion",
+   "triphosphate"
   ]
  },
  "25S1-27": {
@@ -1284,13 +1298,33 @@
   "choices": {
    "A": "Hypercalcemia, hypokalemia, metabolic acidosis"
   },
-  "rat": [
-   [
-    "“Hypercalcemia, hypokalemia, metabolic acidosis” has the same wording as the keyed choice C; the exam's printed key is C. Hypokalemia, metabolic acidosis – the potassium rises,",
-    "Hypercalcemia – citrate binds calcium, so it falls. Hypokalemia, metabolic acidosis – the potassium rises,"
-   ]
-  ],
-  "note": "The exam printed the keyed choice twice; the repeat was replaced with a wrong option (hypercalcemia, hypokalemia, metabolic acidosis)."
+  "note": "The exam printed the keyed choice twice; the repeat was replaced with a wrong option (hypercalcemia, hypokalemia, metabolic acidosis).",
+  "rx": "<div class=\"rx-note\">Not in the four SUR PS transes; this follows the samplex rationale.</div><div class=\"rx-note\">The exam printed the keyed choice twice; the repeat was replaced with a wrong option (hypercalcemia, hypokalemia, metabolic acidosis).</div><p class=\"rx-star\">★ <b>Hypocalcemia, hyperkalemia, metabolic alkalosis</b> — <b>citrate</b> in stored blood binds calcium (hypocalcemia), <b>potassium leaks</b> from stored red cells (hyperkalemia), and citrate is metabolized to <b>bicarbonate</b> (mild metabolic alkalosis).</p><ul><li>Hypocalcemia (from the citrate preservative) and hyperkalemia are the two common electrolyte problems of massive transfusion protocols (Massive transfusion: an update for the anesthesiologist, World J Anesthesiol 2017;6(1):14-21, doi 10.5313/wja.v6.i1.14). One version keys <b>hyperkalemia</b> alone.</li><li>Metabolic alkalosis is more likely in the presence of <b>renal insufficiency</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Hypercalcemia, hypokalemia, metabolic acidosis</b> and <b>Hypocalcemia, hypokalemia, metabolic acidosis</b> — potassium rises, and the late effect of citrate is alkalosis. <b>Hyponatremia, hyperkalemia, metabolic alkalosis</b> — sodium is not the typical derangement.</p><p class=\"rx-pearl\"><i>Massive transfusion: ↓Ca²⁺ (citrate), ↑K⁺, metabolic alkalosis.</i></p>",
+  "also_rx": {
+   "25L3b-65": "<p>(no key printed; read from its rationale)</p>"
+  },
+  "rx_src": [
+   "1",
+   "1.14",
+   "10.5313",
+   "14",
+   "2017",
+   "21",
+   "6",
+   "anesthesiol",
+   "anesthesiologist",
+   "bicarbonate",
+   "converted",
+   "derangement",
+   "insufficiency",
+   "metabolism",
+   "metabolized",
+   "potassium",
+   "preservative",
+   "protocols",
+   "rationale",
+   "transfused"
+  ]
  },
  "28C3-11": {
   "rat": [
@@ -3447,6 +3481,1193 @@
    "posterior",
    "splanchnic",
    "vasopressin"
+  ]
+ },
+ "28S2-61": {
+  "rx": "<div class=\"rx-warn\">⚠ Keys differ between exams. Most versions (2024 LE3 A, 2024 SE2 4th shift, 2025 LE3 B) key factor-specific replacement and packing. 2027 CE3, which had no packing option, keyed factor replacement and drainage of the hematoma. 2024 SE2 2nd shift (24S2b-39) keyed elastic compression and FFP, which goes against the trans: hemophilia is treated by replacing the specific factor, and surgery is almost never needed.</div><p class=\"rx-star\">★ <b>Factor replacement and drainage of the hematoma</b> — hemophilia A and B are <b>sex-linked recessive</b> deficiencies of <b>factor VIII and IX</b>, so treatment is to give the missing factor and manage conservatively; of the four choices, this is the one that pairs factor replacement with conservative care (the trans does not discuss drainage itself).</p><ul><li>Treatment of hemophilia: <b>factor replacement and conservative management</b>; <b>surgery is not indicated almost all of the time</b>. Give the deficient factor — <b>factor VIII</b> for hemophilia A, <b>factor IX</b> for hemophilia B; desmopressin acetate and aminocaproic acid can be given in some instances.</li><li><b>Platelet function is normal</b>, so patients may not bleed immediately after injury. The disorder is exclusive to males.</li><li><b>Hemarthrosis</b> is bleeding into the joint cavity, after injury or more commonly in bleeding disorders. Any acute hemarthrosis is first treated with immobilization, ice and compression; in hemophiliacs the specific factor is infused at the first sign of joint bleeding, <b>ideally within 2 hours</b>.</li><li>For peripheral joints (knees, elbows, ankles), raise factor activity to at least <b>40–50%</b>: <b>25 units/kg of factor VIII</b> (hemophilia A) or <b>50–60 units/kg of factor IX</b> (hemophilia B).</li><li>FFP is the usual source of the vitamin K–dependent factors (II, VII, IX, X) and the only source of factor V — but it is not specific replacement.</li></ul><p class=\"rx-why\"><b>Why not the others: Elastic compression and fresh frozen plasma</b> — compression helps any acute hemarthrosis, but FFP is not specific replacement. <b>Observation and request for platelet count, aPTT, and INR</b> delays treatment; platelets are normal in hemophilia and the factor should be given at the first sign of a joint bleed. <b>Factor-specific replacement followed by surgery</b> — the first half is right, but surgery is almost never indicated.</p><p class=\"rx-pearl\"><i>Hemophilic hemarthrosis: give the missing factor early (within 2 h); no surgery.</i></p>",
+  "also_rx": {
+   "25L3a-31": "",
+   "24S2b-39": "",
+   "24L3a-26": "",
+   "24S2a-27": "",
+   "28S2-61": "<p><i>⚠ key written for this bank</i></p>"
+  },
+  "rx_src": [
+   "2",
+   "2024",
+   "2025",
+   "2027",
+   "24",
+   "3",
+   "39",
+   "4",
+   "conservative",
+   "conservatively",
+   "deficiencies",
+   "deficient",
+   "hemophilia",
+   "indicated",
+   "recessive",
+   "replacing",
+   "sex-linked",
+   "treatment"
+  ]
+ },
+ "27C3-16": {
+  "rx": "<p class=\"rx-star\">★ <b>Discontinue Aspirin one week before surgery</b> — aspirin <b>irreversibly</b> inhibits platelet COX-1 (acetylation of prostaglandin synthase), stopping <b>thromboxane A₂</b> production, and the affected platelets must age out (life span <b>7–10 days</b>).</p><ul><li>In any surgical patient, ask about <b>antiplatelet drugs</b>, which greatly affect hemostasis; about <b>5–7 days</b> should pass from stopping the drug to an elective procedure. In an emergency there is no choice but to proceed.</li><li>The problem is not the <b>number</b> of platelets but the <b>quality of plug formation</b>.</li><li>Drugs that interfere with platelet function: <b>aspirin, clopidogrel, prasugrel</b>, dipyridamole and <b>GP IIb/IIIa inhibitors</b>. Aspirin, clopidogrel and prasugrel all inhibit platelets irreversibly; clopidogrel and prasugrel by selective inhibition of <b>ADP-induced</b> aggregation.</li><li><b>Vitamin K</b> reverses anticoagulants affecting factors II, VII, IX and X (warfarin), not platelets, so it has no role for aspirin.</li><li>Other versions key the same: delay elective surgery a week; withhold for at least 7 days (also before an elective cholecystectomy, 24L3b-5).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Discontinue Aspirin for at least 3 days</b> is too short; the aspirin-exposed platelets are still circulating. <b>Request a platelet count</b> — the count is normal; the defect is plug quality. <b>Request coagulation studies</b> — PT and aPTT test clotting factors, which aspirin does not affect.</p><p class=\"rx-pearl\"><i>Stop aspirin 7 days before elective surgery (platelet life span 7–10 days).</i></p>",
+  "also_rx": {
+   "26C3-24": "",
+   "25L3b-51": "",
+   "24S2a-37": "",
+   "24S2b-49": ""
+  },
+  "rx_src": [
+   "1",
+   "10",
+   "2",
+   "5",
+   "7",
+   "anti-platelet",
+   "antiplatelet",
+   "approximately",
+   "circulating",
+   "dysfunctional",
+   "formation",
+   "hemostasis",
+   "important",
+   "irreversibly",
+   "performed",
+   "platelets",
+   "procedure",
+   "production",
+   "thromboxane"
+  ]
+ },
+ "25S2-73": {
+  "rx": "<div class=\"rx-note\">2,3-DPG is not covered in the four SUR PS transes; this follows the samplex rationale and standard physiology.</div><p class=\"rx-star\">★ <b>Shift to the left</b> — stored blood loses <b>2,3-DPG</b>; with less of it, hemoglobin holds oxygen more tightly (<b>higher affinity, lower P50</b>), so the curve shifts left and less O₂ is released to tissues.</p><ul><li>Remember: the keyword <b>\"decrease\"</b> (of 2,3-DPG) always means a shift to the <b>LEFT</b>; <b>acidosis</b> shifts the curve to the RIGHT.</li><li>Banked whole blood or RBCs stored for a long time can have decreased intracellular <b>ADP and 2,3-DPG</b>, acidosis, and increased <b>lactate, potassium and ammonia</b>, which can decrease oxygen transport. Packed RBCs, the product of choice for most situations, are stored for fewer days but may also have decreased ADP and 2,3-DPG.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25S2-73.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L3a-2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L3a-31.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L3b-31.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Shift to the right</b> needs more 2,3-DPG, acidosis or fever; a falling 2,3-DPG does the opposite. <b>No effect</b> — 2,3-DPG directly controls hemoglobin's O₂ affinity. <b>Normal</b> — the curve is displaced to the left.</p><p class=\"rx-pearl\"><i>Stored blood: ↓2,3-DPG → left shift → less O₂ unloading.</i></p>",
+  "also_rx": {
+   "25L3a-2": "",
+   "24S2b-16": "",
+   "24L3a-31": "",
+   "24L3b-31": "",
+   "25S2-73": ""
+  },
+  "rx_src": [
+   "50",
+   "displaced",
+   "hemoglobin",
+   "physiology",
+   "rationale"
+  ]
+ },
+ "27C3-12": {
+  "rx": "<p class=\"rx-star\">★ <b>Factor X</b> — the <b>vitamin K–dependent</b> factors are <b>II, VII, IX and X</b>, so vitamin K corrects a prolonged PT/aPTT caused by their deficiency.</p><ul><li><b>Warfarin</b> inhibits <b>vitamin K epoxide reductase</b>, lowering vitamin K and therefore the levels of factors II, VII, IX and X (by blocking their vitamin K–dependent carboxylation).</li></ul><p class=\"rx-why\"><b>Why not the others: Factor V</b> is a labile cofactor that is not vitamin K–dependent; FFP is its only source. <b>Von Willebrand factor (vWF)</b> is made by the endothelium/subendothelium; its deficiency impairs platelet adhesion and is not corrected by vitamin K. <b>Factor XII</b> is an intrinsic-pathway contact factor, not vitamin K–dependent.</p><p class=\"rx-pearl\"><i>Vitamin K factors: II, VII, IX, X (\"1972\").</i></p>",
+  "also_rx": {
+   "24S2a-32": "",
+   "24S2b-24": "",
+   "24L3a-46": "",
+   "25L3a-17": ""
+  },
+  "rx_src": [
+   "corrected",
+   "decarboxylation",
+   "decreases",
+   "dependent",
+   "endothelium",
+   "intrinsic-pathway",
+   "k-dependent",
+   "reductase",
+   "subendothelium"
+  ]
+ },
+ "27C3-25": {
+  "rx": "<p class=\"rx-star\">★ <b>Hypersplenism</b> — thrombocytopenia is the <b>most common hematologic abnormality</b> in chronic liver disease; portal hypertension causes <b>congestive splenomegaly</b>, and the enlarged spleen <b>sequesters (pools)</b> platelets.</p><ul><li>Total body platelet mass is often normal in hypersplenism, but a much larger fraction of platelets is <b>sequestered in the spleen</b>.</li><li>Other mechanisms: depressed <b>thrombopoietin</b> (which regulates platelet production and maturation), direct <b>bone marrow suppression</b> and <b>immune-mediated destruction</b> of platelets.</li><li>The liver plays a key role in hemostasis: it synthesizes all coagulation factors except <b>vWF</b> (made in the subendothelium). Liver disease also impairs humoral coagulation function (<b>prolonged PT and aPTT</b>). Treatment: platelet transfusion, <b>FFP, cryoprecipitate</b>.</li><li>Other acquired platelet/coagulation problems listed with it: massive blood transfusion, myeloproliferative disorders. (A pasted note adds hemophilia A — factor VIII — and B/Christmas disease — factor IX: factor replacement and conservative management, surgery almost never indicated.)</li></ul><p class=\"rx-why\"><b>Why not the others: Splenomegaly</b> is the finding, not the mechanism; it is the hypersplenic pooling that lowers the count. <b>Decreased platelet production</b> contributes (low thrombopoietin, marrow suppression), but the keyed principal cause is hypersplenism. <b>Impaired humoral immunity</b> is not a platelet mechanism; the \"impaired humoral function\" of liver disease refers to clotting-factor synthesis.</p><p class=\"rx-pearl\"><i>Cirrhosis thrombocytopenia = hypersplenism (splenic pooling).</i></p>",
+  "also_rx": {
+   "25S2-27": "",
+   "25L3b-54": "",
+   "24S2a-26": "",
+   "24S2a-34": "",
+   "24S2b-11": ""
+  },
+  "rx_src": [
+   "23",
+   "abnormality",
+   "clotting-factor",
+   "congestive",
+   "contribute",
+   "hematologic",
+   "hypersplenic",
+   "hypertension",
+   "mechanism",
+   "platelets",
+   "principal",
+   "prolonged",
+   "sequesters",
+   "suppression",
+   "synthesis",
+   "thrombopoietin"
+  ]
+ },
+ "27C3-30": {
+  "rx": "<p class=\"rx-star\">★ <b>Transfuse PRBC and reassess hemoglobin afterward</b> — hypotension (80/60) with tachycardia (114) after crystalloids means ongoing blood loss crystalloid cannot correct; blood is given while the bleeding is controlled.</p><ul><li>Shock in a trauma or <b>post-operative</b> patient is presumed <b>hemorrhagic</b> until proven otherwise (rule it out before considering traumatic shock). Priorities: secure the airway, then IV volume resuscitation through <b>two large-bore IV lines</b> — crystalloids are the mainstay (NSS more commonly used).</li><li>In severe hemorrhage, volume is restored with <b>blood products</b> (whole blood not advised): PRBC, <b>FFP</b> and <b>platelet concentrate</b> in a <b>1:1:1</b> ratio once available, added immediately, especially if more than <b>4 L</b> of fluid is needed, with limited crystalloid. Fibrinogen concentrate, cryoprecipitate and prothrombin are used when objectively diminished.</li><li>Early control of the hemorrhage plus adequate volume resuscitation (red cells and crystalloid) optimizes outcome.</li><li>Transfusion by hemoglobin: <b>&lt;6 g/dL</b> usually required; <b>6–10 g/dL</b> dictated by clinical circumstances (check vital signs and tissue oxygenation when blood loss is unknown); <b>&gt;10 g/dL</b> rarely required. Transfusion is usually needed for <b>tachycardia and hypotension refractory to volume</b>, or an O₂ extraction ratio &lt;50% with decreased VO₂.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Parameter</th><th>Class I</th><th>Class II</th><th>Class III</th><th>Class IV</th></tr></thead><tbody><tr><td>Blood loss (mL)</td><td>&lt;750</td><td>750–1500</td><td>1500–2000</td><td>&gt;2000</td></tr><tr><td>Blood loss (%)</td><td>&lt;15</td><td>15–30</td><td>30–40</td><td>&gt;40</td></tr><tr><td>Heart rate (bpm)</td><td>&lt;100</td><td>&gt;100</td><td>&gt;120</td><td>&gt;140</td></tr><tr><td>Blood pressure</td><td>Normal</td><td>Orthostatic</td><td>Hypotension</td><td>Severe hypotension</td></tr><tr><td>CNS symptoms</td><td>Normal</td><td>Anxious</td><td>Confused</td><td>Obtunded</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Observe and elevate the legs to enhance venous return</b> cannot replace lost red cells in a hypotensive patient. <b>Continue resuscitation with crystalloid solutions</b> — crystalloid has failed, and more dilutes clotting factors and worsens acidosis. <b>Administer sympathomimetic drugs to increase heart rate</b> — vasopressors are not given until volume is restored, and tachycardia is already present.</p><p class=\"rx-pearl\"><i>Hypotension refractory to crystalloid → transfuse PRBC.</i></p>",
+  "also_rx": {
+   "25S2-63": "",
+   "24S2a-38": "",
+   "24S2b-41": "",
+   "24L3a-29": ""
+  },
+  "rx_src": [
+   "1",
+   "5.1",
+   "available",
+   "components",
+   "concentrate",
+   "considering",
+   "controlled",
+   "crystalloids",
+   "hemorrhage",
+   "hemorrhagic",
+   "hypotension",
+   "hypotensive",
+   "instability",
+   "large-bore",
+   "minimized",
+   "otherwise",
+   "persisting",
+   "platelets",
+   "post-operative",
+   "tachycardia",
+   "transfusion",
+   "traumatic",
+   "vasopressors"
+  ]
+ },
+ "27C3-34": {
+  "rx": "<p class=\"rx-star\">★ <b>20,000</b> — <b>spontaneous hemorrhage</b> occurs when the platelet count falls <b>below 20,000/µL</b> (normal 150,000–400,000/µL).</p><ul><li>Thresholds: bleeding complications rise with <b>major surgery below 50,000/µL</b> and with <b>minor procedures below 30,000/µL</b>.</li><li>A count <b>above 1,000,000/µL</b> may be associated with bleeding or thrombotic complications.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-34.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L3b-5.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: 50,000</b> is the threshold for major surgery, not spontaneous bleeding. <b>40,000</b> is still enough to prevent spontaneous bleeding; bleeding is provoked by trauma or surgery. <b>30,000</b> is the threshold for minor procedures.</p><p class=\"rx-pearl\"><i>Platelets: &lt;50k major surgery risk, &lt;30k minor surgery risk, &lt;20k spontaneous bleeding.</i></p>",
+  "also_rx": {
+   "25L3b-5": ""
+  },
+  "rx_src": [
+   "150",
+   "400",
+   "associated",
+   "complications",
+   "hemorrhage",
+   "platelets",
+   "procedures"
+  ]
+ },
+ "28S2-18": {
+  "rx": "<p class=\"rx-star\">★ <b>Thromboxane A2</b> — produced locally at the injury site from <b>arachidonic acid</b> released from platelet membranes, TXA₂ is the most potent vasoconstrictor of smooth muscle and also drives <b>platelet aggregation</b> — it mediates platelet plug formation.</p><ul><li>It is the substance released by platelets during aggregation that causes <b>vasoconstriction</b> after vessel injury. Together with <b>serotonin</b>, it is a principal mediator of platelet aggregation and leads to the production of more mediators.</li><li>Contrast <b>nitric oxide</b>/prostacyclin, which maintain vascular smooth muscle relaxation: vasodilation is mediated by <b>guanylyl cyclase</b>, which converts GTP to <b>cGMP</b>, the second messenger for relaxation.</li></ul><p class=\"rx-why\"><b>Why not the others: Endothelin</b> is a potent vasoconstrictor from the (injured) endothelium, but it does not aggregate platelets. <b>ADP</b> is released from platelet granules and recruits platelets, but it is not a vasoconstrictor. <b>Prostacyclin</b> is a vasodilator that inhibits aggregation (not discussed in the transes; standard physiology).</p><p class=\"rx-pearl\"><i>TXA₂ = vasoconstrictor + platelet aggregator; prostacyclin does the opposite.</i></p>",
+  "also_rx": {
+   "25L3a-30": "",
+   "24L3a-35": "",
+   "24L3b-37": "",
+   "28S2-18": ""
+  },
+  "rx_src": [
+   "aggregate",
+   "aggregation",
+   "arachidonic",
+   "discussed",
+   "endothelium",
+   "formation",
+   "membranes",
+   "physiology",
+   "platelets",
+   "vasodilator"
+  ]
+ },
+ "29C3-38": {
+  "rx": "<div class=\"rx-note\">ITP treatment is not in the four SUR PS transes; this follows the samplex rationale.</div><p class=\"rx-star\">★ <b>Corticosteroids</b> — ITP is <b>immune-mediated platelet destruction</b>, so first-line therapy in newly diagnosed adults is corticosteroids to suppress the antibody response; <b>longer courses</b> are preferred over shorter ones.</p><ul><li><b>IVIG or anti-D immunoglobulin</b>: initial dose <b>1 g/kg</b> as a one-time dose, repeated if necessary.</li><li>Second-line and later options: <b>splenectomy</b>, <b>rituximab</b> (anti-CD20 monoclonal antibody), <b>thrombopoietin (TPO) receptor agonists</b>, immunosuppressive agents, combinations of first- and second-line therapies, and combination chemotherapy.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/29C3-38.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Intravenous immunoglobulin (IVIG)</b> raises the count quickly but is reserved for bleeding, urgent procedures or steroid failure. <b>Anti-D immunoglobulin</b> is an alternative in selected Rh-positive patients, not the mainstay. <b>Platelet transfusion</b> — transfused platelets are destroyed by the same antibodies, so they are kept for life-threatening bleeding.</p><p class=\"rx-pearl\"><i>Adult ITP: steroids first; IVIG for urgent rises; splenectomy, rituximab, TPO agonists later.</i></p>",
+  "also_rx": {
+   "26C3-33": "",
+   "24L3a-36": ""
+  },
+  "rx_src": [
+   "alternative",
+   "antibodies",
+   "destroyed",
+   "destruction",
+   "first-line",
+   "immune-mediated",
+   "life-threatening",
+   "platelets",
+   "procedures",
+   "rationale",
+   "rh-positive",
+   "transfused",
+   "treatment"
+  ]
+ },
+ "29C3-40": {
+  "rx": "<p class=\"rx-star\">★ <b>Platelet transfusion</b> — <b>Bernard–Soulier syndrome</b> is a defect of the <b>GP Ib/IX/V receptor for vWF</b>, so platelets cannot adhere to the subendothelium; bleeding is treated by transfusing <b>normal platelets</b>.</p><ul><li>It is a <b>qualitative</b> platelet disorder (abnormality of platelet surface proteins) affecting <b>ADHESION</b>.</li><li><b>Glanzmann thrombasthenia</b> affects <b>AGGREGATION</b>: a rare <b>autosomal recessive</b> disorder in which the <b>GP IIb/IIIa</b> complex is lacking or dysfunctional, causing faulty aggregation and bleeding (first described by Dr. Eduard Glanzmann). Its bleeding is also treated with <b>platelet transfusions</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/29C3-40.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Desmopressin</b> helps mild vWD, mild hemophilia A and storage-pool defects by raising vWF, but cannot repair a missing GP Ib receptor. <b>Fresh frozen plasma</b> replaces clotting factors, not platelet receptors. <b>Factor IX concentrate</b> treats hemophilia B.</p><p class=\"rx-pearl\"><i>Bernard–Soulier (GP Ib, adhesion) and Glanzmann (GP IIb/IIIa, aggregation): treat bleeding with platelets.</i></p>",
+  "also_rx": {
+   "27C3-9": "",
+   "26C3-32": ""
+  },
+  "rx_src": [
+   "hemophilia",
+   "platelets",
+   "qualitative",
+   "receptors",
+   "storage-pool",
+   "subendothelium",
+   "transfusing"
+  ]
+ },
+ "27C3-10": {
+  "rx": "<p class=\"rx-star\">★ <b>Thrombocytopenia with an INR of 2.5</b> — cirrhosis lowers the platelet count (<b>hypersplenism</b>, reduced thrombopoietin) and impairs synthesis of factors <b>II, VII, IX and X</b>, so the <b>PT/INR is prolonged</b>.</p><ul><li>Thrombocytopenia is the <b>most common hematologic abnormality</b> in chronic liver disease: platelets pool in a spleen enlarged by <b>congestive splenomegaly</b> from portal hypertension; depressed <b>thrombopoietin</b> and direct marrow suppression reduce production. Immune-mediated thrombocytopenia also contributes.</li><li>The liver makes most coagulation proteins (all except <b>vWF</b>, made in the subendothelium). Severe liver injury reduces their synthesis — with increased destruction of factors and <b>vitamin K deficiency</b> (factors II, VII, IX, X) — so the <b>PT (reported as INR)</b> is prolonged; humoral coagulation is impaired (prolonged PT and aPTT).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-10.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L3a-50.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L3a-50_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Normal platelet count and prolonged aPTT</b> — the count is usually low and the PT/INR is affected early. <b>Prolonged aPTT, normal PT, and normal platelet count</b> is the reverse of the usual picture. <b>Prolonged PT, normal INR, and low platelet count</b> is internally inconsistent: the INR is the standardized PT, so it cannot be normal when the PT is prolonged.</p><p class=\"rx-pearl\"><i>Decompensated cirrhosis: low platelets + high INR.</i></p>",
+  "also_rx": {
+   "25L3a-8": "",
+   "24S2b-48": "",
+   "24L3a-50": ""
+  },
+  "rx_src": [
+   "coagulation",
+   "deficiency",
+   "destruction",
+   "hypersplenism",
+   "immune-mediated",
+   "inconsistent",
+   "increased",
+   "internally",
+   "platelets",
+   "reporting",
+   "standardized",
+   "synthesis",
+   "thrombopoietin"
+  ]
+ },
+ "27C3-15": {
+  "rx": "<p class=\"rx-star\">★ <b>Bone marrow infiltration</b> — in malignancy (e.g., <b>metastatic carcinoma</b>, stage IV breast cancer with petechiae and ecchymosis) tumor cells replace the marrow and crowd out megakaryocytes, so platelet production falls.</p><div class=\"rx-tbl\"><table><thead><tr><th>Reduced platelet production — mechanism</th><th>Cause</th></tr></thead><tbody><tr><td>Bone marrow failure</td><td><b>Aplastic anemia</b></td></tr><tr><td><b>Bone marrow infiltration</b></td><td><b>Metastatic carcinoma</b></td></tr><tr><td>Impaired platelet function</td><td><b>Chemo or radiotherapy</b></td></tr><tr><td>Ineffective megakaryopoiesis</td><td><b>Megaloblastic anemia</b></td></tr></tbody></table></div><p>These are quantitative platelet disorders; decreased platelet survival is the other quantitative mechanism.</p><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S2b-7.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Impaired platelet production</b> is a general category covering every cause, not the specific mechanism in cancer. <b>Bone marrow failure</b> is aplastic anemia. <b>Ineffective megakaryopoiesis</b> is megaloblastic anemia (B12 or folate deficiency).</p><p class=\"rx-pearl\"><i>Cancer thrombocytopenia = marrow infiltration by tumor.</i></p>",
+  "also_rx": {
+   "25S2-30": "",
+   "24S2a-35": "",
+   "24S2b-7": ""
+  },
+  "rx_src": [
+   "1.1",
+   "12",
+   "3.2",
+   "abnormalities",
+   "aplastic-type",
+   "carcinoma",
+   "chemotherapy",
+   "deficiency",
+   "disorders",
+   "mechanism",
+   "megakaryocytes",
+   "megaloblastic",
+   "metastatic",
+   "quantitative",
+   "radiotherapy",
+   "replacement"
+  ]
+ },
+ "27C3-24": {
+  "rx": "<p class=\"rx-star\">★ <b>Impaired platelet activation and aggregation</b> — <b>aspirin</b> irreversibly blocks <b>COX-1</b> (less thromboxane A₂) and <b>clopidogrel</b> blocks the platelet <b>ADP receptor</b>; both cripple platelet function, so the plug fails even though the count is normal.</p><ul><li><b>Aspirin</b> (acetylsalicylic acid), used widely in thromboembolic disease (e.g., MI), inhibits <b>TXA₂</b> production and thus platelet activation and aggregation, through <b>irreversible acetylation</b> of platelet prostaglandin synthase (cyclooxygenase pathway).</li><li>Platelet cyclooxygenase is <b>irreversibly</b> inhibited by aspirin and <b>reversibly</b> blocked by NSAIDs, but not affected by <b>COX-2 inhibitors</b>.</li><li><b>ADP receptor antagonists</b> — clopidogrel, ticlopidine, prasugrel — block ADP (released by platelets for aggregation) from binding its receptor, inhibiting platelet activation; they are used to treat and prevent <b>ACS</b>.</li><li>Ask every surgical patient about antiplatelet drugs and how long to stop them before surgery (usually <b>5–7 days</b>).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: They may cause excessive bleeding due to thrombocytopenia</b> — the count is normal; the defect is in function. <b>Inhibition of thromboxane production from endothelial cells</b> — TXA₂ comes from platelets, not endothelium. <b>Inhibition of prostacyclin impairs vasoconstriction</b> — prostacyclin is a vasodilator and aggregation inhibitor; the concern is a failed platelet plug.</p><p class=\"rx-pearl\"><i>Aspirin (COX-1) and clopidogrel (ADP receptor) = platelet dysfunction with a normal count.</i></p>",
+  "also_rx": {
+   "25L3a-22": "",
+   "24S2b-21": "",
+   "24L3a-44": ""
+  },
+  "rx_src": [
+   "1",
+   "2",
+   "acetylation",
+   "acetylsalicylic",
+   "antagonist",
+   "beneficial",
+   "cyclooxygenase",
+   "endothelium",
+   "formation",
+   "inhibitor",
+   "irreversible",
+   "irreversibly",
+   "platelets",
+   "prasugrel",
+   "prevention",
+   "prostaglandin",
+   "substance",
+   "thromboembolic",
+   "ticlopidine",
+   "treatment",
+   "vasodilator"
+  ]
+ },
+ "26C3-40": {
+  "rx": "<p class=\"rx-star\">★ <b>Disseminated intravascular coagulation</b> — an acquired syndrome of <b>systemic activation of coagulation</b> with excessive <b>thrombin generation</b> and diffuse <b>microthrombi</b>; platelets and factors are consumed, causing diffuse bleeding with organ ischemia.</p><ul><li>Intravascular activation of coagulation with <b>loss of localization</b>, from many causes; it can originate from and damage the microvasculature and, if severe, produce <b>organ dysfunction</b>. It results in acquired <b>hypofibrinogenemia</b>.</li><li>Pathophysiology: excessive thrombin → microthrombi; <b>consumption</b> of coagulation factors and platelets → diffuse bleeding.</li><li>Diagnosis: <b>thrombocytopenia</b>, prolonged PT, <b>low fibrinogen</b>, elevated fibrin markers (<b>FDPs, D-dimer</b>, soluble fibrin monomers), plus an <b>underlying condition</b> that predisposes to DIC (required).</li><li>Contrasts: <b>polycythemia vera</b> (a myeloproliferative neoplasm) causes spontaneous thrombosis from increased viscosity, platelet count and stasis. <b>Excessive fibrinolysis</b> (e.g., urokinase released during <b>prostate resection</b>, or extracorporeal bypass) also causes hypofibrinogenemia, without thrombin excess. <b>Liver disease</b> lowers both procoagulant and natural anticoagulant proteins — raising both bleeding and thrombotic risk — with thrombocytopenia and prolonged PT/INR.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S2a-31.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Myeloproliferative disease</b> is a clonal marrow neoplasm whose thrombosis comes from high counts and viscosity. <b>Pathologic fibrinolysis</b> is excessive clot breakdown by plasmin, not excessive thrombin generation. <b>Coagulopathy of liver disease</b> is reduced factor synthesis and thrombocytopenia.</p><p class=\"rx-pearl\"><i>DIC = consumptive: low platelets, long PT, low fibrinogen, high D-dimer.</i></p>",
+  "also_rx": {
+   "25L3a-35": "",
+   "24S2a-31": ""
+  },
+  "rx_src": [
+   "breakdown",
+   "consumptive",
+   "platelets",
+   "synthesis",
+   "thrombocytopenia",
+   "thrombosis",
+   "viscosity"
+  ]
+ },
+ "25S2-40": {
+  "rx": "<p class=\"rx-star\">★ <b>Replace with specific factor</b> — hemophilia A (<b>factor VIII</b>) and B (<b>factor IX</b>) are treated by giving the deficient factor concentrate, with conservative management; surgery is almost never indicated.</p><ul><li><b>Recombinant factor VIII</b> is strongly recommended for patients not treated previously, and generally for those seronegative for <b>HIV and HCV</b>. Desmopressin acetate and aminocaproic acid are given in some cases.</li><li><b>Hemophilia B (Christmas disease)</b> — including hemarthrosis — is treated with <b>factor IX concentrate</b>; recombinant or high-purity factor IX is preferred.</li><li>Hemophilia is a <b>sex-linked recessive</b> disorder, exclusive to males; <b>platelet function is normal</b>, so patients may not bleed immediately after injury.</li></ul><p class=\"rx-why\"><b>Why not the others: Observation for progression of bleeding</b> — bleeding needs prompt factor replacement. <b>Transfuse blood and FFP</b> is not specific and adds volume without reliably raising factor VIII or IX. <b>Surgery if bleeding ensues</b> — surgery is not indicated almost all of the time.</p><p class=\"rx-pearl\"><i>Hemophilia: replace the specific factor (VIII for A, IX for B).</i></p>",
+  "also_rx": {
+   "25L3b-14": "",
+   "25L3b-47": "",
+   "24S2a-22": "",
+   "24L3b-29": ""
+  },
+  "rx_src": [
+   "concentrate",
+   "conservative",
+   "deficient",
+   "generally",
+   "hepatitis",
+   "immunodeficiency",
+   "indicated",
+   "management",
+   "previously",
+   "recombinant",
+   "recommended",
+   "replacement",
+   "respectively",
+   "seronegative"
+  ]
+ },
+ "25S2-61": {
+  "rx": "<p class=\"rx-star\">★ <b>Fresh frozen plasma</b> — FFP contains all coagulation factors, including the vitamin K–dependent <b>II, VII, IX and X</b> that warfarin depletes, so it reverses warfarin immediately.</p><ul><li>Warfarin inhibits <b>vitamin K epoxide reductase</b>, lowering vitamin K and the clotting ability of factors II, VII, IX and X. It is associated with significant morbidity and mortality in injured and emergency surgery patients, reduced by <b>rapid reversal</b>.</li><li>Best: <b>stop warfarin before any elective procedure</b>. In emergencies, reversal options: <b>vitamin K</b>, <b>plasma</b> (contains the different factors), <b>cryoprecipitate</b>, <b>recombinant factor VIIa</b> and <b>factor concentrates</b> (PCC; elderly patients and intracranial hemorrhage).</li></ul><p class=\"rx-why\"><b>Why not the others: Packed RBC</b> supplies red cells and almost no clotting factors. <b>Platelet concentrate</b> — warfarin does not affect platelets. <b>Fresh whole blood</b> is not a practical or concentrated source of factors; component therapy (plasma) is indicated.</p><p class=\"rx-pearl\"><i>Immediate warfarin reversal: FFP (or PCC) plus vitamin K.</i></p>",
+  "also_rx": {
+   "24S2a-25": "",
+   "24L3b-7": ""
+  },
+  "rx_src": [
+   "administration",
+   "associated",
+   "coagulation",
+   "complications",
+   "component",
+   "concentrated",
+   "concentrates",
+   "cryoprecipitate",
+   "dependent",
+   "emergency",
+   "immediately",
+   "including",
+   "indicated",
+   "morbidity",
+   "mortality",
+   "platelets",
+   "practical",
+   "recombinant",
+   "significant"
+  ]
+ },
+ "25S2-14": {
+  "rx": "<div class=\"rx-warn\">⚠ 2025 SE2 (25S2-14) printed cryoprecipitate with the same four choices. Every other exam keys fresh frozen plasma, which supplies all the clotting factors the failing liver no longer makes.</div><p class=\"rx-star\">★ <b>Fresh frozen plasma</b> — the liver makes <b>all clotting factors except vWF</b>, so liver failure prolongs PT and aPTT; FFP replaces all of them.</p><ul><li>The liver plays a key role in hemostasis: it synthesizes the coagulation factors (vWF is made in the subendothelium of the vessel wall). <b>Thrombocytopenia</b> is common (from <b>hypersplenism</b>), and humoral coagulation is impaired (prolonged PT and aPTT).</li><li>Treatment: <b>platelet transfusion</b>, <b>FFP</b>, cryoprecipitate.</li></ul><p class=\"rx-why\"><b>Why not the others: Vitamin K</b> only corrects factors II, VII, IX and X when deficiency is the problem, acts over hours, and does nothing when the diseased liver cannot synthesize factors. <b>Glutathione</b> is an antioxidant with no role in hemostasis. <b>Cryoprecipitate</b> supplies mainly fibrinogen, factors VIII and XIII and vWF, not the full set (the one exam that keyed it is flagged above).</p><p class=\"rx-pearl\"><i>Liver coagulopathy: FFP (all factors) ± platelets.</i></p>",
+  "also_rx": {
+   "24S2a-30": "",
+   "25S2-14": ""
+  },
+  "rx_src": [
+   "14",
+   "2",
+   "2025",
+   "25",
+   "antioxidant",
+   "coagulation",
+   "deficiency",
+   "fibrinogen",
+   "hemostasis",
+   "hypersplenism",
+   "prolonged",
+   "responsible",
+   "secondary",
+   "subendothelial",
+   "synthesis",
+   "synthesize",
+   "thrombocytopenia",
+   "transfusion"
+  ]
+ },
+ "28C3-18": {
+  "rx": "<p class=\"rx-star\">★ <b>VII</b> — a prolonged <b>PT/INR with a normal aPTT</b> points to the <b>extrinsic pathway</b>, where factor VII binds tissue factor; the PT tests factors II, VII and X.</p><ul><li><b>Intrinsic</b> pathway problem (factors <b>XII, XI, IX, VIII</b>) → prolonged aPTT.</li><li><b>Extrinsic</b> pathway problem (<b>factor VII</b>) → prolonged PT only; e.g., factor VII deficiency raises the INR without prolonging the PTT.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-18.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L3b-56.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: IX</b> is intrinsic, so the aPTT would be prolonged. <b>X</b> is common pathway, so both PT and aPTT would be prolonged. <b>V</b> is a common-pathway cofactor, so both tests would be abnormal.</p><p class=\"rx-pearl\"><i>Isolated long PT = factor VII.</i></p>",
+  "also_rx": {
+   "26C3-23": "",
+   "25L3b-56": ""
+  },
+  "rx_src": [
+   "common-pathway",
+   "extrinsic",
+   "intrinsic-pathway",
+   "prolonged"
+  ]
+ },
+ "28C3-19": {
+  "rx": "<p class=\"rx-star\">★ <b>Recurrent delayed bleeding and poor wound healing</b> — <b>factor XIII</b>, activated by <b>thrombin</b>, cross-links and <b>stabilizes the fibrin clot</b>; the clot forms normally (PT and PTT normal) but is susceptible to <b>fibrinolysis</b>, so bleeding is delayed.</p><ul><li>Characteristic: <b>umbilical stump bleeding</b>, a high risk of <b>intracranial bleeding</b>, and spontaneous abortion in affected women unless they receive replacement.</li><li>Replacement: <b>FFP, cryoprecipitate or factor XIII concentrate</b>; levels of <b>1–2%</b> are usually adequate for hemostasis.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-19.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Prolonged PT and PTT</b> — both are normal because factor XIII acts after fibrin forms. <b>Intraoperative diffuse bleeding</b> is typical of DIC or dilutional coagulopathy. <b>Immediate bleeding with trauma</b> — primary hemostasis and initial clot formation are intact, so bleeding is delayed.</p><p class=\"rx-pearl\"><i>Factor XIII deficiency: normal PT/PTT, delayed bleeding, umbilical stump bleeding.</i></p>",
+  "also_rx": {
+   "26C3-35": "",
+   "25L3b-8": "",
+   "25L3b-61": ""
+  },
+  "rx_src": [
+   "activated",
+   "coagulopathy",
+   "cross-links",
+   "dilutional",
+   "formation",
+   "hemostasis",
+   "stabilizing-factor"
+  ]
+ },
+ "27C3-6": {
+  "rx": "<div class=\"rx-warn\">⚠ Keys differ. 2024 SE2 and 2027 CE3 key refer to a hematologist for co-management: a history of excessive surgical bleeding raises a possible bleeding disorder. 2024 LE3 paper A (24L3a-47, a reworded case) keyed request aPTT, INR and platelet count.</div><p class=\"rx-star\">★ <b>Refer to a hematologist for co-management</b> — excessive bleeding after a previous operation is a <b>red flag</b> for a bleeding disorder, so the patient needs specialist work-up and perioperative planning, not routine screening alone.</p><ul><li>The <b>minimum work-up</b> for a suspected acquired bleeding disorder is <b>aPTT, INR and platelet count</b>. If abnormal, check whether they are <b>correctable</b> (vitamin K or plasma) → then proceed to surgery.</li><li>If refractory to treatment, or a <b>congenital bleeding disorder</b> is possible → consult a hematologist (Fig. 18, algorithm of preoperative evaluation).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-6.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S2b-10.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: A thorough history and physical examination are sufficient</b> — the history is already positive, so it needs a work-up. <b>Screen specifically for coagulation disorders</b> is too narrow; platelet and vascular defects also cause surgical bleeding. <b>Request aPTT, INR, and platelet count</b> is the minimum first screen and reasonable, but does not settle a possible congenital disorder and was keyed in only one exam.</p><p class=\"rx-pearl\"><i>Past surgical bleeding → hematology co-management.</i></p>",
+  "also_rx": {
+   "24S2b-10": "",
+   "24L3a-47": ""
+  },
+  "rx_src": [
+   "18",
+   "2",
+   "2024",
+   "2027",
+   "24",
+   "3",
+   "47",
+   "algorithm",
+   "comanagement",
+   "congenital",
+   "evaluation",
+   "operation",
+   "perioperative",
+   "preoperative",
+   "reasonable",
+   "specialist"
+  ]
+ },
+ "27C3-23": {
+  "rx": "<p class=\"rx-star\">★ <b>Hypersplenism</b> — in cirrhosis the enlarged, congested spleen <b>pools platelets</b>, so the count falls and the patient bleeds even when <b>PT and aPTT are normal</b>.</p><ul><li>In the coagulopathy of liver disease, <b>thrombocytopenia</b> is the main manifestation, usually secondary to hypersplenism; humoral coagulation function is also impaired (<b>prolonged PT and aPTT</b>).</li><li>Thrombocytopenia in liver disease is typically related to <b>hypersplenism</b>, <b>reduced thrombopoietin</b> and <b>immune-mediated destruction</b> of platelets.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-23.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Increased levels of natural anticoagulants</b> — not the cause of bleeding in cirrhosis. <b>Impaired platelet aggregation</b> — qualitative dysfunction can occur, but the keyed contributor with normal coagulation tests is the low count from hypersplenism. <b>Von Willebrand factor deficiency</b> — vWF is not made by the liver, so it is not reduced in liver failure.</p><p class=\"rx-pearl\"><i>Cirrhosis bleeding with normal PT/aPTT → low platelets from hypersplenism.</i></p>",
+  "also_rx": {
+   "25L3a-19": "",
+   "24L3a-49": ""
+  },
+  "rx_src": [
+   "1.2",
+   "3.2",
+   "abnormalities",
+   "coagulopathy",
+   "congested",
+   "contributor",
+   "disorders",
+   "dysfunction",
+   "manifestation",
+   "manifestations",
+   "platelets",
+   "prolonged",
+   "qualitative",
+   "secondary",
+   "thrombocytopenia"
+  ]
+ },
+ "29C3-23": {
+  "rx": "<p class=\"rx-star\">★ <b>Inhibition of cyclooxygenase therefore blocking the formation of thromboxane</b> — aspirin <b>irreversibly acetylates platelet COX-1</b> (prostaglandin synthase), so <b>thromboxane A₂</b> is not made and platelet activation and aggregation are impaired.</p><ul><li>Aspirin (acetylsalicylic acid) is used widely in thromboembolic disease. Platelet cyclooxygenase is <b>irreversibly</b> inhibited by aspirin, <b>reversibly</b> blocked by NSAIDs, and not affected by <b>COX-2 inhibitors</b> — the basis of the bleeding risk before elective laparoscopic cholecystectomy.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Antiplatelet class</th><th>Mechanism</th><th>Examples / use</th></tr></thead><tbody><tr><td>Aspirin</td><td>Irreversible COX acetylation → no <b>TXA₂</b></td><td>Thromboembolic disease</td></tr><tr><td><b>ADP receptor antagonists</b></td><td>Block ADP (released by platelets for aggregation) at its receptor</td><td><b>Clopidogrel, ticlopidine, prasugrel</b>; treatment and prevention of ACS</td></tr><tr><td><b>Dipyridamole</b></td><td>Raises second messengers (<b>cAMP, cGMP</b>) → inhibits activation and aggregation</td><td>Secondary prevention after stroke, often with aspirin</td></tr><tr><td><b>GP IIb/IIIa antagonists</b></td><td>Block the receptor that binds fibrinogen in the last stage of plug formation</td><td><b>Abciximab, eptifibatide, tirofiban</b>; given IV, effective during PCI</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Inhibition of platelet formation</b> — aspirin does not reduce platelet numbers; it disables existing ones. <b>Increases cAMP through inhibition of phosphodiesterase</b> is dipyridamole. <b>Consumption of von Willebrand factor</b> is not an aspirin effect.</p><p class=\"rx-pearl\"><i>Aspirin = irreversible COX-1 block → no TXA₂.</i></p>",
+  "also_rx": {
+   "24L3b-4": "",
+   "29C3-23": "<p><i>(answer key only; choices not released)</i></p>"
+  },
+  "rx_src": [
+   "1",
+   "2",
+   "abciximab",
+   "acetylates",
+   "acetylation",
+   "acetylsalicylic",
+   "activation",
+   "administered",
+   "aggregation",
+   "antagonist",
+   "beneficial",
+   "clopidogrel",
+   "combination",
+   "decreased",
+   "dipyridamole",
+   "effective",
+   "eptifibatide",
+   "fibrinogen",
+   "following",
+   "intervention",
+   "intravenously",
+   "irreversible",
+   "irreversibly",
+   "messengers",
+   "percutaneous",
+   "platelet-fibrinogen",
+   "platelets",
+   "prasugrel",
+   "prevention",
+   "production",
+   "prostaglandin",
+   "secondary",
+   "substance",
+   "thromboembolic",
+   "ticlopidine",
+   "tirofiban",
+   "treatment"
+  ]
+ },
+ "26C3-36": {
+  "rx": "<p class=\"rx-star\">★ <b>II, VII, IX, X</b> — vitamin K carboxylates the <b>glutamic acid residues</b> of these four factors (mnemonic <b>1972</b>: X, IX, VII, II); <b>prothrombin</b> is factor II.</p><ul><li>A fall in vitamin K reduces their clotting activity; <b>warfarin</b> inhibits <b>vitamin K epoxide reductase</b>, lowering vitamin K levels.</li><li>Warfarin reversal: <b>vitamin K</b>, plasma, cryoprecipitate, <b>recombinant factor VIIa</b>, factor concentrate. Direct oral anticoagulants act differently — <b>dabigatran</b> (thrombin inhibitor) and <b>rivaroxaban</b> (factor X inhibitor).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-36.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: III, VI, XI, XII</b> — III is tissue factor, there is no factor VI, and XI and XII are intrinsic-pathway factors. <b>I, III, XI, XIII</b> — fibrinogen, tissue factor, XI and XIII are not vitamin K–dependent. <b>V, VI, VII, VIII</b> — V and VIII are labile cofactors and VI does not exist; only VII belongs.</p><p class=\"rx-pearl\"><i>Vitamin K factors: 1972 (X, IX, VII, II).</i></p>",
+  "also_rx": {
+   "24L3b-2": ""
+  },
+  "rx_src": [
+   "1972",
+   "carboxylates",
+   "cofactors",
+   "dependent",
+   "fibrinogen",
+   "intrinsic-pathway"
+  ]
+ },
+ "26C3-38": {
+  "rx": "<p class=\"rx-star\">★ <b>Immediately</b> — warfarin can be restarted at once after surgery because it takes about <b>5 days</b> to reach a therapeutic <b>INR of 2.0–3.0</b>.</p><ul><li><b>Pre-op</b>: stop warfarin <b>5 days</b> before surgery and check that the <b>INR is &lt;1.5</b>.</li><li><b>Post-op</b>: restart immediately; INR 2.0–3.0 is the therapeutic level at which warfarin is an effective anticoagulant.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-38.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: 3 days after</b>, <b>After 5 day</b> and <b>7 days post-operatively</b> each add an unnecessary delay; since warfarin takes about 5 days to work anyway, waiting only lengthens the time the patient is unprotected.</p><p class=\"rx-pearl\"><i>Warfarin: stop 5 days pre-op (INR &lt;1.5), restart immediately post-op.</i></p>",
+  "also_rx": {
+   "25L3b-9": ""
+  },
+  "rx_src": [
+   "1.5",
+   "2.0",
+   "3.0",
+   "lengthens",
+   "operation",
+   "therapeutic",
+   "unnecessary",
+   "unprotected"
+  ]
+ },
+ "25S2-10": {
+  "rx": "<p class=\"rx-star\">★ <b>Type O blood is the universal donor</b> — <b>type O-negative red cells</b> can be given to any recipient in an emergency; for <b>plasma</b> the universal product is <b>type AB</b>.</p><ul><li>2025 LE3 paper B (department key, choices not released) keyed \"platelets do not require crossmatching\"; its option list was different.</li><li>Typing and crossmatching: in emergencies, universal donor <b>O-negative RBCs and type AB plasma</b> may be transfused to all recipients. <b>Platelets do not require crossmatching</b>. <b>Type AB plasma</b> currently carries a higher risk of <b>TRALI</b> than other plasma types.</li></ul><p class=\"rx-why\"><b>Why not the others: Type A plasma carries the highest risk of TRALI</b> — the source names type AB plasma. <b>Crossmatching is a requirement for platelet transfusion</b> — platelets do not need it. <b>Type O plasma may be transfused to all recipients in emergency situations</b> — type O plasma contains anti-A and anti-B; type AB plasma is the universal plasma.</p><p class=\"rx-pearl\"><i>Universal donors: O-negative red cells, AB plasma.</i></p>",
+  "also_rx": {
+   "25L3a-15": ""
+  },
+  "rx_src": [
+   "2025",
+   "3",
+   "currently",
+   "department",
+   "different",
+   "o-negative",
+   "platelets",
+   "recipient"
+  ]
+ },
+ "25S2-46": {
+  "rx": "<p class=\"rx-star\">★ <b>APT, INR and platelet count</b> — for a suspected <b>acquired bleeding disorder</b> (alcoholic with petechiae and hematoma), the minimum work-up covers the intrinsic pathway (<b>aPTT</b>), the extrinsic pathway (<b>PT/INR</b>) and the <b>platelet count</b>.</p><ul><li>Assessing hemostasis starts with a careful <b>clinical history</b> (previous abnormal bleeding or bruising), drug use and basic tests: platelet count, PT or INR, and aPTT.</li><li>Algorithm of preoperative evaluation: if the minimum tests are abnormal, check whether they are <b>correctable</b> (vitamin K or plasma) → proceed to surgery; if refractory, or a <b>congenital</b> disorder is possible → consult a hematologist.</li></ul><p class=\"rx-why\"><b>Why not the others: PT and CBC with platelet</b> leaves out the aPTT. <b>APTT, PT</b> leaves out the platelet count, which matters with petechiae. <b>Platelet count and BT, CT</b> — bleeding and clotting times are crude and not part of the minimum work-up.</p><p class=\"rx-pearl\"><i>Minimum bleeding work-up: aPTT, PT/INR, platelet count.</i></p>",
+  "also_rx": {
+   "25L3b-25": "",
+   "24S2a-28": ""
+  },
+  "rx_src": [
+   "algorithm",
+   "congenital",
+   "correctable",
+   "evaluation",
+   "extrinsic",
+   "hematologist",
+   "intrinsic",
+   "parameters",
+   "preoperative",
+   "refractory",
+   "requested",
+   "suspected",
+   "treatment"
+  ]
+ },
+ "25L3a-14": {
+  "rx": "<div class=\"rx-note\">The transfusion threshold is not in the four SUR PS transes; this follows the samplex rationale.</div><p class=\"rx-star\">★ <b>Pre-operative transfusion with PRBC</b> — prior <b>myocardial infarction</b> means limited cardiac reserve (decreased cardiac output), and <b>major surgery</b> means significant expected blood loss, so the hemoglobin is optimized before the operation.</p><ul><li>When to transfuse — consider: <b>ischemic heart disease</b> (cardiac output affected), the estimated <b>magnitude of blood loss</b> during surgery, and whether a pre-operative transfusion could improve or worsen the outcome.</li><li>Normovolemic anemia <b>without</b> significant cardiac risk or anticipated blood loss can be managed without transfusion; most healthy patients (no comorbidities) tolerate <b>Hb 7–9 g/dL</b>.</li><li><b>PRBC</b>, not banked whole blood, is the product of choice: banked whole blood may have decreased <b>ADP and 2,3-DPG</b>, acidosis, and increased lactate, potassium and ammonia, decreasing oxygen transport.</li></ul><p class=\"rx-why\"><b>Why not the others: May safely undergo surgery without transfusion</b> — an MI history with decreased cardiac output makes it unsafe. <b>Give iron supplement for one month</b> — raising Hb with iron is slow and does not change the structural effect of the infarction. <b>Transfusion of PRBC post-operatively</b> helps only after the blood loss has already stressed the heart.</p><p class=\"rx-pearl\"><i>Cardiac patient + major surgery + Hb 10 → transfuse before, not after.</i></p>",
+  "also_rx": {
+   "24S2a-39": ""
+  },
+  "rx_src": [
+   "7",
+   "9",
+   "anticipated",
+   "comorbidities",
+   "estimated",
+   "improving",
+   "magnitude",
+   "normovolemic",
+   "operation",
+   "optimized",
+   "potential",
+   "rationale",
+   "significant",
+   "threshold",
+   "tolerating",
+   "transfuse",
+   "worsening"
+  ]
+ },
+ "29C3-31": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><div class=\"rx-note\">✎ Key written for this bank; not in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Factor VII</b> — it has the <b>shortest half-life (about 4–6 hours)</b> of the vitamin K–dependent factors, so it falls first in <b>early liver disease</b> or at the <b>start of warfarin</b>, and the <b>PT/INR</b> prolongs first.</p><p class=\"rx-why\"><b>Why not the others: Factor X</b> has a half-life of roughly 1–2 days, so it falls later. <b>Prothrombin</b> has the longest half-life of the group (about 3 days). <b>Factor XII</b> is not vitamin K–dependent and is not the first to fall.</p><p class=\"rx-pearl\"><i>Factor VII: shortest half-life → PT/INR prolongs first.</i></p>",
+  "also_rx": {
+   "29C3-31": ""
+  },
+  "rx_src": [
+   "1",
+   "2",
+   "2028",
+   "3",
+   "4",
+   "6",
+   "dependent",
+   "rationale"
+  ]
+ },
+ "28C3-9": {
+  "rx": "<p class=\"rx-star\">★ <b>Fresh Frozen Plasma (FFP)</b> — one unit supplies <b>all plasma coagulation factors</b>, including the labile <b>factors V and VIII</b>, and it is the <b>only source of factor V</b>.</p><ul><li>FFP is the usual source of the vitamin K–dependent factors (<b>II, VII, IX, X</b>).</li></ul><p class=\"rx-why\"><b>Why not the others: Cryoprecipitate</b> is rich mainly in <b>fibrinogen, factor VIII, factor XIII and vWF</b>, not all factors. <b>Packed Red Blood Cells (PRBCs)</b> are mostly red cells with very little plasma or factors. <b>Platelet concentrate</b> provides platelets for thrombocytopenia or platelet dysfunction, not plasma factors.</p><p class=\"rx-pearl\"><i>FFP = all factors, the only source of factor V.</i></p>",
+  "also_rx": {
+   "28C3-13": "",
+   "26C3-25": ""
+  },
+  "rx_src": [
+   "dependent",
+   "dysfunction",
+   "fibrinogen",
+   "platelets",
+   "thrombocytopenia"
+  ]
+ },
+ "28C3-14": {
+  "rx": "<p class=\"rx-star\">★ <b>Transfusion-related acute lung injury (TRALI)</b> — <b>noncardiogenic pulmonary edema</b> from any plasma-containing product, appearing within <b>1–2 hours</b> of the start of transfusion and virtually always <b>before 6 hours</b>, with dyspnea, hypoxemia, fever and <b>bilateral infiltrates</b>.</p><ul><li>The other version: fever and dyspnea after 4 units of PRBC during liver surgery, with raised JVP, bibasal rales and a \"white-out\" chest X-ray — keyed TRALI.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-14.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Transfusion-associated circulatory overload (TACO)</b> — overload from rapid infusion, with a rise in venous pressure and rales, responding to diuresis. <b>Allergic transfusion reaction</b> — rash, urticaria and flushing, rarely anaphylaxis. <b>Delayed hemolytic transfusion reaction</b> — 2–10 days later, with extravascular hemolysis, a positive Coombs test, mild anemia and jaundice.</p><p class=\"rx-pearl\"><i>Respiratory distress + bilateral infiltrates within 6 h of transfusion = TRALI.</i></p>",
+  "also_rx": {
+   "26C3-29": ""
+  },
+  "rx_src": [
+   "1",
+   "10",
+   "2",
+   "anaphylaxis",
+   "appearing",
+   "extravascular",
+   "hemolysis",
+   "noncardiogenic",
+   "plasma-containing",
+   "urticaria",
+   "virtually"
+  ]
+ },
+ "28S2-36": {
+  "rx": "<p class=\"rx-star\">★ <b>Extrinsic pathway</b> — <b>tissue factor (factor III)</b>, exposed on the endothelium after subendothelial injury, binds circulating <b>factor VII</b> and activates it to <b>VIIa</b>; the trigger is absent before injury (\"extrinsic\"), and the pathway is tested by <b>PT/INR</b>.</p><ul><li>During initiation, TF exposure after subendothelial injury is the primary pathway that starts coagulation; tissue factor is unique to the extrinsic pathway.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28S2-36.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Intrinsic pathway</b> starts with factor XII and circulating plasma factors and is tested by the aPTT. <b>Common pathway</b> begins at factor X, where the two pathways converge. <b>Fibrinolytic pathway</b> breaks clots down through plasmin.</p><p class=\"rx-pearl\"><i>Tissue factor + VII = extrinsic pathway (PT).</i></p>",
+  "also_rx": {
+   "28C3-6": "",
+   "28S2-36": ""
+  },
+  "rx_src": [
+   "circulating",
+   "endothelium"
+  ]
+ },
+ "28C3-16": {
+  "rx": "<p class=\"rx-star\">★ <b>Activated recombinant factor VII (rFVIIa)</b> — <b>high-titer inhibitors</b> are antibodies that neutralize <b>factor VIII</b>; rFVIIa is a <b>bypassing agent</b> that activates <b>factor X directly</b>, so clotting occurs without factor VIII.</p><ul><li>With high-titer inhibitors, <b>factor VIII concentrate is ineffective</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-16.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Factor VIII concentrate</b> is neutralized by the inhibitor antibodies. <b>Desmopressin (DDAVP)</b> only raises endogenous factor VIII/vWF, which the inhibitor destroys. <b>Fresh frozen plasma</b> supplies small amounts of factor VIII that the inhibitor neutralizes, and adds volume.</p><p class=\"rx-pearl\"><i>Hemophilia with inhibitors → bypassing agent (rFVIIa).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activates",
+   "antibodies",
+   "bypassing",
+   "developed",
+   "endogenous",
+   "ineffective",
+   "inhibitor",
+   "neutralize",
+   "neutralized",
+   "neutralizes"
+  ]
+ },
+ "28C3-17": {
+  "rx": "<p class=\"rx-star\">★ <b>Hemophilia B</b> — the <b>bleeding time</b> tests <b>primary hemostasis</b> (vascular constriction and platelet plug formation); hemophilia is a <b>clotting-factor deficiency</b> of <b>secondary hemostasis</b>, so the bleeding time is normal.</p><ul><li>The 2026 version keys <b>hemophilia A</b> for the same reason.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28C3-17.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Aspirin ingestion</b> impairs platelet function, so the bleeding time is prolonged. <b>Thrombocytopenia</b> leaves too few platelets to form a plug. <b>Von Willebrand disease</b> — vWF is needed for platelet adhesion, so primary hemostasis fails.</p><p class=\"rx-pearl\"><i>Bleeding time = platelets and vessels; normal in hemophilia.</i></p>",
+  "also_rx": {
+   "26C3-21": ""
+  },
+  "rx_src": [
+   "clotting-factor",
+   "coagulation",
+   "constriction",
+   "deficiency",
+   "formation",
+   "hemostasis",
+   "platelets",
+   "prolonged",
+   "secondary"
+  ]
+ },
+ "27C3-13": {
+  "rx": "<p class=\"rx-star\">★ <b>Fibrinolysis</b> — <b>plasmin</b>, formed from plasminogen by <b>tissue plasminogen activator (tPA)</b>, degrades fibrin into fibrin degradation (split) products, keeping the clot limited and restoring flow after repair.</p><ul><li>It prevents excessive fibrin/clot formation; if defective, <b>thrombosis</b> — and then <b>embolism</b> — can follow.</li><li>Fibrinolysis begins <b>at the same time</b> clot formation is initiated and allows restoration of blood flow during healing.</li></ul><p class=\"rx-why\"><b>Why not the others: Coagulation activation</b> builds the fibrin clot and promotes thrombosis. <b>Vasoconstriction</b> is the first response, limiting blood loss. <b>Platelet aggregation</b> forms the platelet plug.</p><p class=\"rx-pearl\"><i>Fibrinolysis (tPA → plasmin) is hemostasis's built-in brake on thrombosis.</i></p>",
+  "also_rx": {
+   "24S2b-53": ""
+  },
+  "rx_src": [
+   "1.4",
+   "activator",
+   "eventually",
+   "fibrinolytic",
+   "formation",
+   "plasminogen"
+  ]
+ },
+ "27C3-18": {
+  "rx": "<div class=\"rx-note\">The 6-month rule is not in the four SUR PS transes; it follows the samplex rationale.</div><p class=\"rx-star\">★ <b>The patient may safely undergo surgery</b> — aspirin has been held for <b>7 days</b>, the hemoglobin (<b>11 g/dL</b>) and hematocrit (<b>0.37</b>) are acceptable, and the infarction was <b>7 months</b> ago, beyond the <b>6-month</b> window.</p><ul><li>Hb 11 g/dL is above the 7–9 g/dL threshold the samplex cites; Hct 0.37 is normal for a female (males 40.7–50.3%, females 36.1–44.3%).</li></ul><p class=\"rx-why\"><b>Why not the others: Surgery should be postponed until 6 months after the infarction</b> — 7 months have already passed. <b>Pre-operative transfusion is necessary</b> — the hemoglobin is adequate. <b>PRBC and platelet transfusions are required before surgery</b> — there is no anemia or thrombocytopenia, and the aspirin effect has worn off.</p><p class=\"rx-pearl\"><i>MI &gt;6 months ago + aspirin off 7 days + adequate Hb = proceed.</i></p>",
+  "also_rx": {
+   "24S2b-4": ""
+  },
+  "rx_src": [
+   "36.1",
+   "40.7",
+   "44.3",
+   "50.3",
+   "9",
+   "acceptable",
+   "discontinued",
+   "indication",
+   "rationale",
+   "thrombocytopenia"
+  ]
+ },
+ "27C3-39": {
+  "rx": "<p class=\"rx-star\">★ <b>Impaired activation and release of platelet mediators</b> — aggregation needs platelets to activate and release <b>ADP, TXA₂ and serotonin</b> and to expose <b>GP IIb/IIIa</b> for fibrinogen bridging; failure of release (aspirin, storage-pool defects) gives defective aggregation.</p><ul><li><b>Aggregation</b>: a conformational change exposes GP IIb/IIIa, which binds <b>fibrinogen</b>; <b>ADP and serotonin</b> are the principal mediators.</li><li><b>Adhesion</b>: requires <b>von Willebrand factor</b>, which binds platelets to the endothelial layer via the <b>GP Ib</b> receptor.</li></ul><p class=\"rx-why\"><b>Why not the others: Increased levels of alpha-2 antiplasmin</b> inhibits fibrinolysis and would stabilize clots. <b>Decreased binding of fibrinogen to the Gpl receptor</b> — fibrinogen binds GP IIb/IIIa, not GP I. <b>Absence of von Willebrand factor (WF) binding to the Gpilb receptor</b> — vWF binds GP Ib and affects adhesion, not aggregation.</p><p class=\"rx-pearl\"><i>Adhesion = vWF + GP Ib; aggregation = fibrinogen + GP IIb/IIIa (ADP, serotonin, TXA₂).</i></p>",
+  "also_rx": {
+   "24S2b-19": ""
+  },
+  "rx_src": [
+   "adenosine",
+   "conformational",
+   "diphosphate",
+   "endothelial",
+   "fibrinolysis",
+   "platelets",
+   "principal",
+   "serotonin",
+   "stabilize",
+   "storage-pool"
+  ]
+ },
+ "26C3-27": {
+  "rx": "<p class=\"rx-star\">★ <b>Bleeding time</b> — the test of <b>primary hemostasis</b>: a <b>standardized incision</b> is made and the time to cessation of bleeding measures platelet–vessel interaction and <b>platelet plug</b> formation (platelet function).</p><p class=\"rx-why\"><b>Why not the others: Thrombin time</b>, <b>Prothrombin time</b> and <b>Partial thromboplastin time</b> all test <b>secondary</b> hemostasis (coagulation factors): thrombin time the fibrinogen-to-fibrin step, PT the extrinsic pathway, PTT the intrinsic pathway.</p><p class=\"rx-pearl\"><i>Bleeding time = platelets (primary); PT/PTT/TT = factors (secondary).</i></p>",
+  "also_rx": {
+   "24L3b-18": ""
+  },
+  "rx_src": [
+   "cessation",
+   "coagulation",
+   "extrinsic",
+   "fibrinogen-to-fibrin",
+   "hemostasis",
+   "intrinsic",
+   "laboratory",
+   "performed",
+   "platelets",
+   "secondary",
+   "standardized"
+  ]
+ },
+ "26C3-37": {
+  "rx": "<p class=\"rx-star\">★ <b>Desmopressin</b> — in mild (<b>type I</b>) von Willebrand disease, desmopressin (DDAVP) releases stored <b>vWF</b> and raises <b>factor VIII</b>, usually enough to control bleeding.</p><ul><li>vWF makes platelets adhere to <b>subendothelial collagen</b> and <b>carries factor VIII</b> (which is why factor VIII deficiency is sometimes associated with vWD). Its deficiency gives a bleeding disorder of the <b>platelet-dysfunction</b> type; vWD is the <b>most common congenital bleeding disorder</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>vWD type</th><th>Defect</th><th>Treatment</th></tr></thead><tbody><tr><td>Type I</td><td>Quantitative</td><td><b>Desmopressin acetate (DDAVP)</b></td></tr><tr><td>Type II</td><td>Qualitative</td><td>Plasma replacement</td></tr><tr><td>Type III</td><td>Total (quantitative and qualitative)</td><td>Usually unresponsive; may need <b>vWF concentrate</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C3-37.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Hemodialysis</b> has no role in vWD. <b>Fresh Frozen Plasma</b> contains little vWF and is not the preferred product. <b>Cryoprecipitate</b> supplies vWF but is kept for severe disease or desmopressin failure.</p><p class=\"rx-pearl\"><i>Mild (type I) vWD → desmopressin.</i></p>",
+  "also_rx": {
+   "24L3b-22": ""
+  },
+  "rx_src": [
+   "preferred"
+  ]
+ },
+ "28S2-26": {
+  "rx": "<p class=\"rx-star\">★ <b>Hemophilia A</b> — the <b>sex-linked recessive</b> deficiency of clotting <b>factor VIII</b>, affecting males almost exclusively.</p><ul><li>Inherited deficiencies of all coagulation factors occur, but the three most frequent are <b>factor VIII</b> (hemophilia A, or von Willebrand's disease), <b>factor IX</b> (hemophilia B, <b>Christmas disease</b>) and <b>factor XI</b> deficiency.</li></ul><p class=\"rx-why\"><b>Why not the others: Hemophilia B</b> is factor IX deficiency (Christmas disease). <b>Von Willebrand's disease</b> is a defect of vWF, the carrier of factor VIII and mediator of platelet adhesion. <b>Bernard-Soulier syndrome</b> is a platelet GP Ib/IX/V receptor defect, not a factor deficiency.</p><p class=\"rx-pearl\"><i>VIII = hemophilia A; IX = hemophilia B (Christmas).</i></p>",
+  "also_rx": {
+   "28S2-26": ""
+  },
+  "rx_src": [
+   "affecting",
+   "christmas",
+   "clotting-factor",
+   "coagulation",
+   "deficiencies",
+   "deficiency",
+   "disorders",
+   "exclusively",
+   "inherited",
+   "recessive",
+   "sex-linked"
+  ]
+ },
+ "25S2-69": {
+  "rx": "<p class=\"rx-star\">★ <b>Massive transfusion may lead to bleeding</b> — through <b>hypothermia</b>, <b>dilutional coagulopathy</b>, <b>platelet dysfunction</b>, <b>fibrinolysis</b> and <b>hypofibrinogenemia</b> (evaluation of excessive intraoperative or postoperative bleeding).</p><ul><li><b>ADP-stimulated aggregation</b> is impaired by massive transfusion of blood products.</li></ul><p class=\"rx-why\"><b>Why not the others: Aspirin causes irreversible inhibition of vWF</b> — aspirin irreversibly acetylates platelet COX-1, not vWF. <b>Clopidogrel inhibits prostaglandin synthesis</b> — clopidogrel blocks the ADP receptor; the COX effect is aspirin's. <b>Qualitative and ont quantity will affect aggregation</b> — both number and function matter.</p><p class=\"rx-pearl\"><i>Massive transfusion bleeds via dilution, cold, platelet dysfunction and fibrinolysis.</i></p>",
+  "also_rx": {
+   "24S2a-24": ""
+  },
+  "rx_src": [
+   "1",
+   "acetylates",
+   "coagulopathy",
+   "dilutional",
+   "evaluation",
+   "excessive",
+   "fibrinolysis",
+   "following",
+   "hypofibrinogenemia",
+   "hypothermia",
+   "intraoperative",
+   "irreversibly",
+   "platelets",
+   "postoperative"
+  ]
+ },
+ "25L3b-17": {
+  "rx": "<p class=\"rx-star\">★ <b>Request for prothrombin time and platelet count</b> — irregular, prolonged, excessive menstrual flow is a <b>bleeding history</b>, so a bleeding disorder is screened for before the operation; this is the only choice that orders tests.</p><ul><li>The minimum work-up is <b>aPTT, INR and platelet count</b>. If abnormal and correctable with vitamin K or plasma → proceed to surgery; if refractory, or a <b>congenital</b> disorder is possible → consult a hematologist.</li><li>Hematologic assessment checks for <b>anemia</b>, inherited or acquired <b>coagulopathy</b> and <b>hypercoagulable</b> states. <b>Menorrhagia</b> is common in women with <b>von Willebrand's disease</b>.</li><li>Antiplatelet drugs are stopped about <b>5–7 days</b> before an elective procedure.</li><li>Indications for <b>platelet transfusion</b>: thrombocytopenia from massive blood loss with platelet-poor replacement, thrombocytopenia from inadequate production, and qualitative platelet disorders.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L3b-17.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L3b-63.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Schedule her for operation the following day</b> ignores a positive bleeding history. <b>Transfuse platelet concentrate intra-operatively</b> — no thrombocytopenia has been shown, and transfusion has its own risks. <b>Give the patient aspirin five days before surgery</b> — aspirin would worsen the bleeding risk.</p><p class=\"rx-pearl\"><i>Bleeding history (e.g., menorrhagia) → screen before surgery.</i></p>",
+  "also_rx": {
+   "24L3b-48": "",
+   "25L3b-63": ""
+  },
+  "rx_src": [
+   "congenital",
+   "hematologist",
+   "intraoperatively",
+   "possibility",
+   "refractory",
+   "thrombocytopenia",
+   "transfusion",
+   "treatment"
+  ]
+ },
+ "25L3b-50": {
+  "rx": "<p class=\"rx-star\">★ <b>Exposed subendothelial layer releases thromboxane</b> — vasoconstriction is the <b>first response</b> to vessel injury, a local smooth-muscle contraction reinforced by vasoconstrictors such as <b>thromboxane A₂</b>.</p><ul><li>It is more pronounced in vessels with <b>medial smooth muscle</b>, depends on local contraction, varies with the degree of injury, and is subsequently linked to <b>platelet plug</b> formation.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Vasoconstrictor</th><th>Source and features</th></tr></thead><tbody><tr><td><b>Thromboxane A₂</b></td><td>From arachidonic acid of platelet membranes at the injury site; the most potent smooth-muscle vasoconstrictor (greater than endothelin); also drives aggregation</td></tr><tr><td><b>Endothelin</b></td><td>Synthesized by injured endothelium or subendothelium; potent vasoconstrictor</td></tr><tr><td><b>Serotonin (5-HT)</b></td><td>Released during platelet aggregation; potent vasoconstrictor</td></tr><tr><td>Bradykinin and fibrinopeptides</td><td>Part of the coagulation schema; contract vascular smooth muscle</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Aspirin can delay this process</b> — aspirin acts on platelet COX-1; the initial vasoconstriction is a local smooth-muscle contraction. <b>vWF is needed for this to happen</b> — vWF is for platelet adhesion. <b>Platelet is dependent on this process</b> — it is the reverse: platelets reinforce vasoconstriction through TXA₂ and serotonin.</p><p class=\"rx-pearl\"><i>Vasoconstriction comes first; TXA₂ is its strongest mediator.</i></p>",
+  "also_rx": {
+   "24L3b-6": ""
+  },
+  "rx_src": [
+   "1",
+   "2",
+   "5",
+   "aggregation",
+   "arachidonic",
+   "bradykinin",
+   "coagulation",
+   "constriction",
+   "contracting",
+   "contraction",
+   "endothelin",
+   "endothelium",
+   "fibrinopeptides",
+   "formation",
+   "hydroxy-tryptamine",
+   "membranes",
+   "platelets",
+   "pronounced",
+   "reinforce",
+   "reinforced",
+   "serotonin",
+   "smooth-muscle",
+   "subendothelium",
+   "subsequently",
+   "synthesized",
+   "vasoconstrictor",
+   "vasoconstrictors"
+  ]
+ },
+ "25L3b-52": {
+  "rx": "<p class=\"rx-star\">★ <b>History and PE</b> — a good <b>history</b> and <b>physical examination</b> are the most important screen for bleeding tendencies; laboratory tests follow a positive history.</p><ul><li>History (most important): personal or <b>family</b> history; bleeding after previous major or minor surgery; in females, <b>menstrual history</b> (pads per day, number of days); in males, bleeding during <b>circumcision</b>.</li><li>Physical examination: <b>petechiae, ecchymosis, hematoma, bruises</b>. The pattern tells whether the disorder is <b>superficial</b> (platelet disorders) or <b>deep-seated</b> (coagulation factor disorders).</li><li>After the history, a suspected acquired disorder gets the minimum work-up: aPTT, INR and platelet count.</li></ul><p class=\"rx-why\"><b>Why not the others: PT, platelet count</b>, <b>INR</b> and <b>CBC with platelet</b> are targeted work-up after a suggestive history; normal results do not exclude vWD or a platelet function defect.</p><p class=\"rx-pearl\"><i>Best bleeding screen = history and physical exam.</i></p>",
+  "also_rx": {
+   "24L3b-15": ""
+  },
+  "rx_src": [
+   "circumcision",
+   "coagulation",
+   "deep-seated",
+   "determining",
+   "disorders",
+   "ecchymosis",
+   "evaluation",
+   "examination",
+   "following",
+   "laboratory",
+   "menstrual",
+   "petechiae",
+   "possibility",
+   "preoperative",
+   "superficial"
+  ]
+ },
+ "25L3b-57": {
+  "rx": "<p class=\"rx-star\">★ <b>1.4</b> — the trans uses an <b>INR below 1.5</b> as the level at which major surgery can safely be done (warfarin is stopped about 5 days before for this reason).</p><ul><li>The keyed value depends on the options: 2025 LE3 paper A keyed 1.4 (choices 2.5–3.0, 2, 1.6–1.8, 1.4), and the department key for paper B gives 1.5.</li><li>Bleeding risk depends on the <b>type of procedure</b> (eye or brain surgery needs minimal bleeding) and on coagulation studies: <b>aPTT &lt;1.3</b> in a heparinized patient (intrinsic) and <b>INR &lt;1.5</b> on warfarin (extrinsic) are safe for surgery.</li></ul><p class=\"rx-why\"><b>Why not the others: 2.5-3.0</b> is the therapeutic warfarin range, far too high for surgery. <b>2</b> is above the 1.5 limit. <b>1.6-1.8</b> is still above 1.5.</p><p class=\"rx-pearl\"><i>Safe for surgery: INR &lt;1.5 (warfarin), aPTT ratio &lt;1.3 (heparin).</i></p>",
+  "also_rx": {
+   "25L3a-49": "<p><i>(answer key only; choices not released)</i></p>"
+  },
+  "rx_src": [
+   "1.3",
+   "1.5",
+   "2025",
+   "3",
+   "5",
+   "coagulation",
+   "dangerous",
+   "department",
+   "extrinsic",
+   "hematologic",
+   "heparinized",
+   "intrinsic",
+   "procedure",
+   "surgeries",
+   "therapeutic",
+   "undergoing"
+  ]
+ },
+ "25L3a-1": {
+  "rx": "<p class=\"rx-star\">★ <b>Platelet dysfunction</b> — coagulopathy of trauma, driven by <b>shock and tissue injury</b>, involves activated <b>protein C</b>–mediated inhibition of factors, endothelial injury, platelet dysfunction and <b>hyperfibrinolysis</b>, distinct from the older dilution–hypothermia–acidosis explanation.</p><ul><li>Trauma-induced coagulopathy (TIC) was once blamed on <b>dilution</b> of coagulation factors; now <b>shock and tissue injury</b> are recognized as the causes.</li><li>Features: impaired humoral coagulation (prolonged PT and aPTT); <b>protein C–mediated</b> deactivation (protein C is a natural anticoagulant that limits coagulation); <b>auto-heparinization</b> from release of heparan sulfate and chondroitin sulfate (heparin works through antithrombin III); platelet dysfunction; hyperfibrinolysis.</li><li>Treatment: <b>platelet transfusion</b>, <b>FFP, cryoprecipitate</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Inactivation of protein C</b> — protein C is activated and degrades factors Va and VIIIa. <b>Decreased heparin</b> — endogenous heparin-like activity (auto-heparinization) increases. <b>Hypofibrinolysis</b> — the pattern is hyperfibrinolysis.</p><p class=\"rx-pearl\"><i>Trauma coagulopathy: activated protein C, auto-heparinization, platelet dysfunction, hyperfibrinolysis.</i></p>",
+  "also_rx": {
+   "24L3a-39": ""
+  },
+  "rx_src": [
+   "activated",
+   "anticoagulant",
+   "antithrombin",
+   "auto-heparinization",
+   "chondroitin",
+   "coagulation",
+   "cryoprecipitate",
+   "deactivation",
+   "endogenous",
+   "endothelial",
+   "heparin-like",
+   "hyperfibrinolysis",
+   "hypothermia",
+   "important",
+   "inactivated",
+   "increases",
+   "inhibition",
+   "prolonged",
+   "transfusion",
+   "treatment"
+  ]
+ },
+ "25L3a-4": {
+  "rx": "<p class=\"rx-star\">★ <b>Decreased binding of fibrinogen to GPIIB and GPIIIA receptors</b> — after activation, a conformational change exposes <b>GP IIb/IIIa</b>, which binds <b>fibrinogen</b>; fibrinogen bridges platelets into a plug and <b>stabilizes</b> it.</p><ul><li>Without fibrinogen there is no adequate <b>platelet aggregation</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Impaired Vit K carboxylation of epoxide reductase</b> affects clotting factors (secondary hemostasis), not the platelet plug. <b>Increased activation and release of platelet mediators</b> would strengthen aggregation. <b>Increased levels of alpha2 antiplasmin and PAI-1</b> inhibit fibrinolysis, so clots persist rather than fail to form.</p><p class=\"rx-pearl\"><i>Platelet plug needs fibrinogen bridging GP IIb/IIIa.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "aggregation",
+   "conformational",
+   "fibrinolysis",
+   "hemostasis",
+   "platelets",
+   "secondary",
+   "stabilizes",
+   "strengthen"
+  ]
+ },
+ "25L3a-28": {
+  "rx": "<p class=\"rx-star\">★ <b>Discontinue heparin is adequate treatment</b> — <b>HIT</b> is caused by antibodies against <b>platelet factor 4 (PF4)</b> formed during heparin exposure; platelets fall <b>5–7 days</b> after starting heparin, and the treatment is to stop it.</p><ul><li>The antibodies affect <b>platelet activation</b> and endothelial function, causing <b>thrombocytopenia</b> and <b>intravascular thrombosis</b>.</li><li>Diagnosis: <b>ELISA</b> and <b>serotonin release assay</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Platelets fall after a month after</b> — the fall is expected 5–7 days after starting. <b>Antibodies against platelet factor 3</b> — the target is PF4. <b>FFP is the treatment and platelet concentrate</b> — transfusion is not the treatment; the drug is stopped.</p><p class=\"rx-pearl\"><i>HIT: anti-PF4, platelets fall day 5–7, thrombosis; stop heparin.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "4",
+   "5",
+   "7",
+   "activation",
+   "diagnosis",
+   "endothelial",
+   "heparin-induced",
+   "intravascular",
+   "offending",
+   "serotonin",
+   "thrombosis",
+   "transfusion"
+  ]
+ },
+ "25L3a-39": {
+  "rx": "<p class=\"rx-star\">★ <b>Stop the drug for one week</b> — <b>clopidogrel</b> blocks the platelet <b>ADP receptor</b> irreversibly, so about <b>5–7 days</b> (platelet turnover) must pass before an elective operation.</p><ul><li>Some surgical patients take antiplatelet drugs that greatly affect <b>hemostasis</b>; ask which ones and decide how long to stop them before surgery (usually <b>5–7 days</b>).</li><li>Optimal preoperative management of clopidogrel before <b>abdominal</b> surgery remains <b>controversial</b>: the 5–7-day recommendation is based on studies in the <b>cardiac</b> literature.</li></ul><p class=\"rx-why\"><b>Why not the others: Request for platelet count</b> — the count is normal; function is the problem. <b>Request for coagulation studies</b> — PT and aPTT are not affected by antiplatelet drugs. <b>Discontinue for at least 3 days</b> is too short for platelets to be replaced.</p><p class=\"rx-pearl\"><i>Clopidogrel, like aspirin: stop 5–7 days before elective surgery.</i></p>",
+  "also_rx": {
+   "24L3a-45": ""
+  },
+  "rx_src": [
+   "5",
+   "7",
+   "anti-platelet",
+   "antiplatelet",
+   "determine",
+   "different",
+   "hemostasis",
+   "irreversibly",
+   "medicines",
+   "operation",
+   "platelets",
+   "proceeding"
+  ]
+ },
+ "25L3a-7": {
+  "rx": "<div class=\"rx-note\">Not covered in the four SUR PS transes beyond mention of protein C.</div><p class=\"rx-star\">★ <b>Activated human protein C system</b> — <b>activated protein C (APC)</b> with its cofactor <b>protein S</b> cleaves factors <b>Va and VIIIa</b> and so inhibits the <b>prothrombinase complex</b> (V, X, phospholipid, Ca²⁺); the samplex names it the most potent mechanism of thrombin inhibition.</p><ul><li>With Va and VIIIa cleaved, they can no longer form the prothrombinase complex, which <b>prevents the conversion of prothrombin to thrombin</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Plasmin</b> degrades fibrin; it does not inhibit thrombin generation. <b>Urokinase plasminogen activator</b> activates plasminogen to plasmin. <b>Thrombomodulin</b> binds thrombin and activates protein C, so it acts through the protein C system rather than being the inhibiting mechanism itself.</p><p class=\"rx-pearl\"><i>APC + protein S cleave Va and VIIIa → no prothrombinase → no thrombin.</i></p>",
+  "also_rx": {
+   "25L3a-7": "<p><i>(answer key only; choices not released)</i></p>"
+  },
+  "rx_src": [
+   "activates",
+   "generation",
+   "inhibiting",
+   "prothrombinase"
+  ]
+ },
+ "25L3a-16": {
+  "rx": "<p class=\"rx-star\">★ <b>Storage pool disease</b> — the <b>most common intrinsic platelet defect</b>: loss of <b>dense granules</b> (storage sites for ADP, ATP, calcium) and α-granules, so release of <b>ADP and serotonin</b> and aggregation are decreased, with variable bleeding.</p><div class=\"rx-tbl\"><table><thead><tr><th>Disorder</th><th>Defect</th><th>Effect</th></tr></thead><tbody><tr><td><b>Storage pool disease</b></td><td>α- and dense granules lost</td><td>Less ADP and serotonin for aggregation</td></tr><tr><td>Bernard–Soulier syndrome</td><td><b>GP Ib</b></td><td>Impaired <b>adhesion</b></td></tr><tr><td>Glanzmann thrombasthenia</td><td><b>GP IIb/IIIa</b></td><td>Impaired <b>activation and aggregation</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Bernard-Soulier syndrome</b> and <b>Glanzmann thrombasthenia</b> are rare receptor defects (GP Ib/IX/V and GP IIb/IIIa). <b>Idiopathic thrombocytopenic purpura</b> is acquired immune destruction of platelets, not an intrinsic platelet defect.</p><p class=\"rx-pearl\"><i>Most common intrinsic platelet defect = storage pool disease.</i></p>",
+  "also_rx": {
+   "25L3a-16": ""
+  },
+  "rx_src": [
+   "aggregation",
+   "decreased",
+   "destruction",
+   "platelets",
+   "production",
+   "responsible",
+   "serotonin"
+  ]
+ },
+ "25S2-54": {
+  "rx": "<p class=\"rx-star\">★ <b>Rh positive fresh whole blood</b> — Rh-negative females of <b>childbearing age</b> must not receive Rh-positive red cells (whole blood contains red cells), because of <b>alloimmunization</b> and the risk of <b>hemolytic disease</b> in future pregnancies.</p><ul><li>Rh-negative recipients should receive only <b>Rh-negative red cells</b>, but they are only about <b>15%</b> of the population, so Rh-positive red cells are acceptable when Rh-negative blood is unavailable — except in Rh-negative females of childbearing age.</li><li><b>Platelets do not require crossmatching</b> (typing and crossmatching).</li></ul><p class=\"rx-why\"><b>Why not the others: Type O-negative packed RBC</b> is Rh-compatible, so safe. <b>Any banked blood is safe to use</b> is false for this group. <b>Platelets that are not cross-matched</b> — platelets do not need crossmatching.</p><p class=\"rx-pearl\"><i>Never give Rh-positive red cells to an Rh-negative woman of childbearing age.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "15",
+   "acceptable",
+   "administration",
+   "alloimmunization",
+   "available",
+   "crossmatching",
+   "hemolytic",
+   "population",
+   "pregnancies",
+   "recipients",
+   "replacement",
+   "represents",
+   "rh-compatible",
+   "rh-positive",
+   "therefore"
+  ]
+ },
+ "27C3-33": {
+  "rx": "<p class=\"rx-star\">★ <b>Malignancy</b> — cancer produces a <b>hypercoagulable state</b> with excessive thrombosis.</p><ul><li><b>Virchow's triad</b>: <b>hypercoagulability</b>, <b>endothelial injury</b> and <b>stasis</b> of blood flow.</li><li>Preoperative hematologic assessment looks for <b>anemia</b> (iron deficiency is more common in females, from menstruation), inherited or acquired <b>coagulopathy</b>, and <b>hypercoagulable states</b> (observed in cancer patients).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-33.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Hypertension</b> and <b>Obesity</b> are not the recognized hypercoagulable state asked about. <b>Liver Cirrhosis</b> is mainly a bleeding tendency (decreased factor synthesis, thrombocytopenia).</p><p class=\"rx-pearl\"><i>Cancer = hypercoagulable (Virchow's triad).</i></p>",
+  "also_rx": {
+   "27C3-33": "<p>(no key printed; read from its rationale)</p>"
+  },
+  "rx_src": [
+   "decreased",
+   "hypercoagulable",
+   "recognized",
+   "synthesis",
+   "thrombocytopenia"
+  ]
+ },
+ "27C3-4": {
+  "rx": "<p class=\"rx-star\">★ <b>Metastatic carcinoma</b> — <b>marrow infiltration</b> by tumor cells reduces platelet production.</p><div class=\"rx-tbl\"><table><thead><tr><th>Reduced platelet production — mechanism</th><th>Cause</th></tr></thead><tbody><tr><td>Bone marrow failure</td><td><b>Aplastic anemia</b></td></tr><tr><td><b>Bone marrow infiltration</b></td><td><b>Metastatic carcinoma</b></td></tr><tr><td>Impaired platelet production</td><td><b>Chemo or radiotherapy</b></td></tr><tr><td>Ineffective megakaryopoiesis</td><td><b>Megaloblastic anemia</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Von Willebrand disease</b> is an adhesion defect with a normal count. <b>Fatty liver</b> does not affect platelet production. <b>Uncontrolled diabetes</b> is not a cause of reduced production.</p><p class=\"rx-pearl\"><i>Metastatic carcinoma → marrow infiltration → low platelets.</i></p>",
+  "also_rx": {
+   "27C3-4": "<p>(no key printed; read from its rationale)</p>"
+  },
+  "rx_src": [
+   "ineffective",
+   "infiltration",
+   "mechanism",
+   "megakaryopoiesis",
+   "megaloblastic",
+   "radiotherapy"
+  ]
+ },
+ "29C3-21": {
+  "rx": "<p class=\"rx-star\">★ <b>Completely transected small vessel</b> — complete transection lets the vessel <b>contract fully and retract</b>, so bleeding may stop spontaneously; a partially transected vessel is held open by its intact wall.</p><ul><li>Vasoconstriction is the <b>initial response</b> to vessel injury, more pronounced in vessels with <b>medial smooth muscle</b>, dependent on local smooth-muscle contraction, and later linked to <b>platelet plug</b> formation; its extent varies with the degree of injury.</li><li>The 2029 version: during wound exploration a <b>partially transected</b> small artery bleeds briskly while a completely divided one has stopped — the divided artery retracts and constricts, while the <b>lateral defect remains open</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: High degree of vessel injury</b> does not make constriction more effective. <b>Artery with a lateral incision</b> — the intact wall tethers it, circular contraction widens the defect and pulsatile bleeding continues. <b>Patient with septic shock</b> — vasodilation and lost vascular tone work against constriction.</p><p class=\"rx-pearl\"><i>A fully cut small artery retracts and stops; a partly cut one keeps bleeding.</i></p>",
+  "also_rx": {
+   "29C3-21": "<p><i>(answer key only; choices not released)</i></p>"
+  },
+  "rx_src": [
+   "constriction",
+   "continues",
+   "contraction",
+   "dependent",
+   "effective",
+   "formation",
+   "partially",
+   "pronounced",
+   "pulsatile",
+   "spontaneously",
+   "subsequently",
+   "transection",
+   "vasodilation"
+  ]
+ },
+ "29C3-33": {
+  "rx": "<p class=\"rx-star\">★ <b>Prothrombin time</b> — the <b>extrinsic pathway</b> (factors II, VII, X) is tested by the <b>PT</b>, reported as the <b>INR</b>.</p><ul><li>Three coagulation pathways: <b>intrinsic</b> (tested by the <b>PTT</b>), <b>extrinsic</b> (tested by the <b>PT</b>) and <b>common</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Bleeding time</b> tests primary hemostasis. <b>Thrombin time</b> tests the fibrinogen-to-fibrin step. <b>Partial thromboplastin</b> time tests the intrinsic pathway.</p><p class=\"rx-pearl\"><i>PT/INR = extrinsic; PTT = intrinsic.</i></p>",
+  "also_rx": {
+   "29C3-33": ""
+  },
+  "rx_src": [
+   "different",
+   "fibrinogen-to-fibrin",
+   "hemostasis",
+   "intrinsic",
+   "represented"
+  ]
+ },
+ "28S2-23": {
+  "rx": "<p class=\"rx-star\">★ <b>Thrombin converts fibrinogen</b> — <b>thrombin</b> cleaves fibrinogen into <b>fibrin</b>, which forms the mesh that stabilizes the platelet plug: the final enzymatic step of the cascade.</p><ul><li>The <b>extrinsic</b> pathway is the <b>fast</b> one, with fewer chemical steps: a clot forms within <b>15–20 s</b> in severe trauma and <b>1–4 min</b> in minor trauma; the <b>intrinsic</b> pathway starts only after <b>3–4 min</b>, even in moderate to severe trauma (Figure 5, coagulation cascade).</li><li><b>Activated protein C (APC)</b> prevents clot formation: bound to its cofactor <b>protein S</b>, it cleaves factors <b>Va and VIIIa</b> (stopping VIII and IX from activating factor X), inhibits the prothrombinase complex (V, X, phospholipid, Ca²⁺) and prevents prothrombin → thrombin — the most potent mechanism of thrombin inhibition.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28S2-23.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Intrinsic pathway is activated faster</b> — the extrinsic pathway is faster. <b>Factor 7 activated factor 8</b> — VIIa activates factor X, not VIII. <b>Protein C and S are procoagulant</b> — they are natural anticoagulants.</p><p class=\"rx-pearl\"><i>Thrombin: fibrinogen → fibrin.</i></p>",
+  "also_rx": {
+   "28S2-23": "<p><i>⚠ key written for this bank</i></p>"
+  },
+  "rx_src": [
+   "1",
+   "15",
+   "20",
+   "3",
+   "4",
+   "5",
+   "activates",
+   "activating",
+   "anticoagulants",
+   "conversion",
+   "extrinsic",
+   "formation",
+   "inactivate",
+   "inhibition",
+   "mechanism",
+   "participate",
+   "prothrombin",
+   "prothrombinase",
+   "stabilizes",
+   "subsequent"
+  ]
+ },
+ "28S2-25": {
+  "rx": "<p class=\"rx-star\">★ <b>Prostacyclin</b> — prostacyclin (<b>PGI₂</b>), released by endothelial cells as a counter-regulatory mechanism, is a <b>vasodilator</b> that <b>inhibits platelet aggregation</b>, so it opposes plug formation.</p><div class=\"rx-tbl\"><table><thead><tr><th>Mediator</th><th>Source</th><th>Action</th></tr></thead><tbody><tr><td><b>Prostacyclin (PGI₂)</b></td><td>Endothelium</td><td><b>Vasodilator</b>; inhibits aggregation</td></tr><tr><td>Thromboxane A₂</td><td>Arachidonic acid of platelet membranes at the injury site</td><td>Most potent smooth-muscle vasoconstrictor; causes vasoconstriction after vessel injury</td></tr><tr><td>Endothelin</td><td>Injured endothelium</td><td>Potent vasoconstrictor</td></tr><tr><td>Serotonin (5-HT)</td><td>Released during platelet aggregation</td><td>Potent vasoconstrictor</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Serotonin</b>, <b>Thromboxane A2</b> and <b>Endothelin</b> are vasoconstrictors; TXA₂ and serotonin also promote aggregation.</p><p class=\"rx-pearl\"><i>PGI₂ opposes TXA₂: dilates and blocks aggregation.</i></p>",
+  "also_rx": {
+   "28S2-25": ""
+  },
+  "rx_src": [
+   "5",
+   "aggregation",
+   "arachidonic",
+   "endothelium",
+   "hydroxy-tryptamine",
+   "membranes",
+   "platelets",
+   "substance",
+   "synthesized",
+   "vasoconstriction",
+   "vasoconstrictor",
+   "vasoconstrictors",
+   "vasodilator"
+  ]
+ },
+ "28S2-64": {
+  "rx": "<div class=\"rx-warn\">⚠ The paired item's key was written for this bank.</div><p class=\"rx-star\">★ <b>Plasmin</b> — formed from <b>plasminogen</b>, plasmin degrades fibrin into <b>fibrin degradation (split) products</b>, which rise in <b>DIC</b>; it is the key enzyme that breaks down the fibrin mesh.</p><p class=\"rx-why\"><b>Why not the others: Fibrinogen</b> is the substrate that becomes fibrin. <b>Antithrombin III</b> inhibits thrombin and factor Xa. <b>Alpha-2 antiplasmin</b> inhibits plasmin, so it prevents rather than produces degradation products.</p><p class=\"rx-pearl\"><i>Plasmin makes fibrin split products (FDPs, D-dimer).</i></p>",
+  "also_rx": {
+   "28S2-64": "<p><i>⚠ key written for this bank</i></p>"
+  },
+  "rx_src": [
+   "degradation",
+   "plasminogen",
+   "substrate"
   ]
  }
 }
