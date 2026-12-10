@@ -9329,5 +9329,366 @@
    "vasodilation",
    "vasopressors"
   ]
+ },
+ "F28-93": {
+  "rx": "<p class=\"rx-star\">★ <b>Modulation</b> — rubbing the hit arm activates non-painful <b>A-beta</b> fibers, which trigger <b>inhibitory pathways</b> in the spinal cord and damp the pain signal.</p><ul><li>Modulation is how the nervous system alters pain transmission, by <b>inhibiting</b> or <b>facilitating</b> it; the inhibitory and stimulatory activity of the descending fibers is modulation.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Process</th><th>What happens</th></tr></thead><tbody><tr><td><b>Transduction</b></td><td>Noxious (mechanical, chemical, thermal) stimulus converted into an action potential at the nociceptor</td></tr><tr><td><b>Transmission</b></td><td>Relay from nociceptor to dorsal horn to thalamus, by the 1st, 2nd and 3rd order neurons, to the cortex</td></tr><tr><td><b>Modulation</b></td><td>Descending inhibition or facilitation of the signal</td></tr><tr><td><b>Perception</b></td><td>Conscious interpretation of the pain, including location and intensity</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Transduction</b> is the conversion of the noxious stimulus into an action potential. <b>Transmission</b> is the relay of the signal along the nerve fibers to the thalamus. <b>Perception</b> is the conscious awareness of pain in the brain.</p><p class=\"rx-pearl\"><i>Rubbing it better = modulation.</i></p>",
+  "also_rx": {
+   "F28-93": ""
+  },
+  "rx_src": [
+   "activates",
+   "awareness",
+   "conscious",
+   "conversion",
+   "counter-stimuli",
+   "descending",
+   "electrical",
+   "explanation",
+   "facilitating",
+   "high-yield",
+   "inhibiting",
+   "inhibitory",
+   "intensity",
+   "interpretation",
+   "mechanical",
+   "nociceptor",
+   "non-painful",
+   "potential",
+   "rationalization",
+   "stimulates"
+  ]
+ },
+ "F28-92": {
+  "rx": "<div class=\"rx-warn\">⚠ The trans makes perception the step where the patient interprets the location and intensity of the pain, so “Perception” also fits this wording; the key stays as printed.</div><p class=\"rx-star\">★ <b>Transmission</b> — the signal travels from the <b>nociceptors</b> to the spinal cord, the <b>dorsal horn</b> and the <b>thalamus</b>, and from there to the primary sensory cortex.</p><ul><li>It is carried by the 1st, 2nd and 3rd order neurons up the ascending tracts to the <b>cortex</b>, where location and intensity are processed.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Process</th><th>What happens</th></tr></thead><tbody><tr><td><b>Transduction</b></td><td>Noxious (mechanical, chemical, thermal) stimulus converted into an action potential at the nociceptor</td></tr><tr><td><b>Transmission</b></td><td>Relay from nociceptor to dorsal horn to thalamus, by the 1st, 2nd and 3rd order neurons, to the cortex</td></tr><tr><td><b>Modulation</b></td><td>Descending inhibition or facilitation of the signal</td></tr><tr><td><b>Perception</b></td><td>Conscious interpretation of the pain, including location and intensity</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Transduction</b> happens at the nociceptor, not in the cortex. <b>Modulation</b> is the descending inhibition or facilitation of the signal. <b>Perception</b> is the conscious interpretation of location and intensity, which is why the key is flagged above.</p><p class=\"rx-pearl\"><i>Signal travelling to the cortex = transmission.</i></p>",
+  "also_rx": {
+   "F28-92": ""
+  },
+  "rx_src": [
+   "alteration",
+   "ascending",
+   "awareness",
+   "brainstem",
+   "conscious",
+   "conversion",
+   "descending",
+   "explanation",
+   "facilitation",
+   "high-yield",
+   "identified",
+   "including",
+   "inhibition",
+   "intensity",
+   "interpretation",
+   "interprets",
+   "nociceptor",
+   "nociceptors",
+   "peripheral",
+   "potential",
+   "primarily",
+   "processed",
+   "rationalization",
+   "ultimately"
+  ]
+ },
+ "F28-96": {
+  "rx": "<p class=\"rx-star\">★ <b>Severe, Nociceptive</b> — on the 0 to 10 scale <b>7 to 10</b> is severe, and a hammer blow to the thumb damages <b>non-neural tissue</b>, which is <b>nociceptive</b> pain.</p><ul><li><b>Nociceptive</b> pain comes from damage or threatened damage to non-neural tissue; <b>neuropathic</b> pain comes from damage to the nervous system itself.</li><li>Pain intensity: <b>4 to 6</b> is moderate and 7 to 10 is severe.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Moderate, Nociceptive</b> and <b>Moderate, Neuropathic</b> call 7/10 moderate. <b>Severe, Neuropathic</b> calls it neuropathic, which needs injury to the nervous system, not a bruised thumb.</p><p class=\"rx-pearl\"><i>Tissue injury = nociceptive; 7–10 = severe.</i></p>",
+  "also_rx": {
+   "F28-96": "<p class=\"rx-star\">★ <b>Acute nociceptive pain</b> — a humeral fracture is recent tissue injury, not nerve injury.</p>"
+  },
+  "rx_src": [
+   "0",
+   "4",
+   "6",
+   "classified",
+   "considered",
+   "explanation",
+   "generally",
+   "high-yield",
+   "intensity",
+   "non-neural",
+   "rationalization",
+   "resulting",
+   "typically"
+  ]
+ },
+ "F28-95": {
+  "rx": "<p class=\"rx-star\">★ <b>Moderate, Neuropathic</b> — <b>5/10</b> is moderate, and pricking and tingling in an amputated foot is <b>phantom limb pain</b>, a neuropathic syndrome.</p><ul><li>Phantom limb pain comes from changes in the <b>nervous system</b> after amputation, not ongoing tissue damage; <b>diabetes</b> is also a common cause of nerve damage (diabetic neuropathy).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Moderate, Nociceptive</b> and <b>Severe, Nociceptive</b> call it nociceptive, but there is no tissue left to injure. <b>Severe, Neuropathic</b> calls 5/10 severe, but severe is 7 to 10.</p><p class=\"rx-pearl\"><i>Phantom limb pain = neuropathic.</i></p>",
+  "also_rx": {
+   "F28-95": "<p class=\"rx-star\">★ <b>Chronic neuropathic pain</b> — more than 3 months of pain radiating down the leg comes from a nerve root, so it is chronic and neuropathic.</p>"
+  },
+  "rx_src": [
+   "0",
+   "7",
+   "amputated",
+   "classified",
+   "considered",
+   "described",
+   "especially",
+   "experienced",
+   "explanation",
+   "following",
+   "high-yield",
+   "intensity",
+   "nerve-related",
+   "neuropathy",
+   "particularly",
+   "rationalization",
+   "resulting",
+   "sensations",
+   "syndromes",
+   "tissue-damage",
+   "typically"
+  ]
+ },
+ "F28-99": {
+  "rx": "<div class=\"rx-note\">Check: the calcium-channel mechanism is not stated in the ANE 08 trans, which lists gabapentin and pregabalin as anticonvulsant adjuvants.</div><p class=\"rx-star\">★ <b>Gabapentin</b> — an anticonvulsant used as an <b>adjuvant analgesic</b> in neuropathic pain, acting on <b>voltage-gated calcium channels</b>.</p><ul><li>These channels drive <b>neurotransmitter release</b> in pain signalling; gabapentin modulates them, reducing nerve hyperexcitability in <b>neuropathic pain</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Ibuprofen</b> is a cyclooxygenase inhibitor. <b>Ketamine</b> is an NMDA receptor antagonist. <b>Amitriptyline</b> is a tricyclic antidepressant that blocks serotonin and noradrenaline reuptake.</p><p class=\"rx-pearl\"><i>Gabapentin and pregabalin = calcium channel.</i></p>",
+  "also_rx": {
+   "F28-99": "<p class=\"rx-star\">★ <b>Pregabalin</b> — like gabapentin, an anticonvulsant adjuvant acting on calcium channels.</p>"
+  },
+  "rx_src": [
+   "08",
+   "adjuvants",
+   "antagonist",
+   "anticonvulsant",
+   "antidepressant",
+   "calcium-channel",
+   "cyclooxygenase",
+   "explanation",
+   "high-yield",
+   "hyperexcitability",
+   "inhibitor",
+   "modulates",
+   "neuropathic",
+   "neurotransmitter",
+   "noradrenaline",
+   "pregabalin",
+   "rationalization",
+   "serotonin",
+   "tricyclic",
+   "voltage-gated"
+  ]
+ },
+ "F28-98": {
+  "rx": "<p class=\"rx-star\">★ <b>Brain</b> — paracetamol is thought to inhibit <b>prostaglandin synthesis</b> in the <b>CNS</b>, targeting <b>COX-3</b> in the brain.</p><ul><li>Its analgesic effect is believed to come mainly from actions within the <b>central nervous system</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Peripheral nociceptors</b> is where NSAIDs and local anesthetics act on the inflammatory soup. <b>Spinal cord</b> is the site of neuraxial blocks and spinal opioids. <b>All of the above</b> applies to opioids, which have receptors at every level.</p><p class=\"rx-pearl\"><i>Paracetamol acts centrally.</i></p>",
+  "also_rx": {
+   "F28-98": "<p class=\"rx-star\">★ <b>Paracetamol</b> — its mechanism is inhibition of central prostaglandin synthesis.</p>"
+  },
+  "rx_src": [
+   "3",
+   "analgesic",
+   "anesthetics",
+   "explanation",
+   "high-yield",
+   "inflammatory",
+   "neuraxial",
+   "predominantly",
+   "prostaglandin",
+   "rationalization",
+   "receptors",
+   "specifically",
+   "synthesis",
+   "targeting"
+  ]
+ },
+ "F28-53": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Transmission along the nerve plexus and inhibit pain signal in the dorsal horn</b> — the epidural <b>local anesthetic</b> stops <b>transmission</b> at the nerve roots, and the epidural <b>opioid</b> inhibits pain signalling in the <b>dorsal horn</b> (modulation).</p><ul><li>Combining the two is <b>multimodal</b> analgesia: each drug works on a different step of the pain pathway.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Transduction in the periphery and enhance modulation in the descending pathway</b> describes NSAIDs and wound infiltration, not an epidural. <b>Transmission at the periphery and perception in the somatosensory cortex</b> names perception in the cortex, which an epidural does not reach. <b>Modulation in the dorsal horn and enhance perception</b> would enhance perception, the opposite of analgesia.</p><p class=\"rx-pearl\"><i>Epidural LA blocks transmission; epidural opioid acts on the dorsal horn.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "addressed",
+   "centrally",
+   "infiltration",
+   "inhibition",
+   "signalling"
+  ]
+ },
+ "F28-54": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Reduces the risk of adverse effects</b> — <b>multimodal analgesia</b> combines drugs with different mechanisms, so <b>lower doses</b> of each, including the <b>morphine</b>, are needed.</p><ul><li>Less opioid means fewer <b>opioid side effects</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Prevents the risk of serotonin toxicity</b> is not the concern with paracetamol and morphine. <b>Eliminates the need for regional anesthesia</b> is wrong; multimodal analgesia works alongside regional techniques. <b>Maximizes COX-1 inhibition</b> is not a goal, and paracetamol acts centrally rather than on peripheral COX-1.</p><p class=\"rx-pearl\"><i>Multimodal = lower doses, fewer side effects.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "alongside",
+   "analgesia",
+   "centrally",
+   "different",
+   "including",
+   "maximizing",
+   "mechanisms",
+   "multimodal",
+   "peripheral",
+   "replacing",
+   "techniques"
+  ]
+ },
+ "F28-91": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Perception</b> — the last step in pain processing, the <b>conscious</b> recognition and experience of pain in the <b>cortex</b>.</p><ul><li>It is where the patient interprets the signal, including its <b>location and intensity</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Transduction</b> is the conversion of the stimulus at the nociceptor. <b>Transmission</b> is the relay to the thalamus. <b>Modulation</b> is the descending alteration of the signal.</p><p class=\"rx-pearl\"><i>Conscious experience of pain = perception.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "alteration",
+   "conversion",
+   "descending",
+   "including",
+   "intensity",
+   "interprets",
+   "nociceptor",
+   "processing",
+   "recognition"
+  ]
+ },
+ "F28-94": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Transduction</b> — the injury releases <b>inflammatory mediators</b> that convert the noxious stimulus into an <b>action potential</b> at the nociceptor.</p><ul><li>The mediators are <b>serotonin</b>, histamine, <b>prostaglandins</b>, <b>bradykinin</b> and substance P.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Transmission</b> is the relay of that signal centrally. <b>Perception</b> is its conscious interpretation. <b>Modulation</b> is the descending inhibition or facilitation.</p><p class=\"rx-pearl\"><i>Prostaglandins and bradykinin at the nociceptor = transduction.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "centrally",
+   "conscious",
+   "conversion",
+   "descending",
+   "facilitation",
+   "histamine",
+   "inflammatory",
+   "inhibition",
+   "interpretation",
+   "mediators",
+   "nociceptor",
+   "potential",
+   "prostaglandins",
+   "serotonin",
+   "substance"
+  ]
+ },
+ "F28-97": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Chronic nociceptive pain</b> — <b>3 months</b> is the cut-off between acute and chronic, and a <b>mass</b> irritating tissue, not an injured nerve, makes it <b>nociceptive</b>.</p><ul><li>Pain lasting more than 3–6 months is chronic.</li><li>Neuropathic pain needs a lesion of the nervous system: <b>diabetic neuropathy</b>, causalgia, phantom limb and postherpetic neuralgia.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Acute nociceptive pain</b> and <b>Acute neuropathic pain</b> call six months of pain acute. <b>Chronic neuropathic pain</b> calls it neuropathic, but no nerve is injured.</p><p class=\"rx-pearl\"><i>Over 3 months = chronic; tissue irritation = nociceptive.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "causalgia",
+   "irritating",
+   "neuralgia",
+   "neuropathy",
+   "postherpetic"
+  ]
+ },
+ "F28-100": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Fentanyl</b> — a <b>mu-opioid receptor agonist</b>, the only opioid of the four.</p><ul><li>The others act elsewhere: <b>NMDA</b> antagonism, <b>calcium-channel</b> binding and central <b>prostaglandin</b> inhibition.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Ketamine</b> is an NMDA receptor antagonist. <b>Pregabalin</b> is an anticonvulsant adjuvant (calcium-channel ligand). <b>Paracetamol</b> inhibits prostaglandin synthesis centrally.</p><p class=\"rx-pearl\"><i>Opioid agonist = fentanyl.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "antagonist",
+   "anticonvulsant",
+   "calcium-channel",
+   "centrally",
+   "inhibitor",
+   "mu-opioid",
+   "prostaglandin",
+   "synthesis"
+  ]
+ },
+ "F27-88": {
+  "rx": "<p class=\"rx-star\">★ <b>Ketamine</b> — an anesthetic and analgesic that <b>blocks the NMDA receptor</b>; the trans lists it among the NMDA antagonists used as <b>adjuvant analgesics</b>.</p><ul><li>The <b>NMDA receptor</b> takes part in pain signalling and <b>sensitization</b>, so blocking it adds analgesia.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Ibuprofen</b> inhibits cyclooxygenase. <b>Gabapentin</b> is an anticonvulsant adjuvant. <b>Amitriptyline</b> is an antidepressant acting on the descending inhibitory pathway.</p><p class=\"rx-pearl\"><i>NMDA antagonist = ketamine.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesics",
+   "anesthetic",
+   "antagonism",
+   "antagonists",
+   "anticonvulsant",
+   "antidepressant",
+   "cyclooxygenase",
+   "descending",
+   "explanation",
+   "high-yield",
+   "inhibitory",
+   "rationalization",
+   "sensitization",
+   "signaling"
+  ]
+ },
+ "F27-89": {
+  "rx": "<p class=\"rx-star\">★ <b>Ibuprofen</b> — an <b>NSAID</b> that inhibits <b>cyclooxygenase</b>, so less <b>prostaglandin</b> is made and the nociceptors are less irritated.</p><ul><li>COX enzymes produce prostaglandins, which drive <b>inflammation</b> and pain.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Gabapentin</b> is an anticonvulsant. <b>Ketamine</b> is an NMDA antagonist. <b>Amitriptyline</b> blocks serotonin and noradrenaline reuptake.</p><p class=\"rx-pearl\"><i>COX inhibitor = NSAID (ibuprofen).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "antagonist",
+   "anticonvulsant",
+   "contribute",
+   "explanation",
+   "high-yield",
+   "inflammation",
+   "irritated",
+   "nociceptors",
+   "noradrenaline",
+   "prostaglandin",
+   "prostaglandins",
+   "rationalization",
+   "serotonin"
+  ]
+ },
+ "F27-90": {
+  "rx": "<p class=\"rx-star\">★ <b>Amitriptyline</b> — a <b>tricyclic antidepressant</b> that prevents reuptake of <b>serotonin and noradrenaline</b>, acting on the <b>descending inhibitory pathway</b> of pain.</p><ul><li>More serotonin and norepinephrine in the descending pathways <b>modulates</b> pain signals, which is why it is used for <b>chronic pain</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Ibuprofen</b> acts on COX. <b>Gabapentin</b> is an anticonvulsant. <b>Ketamine</b> is an NMDA antagonist.</p><p class=\"rx-pearl\"><i>Serotonin–noradrenaline reuptake inhibition = amitriptyline.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "antagonist",
+   "anticonvulsant",
+   "antidepressant",
+   "antidepressants",
+   "descending",
+   "explanation",
+   "high-yield",
+   "inhibiting",
+   "inhibitors",
+   "inhibitory",
+   "modulating",
+   "neurotransmitters",
+   "noradrenaline",
+   "norepinephrine",
+   "rationalization",
+   "serotonin",
+   "tricyclic"
+  ]
+ },
+ "F27-92": {
+  "rx": "<p class=\"rx-star\">★ <b>Spinal cord</b> — an <b>epidural</b> local anesthetic acts on the <b>nerve roots</b> and can diffuse to block fibers within the <b>spinal cord</b>.</p><ul><li>It blocks <b>transmission</b> from the periphery to the spine.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Peripheral nociceptors</b> is the site of topical and infiltrated drugs. <b>Brain</b> is where paracetamol and other centrally acting agents work. <b>All of the above</b> fits opioids, not a drug confined to the epidural space.</p><p class=\"rx-pearl\"><i>Epidural bupivacaine acts at the spinal level.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "anesthetics",
+   "centrally",
+   "explanation",
+   "high-yield",
+   "infiltrated",
+   "paracetamol",
+   "periphery",
+   "rationalization",
+   "transmission"
+  ]
+ },
+ "F27-93": {
+  "rx": "<p class=\"rx-star\">★ <b>Peripheral nociceptors</b> — a <b>topical NSAID</b> acts locally at the site of <b>inflammation</b> and injury, cutting <b>prostaglandin</b> production there.</p><ul><li>It is applied to the skin and works <b>peripherally</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Spinal cord</b> and <b>Brain</b> are central sites a skin gel does not reach in useful concentration. <b>All of the above</b> overstates where a topical drug acts.</p><p class=\"rx-pearl\"><i>Topical NSAID acts at the nociceptor.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "concentration",
+   "explanation",
+   "high-yield",
+   "inflammation",
+   "overstates",
+   "peripherally",
+   "primarily",
+   "production",
+   "prostaglandin",
+   "rationalization",
+   "targeting"
+  ]
+ },
+ "F27-95": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — <b>opioid receptors</b> are found at the <b>peripheral nociceptors</b>, in the <b>spinal cord</b> (spinal opioids act on the dorsal horn) and in the <b>brain</b>.</p><ul><li>Opioids have analgesic effects at all of these levels.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Peripheral nociceptors</b>, <b>Spinal cord</b> and <b>Brain</b> each name one site, but opioids act at transduction, transmission and modulation alike, so no single level is complete.</p><p class=\"rx-pearl\"><i>Opioids act everywhere along the pain pathway.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2",
+   "analgesic",
+   "explanation",
+   "high-yield",
+   "modulation",
+   "rationalization",
+   "receptors",
+   "transduction",
+   "transmission"
+  ]
  }
 }
