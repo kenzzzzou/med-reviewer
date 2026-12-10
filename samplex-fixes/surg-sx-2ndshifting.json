@@ -1394,27 +1394,17 @@
   ]
  },
  "25L4a-29": {
-  "rat": [
-   [
-    "“Soft cervical collars may be placed if there are wounds on the neck” is the statement that matches ATLS and the 2024 key: every",
-    "ATLS and the 2024 key agree: every"
-   ],
-   [
-    "<li>Choice A</li>",
-    ""
-   ],
-   [
-    "Choice B",
-    "“Soft cervical collars may be placed if there are wounds on the neck”"
-   ],
-   [
-    "<li>Choice C</li>",
-    ""
-   ],
-   [
-    "Choice D",
-    "“Placing sandbags on both sides of the head with the patient’s forehead taped across the bags is not recommended for spine immobilization”"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>All patients with blunt trauma require cervical spine immobilization until injury is excluded</b> — this is typically done with a <b>hard cervical collar</b>, or <b>sandbags on both sides of the head</b> with the forehead taped across the bags (Schwartz).</p><ul><li><b>Soft collars</b> do not effectively immobilize the cervical spine.</li><li>For <b>penetrating neck wounds</b>, cervical collars are <b>not recommended</b>: they provide no benefit and may interfere with assessment and treatment.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Soft cervical collars may be placed if there are wounds on the neck</b> — soft collars do not immobilize, and collars are not recommended for penetrating neck wounds. <b>For penetrating neck wounds, it is recommended to remove the foreign object prior to application of a cervical collar</b> — impaled objects are left in place until the OR. <b>Placing sandbags on both sides of the head with the patient’s forehead taped across the bags is not recommended for spine immobilization</b> — this is a recommended method.</p><p class=\"rx-pearl\"><i>Blunt trauma: hard collar or sandbags-and-tape until the C-spine is cleared; no collar for penetrating neck wounds.</i></p>",
+  "also_rx": {
+   "25L4a-29": "<ul><li>The note-taker for this paper wrote that the paper key and their reading of Schwartz disagreed; the Schwartz passage they quote supports the keyed answer here.</li></ul>"
+  },
+  "rx_src": [
+   "accomplished",
+   "assessment",
+   "effectively",
+   "immobilize",
+   "interfere",
+   "treatment"
   ]
  },
  "25S2-15": {
@@ -1570,55 +1560,133 @@
   ]
  },
  "29C4-6": {
-  "rat": [
-   [
-    "Choice A: ",
-    ""
-   ],
-   [
-    "Choice B: ",
-    ""
-   ],
-   [
-    "Choice C: ",
-    ""
-   ],
-   [
-    "Choice D: ",
-    ""
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>Orotracheal intubation</b> — the <b>preferred technique</b> to establish a definitive airway.</p><ul><li>A definitive airway is indicated for <b>apnea</b>, inability to protect the airway from <b>altered mental status</b>, <b>impending airway compromise</b> (inhalation injury, hematoma, facial bleeding, soft tissue swelling, aspiration) and inability to maintain oxygenation. Routes: nasotracheal, orotracheal or operative.</li><li>Orotracheal advantages: <b>direct visualization</b> of the vocal cords, larger-diameter tubes, and use in <b>apneic</b> patients. Disadvantage: conscious patients usually need <b>neuromuscular blockade</b>, which risks failed intubation, aspiration or drug complications.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Nasotracheal intubation</b> works only in spontaneously breathing patients and in the ED is limited to those who cannot receive chemical paralysis. <b>Cricothyroidotomy</b> is a temporary emergency puncture of the <b>cricothyroid membrane</b> when the trachea cannot be reached (blood in the oropharynx, glottis not visible, injured larynx); it may worsen <b>laryngotracheal separation</b> or laryngeal fractures. <b>Tracheostomy</b> is best done in the OR, with good lighting and equipment, and is indicated for laryngotracheal separation or laryngeal fractures.</p><p class=\"rx-pearl\"><i>Definitive airway of choice = orotracheal intubation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "accessible",
+   "accomplished",
+   "advantages",
+   "applicability",
+   "aspiration",
+   "availability",
+   "breathing",
+   "complications",
+   "compromise",
+   "conscious",
+   "cricothyroid",
+   "disadvantages",
+   "emergency",
+   "endotracheal",
+   "environment",
+   "equipment",
+   "establishing",
+   "fractures",
+   "frequently",
+   "impending",
+   "inability",
+   "indicated",
+   "inhalation",
+   "larger-diameter",
+   "laryngeal",
+   "laryngotracheal",
+   "medication",
+   "neuromuscular",
+   "operating",
+   "operative",
+   "oropharynx",
+   "orotrachea",
+   "oxygenation",
+   "paralysis",
+   "performed",
+   "prehospital",
+   "providers",
+   "requiring",
+   "separation",
+   "spontaneously",
+   "temporary",
+   "visualization",
+   "visualized"
   ]
  },
  "25S2-28": {
-  "rat": [
-   [
-    "Choice A: ",
-    "“The driver who is unconscious with noisy breathing”: "
-   ],
-   [
-    "Choice B: ",
-    "“A female passenger in the front seat with fractured legs”: "
-   ],
-   [
-    "Choice D: ",
-    "“A male passenger at the back seat dyspneic with a respiratory rate of 35/min”: "
-   ]
+  "rx": "<div class=\"rx-warn\">⚠ The trans triage scheme lists pregnancy as a concurrent condition that sends a patient to a trauma center, so check this key against your trans.</div><p class=\"rx-star\">★ <b>A female at the back seat with no obvious injury but 25 weeks pregnant</b> — she is the only one without an airway, breathing, physiologic or anatomic problem, so the samplex sends her to the lower-level center.</p><ul><li>With multiple casualties, ask the injured to move to a place aside from the area of injury: those who can move may have no obvious anatomic injuries or abnormal physiologic signs, so you can focus on and prioritize those who cannot move.</li><li>The <b>triage decision scheme</b> sorts the four victims: the driver by <b>mechanism of injury</b>, the passenger with fractured legs by <b>obvious anatomic injury</b>, the passenger with an RR of 35/min by an <b>abnormal physiologic sign</b>, and the pregnant woman (25 weeks) by a <b>concurrent disease/medical condition</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25S2-28.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>The driver who is unconscious with noisy breathing</b> has an airway problem. <b>A female passenger in the front seat with fractured legs</b> — long-bone fractures (two or more) are an anatomic criterion. <b>A male passenger at the back seat dyspneic with a respiratory rate of 35/min</b> — a respiratory rate above 29 is a physiologic criterion.</p><p class=\"rx-pearl\"><i>Triage: physiologic signs and anatomic injuries go to the trauma center first.</i></p>",
+  "also_rx": {
+   "24S2a-43": "<figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S2a-43.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>"
+  },
+  "rx_src": [
+   "29",
+   "casualties",
+   "concurrent",
+   "condition",
+   "criterion",
+   "difficult",
+   "fractures",
+   "front-seat",
+   "long-bone",
+   "lower-level",
+   "mechanism",
+   "physiologic",
+   "pregnancy",
+   "prioritize"
   ]
  },
  "25L4b-16": {
-  "rat": [
-   [
-    "Choice B: ",
-    ""
-   ],
-   [
-    "Choice C: ",
-    ""
-   ],
-   [
-    "Choice D: ",
-    ""
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>Intracranial bleeding</b> — in adults the closed skull cannot hold enough blood to cause <b>hypovolemic shock</b>, so hypotension in a head-injured adult should prompt a search for bleeding elsewhere.</p><ul><li><b>Intra-abdominal bleeding</b>: FAST is crucial in unconscious patients with hemodynamic instability without obvious external blood loss, and in conscious patients highly suspected of free fluid (e.g., penetrating injuries). It looks for free fluid that may represent hemoperitoneum or intestinal contents; candidates for FAST or peritoneal lavage include unexplained hypotension, neurologic instability and impaired sensorium secondary to alcohol or drugs.</li><li><b>Pelvic fracture</b>: a pelvic x-ray is associated with circulation problems. Blunt injury to the pelvis may produce mechanically unstable fractures with <b>major hemorrhage</b>; plain radiographs reveal gross abnormalities, but <b>CT scanning</b> is necessary to determine the precise geometry. Suspect injuries that may cause hidden blood loss (hypotension) or edema fluid accumulation.</li><li><b>Femoral fracture</b>: long bone fractures such as the femur lose <b>750–1500 mL</b> of fluid and blood, causing hypotension and hypovolemia.</li><li>With persistent hypotension and no clear operative indication, exclude active bleeding from a <b>scalp laceration</b> (readily controlled with clips or staples). Evaluate thoracoabdominal trauma with <b>eFAST</b>, chest radiograph and pelvic radiograph; if FAST is negative and no other source is obvious, consider <b>diagnostic peritoneal aspiration</b>. Extremity examination and radiographs identify associated fractures.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Intra-abdominal bleeding</b>, <b>Pelvic fracture</b> (at least 2 L of hematoma) and <b>Femoral fracture</b> (750–1500 mL) can all cause hypotension.</p><p class=\"rx-pearl\"><i>Adult head injury doesn't cause shock: look for blood in the chest, abdomen, pelvis and long bones.</i></p>",
+  "also_rx": {
+   "24L4a-14": ""
+  },
+  "rx_src": [
+   "1500",
+   "2",
+   "6",
+   "750",
+   "8",
+   "9",
+   "abdominal",
+   "abnormalities",
+   "accumulation",
+   "aspiration",
+   "associated",
+   "candidates",
+   "circulation",
+   "combination",
+   "conscious",
+   "controlled",
+   "determine",
+   "diagnostic",
+   "elsewhere",
+   "entertained",
+   "evaluated",
+   "evaluation",
+   "examination",
+   "extremity",
+   "fractures",
+   "head-injured",
+   "hemodynamic",
+   "hemoperitoneum",
+   "hemorrhage",
+   "hypovolemia",
+   "hypovolemic",
+   "indications",
+   "instability",
+   "intestinal",
+   "laceration",
+   "mechanically",
+   "necessary",
+   "neurologic",
+   "operative",
+   "penetrating",
+   "peritoneal",
+   "persistent",
+   "radiograph",
+   "radiographs",
+   "represent",
+   "secondary",
+   "sensorium",
+   "suspecting",
+   "thoracoabdominal",
+   "unconscious",
+   "unexplained"
   ]
  },
  "24L4a-6": {
@@ -1743,11 +1811,31 @@
   ]
  },
  "27C4-51": {
-  "rat": [
-   [
-    "Choices B and C refer to overtriage",
-    "“Excessive burden on trauma facilities” and “Minimal adverse consequences or patients” describe overtriage"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>Potentially leading to preventable mortality or delays in definitive care</b> — undertriage sends <b>severely injured</b> patients to non-trauma centers that may lack the staff and resources to treat them.</p><ul><li>Priority is given to <b>reducing undertriage</b> because it may cause preventable mortality or morbidity from delays in definitive care.</li><li><b>Overtriage</b> takes minimally injured patients to trauma centers. It does them no harm, but if they are many it can <b>overburden</b> the personnel and use up material that should have gone to seriously injured patients.</li><li>Municipal and private hospitals are <b>Level III/IV</b> facilities (ACS Committee on Trauma, Resources for Optimal Care of the Injured Patient).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>An unavoidable rate of 50%</b> is not a definition. <b>Excessive burden on trauma facilities</b> and <b>Minimal adverse consequences or patients</b> describe overtriage.</p><p class=\"rx-pearl\"><i>Undertriage kills (delayed definitive care); overtriage burdens.</i></p>",
+  "also_rx": {
+   "26C4-13": "",
+   "25L4a-38": "",
+   "25L4b-15": "",
+   "24S2a-41": "",
+   "24S2b-59": ""
+  },
+  "rx_src": [
+   "benefitted",
+   "capability",
+   "compromising",
+   "definition",
+   "describes",
+   "detrimental",
+   "minimally",
+   "morbidity",
+   "necessary",
+   "non-trauma",
+   "overburden",
+   "overtriage",
+   "personnel",
+   "reduction",
+   "resources",
+   "seriously"
   ]
  },
  "28S2-58": {
@@ -8412,6 +8500,1206 @@
    "formation",
    "hepatitis",
    "nasopharynx"
+  ]
+ },
+ "29C4-15": {
+  "rx": "<p class=\"rx-star\">★ <b>Conduct needle decompression</b> — cyanosis, labored breathing and absent breath sounds on one side after trauma are <b>tension pneumothorax</b>, a clinical diagnosis that needs immediate decompression with a large-bore needle in the <b>2nd ICS midclavicular line</b>, followed by a chest tube.</p><ul><li>Tension pneumothorax is presumed in any patient with <b>respiratory distress and hypotension</b> plus any of: <b>tracheal deviation</b> away from the affected side, <b>lack of or decreased breath sounds</b> on the affected side, or <b>subcutaneous emphysema</b> on the affected side. Simple and tension pneumothorax look alike; <b>hypotension</b> is what makes it tension.</li><li>Neck veins may be <b>distended</b> from impeded venous return, or <b>flat</b> from concurrent hypovolemia.</li><li>Needle thoracostomy with a <b>14-gauge angiocatheter</b> may be done in the field; <b>tube thoracostomy</b> in the midaxillary line follows immediately in the ED, before a chest radiograph.</li><li>In <b>muscular</b> adults with thick pectoralis muscles, the needle (or the chest tube) can go along the <b>anterior axillary line</b>, where the serratus and intercostals are thin. The needle is connected to a <b>water-sealed bottle</b> (a one-way valve) that drains the air but keeps air from entering; it is a temporary measure before the chest tube.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Obtain a chest x-ray</b> — imaging (widened mediastinum, pneumothorax, fractures) belongs to the secondary survey; tension pneumothorax is treated before any film. <b>Perform a cricothyroidotomy</b> is for an airway that cannot be secured from above: oropharynx filled with blood that cannot be cleared, glottis not visible, fractured larynx or edematous glottis. <b>Initiate endotracheal intubation</b> is for apnea, inability to protect the airway from altered mental status (the most common indication), impending airway compromise (inhalation injury, hematoma, facial bleeding, swelling, aspiration) or inability to oxygenate — this is a breathing problem.</p><p class=\"rx-pearl\"><i>Trauma + respiratory distress + absent breath sounds = tension pneumothorax → decompress now.</i></p>",
+  "also_rx": {
+   "26C4-18": "",
+   "25L4a-33": "<p class=\"rx-star\">★ <b>Chest tube insertion</b> — this paper keyed the definitive step; a chest tube relieves the pleural cavity of extrapulmonary air or blood.</p><ul><li>It addresses breathing problems such as <b>hemothorax</b>, <b>pneumothorax</b> and rib cage fractures, where the collapsed ipsilateral lung causes <b>lagging of the chest</b> and absent or decreased breath sounds.</li></ul>",
+   "25L4b-20": "<p class=\"rx-star\">★ <b>Closed tube thoracostomy</b> — this paper keyed the chest tube, the definitive treatment.</p>",
+   "24S2a-47": "",
+   "24L4b-4": "<p class=\"rx-star\">★ <b>Needle paracentesis at the second ICS</b> — the immediate measure is a large-bore needle at the <b>2nd ICS, MCL, just above the 3rd rib</b>, avoiding the vessels and nerves that run under the bottom of each rib.</p>"
+  },
+  "rx_src": [
+   "14",
+   "2",
+   "affectepd",
+   "angiocatheter",
+   "aspiration",
+   "combination",
+   "compromise",
+   "concurrent",
+   "decreased",
+   "deviation",
+   "diagnosis",
+   "distended",
+   "edematous",
+   "emphysema",
+   "examination",
+   "fractured",
+   "fractures",
+   "hypotension",
+   "hypovolemia",
+   "immediately",
+   "impedance",
+   "impending",
+   "inability",
+   "indicated",
+   "indication",
+   "inhalation",
+   "large-bore",
+   "manifesting",
+   "mediastinum",
+   "midaxillary",
+   "midclavicular",
+   "oropharyngeal",
+   "oxygenation",
+   "performed",
+   "pneumothorax",
+   "qualifies",
+   "radiograph",
+   "respiratory",
+   "subcutaneous",
+   "thoracostomy"
+  ]
+ },
+ "29C4-13": {
+  "rx": "<p class=\"rx-star\">★ <b>Detect the presence of free intraperitoneal fluid</b> — FAST looks for free fluid (<b>hemoperitoneum</b>) in blunt abdominal trauma, especially in a patient who is hypotensive or cannot be examined reliably.</p><ul><li>Blunt abdominal trauma is evaluated initially by FAST, which has <b>supplanted DPL</b>. It looks for free fluid in <b>Morison's pouch</b>, the left upper quadrant and the pelvis (seen as a black stripe).</li><li>It is sensitive for intraperitoneal fluid <b>&gt;250 mL</b> but is <b>not 100% sensitive</b>, does not determine the source of bleeding, and does not grade solid organ injuries; sensitivity for encapsulated solid organ injury is moderate and <b>hollow viscus injury</b> is rarely identified.</li><li>Who needs it: unconscious patients with <b>hemodynamic instability without obvious blood loss</b>, conscious patients suspected of free fluid (e.g., penetrating injury), and those with unexplained hypotension, neurologic injury or impaired sensorium from alcohol or drugs. A normal first abdominal exam does not exclude injury; injuries may show later, and pelvic or lower rib fractures can hinder the exam.</li><li>A positive FAST without immediate indications for laparotomy goes to <b>CT</b>, especially with a significant closed head injury or when serial exams are impossible.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Classify solid organ injuries</b> — FAST cannot grade solid organ injuries; CT does that. <b>Identify injuries to hollow organs</b> — hollow organ injuries may produce no detectable free fluid. <b>Confirm pneumoperitoneum</b> — air in the peritoneal cavity is diagnosed by X-ray or CT, not FAST.</p><p class=\"rx-pearl\"><i>FAST = free intraperitoneal fluid, fast — not grading, not hollow viscus, not air.</i></p>",
+  "also_rx": {
+   "26C4-20": "",
+   "25L4a-41": "",
+   "25L4b-27": "",
+   "24L4a-10": "",
+   "24L4a-12": ""
+  },
+  "rx_src": [
+   "100",
+   "abdominal",
+   "classification",
+   "diagnosed",
+   "especially",
+   "examination",
+   "hemoperitoneum",
+   "hypotensive",
+   "peritoneal",
+   "sensitive",
+   "typically"
+  ]
+ },
+ "27C4-49": {
+  "rx": "<div class=\"rx-warn\">⚠ 2024 LE4 paper 24L4b-22 printed “resuscitation is instituted after completing the primary survey”. The trans says resuscitation runs at the same time as the primary survey; the other exams key “a definite diagnosis is not needed before surgical intervention”.</div><p class=\"rx-star\">★ <b>A definitive diagnosis is not required to initiate surgical intervention.</b> — in ATLS, <b>life-saving interventions</b> come before a definitive diagnosis; a patient with uncontrolled bleeding, for example, goes straight to the OR.</p><ul><li>The aim of assessment and life-saving measures is to <b>keep the patient alive</b> and to <b>give definitive treatment</b>; parts of the assessment are omitted in the rare cases where definitive care cannot wait.</li><li><b>Primary survey</b> (ABCDE) identifies life-threatening conditions, and <b>concurrent resuscitation</b> treats each one as it is found: chin lift or jaw thrust, definitive airway, chest decompression, IV bolus or transfusion, oxygen and thermoregulation. Only then is the patient transported with proper handling and immobilization.</li><li><b>Secondary survey</b> comes after: an <b>AMPLE</b> history (Allergies, Medications, Past illnesses or Pregnancy, Last meal, Events), a head-to-toe exam paying attention to the back, axillae and perineum, a <b>digital rectal exam</b> (sphincter tone, blood, perforation, high-riding prostate), a speculum exam in women with pelvic fractures, and adjuncts (monitoring, NGT, Foley, radiographs, hemoglobin, base deficit, urinalysis, repeat FAST).</li><li>Re-examine, re-evaluate and monitor the patient again and again so nothing is missed.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>A thorough history must be collected before any interventions.</b> — the history is taken in the secondary survey, after the threats to life are handled. <b>Resuscitation should only begin after completing the primary survey.</b> — resuscitation runs concurrently with the primary survey. <b>Imaging studies are performed during the primary survey.</b> — X-rays and the like are adjuncts of the secondary survey.</p><p class=\"rx-pearl\"><i>Treat life threats as found; diagnosis can wait.</i></p>",
+  "also_rx": {
+   "26C4-15": "",
+   "25L4a-42": "",
+   "25L4b-43": "",
+   "24S2b-50": "",
+   "24L4a-16": "",
+   "24L4b-22": "<p class=\"rx-star\">★ <b>Resuscitation is instituted after completing primary survey</b> — this paper's key; see the ⚠ note: in the trans, resuscitation is concurrent with the primary survey.</p>"
+  },
+  "rx_src": [
+   "2024",
+   "22",
+   "24",
+   "4",
+   "addressed",
+   "appropriate",
+   "concurrently",
+   "facilities",
+   "immediate",
+   "instituted",
+   "life-saving",
+   "life-threatening",
+   "prioritized",
+   "resuscitated",
+   "secondary",
+   "transporting",
+   "treatment",
+   "uncontrolled"
+  ]
+ },
+ "29C4-16": {
+  "rx": "<p class=\"rx-star\">★ <b>Insert an endotracheal airway</b> — an unconscious patient who cannot keep a patent airway (or breathes irregularly) needs a <b>definitive airway</b>; endotracheal intubation protects against aspiration and allows ventilation.</p><ul><li>Indications for a definitive airway: <b>apnea</b>; inability to maintain or protect the airway because of <b>altered mental status</b> (the most common indication; e.g., unconscious with irregular breathing, <b>GCS ≤8</b>); <b>impending airway compromise</b> from inhalation injury, hematoma, facial bleeding, soft tissue swelling or aspiration; and inability to maintain <b>oxygenation</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Administer oxygen</b> is not enough when the airway itself is compromised. <b>Perform a cricothyroidotomy</b> is the last resort when other methods, such as intubation, fail. <b>Monitor vital signs</b> is always needed but does not fix the airway.</p><p class=\"rx-pearl\"><i>Unconscious + can't protect airway = intubate.</i></p>",
+  "also_rx": {
+   "25L4a-46": ""
+  },
+  "rx_src": [
+   "administering",
+   "aspiration",
+   "breathing",
+   "compromise",
+   "definitive",
+   "impending",
+   "inability",
+   "indicated",
+   "indication",
+   "indications",
+   "inhalation",
+   "intubation",
+   "irregular",
+   "irregularly",
+   "last-resort",
+   "management",
+   "monitoring",
+   "necessary",
+   "oxygenation",
+   "performing",
+   "procedure",
+   "ventilation"
+  ]
+ },
+ "27C4-57": {
+  "rx": "<p class=\"rx-star\">★ <b>When performing the chin-lift maneuver or endotracheal intubation</b> — opening and securing the airway moves the neck, so the <b>cervical spine</b> is protected during these maneuvers, especially in maxillofacial or head trauma.</p><ul><li>All patients with <b>blunt injury</b> are assumed to have an unstable cervical spine until proven otherwise; keep <b>in-line stabilization</b> so the chin lift or intubation can be done safely, because the spine and cord can be displaced during airway intervention and positioning (Krishnamoorthy et al., 2014).</li><li>Clear the airway (scoop out <b>blood clots</b>), then open it with a <b>chin lift</b> or <b>jaw thrust</b>, <b>without hyperextending the neck</b>; in severe maxillofacial injury a cervical spine injury is presumed.</li><li>In <b>unconscious</b> patients, a naso- or oropharyngeal airway keeps the tongue from falling back. A patient who <b>responds when you talk</b> to them has an open airway.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C4-57.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>During patient transport</b> — the patient is transported only after the primary survey and resuscitation. <b>During a complete physical examination in the primary survey</b> — the primary survey prioritizes by ABCDE; the complete exam is the secondary survey. <b>During resuscitation efforts</b> — resuscitation (e.g., 2 L of crystalloid under circulation) runs alongside the primary survey, but the neck is put at risk when the airway is opened, which is why the trans couples cervical spine protection with airway management. (✎ partly written for this bank.)</p><p class=\"rx-pearl\"><i>Airway with cervical spine protection: open the airway without moving the neck.</i></p>",
+  "also_rx": {
+   "26C4-10": "",
+   "25L4a-34": "",
+   "24S2a-45": "",
+   "24S2b-45": ""
+  },
+  "rx_src": [
+   "2",
+   "alongside",
+   "appropriate",
+   "breathing",
+   "circulation",
+   "crystalloid",
+   "disability",
+   "especially",
+   "immobilized",
+   "incorrect",
+   "instituting",
+   "maneuvers",
+   "maxillofacial",
+   "principle",
+   "prioritizing",
+   "restoring",
+   "transported"
+  ]
+ },
+ "27C4-46": {
+  "rx": "<p class=\"rx-star\">★ <b>The trachea is deviated toward the unaffected side</b> — the one-way valve builds pressure in the affected hemithorax and pushes the <b>mediastinum and trachea</b> to the opposite side.</p><ul><li>Findings: respiratory distress (in an awake patient), <b>hypotension</b>, diminished breath sounds over one hemithorax, <b>hyperresonance</b> to percussion, <b>jugular venous distention</b>, and on chest X-ray a shift of the mediastinum to the unaffected side with tracheal deviation; <b>subcutaneous emphysema</b> may be present.</li><li>Not every sign is present: <b>three findings</b> are enough for the diagnosis — respiratory distress or hypotension, decreased lung sounds and hypertympany to percussion. Definitive treatment is immediate <b>tube thoracostomy</b>.</li><li>On percussion, <b>dullness</b> means hemothorax; palpable <b>crepitus</b> suggests rib fractures.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Presence of hemothorax on the affected side</b> — hemothorax is dull to percussion; tension pneumothorax is hyperresonant. <b>Stable blood pressure readings</b> — the patient becomes hypotensive. <b>Signs of airway obstruction</b> — the problem is breathing: respiratory distress and diminished breath sounds over one hemithorax.</p><p class=\"rx-pearl\"><i>Tension pneumothorax: trachea away, hyperresonant, no breath sounds, hypotension.</i></p>",
+  "also_rx": {
+   "26C4-3": "",
+   "25L4a-45": "",
+   "25L4b-29": "",
+   "24S2b-20": ""
+  },
+  "rx_src": [
+   "decreased",
+   "definitive",
+   "deviation",
+   "diagnosis",
+   "diminished",
+   "distention",
+   "experience",
+   "hemithorax",
+   "hyperresonance",
+   "hypertympany",
+   "hypotension",
+   "immediate",
+   "manifestations",
+   "mediastinal",
+   "mediastinum",
+   "percussion",
+   "respiratory",
+   "structures",
+   "sufficient",
+   "thoracostomy",
+   "treatment"
+  ]
+ },
+ "27C4-54": {
+  "rx": "<div class=\"rx-warn\">⚠ 2025 LE4 paper 25L4a-50 printed Airway. Tracheal deviation with subcutaneous emphysema means tension pneumothorax, a breathing problem, as the other four exams key it.</div><p class=\"rx-star\">★ <b>Breathing dysfunction</b> — tracheal deviation with subcutaneous crepitus (emphysema) points to <b>tension pneumothorax</b>, a problem of the pleural space, so it is handled under <b>B</b>.</p><ul><li>Breathing is the function of the <b>lung, chest wall and diaphragm</b>; look for labored, rapid chest movement. Any <b>deviation of the trachea</b> reflects a mediastinal shift caused by a breathing problem.</li><li>Tension pneumothorax is presumed with respiratory distress and hypotension plus <b>tracheal deviation</b> away from the affected side, decreased breath sounds, or <b>subcutaneous emphysema</b> on that side.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Compromised airway</b> — airway obstruction (agitation, obtundation, cyanosis, noisy breathing, hoarseness) may coexist, but these signs point to tension pneumothorax. <b>Circulatory failure</b> — tamponade or hypovolemic shock do not cause tracheal deviation or crepitus. <b>Neurologic compromise</b> shows altered consciousness or motor deficits.</p><p class=\"rx-pearl\"><i>Deviated trachea + subcutaneous emphysema = B problem (tension pneumothorax).</i></p>",
+  "also_rx": {
+   "26C4-2": "",
+   "24S2a-46": "",
+   "25L4a-50": "<p class=\"rx-star\">★ <b>Airway</b> — this paper's key; see the ⚠ note.</p><ul><li>Its rationale: when feeling the trachea, a <b>deviated trachea</b> reflects the mediastinum being pushed to the other side.</li></ul>"
+  },
+  "rx_src": [
+   "2025",
+   "25",
+   "4",
+   "50",
+   "addressed",
+   "affecting",
+   "associated",
+   "combination",
+   "conditions",
+   "consciousness",
+   "decreased",
+   "emphysema",
+   "following",
+   "hypotension",
+   "hypovolemic",
+   "manifesting",
+   "obstruction",
+   "pneumothorax",
+   "respiratory",
+   "specifically",
+   "tamponade",
+   "ventilation"
+  ]
+ },
+ "27C4-58": {
+  "rx": "<p class=\"rx-star\">★ <b>Insert large-bore IV lines and administer intravenous fluids</b> — a stab wound with <b>hypotension and tachycardia</b> (BP 90/50, PR 110) is a circulation problem; two large-bore lines and a crystalloid bolus are started at once as part of resuscitation.</p><ul><li>Restore volume with <b>2 L of crystalloid</b> (e.g., Ringer's lactate), 1 L in each arm through <b>2 large-caliber</b> upper-extremity peripheral IV lines; if that is not enough, transfuse blood (blood products such as platelet concentrate and FFP, or whole blood when those are absent). Type <b>O negative</b> blood may be given when type-specific blood is unavailable.</li><li>The goal is not a normal BP but a pressure optimized enough for the patient to reach <b>definitive treatment</b>.</li><li>Life-saving measures are started <b>as soon as the problem is identified</b>, not after the primary survey. Blood drawn for type and crossmatch and baseline studies (including coagulopathy) is part of the same step.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Conduct a primary survey followed by initial resuscitation</b> — resuscitation is not postponed until the survey is finished. <b>Perform a comprehensive physical examination to identify all injuries</b> is the secondary survey (tubes and fingers in every orifice, complete neurologic exam, DPL, FAST, CT, laboratory tests), done after life threats are handled. <b>Draw blood for complete blood count and cross-matching</b> is done while the lines go in, but restoring volume takes precedence.</p><p class=\"rx-pearl\"><i>Hypotensive stab wound → two large-bore IVs and fluids now.</i></p>",
+  "also_rx": {
+   "26C4-8": "",
+   "25L4b-23": "",
+   "24S2b-17": "",
+   "24L4b-10": ""
+  },
+  "rx_src": [
+   "1",
+   "2",
+   "addressed",
+   "circulation",
+   "crystalloid",
+   "cyrstalloid",
+   "extremity",
+   "hypotension",
+   "life-threatening",
+   "peripheral",
+   "precedence",
+   "secondary",
+   "tachycardia"
+  ]
+ },
+ "27C4-59": {
+  "rx": "<p class=\"rx-star\">★ <b>Patient gasping for air with normal blood pressure and a respiratory rate of 33</b> — following <b>A &gt; B &gt; C &gt; D</b>, the patient gasping for air has an airway or breathing problem, which kills fastest.</p><ul><li>Priorities follow ABCDE because an <b>obstructed airway</b> kills faster than breathing problems, breathing problems faster than <b>circulation</b> problems, and circulation problems faster than disability or neurologic problems.</li><li>In mass casualties all victims would ideally be attended to at once; when personnel are lacking, <b>triage</b> decides who comes first.</li><li>Abnormal physiologic signs that send a patient to a trauma center (alert the trauma team): <b>GCS &lt;14</b>, <b>systolic BP &lt;90</b>, <b>respiratory rate &lt;10 or &gt;29</b>, Revised Trauma Score &lt;11, Pediatric Trauma Score &lt;9; if absent, look for obvious anatomic injuries.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C4-16.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Elderly male, cyanotic and pulseless with rigid extremities</b> — rigidity is rigor mortis; he is in biological death, beyond resuscitation. <b>Child with a forehead contusion and normal vital signs, crying</b> — crying means a patent airway, and the injury is minor (disability). <b>Patient with abdominal gunshot wounds, normal BP, and guarding</b> — a potential circulation problem, but currently stable; he comes after the airway and breathing problem.</p><p class=\"rx-pearl\"><i>Gasping beats bleeding: A &gt; B &gt; C &gt; D.</i></p>",
+  "also_rx": {
+   "26C4-16": "",
+   "25L4a-48": "",
+   "24L4a-19": "<ul><li>In this paper the options were a patient <b>gasping for air</b> (airway), a <b>gunshot</b> patient (bleeding, circulation) and a <b>cyanotic, pale</b> patient with no breath sounds (breathing).</li></ul>"
+  },
+  "rx_src": [
+   "addressed",
+   "appropriate",
+   "biological",
+   "breathing",
+   "circulation",
+   "currently",
+   "disabilities",
+   "disability",
+   "following",
+   "hemodynamically",
+   "neurologic",
+   "obstructed",
+   "potential",
+   "principle",
+   "prioritizing",
+   "resuscitation",
+   "tachypneic"
+  ]
+ },
+ "27C4-53": {
+  "rx": "<p class=\"rx-star\">★ <b>Open pneumothorax</b> — a <b>full-thickness loss of the chest wall</b> (\"sucking chest wound\") lets the pleural space communicate freely with the atmosphere.</p><ul><li>Equal atmospheric and pleural pressures prevent lung inflation and alveolar ventilation, giving <b>hypoxia and hypercarbia</b>.</li><li>Temporary management: an <b>occlusive dressing taped on three sides</b>, which acts as a flutter valve — it allows ventilation on inspiration and lets air escape on the untaped side, preventing tension pneumothorax. <b>Completely occluding</b> the defect without a chest tube can convert it to a tension pneumothorax.</li><li>Definitive treatment: <b>closure of the chest wall defect</b> and a <b>tube thoracostomy remote from the wound</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Massive pneumothorax</b> — no definition in Schwartz. <b>Simple pneumothorax</b> has the same signs, symptoms and findings as tension pneumothorax but without hypotension. <b>Tension pneumothorax</b> is presumed with respiratory distress and <b>hypotension</b> plus tracheal deviation away from the affected side, decreased breath sounds or subcutaneous emphysema; neck veins may be distended or, with hypovolemia, flat.</p><p class=\"rx-pearl\"><i>Sucking chest wound = open pneumothorax → three-sided dressing, then chest tube away from the wound.</i></p>",
+  "also_rx": {
+   "26C4-1": "",
+   "25L4a-32": "",
+   "24L4a-9": ""
+  },
+  "rx_src": [
+   "atmosphere",
+   "combination",
+   "communicate",
+   "decreased",
+   "definition",
+   "deviation",
+   "emphysematension",
+   "examination",
+   "following",
+   "full-thickness",
+   "hypotension",
+   "manifesting",
+   "permitting",
+   "qualifies",
+   "respiratory",
+   "subcutaneous"
+  ]
+ },
+ "27C4-55": {
+  "rx": "<p class=\"rx-star\">★ <b>Flail chest</b> — <b>three or more contiguous ribs</b> broken in <b>at least two places</b> create a free-floating segment that moves paradoxically with spontaneous breathing (negative intrapleural pressure on inspiration).</p><ul><li>The extra work of breathing and the pain of the flail segment rarely compromise ventilation by themselves; it is the <b>decreased compliance</b> and <b>increased shunt fraction</b> of the associated <b>pulmonary contusion</b> that causes acute respiratory failure.</li><li>Flail chest is one of the <b>obvious anatomic injuries</b> in field triage (with all penetrating injuries, combined trauma with burns, two or more long-bone fractures, pelvic fractures and limb paralysis).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Complex rib fracture</b> is not the named entity. <b>Sucking chest wound</b> is an open pneumothorax: full-thickness chest wall loss with free communication between pleura and atmosphere. <b>Pulmonary contusion</b> is the lung injury under the flail; it often progresses over the first <b>12 hours</b>, the first chest film underestimates it, and hypoventilation and hypoxemia may need intubation and mechanical ventilation.</p><p class=\"rx-pearl\"><i>≥3 contiguous ribs, each broken twice = flail chest; the contusion beneath causes the failure.</i></p>",
+  "also_rx": {
+   "26C4-12": "",
+   "25L4a-43": ""
+  },
+  "rx_src": [
+   "12",
+   "additional",
+   "associated",
+   "atmosphere",
+   "breathing",
+   "communication",
+   "compliance",
+   "compromise",
+   "contusions",
+   "decreased",
+   "free-floating",
+   "full-thickness",
+   "hypoventilation",
+   "hypoxemia",
+   "increased",
+   "inspiration",
+   "intra-pleural",
+   "intubation",
+   "mechanical",
+   "monitoring",
+   "paradoxical",
+   "parenchymal",
+   "permitting",
+   "pneumothorax",
+   "radiograph",
+   "reevaluation",
+   "respiratory",
+   "resultant",
+   "spontaneous",
+   "sufficient",
+   "underestimates",
+   "ventilation",
+   "warranted"
+  ]
+ },
+ "26C4-7": {
+  "rx": "<p class=\"rx-star\">★ <b>Oxygen should always be delivered</b> — <b>oxygen supplementation</b> is one of the concurrent resuscitation measures given to every trauma patient during the primary survey.</p><ul><li>Resuscitation is instituted as soon as a life-threatening condition is identified in the primary survey: <b>chin lift or jaw thrust</b>, <b>definitive airway</b>, <b>chest decompression</b>, IV bolus or blood transfusion, oxygen and <b>thermoregulation</b>. After all of these, the patient is transported with proper handling and immobilization.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Bleeding should be controlled by applying tourniquet</b> — direct pressure comes first; a tourniquet is for extremity bleeding not controlled by pressure. <b>Circulation should be maintained by rapid transfusion of blood</b> — start with a 2 L crystalloid bolus and give blood if instability persists. <b>Establish airway primarily by cricothyroidotomy</b> — chin lift, jaw thrust and intubation come first; cricothyroidotomy is for when a tube cannot be passed.</p><p class=\"rx-pearl\"><i>Every trauma patient gets oxygen.</i></p>",
+  "also_rx": {
+   "25L4a-47": ""
+  },
+  "rx_src": [
+   "2",
+   "2.2",
+   "appropriate",
+   "chin-lift",
+   "concurrent",
+   "condition",
+   "crystalloid",
+   "endotracheal",
+   "extremity",
+   "identified",
+   "instability",
+   "instituted",
+   "intubation",
+   "jaw-thrust",
+   "life-saving",
+   "life-threatening",
+   "resuscitated",
+   "supplementation"
+  ]
+ },
+ "26C4-9": {
+  "rx": "<p class=\"rx-star\">★ <b>Airway</b> — an unconscious patient may obstruct the airway (the <b>tongue falls back</b>), and an obstructed airway kills faster than breathing, circulation or neurologic problems, so it is addressed first, <b>with cervical spine control</b>.</p><ul><li>Ensuring a patent airway is the <b>first priority</b> of the primary survey: efforts to restore cardiovascular integrity are futile unless the blood's oxygen content is adequate.</li><li>If the airway is obstructed, open it: scoop out <b>blood clots</b>, use a <b>chin lift</b> or <b>jaw thrust</b> without hyperextending the neck (presume a cervical spine injury in severe maxillofacial trauma), and in unconscious victims insert a naso- or oropharyngeal airway to keep the tongue from falling back.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Breathing</b>, <b>Circulation</b> and <b>Disability or neurologic injury</b> each come after the airway in the A &gt; B &gt; C &gt; D order.</p><p class=\"rx-pearl\"><i>Unconscious trauma patient: airway (with C-spine control) first.</i></p>",
+  "also_rx": {
+   "25L4a-28": "",
+   "25L4b-26": ""
+  },
+  "rx_src": [
+   "2",
+   "5.2",
+   "addressed",
+   "addressing",
+   "management",
+   "obstructed",
+   "parameters"
+  ]
+ },
+ "25S2-77": {
+  "rx": "<p class=\"rx-star\">★ <b>2nd intercostal space midclavicular line</b> — the needle goes into the <b>2nd ICS at the midclavicular line, just above the 3rd rib</b>, the most accessible area; it is a temporary measure before a formal chest tube.</p><ul><li>In <b>muscular</b> adults with thick pectoralis muscles, the needle (or the chest tube) can go along the <b>anterior axillary line</b>, where the serratus and intercostal muscles are thin. Recent studies (Schwartz) suggest the <b>5th ICS AAL</b> may be preferred because of body habitus; one samplex places it just above the 6th rib to avoid injuring the liver or spleen.</li><li>The needle is connected to a <b>water-sealed bottle</b> — a one-way valve that drains the pneumothorax but keeps air from entering the chest.</li><li>Breathing problems mostly appear as <b>pneumothorax or hemothorax</b> (also rib cage fractures), with lagging of the chest and absent or decreased breath sounds; the goal is to relieve the pleural cavity of extrapulmonary air or blood.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>4th intercostal space midclavicular line</b> is not a decompression site. <b>5th intercostal space anterior axillary line just below the 5th rib</b> — the AAL is an accepted alternative, but the needle passes <b>just above a rib</b>, not below it, where the intercostal vessels and nerve run. <b>6th intercostal space anterior axillary line just above the 6th rib</b> is too low, with risk to the diaphragm and abdominal organs.</p><p class=\"rx-pearl\"><i>Needle decompression: 2nd ICS MCL, over the top of the 3rd rib (5th ICS AAL in muscular chests).</i></p>",
+  "also_rx": {
+   "25L4b-44": "",
+   "24S2a-48": "",
+   "24S2b-54": "<p class=\"rx-star\">★ <b>At the 5th intercostal space anterior axillary line, if the patient has a muscular chest</b> — this paper keyed the alternative site: in big, muscular male chests, access the chest via the 5th ICS AAL, where there is less muscle.</p>"
+  },
+  "rx_src": [
+   "3",
+   "40",
+   "abdominal",
+   "accessible",
+   "alternative",
+   "breathing",
+   "decompression",
+   "diaphragm",
+   "hemothorax",
+   "iatrogenic",
+   "inserting",
+   "pectoralis",
+   "preferred"
+  ]
+ },
+ "27C4-47": {
+  "rx": "<p class=\"rx-star\">★ <b>Securing the airway</b> — facial injuries with <b>noisy breathing</b> mean a partially obstructed airway, which kills faster than the circulation problem shown by the hypotension and femur fracture.</p><ul><li>Priorities follow ABCDE: an obstructed airway kills faster than breathing problems, which kill faster than circulation problems, which kill faster than neurologic problems.</li><li>Airway signs: look for <b>agitation, obtundation, cyanosis</b> (hypoxemia); listen for <b>noisy breathing or hoarseness</b> (partial obstruction from blood or a tongue fallen back); feel for the trachea.</li><li>Conscious patients without tachypnea and with a <b>normal voice</b> rarely need early airway intervention. Exceptions: penetrating neck injury with an <b>expanding hematoma</b>, chemical or thermal injury to the mouth, nares or hypopharynx, extensive subcutaneous air in the neck, <b>complex maxillofacial trauma</b> or airway bleeding.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Ensuring adequate breathing</b>, <b>Restoring circulation</b> and <b>Assessing for neurologic injury</b> all must be addressed, but in order after the airway.</p><p class=\"rx-pearl\"><i>Facial trauma + noisy breathing = airway first, even with hypotension.</i></p>",
+  "also_rx": {
+   "26C4-6": "",
+   "25L4a-49": ""
+  },
+  "rx_src": [
+   "addressed",
+   "disabilities",
+   "disability",
+   "obstructed",
+   "obstruction",
+   "partially",
+   "principle",
+   "prioritizing",
+   "suggesting"
+  ]
+ },
+ "27C4-52": {
+  "rx": "<p class=\"rx-star\">★ <b>Low acuity patients sent to Level I trauma centers</b> — overtriage is taking <b>minimally injured</b> patients to trauma centers; it harms them little but, in large numbers, overburdens staff and uses up resources needed by the seriously injured.</p><ul><li><b>Level I</b> trauma centers are the highest level.</li><li><b>Undertriage</b> is the reverse: severely injured patients go to non-trauma centers that may lack the staff and resources, so their survival is compromised.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Low acuity patients directed to Level III trauma centers</b> is appropriate: non-life-threatening cases go to lower-level centers. <b>High acuity patients taken to Level III trauma centers</b> is undertriage. <b>High acuity patients directed to Level I trauma centers</b> is appropriate.</p><p class=\"rx-pearl\"><i>Overtriage = minor injuries to a Level I center; undertriage = major injuries to a lower level.</i></p>",
+  "also_rx": {
+   "26C4-14": "",
+   "25L4a-39": ""
+  },
+  "rx_src": [
+   "appropriate",
+   "conditions",
+   "critically",
+   "effectively",
+   "facilities",
+   "life-threatening",
+   "minimally",
+   "overburdens",
+   "overtriage",
+   "resources",
+   "seriously",
+   "threatening",
+   "undertriaging"
+  ]
+ },
+ "27C4-56": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — the cervical spine is presumed injured in <b>maxillofacial or head trauma</b>, in a patient with a decreased level of consciousness who cannot be examined reliably (<b>GCS 8</b>), and in the <b>multiply injured</b> patient.</p><ul><li>In the secondary survey, palpate the neck for abnormal protrusions or tenderness, and take extreme care removing a <b>helmet</b> (e.g., motorcycle riders) to avoid hyperextending the neck.</li><li>The neurologic exam covers motor, sensory, <b>level of consciousness (GCS)</b> and pupillary reaction.</li><li>If cervical spine injury is suspected, <b>immobilize the entire patient</b>, with a <b>cervical collar</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Glasgow Coma Scale score of 8</b>, <b>Presence of maxillofacial fractures</b> and <b>Multiple concurrent injuries</b> are each a valid reason to suspect cervical spine injury, so any one alone is incomplete.</p><p class=\"rx-pearl\"><i>Head/face trauma, low GCS or multiple injuries → assume a C-spine injury.</i></p>",
+  "also_rx": {
+   "26C4-11": ""
+  },
+  "rx_src": [
+   "consciousness",
+   "decreased",
+   "examination",
+   "hyperextension",
+   "incomplete",
+   "motorcycle",
+   "neurologic",
+   "protusions",
+   "pupillary",
+   "tenderness"
+  ]
+ },
+ "27C4-60": {
+  "rx": "<p class=\"rx-star\">★ <b>Perform pericardiocentesis</b> — a penetrating chest wound with distended neck veins and muffled heart sounds (<b>Beck's triad</b>) is <b>cardiac tamponade</b>, relieved by aspirating blood from the pericardial sac.</p><ul><li>Beck's triad: <b>hypotension</b> (a decline in arterial pressure), <b>distended neck veins</b> and <b>muffled heart sounds</b>.</li><li>Tamponade occurs most often after <b>penetrating</b> thoracic wounds; occasionally blunt rupture of the heart, particularly the <b>atrial appendage</b>, is seen.</li><li>Actions on circulation: IV access and blood work, <b>warm fluids</b>, stop bleeding (pressure dressing, tourniquet, splint or pelvic binder), <b>pericardiocentesis</b>, pelvic X-ray, and call for help (surgeon, FAST/DPL).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Secure the airway with endotracheal intubation</b> — the threat is tamponade, not the airway. <b>Conduct a left tube thoracostomy</b> is for pneumothorax or hemothorax. <b>Prepare the patient for surgical intervention</b> may be needed eventually, but it is not the immediate step.</p><p class=\"rx-pearl\"><i>Chest stab + Beck's triad = tamponade → pericardiocentesis.</i></p>",
+  "also_rx": {
+   "26C4-19": "",
+   "25L4a-27": ""
+  },
+  "rx_src": [
+   "aspirating",
+   "compromise",
+   "hemothorax",
+   "hypotension",
+   "immediate",
+   "penetrating",
+   "penumothorax",
+   "pericardial",
+   "tamponade",
+   "ultimately"
+  ]
+ },
+ "26C4-5": {
+  "rx": "<p class=\"rx-star\">★ <b>Resuscitation</b> — a victim is transported only after the <b>primary survey and resuscitation</b>, with proper handling and immobilization; transport without them often ends in death on the way.</p><ul><li>Before transport, victims must be assessed and resuscitated: any life-threatening condition found in the primary survey is treated with life-saving measures — chin lift or jaw thrust, definitive airway, chest decompression, IV bolus or transfusion, oxygen and thermoregulation.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Secondary survey</b> is not required before transfer when the facility cannot treat the patient. <b>Primary survey</b> must be followed by resuscitation of the problems found. <b>Diagnostic evaluation</b> must not delay transfer to definitive care.</p><p class=\"rx-pearl\"><i>Survey → resuscitate → then transport.</i></p>",
+  "also_rx": {
+   "25L4b-12": "",
+   "24L4b-2": ""
+  },
+  "rx_src": [
+   "2.3",
+   "appropriate",
+   "definitive",
+   "immobilization",
+   "instituting",
+   "transport",
+   "transported"
+  ]
+ },
+ "25S2-34": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — once the primary survey and resuscitation are done, the secondary survey includes the <b>AMPLE history</b> and a <b>head-to-toe examination</b>, and transfer may be decided when the hospital cannot provide further treatment.</p><ul><li>The secondary survey is the <b>diagnostic evaluation</b>: a complete head-to-toe exam (<b>tubes and fingers in every orifice</b>, complete neurologic exam), DPL, FAST, CT and laboratory tests — all appropriate work-ups.</li><li><b>AMPLE</b>: Allergies, Medications currently taken, Past illnesses, Last meal, Events/environment related to the injury.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Transfer a patient to another hospital if the hospital is not equipped to do further treatment</b>, <b>Do a thorough physical examination</b> and <b>Obtain AMPLE history</b> are each part of this phase, so any one alone is incomplete.</p><p class=\"rx-pearl\"><i>Secondary survey = AMPLE + head-to-toe + work-up (+ transfer if needed).</i></p>",
+  "also_rx": {
+   "24S2a-54": "<p class=\"rx-star\">★ <b>1, 2, 3</b> — this version added a fourth option, cricothyroidotomy, which is part of the <b>primary survey</b> under Airway, so only the first three apply.</p>",
+   "24L4b-23": "<p class=\"rx-star\">★ <b>1, 3 are correct</b> — transfer and the history belong to the secondary survey; in the <b>AMPLE</b> history, <b>allergies</b> to medications and the <b>last meal</b> (to avoid aspiration) matter. Emergency surgery for a BP of 60 mmHg palpatory with a thready pulse and a tracheostomy because the patient cannot breathe are not secondary-survey steps.</p>"
+  },
+  "rx_src": [
+   "allergies",
+   "appropriate",
+   "currently",
+   "diagnostic",
+   "environment",
+   "evaluation",
+   "head-to-toe",
+   "illnesses",
+   "incomplete",
+   "laboratory",
+   "medications",
+   "neurologic",
+   "peritoneal",
+   "resuscitation"
+  ]
+ },
+ "25S2-36": {
+  "rx": "<p class=\"rx-star\">★ <b>Cervical spine fracture</b> — nasotracheal intubation needs <b>no neck extension</b>, so it has traditionally been the choice for a <b>spontaneously breathing</b> patient with a cervical spine fracture.</p><ul><li>It can be done <b>only in patients who are breathing spontaneously</b>. Prehospital providers use it often, but in the ED it is limited to patients needing emergent airway support in whom <b>chemical paralysis cannot be used</b>; <b>orotracheal intubation</b> is the preferred technique for a definitive airway.</li><li>Conscious patients without tachypnea and with a normal voice rarely need early airway intervention. Exceptions: penetrating neck injury with an expanding hematoma, chemical or thermal injury to the mouth, nares or hypopharynx, extensive subcutaneous air in the neck, complex maxillofacial fracture, or airway bleeding.</li><li><b>Otorrhea, rhinorrhea</b>, raccoon eyes and <b>Battle's sign</b> (ecchymosis behind the ear) suggest a <b>basilar skull fracture</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>No spontaneous respiration</b> — nasotracheal intubation requires spontaneous breathing. <b>Rhinorrhea</b> suggests a CSF leak from a cribriform plate fracture, where a nasal tube may enter the cranium. <b>Altered mental status</b> is the commonest indication for intubation, done orotracheally (the preferred route).</p><p class=\"rx-pearl\"><i>Nasotracheal tube: breathing patient, neck can't move; never with a basilar skull fracture.</i></p>",
+  "also_rx": {
+   "25L4b-17": ""
+  },
+  "rx_src": [
+   "accomplished",
+   "breathing",
+   "commonest",
+   "conscious",
+   "cribriform",
+   "ecchymosis",
+   "examination",
+   "exceptions",
+   "expanding",
+   "extension",
+   "extensive",
+   "hypopharynx",
+   "indication",
+   "intervention",
+   "management",
+   "maxillofacial",
+   "orotracheally",
+   "penetrating",
+   "preferred",
+   "protection",
+   "spontaneously",
+   "subcutaneous",
+   "tachypnea",
+   "traditionally"
+  ]
+ },
+ "29C4-18": {
+  "rx": "<p class=\"rx-star\">★ <b>Urethral injury</b> — blood in the scrotum and blood at the <b>penile meatus</b> after trauma point to urethral injury (often with a <b>pelvic fracture</b>).</p><ul><li>Do <b>not insert a urethral (Foley) catheter</b> until urethral injury is excluded: a <b>retrograde urethrogram</b> is done first.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Pelvic fracture</b> is often associated, but the findings given are the signs of urethral injury. <b>Renal injury</b> gives flank pain and hematuria. <b>Rectal injury</b> shows blood on rectal exam or a defect in the rectal wall. (✎ written for this bank.)</p><p class=\"rx-pearl\"><i>Blood at the meatus → retrograde urethrogram before any Foley.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "associated",
+   "hematuria",
+   "retrograde",
+   "urethrogram"
+  ]
+ },
+ "25L4a-44": {
+  "rx": "<p class=\"rx-star\">★ <b>An unconscious motorcycle rider in a highway accident brought to a municipal health center 5 minutes away</b> — under the triage rule he takes priority: unconsciousness threatens the <b>airway</b>, which kills fastest, and the facility cannot give definitive care, so he must be assessed, resuscitated and transferred.</p><ul><li>Priorities follow ABCDE: an obstructed airway kills faster than breathing problems, which kill faster than circulation problems, which kill faster than neurologic problems.</li><li>The airway runs from the oropharynx to the trachea; obstruction causes hypoxia, <b>hypercarbia</b> and <b>altered consciousness</b> (agitation, obtundation, anxiety).</li><li>At times, restoring circulatory volume may precede active airway intervention, and the ABCDE approach is not recommended in <b>cardiac arrest</b>, where <b>circulation</b> comes first: oxygenation is useless without circulation.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>A multiply-injured adult male in a vehicular accident was brought to Philippine General Hospital</b> — he is already at an appropriate trauma center. <b>An 8 yr-old child fully conscious, ambulatory, fell from a chair 1 hour ago and was brought to a private clinic</b> — a minor injury. <b>A construction worker crushed by a collapsed wall with difficulty of breathing brought to a provincial hospital</b> — a breathing problem, which ranks after the airway problem of the unconscious patient.</p><p class=\"rx-pearl\"><i>Unconscious patient at a facility that can't treat him = triage priority.</i></p>",
+  "also_rx": {
+   "25L4b-6": ""
+  },
+  "rx_src": [
+   "agitation",
+   "appropriate",
+   "breathing",
+   "circulation",
+   "consciousness",
+   "definitive",
+   "disabilities",
+   "hypercarbia",
+   "neurologic",
+   "obstructed",
+   "obstruction",
+   "obtundation",
+   "oropharynx",
+   "principles",
+   "prioritize",
+   "resuscitated",
+   "threatens",
+   "transferred",
+   "unconsciousness"
+  ]
+ },
+ "25L4b-1": {
+  "rx": "<p class=\"rx-star\">★ <b>Circulation</b> — hip pain with pain on <b>pelvic compression</b> is a pelvic fracture, and a BP of 70 systolic with a pulse of 140 is <b>hemorrhagic shock</b>; a pelvic fracture can hold at least 2 L of blood.</p><ul><li>Without obvious external bleeding, large amounts of blood can collect in <b>big bone fractures</b> (pelvis, femur) or in body cavities, causing hypovolemia and hypotension.</li><li>The fracture itself is the next priority, under disability.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th></th><th>Class I</th><th>Class II</th><th>Class III</th><th>Class IV</th></tr></thead><tbody><tr><td>Blood loss</td><td>Up to 15%</td><td>15–30%</td><td>30–40%</td><td><b>&gt;40%</b></td></tr><tr><td>Pulse rate</td><td>&lt;100</td><td>&gt;100</td><td>&gt;120</td><td><b>&gt;140</b></td></tr><tr><td>Blood pressure</td><td>Normal</td><td>Normal</td><td>Decreased</td><td>Decreased</td></tr><tr><td>Pulse pressure</td><td>Normal</td><td>Decreased</td><td>Decreased</td><td>Decreased</td></tr><tr><td>Respiratory rate</td><td>14–20</td><td>20–30</td><td>30–40</td><td>&gt;35</td></tr><tr><td>Urine output (mL/h)</td><td>&gt;30</td><td>20–30</td><td>5–15</td><td>Negligible</td></tr><tr><td>CNS status</td><td>Slightly anxious</td><td>Mildly anxious</td><td>Anxious, confused</td><td>Confused, lethargic</td></tr><tr><td>Fluid replacement</td><td>Crystalloid</td><td>Crystalloid</td><td>Crystalloid and blood</td><td>Crystalloid and blood</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Airway or Cervical pain</b> — she is alert and talking. <b>Breathing</b> — no breathing problem is described. <b>Disability or neurologic injury</b> — she is alert, with no neurologic deficit.</p><p class=\"rx-pearl\"><i>Pelvic fracture + hypotension + tachycardia = C problem (hemorrhage).</i></p>",
+  "also_rx": {
+   "24L4a-8": "",
+   "24L4b-27": ""
+  },
+  "rx_src": [
+   "2",
+   "accumulated",
+   "described",
+   "fractures",
+   "harnessed",
+   "hemorrhagic",
+   "hypotension",
+   "hypovolemia"
+  ]
+ },
+ "25L4b-40": {
+  "rx": "<p class=\"rx-star\">★ <b>Behavioral modification</b> — seat belt laws (\"Buckle up\") and <b>helmet use</b> prevent injury by changing people's behavior through education and legislation.</p><ul><li>An <b>inclusive trauma care system</b> runs from prevention to rehabilitation; prevention is promoted through <b>education, legislation, training and implementation</b>, within a developed system with effective leadership, relevant legislation and adequate funding.</li><li>Other prevention examples: <b>speed limits</b>, pills sold in small containers to prevent overdose, <b>child-proof lids</b> on medicine containers, and <b>window rails</b> on buildings to prevent falls.</li><li>Behavior modification is a psychotherapeutic approach to reduce maladaptive behavior, using <b>classical conditioning</b> (a stimulus) or <b>operant conditioning</b> (rewards and punishments). The seat belt chime is <b>negative reinforcement</b>: the annoying sound stops when you buckle up, making buckling up more likely (Scott et al., 2021; Lumen Learning).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Environmental control</b> changes the surroundings, such as window rails or child-proof lids. <b>Training</b> educates providers, such as <b>ATLS</b>, which trains physicians to keep trauma patients alive until definitive treatment. <b>Rehabilitation</b> is care after the injury, the end of the trauma care spectrum.</p><p class=\"rx-pearl\"><i>Seat belts and helmets = behavioral modification.</i></p>",
+  "also_rx": {
+   "24S2b-33": "",
+   "24L4a-11": ""
+  },
+  "rx_src": [
+   "accidental",
+   "buildings",
+   "child-proof",
+   "containers",
+   "definitive",
+   "developed",
+   "educating",
+   "education",
+   "effective",
+   "implementation",
+   "inclusive",
+   "ingestion",
+   "instituting",
+   "leadership",
+   "legislation",
+   "motorcycle",
+   "physicians",
+   "prevention",
+   "providers",
+   "purchased",
+   "surroundings",
+   "treatment"
+  ]
+ },
+ "29C3-32": {
+  "rx": "<p class=\"rx-star\">★ <b>Apply direct pressure on the bleeding wound</b> — sustained direct pressure is the first and most effective way to control external bleeding.</p><ul><li>Direct pressure, the <b>oldest mechanical method</b> of stopping bleeding, is applied at the bleeding site or proximally and sustained to minimize blood loss; bind the wound with a thick bandage or clean cloth to maintain it (Mayo Clinic).</li><li>For an actively bleeding wound, apply direct local pressure for <b>no less than 10 continuous minutes</b>; if that fails, an upper-extremity <b>tourniquet</b> inflated to <b>100 mmHg above systolic</b> pressure is used. Tourniquets are for extremity bleeding not controlled by direct pressure and may be applied prehospital.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Wash with water and antiseptic</b> is wound care after the bleeding is controlled. <b>Put sterile gauze over the wound</b> — gauze without pressure does not stop bleeding. <b>Look for bleeding vessel and clamp with a hemostat</b> is unnecessary for a 0.5 cm cut, and blind clamping risks nerves and other structures.</p><p class=\"rx-pearl\"><i>External bleeding: direct pressure first (≥10 min), tourniquet if that fails.</i></p>",
+  "also_rx": {
+   "24L3b-35": ""
+  },
+  "rx_src": [
+   "10",
+   "100",
+   "continuous",
+   "controlled",
+   "effective",
+   "extremity",
+   "management",
+   "prehospital",
+   "structures",
+   "tourniquet",
+   "tourniquets",
+   "treatment",
+   "unnecessary",
+   "unsuccessful"
+  ]
+ },
+ "29C4-12": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank (✎), not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Start the Secondary Survey (Head-to-toe exam)</b> — once the primary survey is done, resuscitation is under way (with <b>normalizing vital signs</b>) and the ABCs have been reassessed, the <b>secondary survey</b> begins.</p><ul><li>The secondary survey is a complete <b>head-to-toe examination</b> with an <b>AMPLE history</b>.</li><li>The patient is <b>re-evaluated</b> (back to ABCDE) whenever he deteriorates.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Re-evaluate the patient's ABCDE status</b> — the ABCs are reassessed before the secondary survey starts and again whenever the patient deteriorates, but the next phase is the secondary survey. <b>Call the operating room team</b> — only if definitive surgical control is needed. <b>Obtain an extensive medical history (AMPLE)</b> — part of the secondary survey, not the whole step.</p><p class=\"rx-pearl\"><i>Primary survey + resuscitation done → secondary survey (AMPLE + head-to-toe).</i></p>",
+  "also_rx": {
+   "29C4-12": ""
+  },
+  "rx_src": [
+   "2",
+   "2028",
+   "definitive",
+   "deteriorates",
+   "examination",
+   "normalizing",
+   "rationale",
+   "re-evaluated",
+   "reassessed"
+  ]
+ },
+ "29C4-14": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank (✎), not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Jaw-thrust maneuver</b> — it opens the airway by moving the <b>mandible forward</b> without extending the neck, so the cervical spine stays in <b>neutral position</b> and immobilized.</p><ul><li>With a suspected <b>cervical spine injury</b>, the airway is opened with the jaw thrust; the <b>head-tilt/chin-lift</b> extends the neck.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Endotracheal intubation</b> is the definitive airway, but the first maneuver to open the airway is the jaw thrust. <b>Insertion of a nasopharyngeal airway</b> is an adjunct, not the maneuver for opening the airway. <b>Head-tilt / Chin-lift maneuver</b> — the head tilt extends the neck and risks further cord injury.</p><p class=\"rx-pearl\"><i>Suspected C-spine injury: open the airway with a jaw thrust, never a head tilt.</i></p>",
+  "also_rx": {
+   "29C4-14": ""
+  },
+  "rx_src": [
+   "2",
+   "2028",
+   "definitive",
+   "extending",
+   "immobilized",
+   "rationale",
+   "suspected"
+  ]
+ },
+ "29C4-17": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank (✎), not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Rapid bolus infusion of 1 to 2 liters of warmed crystalloid fluid</b> — under C, after <b>two large-bore IV lines</b> are placed, the first step is a rapid bolus of <b>1–2 L of warmed isotonic crystalloid</b> (adults; 1 L in each arm), then blood products according to the response.</p><ul><li>Blood is given if instability persists after the crystalloid bolus.</li><li>Newer ATLS editions limit crystalloid to <b>1 L</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Application of external pneumatic compression devices</b> is not part of circulation resuscitation. <b>Ordering a CT scan to locate the bleeding source</b> — an <b>unstable patient</b> should not go to CT. <b>Transfusion of packed red blood cells</b> is given if the patient does not respond to the crystalloid bolus.</p><p class=\"rx-pearl\"><i>Shock in trauma: two large-bore IVs → 1–2 L warmed crystalloid → blood if no response.</i></p>",
+  "also_rx": {
+   "29C4-17": ""
+  },
+  "rx_src": [
+   "2028",
+   "according",
+   "instability",
+   "large-bore",
+   "rationale",
+   "resuscitation"
+  ]
+ },
+ "28S2-69": {
+  "rx": "<p class=\"rx-star\">★ <b>To assess neurological status</b> — D is <b>disability</b>: the level of consciousness (<b>AVPU</b>, later the <b>GCS</b>) and <b>pupil size and reaction</b>.</p><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/28S2-69.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>To maintain circulation and control bleeding</b> refers to Circulation. <b>To evaluate the patient's airway</b> refers to Airway. <b>To provide pain management</b> is not part of the ABCD assessment.</p><p class=\"rx-pearl\"><i>D in ABCDE = disability = neurologic status (AVPU/GCS, pupils).</i></p>",
+  "also_rx": {
+   "28S2-69": ""
+  },
+  "rx_src": [
+   "consciousness",
+   "disability"
+  ]
+ },
+ "29C4-2": {
+  "rx": "<p class=\"rx-star\">★ <b>Establishing an airway</b> — the <b>airway</b> is the first priority of the primary survey, with <b>cervical spine protection</b>, and must always be addressed first.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Administering fluids</b> and <b>Controlling hemorrhage</b> are management for <b>Circulation</b>. <b>Performing a thorough physical exam</b> is already part of the <b>secondary survey</b>.</p><p class=\"rx-pearl\"><i>A comes first: airway with cervical spine protection.</i></p>",
+  "also_rx": {
+   "29C4-2": ""
+  },
+  "rx_src": [
+   "addressed",
+   "circulation",
+   "incorrect",
+   "protection",
+   "secondary"
+  ]
+ },
+ "26C4-4": {
+  "rx": "<p class=\"rx-star\">★ <b>Orotracheal intubation</b> — in <b>severe maxillofacial injury</b>, no tube is passed through the nose; <b>orotracheal intubation</b> is the preferred technique to establish a definitive airway.</p><ul><li>Refrain from inserting any tube (including an <b>NGT</b>) via the <b>nasal route</b>, because the tube may accidentally find its way inside the cranial bones.</li><li>If the <b>cribriform plate</b> is fractured or a fracture is suspected, insert the tube via the <b>oral route</b> instead.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Cricothyroidotomy</b> is for when an orotracheal tube cannot be passed. <b>Tracheostomy</b> is a later procedure, not the emergency choice. <b>Nasotracheal intubation</b> is contraindicated, because the tube may enter the cranium.</p><p class=\"rx-pearl\"><i>Severe facial injury: everything goes through the mouth, never the nose.</i></p>",
+  "also_rx": {
+   "25L4a-35": ""
+  },
+  "rx_src": [
+   "accidentally",
+   "contraindicated",
+   "cribriform",
+   "definitive",
+   "emergency",
+   "establish",
+   "fractured",
+   "inserting",
+   "maxillofacial",
+   "procedure",
+   "suspected",
+   "technique"
+  ]
+ },
+ "26C4-17": {
+  "rx": "<p class=\"rx-star\">★ <b>Death several minutes or hours after the injury</b> — the <b>second peak</b> (early deaths) is preventable and is the one addressed by <b>ATLS (Advanced Trauma Life Support)</b>, physicians or trained personnel.</p><div class=\"rx-tbl\"><table><thead><tr><th>Peak</th><th>When</th><th>Cause</th><th>How lowered</th></tr></thead><tbody><tr><td>1st: immediate death</td><td><b>Seconds or minutes</b></td><td>Severe injuries of major organs (heart, brain/brainstem, big vessels like the aorta)</td><td>Nothing except <b>prevention</b></td></tr><tr><td>2nd: early death</td><td><b>Minutes to hours</b></td><td>Problems of the <b>ABCs</b> (airway, breathing, circulation), neurologic or extremity injury</td><td>Preventable; addressed by <b>ATLS</b></td></tr><tr><td>3rd: late death</td><td><b>Days or weeks</b></td><td><b>Complications</b> of the ABCs</td><td>Preventable if problems are identified immediately, minimizing complications</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Immediate death of the site of accident</b> — from severe injuries of major organs; only prevention lowers this peak. <b>Death several days or weeks after the injury</b> — the late peak, from complications, lowered by critical care. <b>None</b> — ATLS does target the second peak.</p><p class=\"rx-pearl\"><i>ATLS targets the 2nd peak: early deaths, minutes to hours after injury.</i></p>",
+  "also_rx": {
+   "25L4a-30": "",
+   "25L4a-31": ""
+  },
+  "rx_src": [
+   "1",
+   "2",
+   "3",
+   "3.1",
+   "3.2",
+   "3.3",
+   "addressed",
+   "brainstem",
+   "breathing",
+   "circulation",
+   "complications",
+   "encounters",
+   "extremity",
+   "identified",
+   "immediately",
+   "minimizing",
+   "mortality",
+   "neurologic",
+   "personnel",
+   "physicians",
+   "preventable",
+   "prevention",
+   "secondary"
+  ]
+ },
+ "25S2-5": {
+  "rx": "<p class=\"rx-star\">★ <b>Needling</b> — respiratory distress, hypotension, decreased breath sounds and tracheal deviation to the other side after a stab wound are <b>tension pneumothorax</b>, decompressed immediately with a <b>large-bore needle</b>.</p><ul><li>Tension pneumothorax is presumed in any patient with <b>respiratory distress and hypotension</b> plus any of: <b>tracheal deviation away from the affected side</b>, <b>lack of or decreased breath sounds</b> on the affected side, or <b>subcutaneous emphysema</b> on the affected side.</li><li>Chest decompression (involving the function of lung, chest wall and diaphragm) addresses breathing problems such as <b>hemothorax</b>, <b>pneumothorax</b> and rib cage fractures; its goal is to relieve the pleural cavity of extrapulmonary air or blood.</li><li>The needle is a <b>temporary immediate measure</b> before formal chest tube insertion: it goes in the <b>2nd ICS, MCL</b>, just above the 3rd rib.</li><li>In males with big, robust, muscular chests, access the chest via the <b>5th ICS, AAL</b>, where there is less muscle.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Intubation</b> does not relieve the tension, and positive pressure can worsen it. <b>Chest X-ray</b> — tension pneumothorax is diagnosed clinically; the film delays treatment. <b>Wound suturing</b> does not relieve the trapped air.</p><p class=\"rx-pearl\"><i>Respiratory distress + hypotension + absent breath sounds = needle now, no x-ray.</i></p>",
+  "also_rx": {
+   "24L4a-2": "<p class=\"rx-star\">★ <b>Closed tube thoracostomy</b> — this version keyed the definitive step.</p><ul><li>Neck veins may be <b>distended</b> from impeded venous return, or flat from concurrent systemic hypovolemia. Simple and tension pneumothorax look alike; <b>hypotension</b> is what makes it tension.</li><li>Although immediate needle thoracostomy with a <b>14-gauge angiocatheter</b> may be indicated in the field, <b>tube thoracostomy in the midaxillary line</b> should be performed immediately in the ED, before a chest radiograph.</li></ul>"
+  },
+  "rx_src": [
+   "3",
+   "5",
+   "breathing",
+   "clinically",
+   "combination",
+   "decompressed",
+   "decompression",
+   "diagnosed",
+   "diaphragm",
+   "emphysema",
+   "extrapulmonary",
+   "fractures",
+   "hemothorax",
+   "hypotension",
+   "immediately",
+   "insertion",
+   "manifesting",
+   "pneumothorax",
+   "respiratory",
+   "subcutaneous",
+   "temporary",
+   "treatment"
+  ]
+ },
+ "25S2-6": {
+  "rx": "<p class=\"rx-star\">★ <b>Evaluation of both lungs</b> — FAST looks at the <b>pericardium</b> (subxiphoid), the <b>hepatorenal space</b>, the splenorenal space and the <b>pelvis</b> for free fluid; scanning the lungs belongs to the <b>extended FAST (eFAST)</b>.</p><ul><li>FAST is crucial in <b>unconscious patients with hemodynamic instability</b> without obvious external blood loss, and in conscious patients highly suspected of having free fluid (e.g., <b>penetrating injuries</b>).</li><li>It looks for <b>free fluid</b> in the abdominal cavity that may represent <b>hemoperitoneum</b> or intestinal contents.</li><li>Other candidates: <b>unexplained hypotension</b>, neurologic instability, and impaired sensorium secondary to <b>alcohol or drugs</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Detects hemoperitoneum</b>, <b>Evaluation of hepatorenal space</b> and <b>Checking the subxiphoid for hemopericardium</b> are all part of FAST.</p><p class=\"rx-pearl\"><i>FAST = pericardium + hepatorenal + splenorenal + pelvis; lungs = eFAST.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abdominal",
+   "candidates",
+   "conscious",
+   "hemodynamic",
+   "hypotension",
+   "instability",
+   "intestinal",
+   "neurologic",
+   "penetrating",
+   "pericardium",
+   "represent",
+   "secondary",
+   "sensorium",
+   "splenorenal",
+   "suspecting",
+   "unconscious",
+   "unexplained"
+  ]
+ },
+ "25S2-17": {
+  "rx": "<p class=\"rx-star\">★ <b>Cardiac Tamponade</b> — it is on the list of <b>immediately life-threatening injuries</b> to find in the primary survey (circulation).</p><ul><li>On chest auscultation, both <b>cardiac tamponade</b> and <b>tension pneumothorax</b> should be entertained, especially with <b>distended neck veins</b> and difficulty of breathing.</li><li>Cardiac tamponade gives <b>distant heart sounds</b>, a <b>narrow pulse pressure</b> and distended neck veins.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25S2-17.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Bowel Rupture</b> is usually found later, in the secondary survey or work-up. <b>Myocardial infarction</b> is not a traumatic injury. <b>Subdural hematoma</b> — intracranial hemorrhage is listed under disability, but it is confirmed by CT after the ABCs; tamponade is the keyed immediate threat.</p><p class=\"rx-pearl\"><i>Primary-survey killers include cardiac tamponade: distant heart sounds, narrow pulse pressure, distended neck veins.</i></p>",
+  "also_rx": {
+   "24S2a-56": ""
+  },
+  "rx_src": [
+   "circulation",
+   "confirmed",
+   "disability",
+   "hemorrhage",
+   "immediately",
+   "intracranial",
+   "secondary",
+   "traumatic"
+  ]
+ },
+ "25S2-20": {
+  "rx": "<p class=\"rx-star\">★ <b>Tension pneumothorax</b> — an <b>occlusive dressing taped on three sides</b> acts as a <b>flutter valve</b>: it permits effective ventilation on inspiration while accumulated air escapes from the pleural space through the untaped side, so a tension pneumothorax is prevented.</p><ul><li><b>Complete occlusion</b> of the chest wall defect without a <b>tube thoracostomy</b> may convert an open pneumothorax into a tension pneumothorax.</li><li>The three-sided dressing is the <b>temporary management</b> of the defect.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Infection</b> is not the purpose of the three-sided dressing. <b>Flail chest</b> is a rib injury that the dressing does not affect. <b>Massive Bleeding</b> is controlled by other means.</p><p class=\"rx-pearl\"><i>Open pneumothorax: tape the dressing on 3 sides, never 4, or it turns into tension.</i></p>",
+  "also_rx": {
+   "24S2a-51": ""
+  },
+  "rx_src": [
+   "accumulated",
+   "controlled",
+   "expiration",
+   "occlusion",
+   "temporarily",
+   "thoracostomy",
+   "three-sided"
+  ]
+ },
+ "25S2-21": {
+  "rx": "<p class=\"rx-star\">★ <b>The primary survey is pursued in a simultaneous coordinated team approach</b> — although its concepts are presented in sequential fashion, team members assess and resuscitate A, B, C, D and E <b>at the same time</b>.</p><ul><li>The <b>ATLS</b> course of the American College of Surgeons Committee on Trauma was developed in the <b>late 1970s</b>, on the premise that appropriate and timely care can improve the outcome of the injured patient.</li><li>It provides a structured approach with standard algorithms of care, and emphasizes the <b>“golden hour”</b>: timely, prioritized interventions are necessary to prevent death and disability.</li><li>The primary survey identifies the life-threatening conditions of the <b>ABCDE</b> (Airway, Breathing, Circulation, Disability, Exposure); <b>life-threatening injuries must be identified and treated before progressing to the secondary survey</b>.</li><li>Its concepts are presented in sequential order but are <b>pursued simultaneously in a coordinated team resuscitation</b> (concurrent resuscitation): any life threat found is treated at once with life-saving measures — chin lift or jaw thrust, definitive airway, chest decompression, IV bolus or blood transfusion, O₂ supplementation, thermoregulation.</li><li>After all these are done, the patient is transported with proper handling and immobilization. The <b>secondary survey</b> (diagnostic evaluation: complete head-to-toe exam, all appropriate work-ups) follows, then <b>re-evaluation</b> and post-resuscitation monitoring: re-examine, re-evaluate and monitor again and again so nothing is missed, because the primary aim is to keep the patient alive until he gets proper treatment from appropriate facilities and personnel.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Complete history is required in the primary survey</b> — the AMPLE history belongs to the secondary survey. <b>Life-threatening injuries must be identified and treated after diagnostic confirmation</b> — they are treated as soon as they are found. <b>Exact diagnosis should be ascertained before any resuscitative measure is performed</b> — resuscitation does not wait for a diagnosis.</p><p class=\"rx-pearl\"><i>ATLS: find and fix life threats at once, as a team, all at the same time.</i></p>",
+  "also_rx": {
+   "24S2a-44": ""
+  },
+  "rx_src": [
+   "1970",
+   "algorithms",
+   "appropriate",
+   "committee",
+   "developed",
+   "disability",
+   "emphasizes",
+   "interventions",
+   "necessary",
+   "presented",
+   "prioritized",
+   "resuscitate",
+   "resuscitation",
+   "secondary",
+   "sequential",
+   "simultaneously",
+   "structured"
+  ]
+ },
+ "25S2-24": {
+  "rx": "<p class=\"rx-star\">★ <b>2,4</b> — the primary survey identifies the life threats of the <b>ABCDE</b> and <b>resuscitates</b> them at once, including <b>oxygen supplementation</b>.</p><ul><li>The ATLS course calls the primary survey the assessment of the “ABCs”: <b>Airway</b> (with cervical spine protection), <b>Breathing</b>, <b>Circulation</b>, <b>Disability</b> or neurologic injuries, and <b>Exposure</b>. Its goal is to identify and treat conditions that are an immediate threat to life.</li><li>If a life-threatening problem is found, <b>resuscitation follows immediately</b>, before the secondary survey. An airway problem gets maneuvers that open the airway (<b>chin lift</b> or <b>jaw thrust</b>), then a <b>definitive airway</b> (a tube to assist ventilation) if they fail.</li><li>A breathing problem (e.g., pneumothorax) gets <b>chest decompression</b>; a circulation problem gets volume restored with an IV bolus or <b>blood transfusion</b>; all need <b>oxygen supplementation</b> and temperature regulation (thermoregulation).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1,2,3,4</b>, <b>1,2,3</b> and <b>1,3</b> each include the history, which belongs to the secondary survey, or x-rays, which are adjuncts and should not delay resuscitation.</p><p class=\"rx-pearl\"><i>Primary survey = find ABCDE threats and resuscitate (O₂, airway, decompression, fluids); history and x-rays come later.</i></p>",
+  "also_rx": {
+   "24L4b-19": ""
+  },
+  "rx_src": [
+   "alleviate",
+   "assessment",
+   "assistant",
+   "breathing",
+   "categories",
+   "circulation",
+   "conditions",
+   "constitute",
+   "decompression",
+   "definitive",
+   "disability",
+   "identified",
+   "identifies",
+   "immediate",
+   "immediately",
+   "including",
+   "life-threatening",
+   "maneuvers",
+   "neurologic",
+   "pneumothorax",
+   "progressing",
+   "protection",
+   "regulation",
+   "resuscitates",
+   "resuscitation",
+   "secondary",
+   "temperature",
+   "transfusion",
+   "ventilation"
+  ]
+ },
+ "25S2-26": {
+  "rx": "<p class=\"rx-star\">★ <b>Central venous pressure</b> — a catheter whose tip sits in the <b>right atrium</b> (usually through the <b>right internal jugular</b>) measures the CVP, a direct measure of right atrial pressure (normal about <b>4–12 cm H₂O</b>).</p><ul><li>Compared with the left, the <b>right IJ</b> (internal jugular) forms a more direct path to the superior vena cava (SVC) and right atrium; it is also wider and more superficial, so presumably easier to cannulate.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Cardiac output</b> is measured with a pulmonary artery (thermodilution) catheter. <b>Jugular venous pressure</b> is a bedside estimate from the neck veins, with no catheter. <b>Pulmonary capillary wedge pressure</b> needs a balloon catheter wedged in a pulmonary artery branch and reflects left-sided filling.</p><p class=\"rx-pearl\"><i>Catheter tip in the right atrium = CVP; wedged in a pulmonary artery = PCWP.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "12",
+   "2",
+   "4",
+   "cannulate",
+   "left-sided",
+   "measurement",
+   "presumably",
+   "superficial",
+   "thermodilution"
+  ]
+ },
+ "25S2-65": {
+  "rx": "<p class=\"rx-star\">★ <b>FAST</b> — in an unstable patient with blunt abdominal injury, FAST is done at the <b>bedside</b> to find <b>free intraperitoneal fluid</b> (blood) as the source of shock.</p><ul><li>FAST is crucial in <b>unconscious patients with hemodynamic instability</b> without obvious external blood loss, and in conscious patients highly suspected of having free fluid (e.g., <b>penetrating injuries</b>).</li><li>It looks for <b>free fluid</b> in the abdominal cavity that may represent <b>hemoperitoneum</b> or intestinal contents.</li><li>Other candidates: <b>unexplained hypotension</b>, neurologic instability, and impaired sensorium secondary to <b>alcohol or drugs</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>MRI</b> and <b>Diagnostic Laparoscopy</b> are unsuitable for an unstable patient. <b>Chest and pelvic X-ray</b> are useful adjuncts that show hemothorax or pelvic fracture, but they cannot show blood in the peritoneum.</p><p class=\"rx-pearl\"><i>Unstable blunt abdomen (non-responder or transient responder) → bedside FAST.</i></p>",
+  "also_rx": {
+   "24S2a-57": ""
+  },
+  "rx_src": [
+   "assessment",
+   "candidates",
+   "conscious",
+   "evaluation",
+   "hemodynamic",
+   "hemoperitoneum",
+   "hemothorax",
+   "instability",
+   "intestinal",
+   "intraperitoneal",
+   "neurologic",
+   "penetrating",
+   "peritoneum",
+   "represent",
+   "secondary",
+   "sensorium",
+   "sonography",
+   "suspecting",
+   "unconscious",
+   "unexplained",
+   "unsuitable"
+  ]
+ },
+ "25S2-75": {
+  "rx": "<p class=\"rx-star\">★ <b>Insert 2 large bore IV lines and administer IV fluids</b> — the airway (conversant) and breathing (clear, equal breath sounds) are intact; hypotension, tachycardia and peritonitis after a stab wound are a <b>circulation</b> problem (<b>Class III hemorrhagic shock</b>), so two large-bore lines and a crystalloid bolus come first, with preparation for laparotomy.</p><ul><li>Primary survey: airway unaffected (conscious, coherent, conversant); breathing with clear and equal breath sounds; circulation with BP 90/60 (<b>hypotensive</b>), HR 120 (<b>tachycardic</b>), RR 22 (tachypneic).</li><li>Restore volume by infusing <b>2 L crystalloid</b>, 1 L in each arm through <b>2 large-caliber IVs</b>. If hemodynamic instability persists, transfuse blood, ideally <b>type-specific</b>, or give components if available.</li><li><b>Vasopressors, steroids or sodium bicarbonate</b> should not be given until the blood volume is adequately restored.</li><li>Prevent <b>hypothermia</b>, which complicates hypovolemia, resulting in acidosis and compounding problems.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Do wound suturing to stop the bleeding</b> does not touch the intra-abdominal bleeding. <b>Intubate the patient to secure the airway</b> — the airway is not compromised. <b>Request for abdominal CT scan to check for intra abdominal injury</b> — an unstable patient should not go to CT, and generalized guarding already calls for operation.</p><p class=\"rx-pearl\"><i>Hypotensive stab wound with intact A and B: two large-bore IVs and fluids first.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "adequately",
+   "available",
+   "bicarbonate",
+   "breathing",
+   "circulation",
+   "complicate",
+   "components",
+   "compounding",
+   "compromised",
+   "conscious",
+   "crystalloid",
+   "disability",
+   "generalized",
+   "hemodynamic",
+   "hemorrhagic",
+   "hypotension",
+   "hypotensive",
+   "hypothermia",
+   "hypovolemia",
+   "instability",
+   "intra-abdominal",
+   "laparotomy",
+   "large-bore",
+   "operation",
+   "peritonitis",
+   "preparation",
+   "resulting",
+   "tachycardia",
+   "tachycardic",
+   "tachypneic",
+   "transfuse",
+   "type-specific",
+   "unaffected",
+   "vasopressors"
+  ]
+ },
+ "25L4a-36": {
+  "rx": "<p class=\"rx-star\">★ <b>Removal of all clothing in seriously injured patients</b> — undressing the patient is <b>E (exposure and environmental control)</b> in the primary survey, not part of the secondary survey.</p><ul><li>The secondary survey is a complete examination from <b>head to toe</b>, in systematic fashion, with an <b>AMPLE</b> history: allergies, medications, past illness, last meal and events/environment related to the injury.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Phase</th><th>What it covers</th></tr></thead><tbody><tr><td>Primary survey</td><td>Identifies life-threatening conditions of the <b>ABCDE</b>. Seriously injured patients must have <b>all their clothing removed</b> to avoid overlooking limb- or life-threatening injuries, but <b>warmed blankets</b> are placed immediately to avoid hypothermia.</td></tr><tr><td>Concurrent resuscitation</td><td>Appropriate resuscitation once a life threat is identified: chin lift or jaw thrust, definitive airway, chest decompression, IV bolus or blood transfusion, O₂ supplementation, thermoregulation. Then the patient is transported with proper handling and immobilization.</td></tr><tr><td>Secondary survey</td><td>Diagnostic evaluation: complete <b>AMPLE</b> history (allergies to medications, medications currently taken, past illnesses, last meal, events/environment related to the injury) and a complete <b>head-to-toe</b> examination in systematic fashion (tubes and fingers in every orifice, complete neurologic exam, peritoneal lavage, FAST, CT scan, laboratory tests; PE of the head, cervical spine and neck, chest, abdomen, perineum, rectum, vagina, musculoskeletal, neurologic). All appropriate work-ups are done.</td></tr><tr><td>Re-evaluation and post-resuscitation monitoring</td><td>Re-examination, re-evaluation and monitoring (VS, UO, ABG, cardiac monitoring).</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>AMPLE history</b>, <b>Physical examination head to toe</b> and <b>Patient is examined in a systematic function</b> are all part of the secondary survey.</p><p class=\"rx-pearl\"><i>Undressing (exposure) = primary survey; AMPLE + head-to-toe = secondary survey.</i></p>",
+  "also_rx": {
+   "24L4a-21": ""
+  },
+  "rx_src": [
+   "allergies",
+   "environment",
+   "environmental",
+   "head-to-toe",
+   "medications",
+   "undressing"
+  ]
+ },
+ "25L4a-40": {
+  "rx": "<p class=\"rx-star\">★ <b>5th intercostal space anterior axillary line just above the 6th rib</b> — the chest tube goes in where the chest wall is thin (5th ICS, anterior to the midaxillary line) and passes <b>just above the rib below</b>, avoiding the <b>intercostal vessels and nerve</b> under each rib.</p><ul><li>Pneumothorax can follow <b>central line insertion</b> during anesthesia or a <b>diaphragmatic injury</b> during an abdominal procedure. Hypotension, hypoxemia and tracheal deviation away from the affected side may be present, and a tension pneumothorax can cause complete cardiovascular collapse.</li><li>Treatment is <b>needle thoracostomy</b>, followed by <b>tube thoracostomy</b>; the chest tube is inserted at the <b>fifth intercostal space in the anterior axillary line</b>.</li><li>Tube thoracostomy is performed in the midaxillary line at the <b>fourth or fifth intercostal space</b> (inframammary crease) to avoid iatrogenic injury to the liver or spleen (see image).</li><li>The immediate measure is a <b>large-bore needle at the 2nd ICS, MCL</b>, just above the 3rd rib; in males with big, robust, muscular chests, the chest is accessed via the 5th ICS, AAL, where there is less muscle.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L4a-40.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>2nd intercostal space midclavicular line just below the 2nd rib</b> is the needle-decompression level, and below a rib, where the neurovascular bundle runs. <b>2nd intercostal space midclavicular line just above the 3rd rib</b> is the site for needle decompression, not for the chest tube. <b>5th intercostal space anterior axillary line just below the 5th rib</b> is the right space but the wrong edge, risking the neurovascular bundle.</p><p class=\"rx-pearl\"><i>Chest tube: 5th ICS, anterior axillary line, over the top of the 6th rib.</i></p>",
+  "also_rx": {
+   "24S2a-49": ""
+  },
+  "rx_src": [
+   "abdominal",
+   "anesthesia",
+   "cardiovascular",
+   "deviation",
+   "diaphragmatic",
+   "hypotension",
+   "hypoxemia",
+   "iatrogenic",
+   "inframammary",
+   "insertion",
+   "midaxillary",
+   "neurovascular",
+   "performed",
+   "procedure",
+   "thoracostomy",
+   "treatment"
+  ]
+ },
+ "25L4b-7": {
+  "rx": "<p class=\"rx-star\">★ <b>Prevention</b> — the first peak (death within seconds to minutes from injury to the heart, brainstem or great vessels) can only be lowered by <b>prevention</b>: education, legislation, seat belts and helmets.</p><div class=\"rx-tbl\"><table><thead><tr><th>Peak</th><th>When</th><th>Cause</th><th>How lowered</th></tr></thead><tbody><tr><td>1st: immediate death</td><td><b>Seconds or minutes</b></td><td>Severe injuries of major organs (heart, brain/brainstem, big blood vessels)</td><td>Nothing except <b>prevention</b></td></tr><tr><td>2nd: early death</td><td><b>Minutes to hours</b></td><td>Problems of the <b>ABCs</b> (airway, breathing, circulation), neurologic or extremity injury</td><td>Preventable; addressed by <b>ATLS</b>, physicians or trained personnel</td></tr><tr><td>3rd: late death</td><td><b>Days or weeks</b></td><td><b>Complications</b> of the ABCs</td><td>Preventable; the peak comes down if problems are identified immediately, minimizing complications</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Training</b> — ATLS training targets the second peak. <b>Rehabilitation</b> is care after survival. <b>Intensive Care</b> lowers the third peak (late deaths from complications).</p><p class=\"rx-pearl\"><i>1st peak = prevention; 2nd peak = ATLS; 3rd peak = critical care.</i></p>",
+  "also_rx": {
+   "24S2b-25": ""
+  },
+  "rx_src": [
+   "addressed",
+   "brainstem",
+   "breathing",
+   "circulation",
+   "complications",
+   "education",
+   "encounters",
+   "extremity",
+   "immediate",
+   "legislation",
+   "neurologic",
+   "personnel",
+   "physicians",
+   "preventable",
+   "secondary"
+  ]
+ },
+ "25L4b-42": {
+  "rx": "<p class=\"rx-star\">★ <b>Exact diagnosis should be ascertained before any resuscitative measure is performed</b> — ATLS treats life threats <b>as they are found</b>, without waiting for an exact diagnosis.</p><ul><li>Before victims are transported to appropriate facilities, they must first be assessed and resuscitated: this is the <b>primary survey and resuscitation</b>. Its aims are to keep patients alive and get them definitive treatment.</li><li>The primary survey is the assessment of the ABCs (airway, breathing, circulation), whose goal is to identify and treat conditions that constitute an <b>immediate threat to life</b>.</li><li>The primary survey identifies the life-threatening conditions of the <b>ABCDE</b> (Airway, Breathing, Circulation, Disability, Exposure); <b>life-threatening injuries must be identified and treated before progressing to the secondary survey</b>.</li><li>Its concepts are presented in sequential order but are <b>pursued simultaneously in a coordinated team resuscitation</b> (concurrent resuscitation): any life threat found is treated at once with life-saving measures — chin lift or jaw thrust, definitive airway, chest decompression, IV bolus or blood transfusion, O₂ supplementation, thermoregulation.</li><li>After all these are done, the patient is transported with proper handling and immobilization. The <b>secondary survey</b> (diagnostic evaluation: complete head-to-toe exam, all appropriate work-ups) follows, then <b>re-evaluation</b> and post-resuscitation monitoring: re-examine, re-evaluate and monitor again and again so nothing is missed, because the primary aim is to keep the patient alive until he gets proper treatment from appropriate facilities and personnel.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>The primary survey is presented in sequential fashion, but in reality, is pursued in simultaneous coordinated team approach</b>, <b>Life threatening injuries must be identified and treated before proceeding to secondary survey</b> and <b>Complete history is not required in primary survey</b> are all compatible with ATLS.</p><p class=\"rx-pearl\"><i>ATLS never waits for a diagnosis before resuscitating.</i></p>",
+  "also_rx": {
+   "24S2b-27": ""
+  },
+  "rx_src": [
+   "1",
+   "appropriate",
+   "breathing",
+   "circulation",
+   "conditions",
+   "constitute",
+   "definitive",
+   "facilities",
+   "immediate",
+   "life-saving",
+   "resuscitated",
+   "resuscitation",
+   "transporting",
+   "treatment"
+  ]
+ },
+ "25S2-60": {
+  "rx": "<p class=\"rx-star\">★ <b>Circulation</b> — unstable pelvic fractures can hold several liters of <b>pelvic hematoma</b> and explain hypotension, so a pelvic x-ray belongs with the circulation problem.</p><ul><li>In blunt trauma: a <b>c-spine film</b> for airway, a <b>chest film</b> for breathing and a <b>pelvic film</b> for hypovolemia.</li><li>Occult blood loss collects in the <b>abdominal and thoracic cavities</b> and the muscles surrounding fractures.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Problem</th><th>Findings in the case (24S2a-53)</th></tr></thead><tbody><tr><td><b>Airway</b></td><td>Severe maxillo-facial trauma, bleeding from the nose and mouth, noisy breathing, GCS 8</td></tr><tr><td><b>Breathing</b></td><td>Multiple abrasions to the chest, absent breath sounds, gasping for breath, RR 35</td></tr><tr><td><b>Circulation</b></td><td>Abdominal pain, fracture-related crepitus, pelvic fractures with several liters of pelvic hematoma (occult blood loss)</td></tr><tr><td><b>Disability</b></td><td>Confused, responds to painful stimuli, angular deformity</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Airway</b> goes with a cervical spine x-ray. <b>Breathing</b> goes with a chest x-ray. <b>Disability</b> is neurologic assessment; the pelvic film does not address it.</p><p class=\"rx-pearl\"><i>Pelvic x-ray = C (hidden hemorrhage).</i></p>",
+  "also_rx": {
+   "24S2a-53": ""
+  },
+  "rx_src": [
+   "assessment",
+   "hypotension",
+   "hypovolemia",
+   "neurologic"
+  ]
+ },
+ "24L4a-7": {
+  "rx": "<p class=\"rx-star\">★ <b>Few minutes</b> — the <b>first peak</b> of the trimodal distribution, immediate deaths within <b>seconds to minutes</b> from injuries to the heart, brainstem and great vessels, is the largest.</p><ul><li>There are <b>three peaks of mortality</b> when death is encountered in trauma.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Peak</th><th>When</th><th>Cause</th><th>How lowered</th></tr></thead><tbody><tr><td>1st: immediate death</td><td><b>Seconds or minutes</b></td><td>Severe injuries of major organs (heart, brain/brainstem, big blood vessels)</td><td>Nothing except <b>prevention</b></td></tr><tr><td>2nd: early death</td><td><b>Minutes to hours</b></td><td>Problems of the <b>ABCs</b> (airway, breathing, circulation), neurologic or extremity injury</td><td>Preventable; addressed by <b>ATLS</b>, physicians or trained personnel</td></tr><tr><td>3rd: late death</td><td><b>Days or weeks</b></td><td><b>Complications</b> of the ABCs</td><td>Preventable; the peak comes down if problems are identified immediately, minimizing complications</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>24 hours</b> is the second peak, minutes to hours after injury. <b>Few days</b> and <b>One week</b> are the third peak, late deaths from complications.</p><p class=\"rx-pearl\"><i>Most trauma deaths happen in the first few minutes — only prevention helps.</i></p>",
+  "also_rx": {
+   "24L4b-37": ""
+  },
+  "rx_src": [
+   "addressed",
+   "brainstem",
+   "breathing",
+   "circulation",
+   "complications",
+   "distribution",
+   "encountered",
+   "encounters",
+   "identified",
+   "immediate",
+   "immediately",
+   "minimizing",
+   "mortality",
+   "personnel",
+   "physicians",
+   "preventable",
+   "prevention",
+   "secondary"
+  ]
+ },
+ "24L4a-17": {
+  "rx": "<p class=\"rx-star\">★ <b>Part of primary survey</b> — stopping life-threatening bleeding is part of <b>circulation with hemorrhage control</b>; a patient with uncontrolled bleeding goes to the OR immediately.</p><ul><li>The primary survey identifies life-threatening conditions of the ABCDE (Airway, Breathing, <b>Circulation</b>, Disability, Exposure).</li><li>Manifestations of circulation problems: <b>level of consciousness</b> (first check airway and breathing to rule out hypoxia, which can also cause cerebral injury), <b>skin color</b> (pallor, pale or ashen gray with blood loss <b>&gt;30%</b>), and a <b>rapid, thready, irregular pulse</b>.</li><li>For <b>external bleeding</b>, apply pressure; if there is none, <b>suspect internal bleeding</b>: occult blood loss into the abdominal and thoracic cavities and the muscles around fractures. Losses from big and large bones are replaced with a bolus of crystalloid solution or NSS.</li><li>The primary survey goes <b>straight to definitive care</b>, without a secondary survey, when the patient must be transported (the facility is not equipped or lacks the expertise and personnel) or when an <b>operative intervention</b> becomes part of resuscitation — <b>control of bleeding</b> from internal injuries.</li><li>The secondary survey is the diagnostic evaluation: AMPLE history (allergies to some medicine, medications currently taken, past illnesses, last meal to avoid aspiration, events/environment related to the injury) and a complete head-to-toe exam (tubes and fingers in every orifice, complete neurologic exam, peritoneal lavage, FAST, CT scan, laboratory tests), with all appropriate work-ups.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Part of secondary survey</b> — the secondary survey comes after life threats are controlled. <b>Needs a definite diagnosis before performing it</b> and <b>Needs an imaging technique before doing it</b> — surgery for uncontrolled bleeding waits for neither.</p><p class=\"rx-pearl\"><i>Surgery to stop bleeding is resuscitation: part of the primary survey (C).</i></p>",
+  "also_rx": {
+   "24L4b-25": ""
+  },
+  "rx_src": [
+   "30",
+   "abdominal",
+   "allergies",
+   "appropriate",
+   "aspiration",
+   "breathing",
+   "circulation",
+   "conditions",
+   "consciousness",
+   "controlled",
+   "crystalloid",
+   "currently",
+   "diagnostic",
+   "disability",
+   "environment",
+   "evaluation",
+   "examination",
+   "fractures",
+   "hemorrhage",
+   "identifies",
+   "illnesses",
+   "immediately",
+   "inadequate",
+   "irregular",
+   "laboratory",
+   "life-threatening",
+   "manifestations",
+   "medications",
+   "neurologic",
+   "oxygenation",
+   "peritoneal",
+   "solutions",
+   "surrounding",
+   "uncontrolled"
+  ]
+ },
+ "24L4a-25": {
+  "rx": "<p class=\"rx-star\">★ <b>Airway</b> — an unconscious, (intermittently) <b>apneic</b> child needs a definitive airway first; <b>apnea</b> is an indication for endotracheal intubation.</p><ul><li>In <b>unconscious</b> patients the <b>tongue may fall back</b> and block the airway, so a <b>naso- or oropharyngeal tube</b> may be inserted to keep the tongue from falling back and prevent airway obstruction.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Breathing</b> — ventilation follows once the airway is secured. <b>Circulation</b> — a BP of 90 and a pulse of 100 are acceptable. <b>Disability or neurologic</b> is addressed after the ABCs.</p><p class=\"rx-pearl\"><i>Unconscious + apneic = airway first.</i></p>",
+  "also_rx": {
+   "24L4b-38": ""
+  },
+  "rx_src": [
+   "acceptable",
+   "addressed",
+   "definitive",
+   "endotracheal",
+   "indication",
+   "intubation",
+   "obstruction",
+   "oropharyngeal",
+   "subsequent",
+   "ventilation"
   ]
  }
 }
