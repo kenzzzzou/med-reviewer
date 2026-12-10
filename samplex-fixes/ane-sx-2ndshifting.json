@@ -8280,5 +8280,11 @@
    "remifentanil",
    "short-acting"
   ]
+ },
+ "F27-23": {
+  "choices": {
+   "D": "Myocardial infarction"
+  },
+  "note": "The samplex choice had the drug table’s column headers pasted into it; trimmed to “Myocardial infarction”."
  }
 }
