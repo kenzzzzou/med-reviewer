@@ -9,7 +9,26 @@
   "choices": {
    "B": "III"
   },
-  "note": "The samplex printed “II” twice; the repeat was replaced with “III” for this bank."
+  "note": "The samplex printed “II” twice; the repeat was replaced with “III” for this bank.",
+  "rx": "<div class=\"rx-note\">The samplex printed “II” twice; the repeat was replaced with “III” for this bank.</div><p class=\"rx-star\">★ <b>V</b> — end-stage liver disease with <b>hepatic encephalopathy</b> and a perforated bowel is a <b>moribund</b> patient not expected to survive without the operation, but at high risk of death with it; as an emergency it is <b>ASA V-E</b>.</p><ul><li>ASA V is reserved for patients with a high likelihood of death within <b>24 hours</b>, often needing emergency surgery; emergency procedures add an <b>“E”</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>II</b> is mild systemic disease. <b>III</b> is severe disease with functional limitation. <b>IV</b> is severe disease that is a constant threat to life; this patient is more critically ill, facing emergency surgery with a high risk of mortality.</p><p class=\"rx-pearl\"><i>Critically ill, won't survive without surgery = ASA V (V-E if emergency).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "24",
+   "5",
+   "consistent",
+   "critically",
+   "high-yield",
+   "incorrect",
+   "life-threatening",
+   "likelihood",
+   "mortality",
+   "operation",
+   "procedures",
+   "rationalization",
+   "represent",
+   "represents",
+   "requiring"
+  ]
  },
  "C27A-21": {
   "choices": {
@@ -18,15 +37,20 @@
    "C": "Agent C",
    "D": "Agent D"
   },
-  "rat": [
-   [
-    "★ D. The agent",
-    "★ Agent D. The agent"
-   ],
-   [
-    "<p><b>D. Boiling Point:",
-    "<p><b>Agent D. Boiling Point:"
-   ]
+  "rx": "<div class=\"rx-note\">From the ANE 03 trans.</div><p class=\"rx-star\">★ <b>Agent D</b> — it has the lowest <b>blood:gas partition coefficient</b> (boiling point 27 °C, coefficient 0.50), so it is the least soluble in blood: its alveolar partial pressure rises fastest and <b>onset is quickest</b>.</p><ul><li>The lower the blood-gas partition coefficient, the faster the onset.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27A-9.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Agent A</b>, <b>Agent B</b> and <b>Agent C</b> have higher coefficients (1.5, 1.0 and 0.72), so more agent is taken up by blood before the partial pressure rises, and onset is slower. Boiling point does not decide the speed of onset.</p><p class=\"rx-pearl\"><i>Lowest blood:gas coefficient = fastest onset.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0.50",
+   "0.72",
+   "03",
+   "1.0",
+   "1.5",
+   "27",
+   "blood-gas",
+   "coefficient",
+   "concentration",
+   "partition",
+   "solubility"
   ]
  },
  "C28A-21": {
@@ -38,55 +62,141 @@
   }
  },
  "C28A-1": {
-  "rat": [
-   [
-    "which fits C;",
-    "which fits ASA 3;"
-   ]
+  "rx": "<div class=\"rx-warn\">⚠ Check this key: the ANE 01 trans lists severe disease with functional limitation, poorly controlled DM and alcohol dependence each as ASA 3, which fits ASA 3; ASA 4 needs disease that is a constant threat to life.</div><p class=\"rx-star\">★ <b>4</b> — the samplex keys ASA 4 for severe COPD with uncontrolled DM and alcohol dependence.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-78.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-1.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>“1”</b> and <b>“2”</b> — each of these conditions is at least ASA 3. <b>“3”</b> is what the trans examples give for each condition on its own.</p><p class=\"rx-pearl\"><i>Severe disease with functional limitation = ASA 3; constant threat to life = ASA 4.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "condition",
+   "conditions",
+   "controlled",
+   "functional",
+   "limitation"
   ]
  },
  "P27b-19": {
-  "rat": [
-   [
-    "may be necessary (option C), but ensuring comprehension (option D) is",
-    "may be necessary, but ensuring comprehension is"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>Ensure full comprehension prior to signing consent</b> — consent is valid only when the patient understands enough to make a voluntary decision, and extreme <b>anxiety</b> can impair comprehension.</p><ul><li>Valid consent requires a <b>competent</b> patient, <b>adequate information</b> and a <b>voluntary</b> decision.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Suggest psychiatric consult prior to consent</b> and <b>Include the surgeon in the process</b> may help in some cases but are not the key step. <b>Postpone procedure until the patient is more comfortable</b> may be needed only if anxiety keeps her from understanding.</p><p class=\"rx-pearl\"><i>Anxious patient: make sure she understands before she signs.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "alternatives",
+   "circumstances",
+   "competent",
+   "comprehends",
+   "cornerstone",
+   "discussion",
+   "especially",
+   "fundamental",
+   "high-yield",
+   "immediate",
+   "including",
+   "information",
+   "interfere",
+   "necessary",
+   "particularly",
+   "postponing",
+   "presented",
+   "rationalization",
+   "requirement",
+   "significantly",
+   "suggesting",
+   "understand",
+   "understanding",
+   "understands",
+   "voluntarily",
+   "voluntary"
   ]
  },
  "P27b-22": {
-  "rat": [
-   [
-    "mild pain relief (A) or contribute to preparing the patient for induction (B) and potentially reduce awareness (D) if",
-    "mild pain relief or contribute to preparing the patient for induction and potentially reduce awareness if"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>Reduce anxiety and discomfort.</b> — the primary goal of preoperative sedatives (<b>anxiolytics</b>) is to relieve anxiety and improve comfort; they are prescribed for children who may not cooperate and adults with severe anxiety.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Eliminate pain and discomfort.</b> — premedication may give mild pain relief, but that is not its goal. <b>Prepare the patient for induction of anesthesia.</b> and <b>Reduce intra-operative awareness.</b> are possible side benefits (amnesic agents), not the primary goal.</p><p class=\"rx-pearl\"><i>Premedication sedation = anxiolysis.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "administering",
+   "alleviate",
+   "anesthetic",
+   "anxiolytics",
+   "contribute",
+   "cooperate",
+   "environment",
+   "high-yield",
+   "medications",
+   "potentially",
+   "preoperative",
+   "preparing",
+   "prescribed",
+   "primarily",
+   "rationalization",
+   "sedatives",
+   "sometimes",
+   "stressful"
   ]
  },
  "C27A-1": {
-  "rat": [
-   [
-    "The samplex prints the key as “D/B”; the bank shows D, the first letter printed.",
-    "The samplex prints two keys (CXR and awake fiberoptic intubation); the bank keys the CXR, the first one printed."
-   ],
-   [
-    "The samplex printed the key as “D/B”: imaging defines the deviation, and awake fiberoptic intubation (B) is",
-    "The samplex printed two keys: imaging defines the deviation, and awake fiberoptic intubation is"
-   ]
+  "rx": "<div class=\"rx-note\">The samplex prints two keys (CXR and awake fiberoptic intubation); the bank keys the CXR, the first one printed. Check: goiter airway planning is not in the ANE 01 trans.</div><p class=\"rx-star\">★ <b>Request for CXR to further evaluate severity of tracheal deviation.</b> — an anteroposterior <b>chest X-ray</b> shows the normal and abnormal anatomy of the neck and chest, including a <b>deviated trachea</b>, so the severity can be defined before the airway plan.</p><ul><li>The samplex also keys <b>awake fiberoptic intubation</b>: a flexible endoscope loaded with a tracheal tube is passed through the glottis, the tube is pushed off into the trachea, and the scope is withdrawn, giving indirect visualization of the larynx.</li><li>Fiberoptic intubation is indicated when <b>apnea is undesirable</b> in a patient with potential difficult ventilation or intubation (trauma, <b>altered anatomy</b>) or when neck movement is contraindicated (unstable cervical spine). It is usually done in a <b>spontaneously ventilating</b> patient, sedated or not; occasionally the patient is put to sleep if obstruction is not a risk.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Proceed with routine laryngoscopy and intubation after induction of anesthesia.</b> and <b>Do rapid sequence induction to immediately paralyze the patient.</b> paralyze the patient before the airway is secured, which risks obstruction with a large goiter. <b>Perform awake fiberoptic intubation to avoid tracheal collapse and airway obstruction.</b> is the technique the samplex's second key gives, once the deviation is defined.</p><p class=\"rx-pearl\"><i>Huge goiter with tracheal deviation: image it, then keep the patient breathing (awake fiberoptic).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "anteroposterior",
+   "contraindicated",
+   "difficult",
+   "endoscope",
+   "indicated",
+   "laryngoscope",
+   "occasionally",
+   "performed",
+   "potential",
+   "rationale",
+   "spontaneously",
+   "technique",
+   "undesirable",
+   "ventilating",
+   "ventilation",
+   "visualization",
+   "withdrawn"
   ]
  },
  "C27B-6": {
-  "rat": [
-   [
-    "A, C and D proceed",
-    "The other three options proceed"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>postpone surgery to stabilize blood glucose levels by endocrinologist</b> — any abnormal elevation of <b>HbA1c</b> (which shows long-term glucose control) delays elective surgery.</p><ul><li>Hyperthyroid patients must be clinically and chemically <b>euthyroid</b> on treatment, with normal T3 and T4 and no resting tachycardia.</li><li>Acute and chronic problems are managed before surgery: e.g., analgesics for constant hip pain before a hip replacement, and control of diabetes and hypertension.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>proceed with surgery and give insulin intraoperatively</b>, <b>administer a single dose of insulin preoperatively and continue with surgery</b> and <b>proceed with surgery with blood glucose monitoring by endocrinologist</b> all proceed with elective surgery despite poor control, which the trans advises against.</p><p class=\"rx-pearl\"><i>Poorly controlled diabetes (high HbA1c): postpone elective surgery.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "3",
+   "4",
+   "analgesics",
+   "chemically",
+   "clinically",
+   "concentrations",
+   "determined",
+   "elevation",
+   "endocrine",
+   "euthyroid",
+   "hemoglobin",
+   "hyperglycemia",
+   "hypertension",
+   "hyperthyroidism",
+   "hypoglycemics",
+   "long-term",
+   "preparations",
+   "replacement",
+   "requesting",
+   "tachycardia",
+   "treatment"
   ]
  },
  "C27B-9": {
-  "rat": [
-   [
-    "A, B and C all try",
-    "The other three options all try"
-   ]
+  "rx": "<div class=\"rx-note\">Check: instrumented spines are not discussed in the ANE 01 trans.</div><p class=\"rx-star\">★ <b>consider an alternative technique due to possible technical difficulty</b> — previous <b>spine surgery</b> with a palpable <b>metal rod</b> along the column is a technical challenge for an epidural; it is not a contraindication, but avoiding risk is vital.</p><ul><li>The preoperative history includes previous operations, and the back examination is meant to find such problems.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>proceed with epidural block avoiding the area of the scar</b>, <b>do the epidural block using the paramedian approach to avoid the previous surgical site</b> and <b>perform the epidural block at the lumbar vertebral level</b> all try the epidural through the fused, instrumented spine.</p><p class=\"rx-pearl\"><i>Rod along the spine: plan another analgesic technique.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "administration",
+   "anesthesia",
+   "assessment",
+   "challenge",
+   "contraindication",
+   "discussed",
+   "examination",
+   "instrumented",
+   "interspace",
+   "operations",
+   "pre-operative"
   ]
  },
  "P27b-26": {
@@ -226,6 +336,15 @@
     ". Based on",
     "Based on"
    ]
+  ],
+  "rx": "<div class=\"rx-note\">Check: the trans gives only the 25 kg/m² obesity cut-off; the other bands are not in it.</div><p class=\"rx-star\">★ <b>Overweight</b> — in the <b>Asia-Pacific</b> classification a BMI of <b>23.0–24.9 kg/m²</b> is overweight, and 25 or more is already obese.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Normal weight</b> is below 23. <b>Obese class I</b> starts at 25 and <b>Obese class II</b> at 30.</p><p class=\"rx-pearl\"><i>Asia-Pacific BMI: 23–24.9 overweight; ≥25 obese.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "23.0",
+   "25",
+   "30",
+   "according",
+   "rationalization"
   ]
  },
  "P27b-85": {
@@ -1235,6 +1354,2302 @@
    "supplementation-if",
    "up-to-date",
    "watermark"
+  ]
+ },
+ "S29-2": {
+  "rx": "<p class=\"rx-star\">★ <b>Ability to climb two flights of stairs</b> — functional status (exercise tolerance) is the most powerful predictor of cardiac risk and is measured in <b>METs</b>; climbing two flights of stairs or walking up a hill means <b>&gt;4 METs</b>, good functional capacity and low perioperative cardiac risk.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Number of medications being taken</b>, <b>Blood pressure measured at home</b> and <b>Resting heart rate recorded on electrocardiogram</b> are baseline resting data; they do not measure functional capacity or cardiopulmonary reserve during exertion.</p><p class=\"rx-pearl\"><i>Two flights of stairs = >4 METs = good functional capacity.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "4",
+   "cardiopulmonary",
+   "corresponds",
+   "equivalents",
+   "incorrect",
+   "measurements",
+   "metabolic",
+   "perioperative",
+   "physiological",
+   "predictor",
+   "tolerance"
+  ]
+ },
+ "S29-4": {
+  "rx": "<p class=\"rx-star\">★ <b>History of prior difficult intubation</b> — the trans calls a prior difficult airway the <b>most important predictor</b> of difficult intubation or ventilation.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Persistent hypertension</b> and <b>Allergy to Nonsteroidal Anti-Inflammatory Drugs</b> are systemic and immunological considerations with no predictive value for airway difficulty. <b>Uncomplicated prior cesarean delivery</b> shows prior uneventful management rather than predicting airway compromise.</p><p class=\"rx-pearl\"><i>Best predictor of a difficult airway = a previous difficult airway.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "allergies",
+   "anatomical",
+   "compromise",
+   "considerations",
+   "difficulty",
+   "emphasizes",
+   "explicitly",
+   "immunological",
+   "incorrect",
+   "indicates",
+   "management",
+   "predicting",
+   "predictive",
+   "uneventful",
+   "ventilation"
+  ]
+ },
+ "S29-6": {
+  "rx": "<p class=\"rx-star\">★ <b>V-E</b> — an <b>intracranial bleed with mass effect</b> is the text's example of ASA 5, a moribund patient not expected to survive without the operation, and the suffix <b>“E”</b> marks an emergency.</p><p class=\"rx-why\"><b>Why not the others: </b><b>III-E</b> is severe systemic disease with functional limitation, not imminent death without surgery. <b>IV-E</b> is severe disease that is a constant threat to life, but not a moribund patient whose survival depends on the operation. <b>VI-E</b> is reserved for a declared brain-dead organ donor.</p><p class=\"rx-pearl\"><i>Emergency evacuation of an intracranial bleed = ASA 5E.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "5",
+   "brain-dead",
+   "classifies",
+   "designates",
+   "exemplified",
+   "explicitly",
+   "functional",
+   "incorrect",
+   "limitation",
+   "operation",
+   "procedure",
+   "represent",
+   "represents",
+   "specifically",
+   "undergoing"
+  ]
+ },
+ "S29-7": {
+  "rx": "<p class=\"rx-star\">★ <b>Percutaneous coronary intervention over 3 months ago</b> — symptomatic CAD or a history of PCI <b>more than 3 months</b> ago is ASA 3 (severe systemic disease with substantive functional limitation).</p><p class=\"rx-why\"><b>Why not the others: </b><b>History of smoking 3 cigarettes daily for 5 years</b> — a few cigarettes daily without functional impairment is ASA 2. <b>History of acute ischemic stroke one month ago</b> — a CVA <b>within 3 months</b> is a constant threat to life, ASA 4. <b>Well-controlled essential hypertension</b> has no severe limitation and is ASA 2.</p><p class=\"rx-pearl\"><i>Coronary event or PCI >3 months ago = ASA 3; <3 months = ASA 4.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "4",
+   "cerebrovascular",
+   "classifying",
+   "functional",
+   "impairment",
+   "incorrect",
+   "limitation",
+   "occurring",
+   "substantive",
+   "symptomatic"
+  ]
+ },
+ "S29-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Implement preventive multimodal antiemetic strategies</b> — a prior history of severe <b>PONV</b> changes the anesthetic plan: high-risk patients get prophylactic antiemetics before or during surgery (e.g., <b>serotonin antagonists</b>, <b>dexamethasone</b>) with targeted multimodal management.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Inform the patient that postoperative nausea cannot be prevented</b> — PONV can be prevented and minimized with multimodal drugs and risk reduction. <b>Cancel the surgery and do chemotherapy or radiation instead</b> — canceling essential cancer surgery because of nausea is unwarranted. <b>Disregard the history as it does not impact intraoperative care</b> — ignoring a known history of severe PONV exposes the patient to preventable morbidity.</p><p class=\"rx-pearl\"><i>History of PONV → multimodal antiemetic prophylaxis.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "10",
+   "anesthetic",
+   "antagonists",
+   "antiemetics",
+   "canceling",
+   "completely",
+   "dexamethasone",
+   "effectively",
+   "essential",
+   "inappropriate",
+   "incorrect",
+   "interventions",
+   "management",
+   "minimized",
+   "morbidity",
+   "pharmacologic",
+   "preoperative",
+   "preventable",
+   "prophylactic",
+   "recurrence",
+   "reduction",
+   "serotonin",
+   "significantly",
+   "unwarranted"
+  ]
+ },
+ "S29-9": {
+  "rx": "<p class=\"rx-star\">★ <b>Identify the underlying cause, assess bleeding risk, and optimize</b> — in elective surgery, symptomatic anemia (easy fatigability) needs investigation of its cause and of the bleeding risk, and <b>optimization</b> before surgery to avoid perioperative complications; testing is guided by the history and examination.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Defer surgery until hemoglobin of 15.0 g/dL is achieved</b> — an arbitrary target above normal physiology is unjustified. <b>Transfuse two units of packed red blood cells immediately</b> — routine transfusion for stable mild-to-moderate anemia adds transfusion risks without finding the cause. <b>Proceed directly with surgery without additional investigation</b> ignores symptomatic anemia, which increases anesthetic and cardiac vulnerability.</p><p class=\"rx-pearl\"><i>Abnormal labs before elective surgery: find the cause and optimize.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "8",
+   "anesthetic",
+   "arbitrary",
+   "avoidable",
+   "clinically",
+   "complications",
+   "condition",
+   "determining",
+   "examination",
+   "immediate",
+   "incorrect",
+   "increases",
+   "laboratory",
+   "mild-to-moderate",
+   "optimized",
+   "perioperative",
+   "physiological",
+   "proceeding",
+   "symptomatic",
+   "transfusion",
+   "unjustified",
+   "unnecessary",
+   "vulnerability"
+  ]
+ },
+ "S29-10": {
+  "rx": "<p class=\"rx-star\">★ <b>Identify severity, associated comorbidities, and perioperative risk</b> — with poorly controlled hypertension the anesthesiologist establishes the <b>BP range</b>, how long and how well it is controlled, the associated cardiovascular disease (ischemic heart disease, heart failure) and the perioperative risk, with a <b>cardiovascular consult</b> to optimize it if necessary.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Proceed with surgery since hypertension carries no surgical risk</b> — it carries hemodynamic instability, myocardial ischemia and arrhythmias. <b>Request for immediate cardiac catheterization and stenting</b> is for acute coronary syndromes or significant ischemia, not isolated hypertension. <b>Cancel the procedure due to elevated blood pressure</b> — routine cancellation is not indicated without acute end-organ damage; the goal is risk stratification and optimization.</p><p class=\"rx-pearl\"><i>Uncontrolled hypertension: stratify the risk and optimize, don't just cancel.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesiologist",
+   "arrhythmias",
+   "cancellation",
+   "cardiovascular",
+   "consultation",
+   "establish",
+   "hemodynamic",
+   "including",
+   "incorrect",
+   "indicated",
+   "instability",
+   "myocardial",
+   "necessary",
+   "non-end-organ",
+   "obtaining",
+   "optimization",
+   "significant",
+   "stratification",
+   "syndromes",
+   "uncomplicated"
+  ]
+ },
+ "S29-11": {
+  "rx": "<p class=\"rx-star\">★ <b>Ginseng</b> — herbal supplements (<b>ginseng, ginkgo, garlic, ginger</b>) act as blood thinners with anticoagulant properties and raise the risk of surgical bleeding, so they are discontinued before surgery.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Propylthiouracil</b> and <b>Levothyroxine</b> are continued so the patient stays clinically and chemically <b>euthyroid</b>. <b>Omeprazole</b> — proton pump inhibitors are continued (and often prescribed) to lower the volume and acidity of gastric contents, reducing the severity of aspiration.</p><p class=\"rx-pearl\"><i>Stop the 4 G herbals (ginkgo, ginseng, garlic, ginger); keep thyroid drugs and PPIs.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anticoagulant",
+   "aspiration",
+   "chemically",
+   "clinically",
+   "coagulation",
+   "continued",
+   "decreasing",
+   "euthyroid",
+   "incorrect",
+   "increased",
+   "inhibitors",
+   "maintained",
+   "preoperatively",
+   "prescribed",
+   "properties",
+   "pulmonary",
+   "routinely",
+   "secretion",
+   "supplements",
+   "therefore"
+  ]
+ },
+ "S29-14": {
+  "rx": "<p class=\"rx-star\">★ <b>Acute mechanical bowel obstruction</b> — it is on the trans list of conditions that increase aspiration risk at induction: secretions accumulate, the stomach distends and intraluminal pressure rises, so <b>regurgitation</b> and aspiration are likely.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Chronic gouty arthritis</b> does not alter gastric emptying or lower esophageal sphincter tone. <b>Well-controlled hypertension</b> does not affect gastric volume. <b>Uncomplicated first trimester of pregnancy</b> — pregnancy raises aspiration risk only after <b>12–20 weeks</b> (gravid uterus, hormonal LES relaxation).</p><p class=\"rx-pearl\"><i>Bowel obstruction = full stomach = aspiration risk.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "12",
+   "20",
+   "accumulation",
+   "cardiovascular",
+   "condition",
+   "conditions",
+   "controlled",
+   "distension",
+   "esophageal",
+   "gastrointestinal",
+   "gestation",
+   "incorrect",
+   "increased",
+   "inflammatory",
+   "intra-abdominal",
+   "intraluminal",
+   "physiological",
+   "regurgitation",
+   "relaxation",
+   "retrograde",
+   "rheumatologic",
+   "secretions",
+   "significantly",
+   "sphincter"
+  ]
+ },
+ "S29-16": {
+  "rx": "<div class=\"rx-note\">No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</div><p class=\"rx-star\">★ <b>Stop smoking as early as possible before surgery</b> — ideally at least <b>6–8 weeks</b> before the operation, to reduce secretions and pulmonary complications.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-16.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Continue smoking until the morning of surgery</b> impairs tissue oxygen delivery and increases myocardial workload. <b>Continue smoking preoperatively and quit after discharge</b> raises the risk of cardiopulmonary complications. <b>Maintain current smoking habits as cessation holds no benefit</b> increases operative complications.</p><p class=\"rx-pearl\"><i>Quit smoking as early as possible, ideally 6–8 weeks before surgery.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "6",
+   "8",
+   "cardiopulmonary",
+   "complications",
+   "incorrect",
+   "increases",
+   "intraoperative",
+   "maintaining",
+   "myocardial",
+   "operation",
+   "operative",
+   "preoperative",
+   "procedure",
+   "providing",
+   "pulmonary",
+   "rationale",
+   "recommendation",
+   "recommended",
+   "secretions",
+   "significantly"
+  ]
+ },
+ "S29-17": {
+  "rx": "<div class=\"rx-note\">No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</div><p class=\"rx-star\">★ <b>Cause refractory intraoperative hypotension</b> — general anesthesia blunts sympathetic tone, so blood pressure depends on the <b>RAAS</b>; ACE inhibitors block angiotensin II formation and predispose to profound vasodilation and hypotension that responds poorly to standard adrenergic agonists. ACE inhibitors and ARBs are therefore <b>held on the day of surgery</b>.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-17.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Induce severe intraoperative hypoglycemia</b> — hypoglycemia depends on insulin and oral hypoglycemic dosing, not ACE inhibitors. <b>Trigger episodes of malignant hyperthermia</b> — MH is triggered by volatile agents (sevoflurane, isoflurane) and succinylcholine. <b>Interfere with postoperative opioid analgesia</b> — there is no such interaction.</p><p class=\"rx-pearl\"><i>Hold ACE inhibitors/ARBs on the day of surgery: refractory hypotension.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "adrenergic",
+   "angiotensin",
+   "dependent",
+   "depolarizing",
+   "formation",
+   "hypermetabolic",
+   "hypoglycemic",
+   "incorrect",
+   "inhalational",
+   "inhibition",
+   "inhibitors",
+   "interactions",
+   "isoflurane",
+   "pharmacodynamic",
+   "pharmacogenetic",
+   "pharmacokinetic",
+   "predisposing",
+   "protocols",
+   "rationale",
+   "relaxants",
+   "renin-angiotensin-aldosterone",
+   "secretagogues",
+   "sevoflurane",
+   "succinylcholine",
+   "sympathetic",
+   "triggered",
+   "vasodilation"
+  ]
+ },
+ "S29-18": {
+  "rx": "<div class=\"rx-note\">No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</div><p class=\"rx-star\">★ <b>Evaluate and treat the acute respiratory problem before surgery</b> — for elective surgery, the procedure is postponed to evaluate, treat and <b>optimize</b> pulmonary status, preventing severe complications such as <b>respiratory failure</b>.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-18.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Discontinue respiratory medications and plan for postop ventilation</b> — stopping maintenance respiratory drugs risks bronchospasm, and planning postoperative ventilation is wrong when the problem can be optimized first. <b>Proceed without delay since the surgery is already scheduled</b> — operating during an acute exacerbation raises the risk of life-threatening complications. <b>Administer intravenous antibiotics and proceed immediately</b> — one dose does not settle active airway inflammation or hyperreactivity.</p><p class=\"rx-pearl\"><i>Acute chest infection before elective surgery: treat first, operate later.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "additionally",
+   "administering",
+   "bronchospasm",
+   "complications",
+   "discontinuing",
+   "electively",
+   "exacerbation",
+   "hyperreactivity",
+   "inappropriate",
+   "incorrect",
+   "inflammation",
+   "life-threatening",
+   "maintenance",
+   "mechanical",
+   "optimized",
+   "optimizing",
+   "perioperative",
+   "postoperative",
+   "postponed",
+   "procedure",
+   "proceeding",
+   "pulmonary",
+   "rationale",
+   "scheduling",
+   "significantly",
+   "stabilize"
+  ]
+ },
+ "S29-19": {
+  "rx": "<div class=\"rx-note\">No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</div><p class=\"rx-star\">★ <b>Routine laboratory testing is not indicated without specific clinical indications</b> — routine, blanket tests give negligible benefit in healthy, asymptomatic patients for low-risk procedures and cause delays, <b>false positives</b> and costs; testing is guided by the history and examination.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-19.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>All adult surgical patients require a preoperative chest X-ray</b> — not for asymptomatic patients without cardiopulmonary signs. <b>All adult surgical patients require preoperative echocardiography</b> — it is reserved for suspected or known significant cardiac disease, structural defects or unexplained symptoms. <b>Every surgical patient requires routine blood work, ECG, and chest radiography</b> — routine screening of healthy people has no proven benefit.</p><p class=\"rx-pearl\"><i>Healthy ASA 1 for minor surgery: no routine tests.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "asymptomatic",
+   "cardiopulmonary",
+   "emphasize",
+   "guidelines",
+   "incorrect",
+   "individual",
+   "individuals",
+   "negligible",
+   "positives",
+   "procedures",
+   "rationale",
+   "recommended",
+   "screening",
+   "significant",
+   "structural",
+   "suspected",
+   "undergoing",
+   "unexplained",
+   "unnecessary"
+  ]
+ },
+ "S29-20": {
+  "rx": "<div class=\"rx-note\">No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</div><p class=\"rx-star\">★ <b>Explain available anesthetic options, risks, and benefits while considering patient’s preferences</b> — consent covers the <b>alternatives</b>, and the patient's <b>autonomy</b> is respected; the risks, benefits and feasibility of each suitable option are discussed.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-19.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Refuse to provide care unless the patient consents to general anesthesia</b> disregards autonomy and shared decision-making when alternatives exist. <b>Inform the patient that the anesthesiologist selects the technique unilaterally</b> — choosing the technique is a collaborative consent process. <b>Advise the patient that general anesthesia is inherently safer than regional techniques</b> — it is not; peripheral and neuraxial blocks preserve airway reflexes and avoid systemic depressants.</p><p class=\"rx-pearl\"><i>Patient prefers to stay awake: discuss regional options and respect the choice.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "addressing",
+   "advantages",
+   "alternatives",
+   "collaborative",
+   "decision-making",
+   "depressant",
+   "disregards",
+   "feasibility",
+   "frequently",
+   "incorrect",
+   "informed-consent",
+   "neuraxial",
+   "peripheral",
+   "preserving",
+   "rationale",
+   "respected",
+   "respecting",
+   "selection",
+   "unilateral",
+   "universally"
+  ]
+ },
+ "S29-67": {
+  "rx": "<p class=\"rx-star\">★ <b>Difficult intubation</b> — the <b>Mallampati</b> test judges the size of the tongue relative to the oral cavity; the more it hides the pharynx, the harder the intubation.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-67.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Vocal cord mobility</b> is evaluated by laryngoscopy or laryngeal examination. <b>Mask fit adequacy</b> depends on facial anatomy and facial hair; Mallampati is not a mask-fit test. <b>Aspiration risk</b> is assessed from fasting status, gastric contents, GI conditions and emergency status.</p><p class=\"rx-pearl\"><i>Mallampati predicts difficult intubation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "assessment",
+   "classification",
+   "conditions",
+   "difficulty",
+   "emergency",
+   "endotracheal",
+   "evaluated",
+   "examination",
+   "gastrointestinal",
+   "incorrect",
+   "laryngeal",
+   "laryngoscopy",
+   "potential"
+  ]
+ },
+ "S29-68": {
+  "rx": "<p class=\"rx-star\">★ <b>Ensure patient comprehension</b> — the main goal of explaining the plan, side effects and risks is that the patient understands and can make an informed, <b>voluntary</b> decision; consent is not just a signature.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-67.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Eliminate legal liability</b> — consent is an ethical and legal duty, but it does not remove all liability. <b>Fulfill facility billing needs</b> — consent is not an administrative or billing requirement. <b>Guarantee zero complications</b> — no procedure is risk-free; explaining risks does not prevent them.</p><p class=\"rx-pearl\"><i>Informed consent exists so the patient understands and decides freely.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "administrative",
+   "completely",
+   "explaining",
+   "incorrect",
+   "intervention",
+   "primarily",
+   "procedure",
+   "questions",
+   "requirement",
+   "responsibility",
+   "signature",
+   "understands",
+   "voluntary"
+  ]
+ },
+ "S29-74": {
+  "rx": "<p class=\"rx-star\">★ <b>Take the morning dose with a sip of water</b> — most maintenance antihypertensives, including <b>calcium channel blockers</b> such as amlodipine, are continued on the day of surgery; only <b>ACE inhibitors and ARBs</b> are held.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-74.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Hold the medication three days prior</b> — amlodipine is continued perioperatively. <b>Double the dose to prevent intraoperative spikes</b> risks excessive BP reduction and hypotension. <b>Withhold all oral blood pressure medications postoperatively</b> — antihypertensives are resumed or continued as appropriate.</p><p class=\"rx-pearl\"><i>Day of surgery: take antihypertensives (except ACEi/ARB) with a sip of water.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "antihypertensive",
+   "antihypertensives",
+   "appropriate",
+   "clinically",
+   "continued",
+   "discontinuation",
+   "excessive",
+   "generally",
+   "hypotension",
+   "inappropriate",
+   "including",
+   "incorrect",
+   "inhibitors",
+   "maintenance",
+   "perioperatively",
+   "reduction",
+   "routinely",
+   "unnecessary"
+  ]
+ },
+ "C29A-4": {
+  "rx": "<p class=\"rx-star\">★ <b>III</b> — a history of <b>TIA</b> or symptomatic coronary disease <b>more than 3 months</b> ago is ASA 3, even with well-controlled hypertension and good functional capacity.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-4.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> is reserved for normal, healthy patients. <b>II</b> — controlled hypertension alone would be ASA 2, but the prior TIA raises the class. <b>IV</b> is for a coronary event or TIA <b>less than 3 months</b> ago.</p><p class=\"rx-pearl\"><i>TIA/CVA or coronary event >3 months ago = ASA 3.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "3",
+   "4",
+   "classified",
+   "functional",
+   "incorrect",
+   "occurring",
+   "representing",
+   "symptomatic",
+   "well-controlled"
+  ]
+ },
+ "C29A-5": {
+  "rx": "<p class=\"rx-star\">★ <b>Metoprolol</b> — most maintenance medications, including antihypertensives like <b>beta-blockers</b>, are continued on the day of surgery, except ACE inhibitors and ARBs (hypotension risk).</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-5.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Clopidogrel</b> — anticoagulants and antiplatelets are stopped hours to days before surgery because of intraoperative bleeding. <b>Ginseng</b> — herbal medications act as blood thinners and are discontinued. <b>Metformin</b> — oral hypoglycemics are generally held on the day of surgery.</p><p class=\"rx-pearl\"><i>Continue beta-blockers; stop antiplatelets, herbals and oral hypoglycemics.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anti-coagulants",
+   "anti-platelets",
+   "antihypertensives",
+   "beta-blockers",
+   "coagulation",
+   "discontinued",
+   "generally",
+   "hypoglycemics",
+   "hypotension",
+   "including",
+   "incorrect",
+   "inhibitors",
+   "intraoperative",
+   "medications",
+   "significant"
+  ]
+ },
+ "C29A-7": {
+  "rx": "<div class=\"rx-note\">Check: the trans gives no list of tests for ASA I patients.</div><p class=\"rx-star\">★ <b>Complete Blood Count</b> — of the choices it is the test most relevant to an excision: a CBC can show <b>anemia</b>, infection or platelet abnormalities that affect bleeding risk and management; routine tests are otherwise not recommended in fit, asymptomatic patients.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Kidney Function Test</b> — not indicated in a healthy young ASA I patient without suspected renal disease. <b>Chest X-ray</b> — not routine in an asymptomatic 20-year-old; reserved for cardiopulmonary disease or symptoms. <b>Electrolytes</b> — not needed without conditions or drugs that cause electrolyte abnormalities.</p><p class=\"rx-pearl\"><i>Healthy young patient: at most a CBC.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abnormalities",
+   "asymptomatic",
+   "cardiopulmonary",
+   "conditions",
+   "electrolyte",
+   "generally",
+   "incorrect",
+   "indicated",
+   "indication",
+   "infection",
+   "management",
+   "medications",
+   "necessary",
+   "otherwise",
+   "oxygen-carrying",
+   "perioperative",
+   "preoperative",
+   "recommended",
+   "routinely",
+   "suspicion"
+  ]
+ },
+ "C29A-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Perform focused history, PE, medication review, and risk assessment</b> — controlled hypertension without functional limitation needs only the standard <b>focused evaluation</b>.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-8.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Order all available tests to screen for cardiac issues</b> — routine tests are not recommended; testing is guided by the history and examination. <b>Request immediate angiogram and angioplasty</b> is for symptomatic coronary disease, not controlled hypertension. <b>Cancel surgery due to hypertension</b> — controlled hypertension (ASA 2) is no reason to cancel.</p><p class=\"rx-pearl\"><i>Controlled hypertension: focused history, PE, meds and risk assessment.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "controlled",
+   "examination",
+   "limitation",
+   "recommended",
+   "symptomatic"
+  ]
+ },
+ "C29A-9": {
+  "rx": "<p class=\"rx-star\">★ <b>Prepare for possible difficult ventilation and/or intubation</b> — <b>obesity</b> and <b>obstructive sleep apnea</b> (loud snoring, witnessed apnea) predict a difficult airway and raise the risk of postoperative respiratory depression.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-8.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Assume normal cardiopulmonary physiology</b> — OSA and a BMI of 50 are not normal physiology. <b>Cancel surgery due to poor predicted outcome</b> and <b>Defer surgery and advise immediate weight loss</b> — obesity and OSA are risks to plan for, not reasons to cancel or defer.</p><p class=\"rx-pearl\"><i>Obese with OSA: plan for a difficult mask and difficult intubation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "depression",
+   "postoperative",
+   "respiratory"
+  ]
+ },
+ "C29A-10": {
+  "rx": "<div class=\"rx-note\">Check: the 72-hour rule and dextrose use are not in the ANE 01 trans.</div><p class=\"rx-star\">★ <b>Management of glucose-lowering drugs and perioperative glucose levels</b> — <b>oral hypoglycemics</b> are held on the day of surgery, while <b>insulin</b> may be continued with adjustments guided by blood sugar monitoring.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-10.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Discontinue all intravenous and oral medications perioperatively.</b> — most maintenance medications are continued. <b>Cancel surgery until glucose normalizes for 72 hours</b> — only marked hyperglycemia delays elective surgery; there is no 72-hour rule. <b>Avoid all dextrose-containing intravenous fluids</b> — a fasting diabetic on insulin may need dextrose to avoid hypoglycemia.</p><p class=\"rx-pearl\"><i>Diabetic first case: plan the hypoglycemics/insulin and monitor glucose.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "adjustments",
+   "continued",
+   "hyperglycemia",
+   "hypoglycemia",
+   "hypoglycemics",
+   "maintenance",
+   "monitoring"
+  ]
+ },
+ "F28-1": {
+  "rx": "<div class=\"rx-note\">Rationale written for this bank (✎).</div><p class=\"rx-star\">★ <b>The choice of preoperative medication is individualized.</b> — the trans says premedication is tailored to the patient (<b>anxiety</b>, <b>aspiration risk</b>, comorbidities).</p><p class=\"rx-why\"><b>Why not the others: </b><b>It is a requirement for patients prior to surgery.</b> — premedication is not mandatory. <b>Prolonged recovery time after a short ambulatory surgery is acceptable.</b> — premedication should not prolong recovery after short ambulatory surgery. <b>Sedative pre-medications are given regardless of the baseline mental status.</b> — sedatives depend on the baseline mental status.</p><p class=\"rx-pearl\"><i>Premedication is individualized, never routine.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "aspiration",
+   "comorbidities",
+   "mandatory",
+   "premedication"
+  ]
+ },
+ "S28-1": {
+  "rx": "<div class=\"rx-note\">The case is an emergency, so strictly it is II-E; none of the choices carries the E.</div><p class=\"rx-star\">★ <b>II</b> — a <b>euthyroid</b> patient on thyroid hormone replacement after thyroidectomy (normal TSH, T3, T4, good compliance) has mild, controlled systemic disease.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-10.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> ignores the treated hypothyroidism. <b>III</b> needs poorly controlled or severe disease. <b>V</b> is a moribund patient.</p><p class=\"rx-pearl\"><i>Treated, controlled thyroid disease = ASA 2.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "controlled",
+   "euthyroid",
+   "hypothyroidism"
+  ]
+ },
+ "S28-2": {
+  "rx": "<p class=\"rx-star\">★ <b>III</b> — pleural effusion and atelectasis, with activities of daily living limited enough to need assistance, are severe systemic disease with <b>substantive functional limitation</b>.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> and <b>II</b> need no or mild disease without functional limitation. <b>IV</b> needs disease that is a constant threat to life.</p><p class=\"rx-pearl\"><i>Functional limitation = ASA 3.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "functional",
+   "limitation",
+   "substantive"
+  ]
+ },
+ "S28-6": {
+  "rx": "<p class=\"rx-star\">★ <b>Increased likelihood of airway trauma during laryngoscopy and intubation</b> — a small mouth opening from <b>TMJ arthritis</b> is an anatomic problem that makes inserting the laryngoscope difficult, raising the risk of airway trauma and difficult intubation.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Ease of neck hyperextension improves visualization of the glottis</b> — TMJ arthritis limits mouth opening and does not help neck extension. <b>Laryngoscopy can be performed without major difficulty</b> — a limited mouth opening predicts difficult laryngoscopy. <b>Complete visualization of the uvula and posterior pharynx is expected</b> — a small opening hides them.</p><p class=\"rx-pearl\"><i>Limited mouth opening = difficult, traumatic laryngoscopy.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "anesthesia",
+   "difficult",
+   "extension",
+   "increasing",
+   "inserting",
+   "insertion",
+   "laryngoscope"
+  ]
+ },
+ "S28-13": {
+  "rx": "<p class=\"rx-star\">★ <b>Apices of the faucial tonsils, soft &amp; hard palate</b> — Mallampati class II shows the hard and soft palate, the <b>apices of the faucial pillars</b> and most of the uvula.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-13.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-13_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Apices to base of faucial tonsils, uvula, hard &amp; soft palate</b> is class I. <b>Base of uvula, soft and hard palate</b> is class III. <b>Hard palate</b> only is class IV.</p><p class=\"rx-pearl\"><i>Mallampati II = pillar apices, most of the uvula, both palates.</i></p>",
+  "also_rx": {},
+  "rx_src": []
+ },
+ "S28-76": {
+  "rx": "<p class=\"rx-star\">★ <b>III</b> — <b>poorly controlled diabetes</b> (poor compliance) is ASA 3.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-13.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-76.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>II</b> fits controlled diabetes or smoking alone. <b>IV</b> needs disease that is a constant threat to life, and <b>V</b> a moribund patient.</p><p class=\"rx-pearl\"><i>Poorly controlled DM = ASA 3.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "controlled"
+  ]
+ },
+ "S28-78": {
+  "rx": "<div class=\"rx-note\">Check: the induction details are from ANE 02, not ANE 01.</div><p class=\"rx-star\">★ <b>It has a faster and smoother onset of unconsciousness</b> — an IV induction agent acts within one <b>arm-brain circulation time</b>, so consciousness is lost quickly and without an excitement phase.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-78.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It provided superior hemodynamic stability.</b> — propofol lowers blood pressure. <b>It reduces the risk of awareness during intubation</b> — awareness depends on the depth of anesthesia, not the induction route. <b>It eliminates the need for airway manipulation</b> — IV induction still needs the airway managed.</p><p class=\"rx-pearl\"><i>Adults: IV induction for a fast, smooth loss of consciousness.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "02",
+   "anesthesia",
+   "arm-brain",
+   "circulation",
+   "consciousness",
+   "excitement",
+   "hemodynamically"
+  ]
+ },
+ "C28A-3": {
+  "rx": "<p class=\"rx-star\">★ <b>Refer to a specialist prior to surgery to minimize morbidity.</b> — when the evaluation detects a medical problem (uncontrolled hypertension, anemia, diabetes, heart disease), the patient is <b>referred to a specialist</b> so it can be treated or optimized before surgery; identifying patients whose outcomes will improve with a specific treatment is the first listed purpose.</p><ul><li>The other purposes: identify patients whose condition is so poor that surgery may hasten death without improving quality of life; uncover findings that change the anesthetic plan; estimate <b>anesthetic risk</b>; describe the proposed plan; provide psychological support; and obtain <b>informed consent</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Collect pertinent information about the companion.</b> and <b>Reveal the patient’s financial capacity to address the hospital expenses.</b> are not purposes of the evaluation. <b>Discuss the surgical risks for the operative technique.</b> is the surgeon's to discuss.</p><p class=\"rx-pearl\"><i>Preop evaluation finds problems and gets them optimized by specialists.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "anesthesiologist",
+   "anesthetic",
+   "condition",
+   "evaluator",
+   "hypertension",
+   "identifying",
+   "improvement",
+   "opportunity",
+   "optimized",
+   "psychological",
+   "treatment",
+   "uncontrolled"
+  ]
+ },
+ "C28A-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Difficult airway</b> — <b>obesity</b> plus <b>obstructive sleep apnea</b> raise the risk of airway obstruction and of difficult intubation and ventilation; this is the most critical concern.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-8.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Higher anesthetic requirements</b> — obesity can raise drug doses, but airway safety outweighs this. <b>Prolonged anesthetic recovery</b> — OSA predisposes to hypoventilation, but it is less critical than securing the airway. <b>Poor wound healing</b> — obesity raises the risk, but it is a postoperative, not an immediately life-threatening, concern.</p><p class=\"rx-pearl\"><i>Obesity + OSA: anticipate a difficult airway first.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "hypoventilation",
+   "immediate",
+   "intubation",
+   "life-threatening",
+   "obstruction",
+   "outweighs",
+   "postoperative",
+   "predisposes",
+   "rationale",
+   "ventilation"
+  ]
+ },
+ "C28B-6": {
+  "rx": "<p class=\"rx-star\">★ <b>Visibility of the tonsils and uvula</b> — Mallampati class I shows the entire palatal arch: hard and soft palate, <b>uvula</b> and the <b>faucial pillars</b>.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-8.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Inadequate visualization.</b> and <b>Complete obstruction</b> describe the opposite end of the scale. <b>Difficulty in tongue protrusion</b> is not what the class grades; the patient protrudes the tongue for every class.</p><p class=\"rx-pearl\"><i>Mallampati I = everything visible, easy intubation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "protrudes"
+  ]
+ },
+ "F27-2": {
+  "rx": "<p class=\"rx-star\">★ <b>Mallampati Class IV, TMD 5.5 cm, limited neck extension</b> — all three are difficult-airway criteria: <b>Mallampati 3–4</b> (poor view), a <b>short TMD</b> (limited space) and <b>limited neck extension</b> (poor alignment).</p><ul><li>Higher Mallampati classes (III and IV) mean less of the pharynx is visible.</li><li>A short TMD (&lt;6 cm) leaves limited space for the tongue and larynx during laryngoscopy.</li><li>Limited neck extension impairs alignment of the <b>oral, pharyngeal and laryngeal axes</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Mallampati Class II, TMD 6.5 cm, full neck extension</b> suggests an easier airway. <b>Mallampati Class III, TMD 7 cm, normal neck extension</b> — class III is moderately difficult, but the normal TMD and neck extension improve conditions. <b>Mallampati Class I, TMD 6 cm, limited neck extension</b> — the excellent Mallampati class and adequate TMD are favorable despite the limited extension.</p><p class=\"rx-pearl\"><i>Mallampati IV + short TMD + stiff neck = difficult airway.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "4",
+   "alignment",
+   "conditions",
+   "difficult-airway",
+   "difficulty",
+   "excellent",
+   "explanation",
+   "favorable",
+   "high-yield",
+   "intubation",
+   "laryngeal",
+   "laryngoscopy",
+   "moderately",
+   "pharyngeal",
+   "predictors",
+   "rationalization",
+   "structures",
+   "suggesting",
+   "visibility"
+  ]
+ },
+ "P27a-57": {
+  "rx": "<p class=\"rx-star\">★ <b>III</b> — severe COPD that limits her activities and requires frequent hospitalizations is severe systemic disease with substantive <b>functional limitation</b>.</p><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> and <b>II</b> need no or mild disease. <b>IV</b> needs disease that is a constant threat to life.</p><p class=\"rx-pearl\"><i>Severe COPD limiting activity = ASA 3.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "classified",
+   "functional",
+   "limitation",
+   "reflecting",
+   "substantive"
+  ]
+ },
+ "P27a-62": {
+  "rx": "<div class=\"rx-warn\">⚠ Check this key: the usual cessation timeline has heart rate and blood pressure falling about 20 minutes after the last cigarette and taste and smell improving only after about 2 days. The ANE 01 trans gives only the 6–8 week rule.</div><p class=\"rx-star\">★ <b>Taste and smell have improved</b> — the samplex reasons that the senses of taste and smell improve as the acute effects of <b>nicotine</b> wear off.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Secretions are diminished</b> takes <b>6–8 weeks</b>. <b>Carboxyhemoglobin levels are at its lowest</b> takes hours, not 20 minutes. <b>Heart rate and blood pressure remain elevated</b> is the opposite of what happens.</p><p class=\"rx-pearl\"><i>After 20 minutes heart rate and BP fall; secretions take 6–8 weeks.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "2",
+   "6",
+   "8",
+   "cessation",
+   "improving",
+   "perception"
+  ]
+ },
+ "P27a-65": {
+  "rx": "<p class=\"rx-star\">★ <b>To estimate risk for cardiovascular complications</b> — the cardiovascular evaluation identifies patients at higher risk of adverse cardiac events, finds those who will benefit from a <b>cardiac intervention</b> before surgery, and defines the perioperative risk.</p><p class=\"rx-why\"><b>Why not the others: </b><b>To measure the blood pressure</b>, <b>To detect murmurs</b> and <b>To determine the functional capacity</b> are parts of the evaluation that serve this objective, not the objective itself.</p><p class=\"rx-pearl\"><i>Cardiac evaluation = estimate cardiovascular risk.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "evaluation",
+   "intervention",
+   "perioperative"
+  ]
+ },
+ "P27a-96": {
+  "rx": "<div class=\"rx-note\">Check: psychiatric conditions are not classed in the ANE 01 trans.</div><p class=\"rx-star\">★ <b>True</b> — the samplex classes an <b>anxiety disorder</b> as <b>mild systemic disease</b>, <b>ASA II</b>; anxiety alone does not make a patient <b>ASA III</b> or higher unless there are <b>significant comorbidities</b>.</p><p class=\"rx-why\"><b>Why not False: False would make an anxiety disorder no systemic disease at all (ASA I), but the samplex and its other versions treat it as mild systemic disease.</b></p><p class=\"rx-pearl\"><i>Anxiety disorder alone = ASA II (per the samplex).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "accompanied",
+   "accordingly",
+   "anesthesiologists",
+   "categorize",
+   "classification",
+   "comorbidities",
+   "conditions",
+   "important",
+   "indicates",
+   "psychiatric",
+   "significant"
+  ]
+ },
+ "P27a-97": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — Mallampati class II predicts <b>relatively easy intubation</b>; only classes <b>3 and 4</b> are difficult-airway criteria.</p><ul><li>The <b>Mallampati classification</b> predicts the <b>ease of intubation</b> from the <b>visibility</b> of the oral structures.</li></ul><p class=\"rx-why\"><b>Why not True: True would make class II a difficult airway, but the trans lists only Mallampati class 3 or 4 among the criteria for difficult intubation.</b></p><p class=\"rx-pearl\"><i>Mallampati I–II easy; III–IV difficult.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "4",
+   "classification",
+   "difficult-airway",
+   "indicates",
+   "intubation",
+   "management",
+   "relatively",
+   "structures",
+   "visibility"
+  ]
+ },
+ "P27b-1": {
+  "rx": "<p class=\"rx-star\">★ <b>II</b> — <b>controlled hypertension</b> (good compliance) is mild systemic disease without functional limitation; her BMI (about 20) is normal.</p><ul><li>The ASA classification categorizes a patient's health status to predict perioperative risk; ASA II includes mild to moderate systemic disease that is well-controlled, or significant risk factors.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> is a normal, healthy patient. <b>III</b> is severe systemic disease with functional limitation. <b>IV</b> is severe disease that is a constant threat to life.</p><p class=\"rx-pearl\"><i>Controlled hypertension = ASA II.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "20",
+   "categorizes",
+   "functional",
+   "high-yield",
+   "limitation",
+   "limitations",
+   "perioperative",
+   "rationalization",
+   "significant",
+   "well-controlled"
+  ]
+ },
+ "P27b-2": {
+  "rx": "<p class=\"rx-star\">★ <b>III</b> — <b>poorly controlled</b> type 2 diabetes and symptomatic coronary disease (occasional, stable <b>angina</b>) are severe systemic disease that limits activity but is not incapacitating.</p><ul><li>Uncontrolled chronic diseases or symptomatic moderate-to-severe systemic disease typically classify a patient as ASA III.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> is a healthy patient. <b>II</b> is mild or controlled disease; poorly controlled diabetes and angina are more severe. <b>IV</b> is life-threatening systemic disease.</p><p class=\"rx-pearl\"><i>Poorly controlled DM + stable angina = ASA III.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "description",
+   "functional",
+   "high-yield",
+   "incapacitating",
+   "incorrect",
+   "life-threatening",
+   "limitation",
+   "moderate-to-severe",
+   "rationalization",
+   "representing",
+   "significant",
+   "symptomatic",
+   "typically",
+   "uncontrolled"
+  ]
+ },
+ "P27b-7": {
+  "rx": "<div class=\"rx-note\">Check: long-term cessation benefits are not in the ANE 01 trans, which gives only the 6–8 week rule.</div><p class=\"rx-star\">★ <b>Risk of stroke is the same as a non-smoker</b> — within <b>5 to 15 years</b> of quitting, the risk of stroke falls to that of a non-smoker, and 5 years is within this window.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Risk of coronary artery disease is reduced by half</b> — the added CAD risk is halved after <b>1 year</b> and takes about <b>15 years</b> to reach a non-smoker's. <b>Risk of lung cancer is eliminated</b> — the risk of dying of lung cancer halves after about 10 years but stays above a never-smoker's. <b>Heart rate and blood pressure are unaffected</b> — they normalize within hours to days of quitting.</p><p class=\"rx-pearl\"><i>5 years after quitting: stroke risk equals a non-smoker's.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "1",
+   "10",
+   "15",
+   "6",
+   "8",
+   "cessation",
+   "continues",
+   "indicates",
+   "long-term",
+   "never-smoker",
+   "nonsmoker",
+   "normalize",
+   "positively",
+   "reduction",
+   "significantly",
+   "timeframe",
+   "typically"
+  ]
+ },
+ "P27b-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Initiating lung expansion techniques during preoperative and postoperative periods</b> — <b>incentive spirometry</b>, <b>deep breathing</b> and early mobilization improve lung volumes and prevent atelectasis and pneumonia; they are the measure available in an emergency.</p><ul><li>He has several risk factors for postoperative pulmonary complications: smoking, <b>COPD</b> and <b>OSA</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Delaying surgery until smoking cessation is achieved</b> — cessation is ideal but not feasible for an emergency, which must not be delayed. <b>Choosing only neuraxial anesthesia to prevent respiratory failure</b> — it reduces some risks but does not guarantee prevention in underlying lung disease. <b>Avoiding the use of opioids to eliminate the risk of respiratory depression</b> may leave inadequate analgesia and lead to hypoventilation.</p><p class=\"rx-pearl\"><i>Pulmonary risk you can't delay away: lung expansion before and after surgery.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "appropriate",
+   "atelectasis",
+   "available",
+   "beneficial",
+   "breathing",
+   "completely",
+   "conditions",
+   "essential",
+   "exercises",
+   "guarantee",
+   "high-risk",
+   "high-yield",
+   "hypoventilation",
+   "implementing",
+   "important",
+   "improving",
+   "inadequate",
+   "incentive",
+   "including",
+   "maneuvers",
+   "mobilization",
+   "pneumonia",
+   "postoperatively",
+   "pre-existing",
+   "preventing",
+   "prevention",
+   "rationalization",
+   "spirometry",
+   "subsequent",
+   "underlying"
+  ]
+ },
+ "P27b-9": {
+  "rx": "<p class=\"rx-star\">★ <b>Reschedule surgery and immediately manage the medical conditions of the patient.</b> — increased work of breathing and bipedal edema mean <b>decompensated heart failure</b>; an <b>urgent</b> (not emergent) case allows time to optimize it first.</p><ul><li>Operating in a decompensated state significantly increases perioperative morbidity and mortality. Elective or urgent surgery in uncompensated severe systemic disease is delayed until the condition is optimized.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Proceed with surgery under spinal anesthesia to reduce cardiopulmonary risk.</b> — proceeding while decompensated is risky whatever the technique. <b>Proceed as planned and give diuretics intraoperatively.</b> does not address the decompensated state. <b>Cancel surgery indefinitely due to high perioperative risk</b> — indefinite cancellation is unnecessary.</p><p class=\"rx-pearl\"><i>Decompensated heart failure before urgent surgery: optimize first.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "canceling",
+   "comorbidities",
+   "condition",
+   "considered",
+   "controlled",
+   "decompensated",
+   "emergency",
+   "high-yield",
+   "increases",
+   "life-saving",
+   "morbidity",
+   "mortality",
+   "necessary",
+   "non-emergency",
+   "optimized",
+   "optimizing",
+   "proceeding",
+   "rationalization",
+   "regardless",
+   "respiratory",
+   "significant",
+   "significantly",
+   "technique",
+   "uncompensated",
+   "undergoing",
+   "underlying"
+  ]
+ },
+ "P27b-10": {
+  "rx": "<p class=\"rx-star\">★ <b>Identifying bleeding or clotting disorders</b> — a history of <b>DVT</b> shows a tendency to clot, and an <b>epidural</b> needs needle placement near the spine, so both clotting risk and bleeding risk (spinal or epidural <b>hematoma</b>) must be assessed.</p><ul><li>Hemostatic status and the timing of <b>anticoagulants</b> decide the risk of a neuraxial block.</li><li>Preoperative hematologic assessment guides <b>thromboprophylaxis</b> and the suitability of regional techniques.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Determining the patient's nutritional status and iron levels</b> relates to anemia. <b>Assessing the risk of postoperative infection</b> is separate. <b>Evaluating electrolyte imbalances affecting cardiac function</b> is assessed biochemically. None is why the hematologic history matters before an epidural.</p><p class=\"rx-pearl\"><i>Before a neuraxial block: check bleeding and clotting status.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesia",
+   "anticoagulant",
+   "assessment",
+   "biochemically",
+   "complications",
+   "consequences",
+   "considering",
+   "decisions",
+   "developing",
+   "electrolytes",
+   "elsewhere",
+   "especially",
+   "evaluation",
+   "hemostatic",
+   "high-yield",
+   "highlights",
+   "hypercoagulability",
+   "important",
+   "indicates",
+   "neuraxial",
+   "nutrition",
+   "particularly",
+   "placement",
+   "potential",
+   "preoperative",
+   "propensity",
+   "prothrombotic",
+   "rationalization",
+   "regarding",
+   "suitability",
+   "techniques",
+   "thromboprophylaxis",
+   "underlying",
+   "understand"
+  ]
+ },
+ "P27b-11": {
+  "rx": "<p class=\"rx-star\">★ <b>Include alternative anesthetic techniques, benefits, risks, and complications</b> — these are the trans's elements of <b>informed consent</b>; an open, thorough discussion lets the patient ask questions and take part in the decision.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Discussion should focus on benefits</b> is incomplete and misleading. <b>Omit the topic concerning possible side effects to reduce the patient's anxiety</b> violates the principles of informed consent. <b>Give a general overview to avoid overwhelming the patient</b> may not answer specific concerns or give enough information for an informed decision.</p><p class=\"rx-pearl\"><i>Consent discussion: options, benefits, risks and complications.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "addressing",
+   "communication",
+   "comprehensive",
+   "decision-making",
+   "different",
+   "effective",
+   "effectively",
+   "essential",
+   "explaining",
+   "high-yield",
+   "including",
+   "incomplete",
+   "individual",
+   "information",
+   "misleading",
+   "participate",
+   "potential",
+   "preoperative",
+   "principles",
+   "procedure",
+   "questions",
+   "rationalization",
+   "sufficient"
+  ]
+ },
+ "P27b-12": {
+  "rx": "<p class=\"rx-star\">★ <b>A detailed discussion of ou an awake intubation in a burn patient with severe neck contracture is essential.</b> — in severe neck contracture an <b>awake intubation</b> may be the safest approach, and the specific technique, its risks and the reason for it are material to consent.</p><ul><li>The level of detail should match the complexity and risks of the procedure; consent is a collaborative process ending in a <b>voluntary decision</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>A waiver must be obtained if the patient refuses to cooperate in the consent process.</b> — the patient has the <b>right to refuse</b>; no waiver is obtained. <b>The informed consent is skipped during emergency cases.</b> — consent is still obtained if time permits, perhaps abbreviated. <b>The anesthesiologist's choice is upheld when the patient declines the anesthetic technique.</b> — patient <b>autonomy</b> is paramount; alternatives are explored.</p><p class=\"rx-pearl\"><i>High-risk techniques like awake intubation need a detailed consent.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abbreviated",
+   "alternatives",
+   "clinically",
+   "collaborative",
+   "complexity",
+   "component",
+   "discussing",
+   "high-risk",
+   "high-yield",
+   "indicated",
+   "information",
+   "paramount",
+   "procedure",
+   "procedures",
+   "proportionate",
+   "rationalization",
+   "sufficient",
+   "voluntary"
+  ]
+ },
+ "P27b-15": {
+  "rx": "<div class=\"rx-note\">The trans’s drug for gastric volume and acidity, a PPI, is not offered.</div><p class=\"rx-star\">★ <b>Ondansetron</b> — of the choices, only the <b>serotonin antagonist</b> is on the trans premedication list; preventing nausea and vomiting reduces one pathway to aspiration.</p><ul><li>Aspiration prophylaxis in GERD mainly reduces gastric acidity and volume (<b>H2 blockers, PPIs</b>) or speeds gastric emptying (<b>prokinetics</b>); antiemetics help by preventing emesis.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Opioid</b> delays gastric emptying, increasing risk. <b>Dexamethasone</b> is also on that list but is given for PONV, not mainly for aspiration. <b>Ephedrine</b> is a vasopressor for blood pressure support.</p><p class=\"rx-pearl\"><i>GERD premed: PPI/H2 blocker; of these choices, ondansetron.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "antagonist",
+   "antiemetic",
+   "antiemetics",
+   "aspirating",
+   "high-yield",
+   "increased",
+   "increasing",
+   "medications",
+   "premedication",
+   "preventing",
+   "prokinetics",
+   "properties",
+   "prophylaxis",
+   "rationalization",
+   "serotonin",
+   "vasopressor"
+  ]
+ },
+ "P27b-20": {
+  "rx": "<div class=\"rx-warn\">⚠ The samplex’s own rationale argues for a prokinetic before anesthesia (RSI is an induction technique, not a preoperative intervention); the key stays as printed.</div><p class=\"rx-star\">★ <b>Proceed with rapid sequence induction (RSI) and intubation due to aspiration risk.</b> — uncontrolled reflux (frequent nighttime symptoms despite omeprazole) and obesity are aspiration risks that call for careful airway management at induction.</p><ul><li>Strategies against aspiration in high-risk patients (GERD, obesity): <b>NPO</b> status, drugs that reduce gastric acidity and volume (<b>H2 blockers, PPIs</b>), and <b>prokinetic</b> agents.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Administer a prokinetic agent like metoclopramide before anesthesia.</b> — the samplex's own rationale favors it: it speeds gastric emptying before induction. <b>Delay surgery until GERD symptoms are fully controlled with medication.</b> may be ideal but unnecessary if other measures reduce the risk. <b>Avoid general anesthesia and proceed with regional anesthesia.</b> is not suitable for all laparoscopic procedures.</p><p class=\"rx-pearl\"><i>Uncontrolled GERD: protect the airway with RSI.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "additional",
+   "adequately",
+   "administering",
+   "beforehand",
+   "considered",
+   "high-risk",
+   "high-yield",
+   "increasing",
+   "management",
+   "medications",
+   "necessary",
+   "preferences",
+   "procedures",
+   "rationale",
+   "rationalization",
+   "strategies",
+   "technique",
+   "uncontrolled"
+  ]
+ },
+ "P27b-77": {
+  "rx": "<div class=\"rx-warn\">⚠ The upper lip bite test is also an airway test in the ANE 01 trans, so two choices fit; the key stays as printed.</div><p class=\"rx-star\">★ <b>Neck circumference</b> — a neck circumference over <b>40 cm</b> is a criterion for difficult intubation and is associated with <b>obstructive sleep apnea</b>.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Lehane-McCormack</b> (Cormack–Lehane) grades the view at laryngoscopy, not the preoperative assessment. <b>Clubbing of fingers</b> is a sign of chronic lung or heart disease, not an airway predictor. <b>Upper lip bite test</b> is also an airway test in the trans.</p><p class=\"rx-pearl\"><i>Neck circumference >40 cm predicts difficult intubation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "40",
+   "assessment",
+   "associated",
+   "criterion",
+   "difficult",
+   "increased",
+   "intubation",
+   "laryngoscopy",
+   "management",
+   "obstructive",
+   "parameter",
+   "predictor",
+   "preoperative",
+   "rationalization"
+  ]
+ },
+ "P27b-80": {
+  "rx": "<p class=\"rx-star\">★ <b>Above normal</b> — BMI = weight (kg) ÷ height (m)² = 80 ÷ 1.6² = 80 ÷ 2.56 = <b>31.25 kg/m²</b>, in the <b>obese</b> range (the trans uses BMI over 26, or 25 or more in the Asia-Pacific).</p><p class=\"rx-why\"><b>Why not the others: </b><b>Below normal</b> and <b>Normal</b> — 31 kg/m² is well above the normal range.</p><p class=\"rx-pearl\"><i>BMI = kg ÷ m²; ≥25 is obese in the Asia-Pacific.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.6",
+   "2",
+   "2.56",
+   "25",
+   "26",
+   "31",
+   "31.25",
+   "asia-pacific",
+   "calculated",
+   "rationalization"
+  ]
+ },
+ "C27A-3": {
+  "rx": "<div class=\"rx-note\">Check: anemia is not classed in the trans.</div><p class=\"rx-star\">★ <b>II</b> — the samplex treats <b>anemia</b> as <b>mild systemic disease</b>: more than ASA 1, but not a constant threat to life.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27A-3.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> — anemia is a systemic disease. <b>III</b> and <b>IV</b> need severe disease with functional limitation or a threat to life.</p><p class=\"rx-pearl\"><i>Mild anemia = ASA 2 (per the samplex).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "3",
+   "considered",
+   "functional",
+   "limitation"
+  ]
+ },
+ "C27A-4": {
+  "rx": "<p class=\"rx-star\">★ <b>Assess patient's risk for PONV and institute preventive measures.</b> — part of the assessment is how the patient reacted to <b>previous anesthetics and medications</b>; patients at high risk get <b>serotonin antagonists</b>, antiemetics and <b>dexamethasone</b>.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Reassure patient that it rarely occurs.</b> — PONV is common and should not be dismissed. <b>Avoid discussing to prevent anxiety.</b> — side effects are part of the consent discussion. <b>Inform of its unpredictability.</b> gives no plan; PONV risk can be assessed and reduced.</p><p class=\"rx-pearl\"><i>Worried about PONV: assess the risk and give prophylaxis.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetics",
+   "antagonists",
+   "antiemetics",
+   "assessment",
+   "dexamethasone",
+   "discussion",
+   "dismissed",
+   "medications",
+   "operations",
+   "post-operatively",
+   "pre-operative",
+   "serotonin"
+  ]
+ },
+ "C27A-7": {
+  "rx": "<p class=\"rx-star\">★ <b>relative ease of intubation</b> — an <b>interincisor gap</b> of 3 fingerbreadths (3 cm) or more predicts easy intubation.</p><ul><li>Intubation is predicted to be easy with an interincisor gap <b>&gt;3 cm</b>, a <b>thyromental distance &gt;3 fingerbreadths or &gt;6.5 cm</b>, and <b>head and neck extension &gt;30°</b> from neutral.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27A-7.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>minimal risk for aspiration</b> — aspiration risk depends on fasting and GI conditions, not mouth opening. <b>need for a bigger size endotracheal tube</b> — tube size is not decided by mouth opening. <b>difficult bag-mask ventilation</b> — a good mouth opening is reassuring.</p><p class=\"rx-pearl\"><i>Mouth opening ≥3 fingerbreadths = easy intubation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "30",
+   "6.5",
+   "conditions",
+   "extension",
+   "interincisor",
+   "predictive",
+   "reassuring",
+   "thyromental"
+  ]
+ },
+ "C27A-9": {
+  "rx": "<p class=\"rx-star\">★ <b>Reassure patient by providing further information and alternatives.</b> — consent includes the <b>alternatives</b>, and the patient's <b>autonomy</b> is respected.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27A-7.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27A-9.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Convince patient about the original anesthesia plan.</b> and <b>Proceed with the original anesthesia plan.</b> ignore the patient's autonomy. <b>Forgo discussion of alternatives.</b> — alternatives must be discussed.</p><p class=\"rx-pearl\"><i>Patient worried about a technique: more information and alternatives.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "respected"
+  ]
+ },
+ "C27B-1": {
+  "rx": "<p class=\"rx-star\">★ <b>consider alternative airway management techniques</b> — <b>Mallampati class IV</b> predicts very difficult intubation, so advanced airway equipment and techniques are prepared.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27B-1.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>proceed with the usual induction and intubation</b> ignores the predicted difficult airway. <b>cancel the surgery due to potentially difficult intubation</b> — a difficult airway is planned for, not a reason to cancel. <b>reassess the Mallampati score once patient is sedated</b> — the test needs an awake, cooperative patient who sits up and protrudes the tongue.</p><p class=\"rx-pearl\"><i>Mallampati IV: plan an alternative airway technique.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "cooperative",
+   "equipment",
+   "predicted",
+   "protrudes"
+  ]
+ },
+ "C27B-3": {
+  "rx": "<p class=\"rx-star\">★ <b>IV</b> — a stroke <b>less than 3 months</b> ago (recent CVA or TIA) is ASA 4.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27B-2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1</b> and <b>II</b> need no or mild disease. <b>III</b> would fit a stroke or TIA more than 3 months ago, or poorly controlled diabetes (high HbA1c) alone.</p><p class=\"rx-pearl\"><i>Stroke <3 months ago = ASA 4.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "4",
+   "controlled"
+  ]
+ },
+ "C27B-4": {
+  "rx": "<p class=\"rx-star\">★ <b>administer bronchodilators and corticosteroids and reassess</b> — medical management of asthma is <b>optimized</b> before surgery to avoid <b>bronchospasm</b> during airway manipulation; if control is suboptimal, bronchodilators and steroids are started.</p><ul><li>The risk of postoperative respiratory complications rises with <b>ASA 3 and 4</b> (severe disease with functional limitation, or a constant threat to life), cigarette smoking, surgery <b>&gt;4 hours</b>, certain operations (abdominal, thoracic, aortic aneurysm, head and neck, emergency) and general versus regional anesthesia.</li><li>Prevention: <b>stop smoking</b> at least 6–8 weeks before the operation (educate the patient on the benefits); <b>lung expansion</b> by deep full breaths continued after surgery, ambulation as soon as possible from postoperative day 1 if the surgeon allows and pain is controlled, and <b>incentive spirometry</b>.</li><li>Use analgesia appropriately and monitor patients at risk of respiratory depression, such as those with <b>obstructive sleep apnea</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>use inhaler on the day of surgery and proceed as planned.</b> — a recent attack means the asthma is not yet optimized. <b>cancel the surgery and refer to a pulmonologist</b> — the asthma can be optimized; it is no reason to cancel. <b>avoid general anesthesia but may proceed using regional anesthesia</b> — changing the technique does not optimize the airway disease.</p><p class=\"rx-pearl\"><i>Recent asthma attack before elective surgery: bronchodilators + steroids, then reassess.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "3",
+   "4",
+   "6",
+   "8",
+   "abdominal",
+   "analgesia",
+   "appropriate",
+   "atelectasis",
+   "breathing",
+   "bronchospasm",
+   "cessation",
+   "cigarette",
+   "complications",
+   "contraindication",
+   "depression",
+   "discontinue",
+   "emergency",
+   "encourage",
+   "encouraged",
+   "expansion",
+   "functional",
+   "incentive",
+   "increased",
+   "limitation",
+   "management",
+   "manipulation",
+   "monitoring",
+   "obstructive",
+   "operation",
+   "optimized",
+   "post-operatively",
+   "postoperative",
+   "prevention",
+   "pulmonary",
+   "respiratory",
+   "secretions",
+   "spirometry",
+   "suboptimal",
+   "substantive",
+   "surgeries",
+   "technique",
+   "techniques"
+  ]
+ },
+ "C27B-5": {
+  "rx": "<p class=\"rx-star\">★ <b>postpone surgery and optimize cardiac status</b> — chest pain on exertion identifies a patient who may benefit from <b>cardiac evaluation or intervention</b> before elective surgery.</p><ul><li>The cardiovascular history covers <b>coronary artery disease</b>, angina (stable or unstable), recent MI, exercise tolerance (failure to climb at least 3 flights of stairs) and hypertension (highest BP, control, compliance, hospital confinement for CVA).</li><li>Elective surgery can be postponed for <b>6 weeks after a recent MI</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>proceed with surgery under close monitoring of BP and HR</b>, <b>perform surgery under ultrasound guided peripheral nerve block</b> and <b>administer analgesics intraoperatively to prevent chest pain</b> do not treat the unoptimized coronary disease.</p><p class=\"rx-pearl\"><i>Exertional angina before elective surgery: postpone and optimize.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "6",
+   "cardiovascular",
+   "compliance",
+   "confinement",
+   "controlled",
+   "determining",
+   "hypertension",
+   "identifies",
+   "intervention",
+   "intraoperative",
+   "manifested",
+   "postponed",
+   "surgeries",
+   "tolerance",
+   "uncontrolled",
+   "unoptimized"
+  ]
+ },
+ "C27B-8": {
+  "rx": "<div class=\"rx-note\">Check: the ANE 01 trans mentions checking the curvature but not these risks.</div><p class=\"rx-star\">★ <b>difficulty in locating the midline for proper needle placement</b> — <b>scoliosis</b> deviates the spine sideways and distorts the landmarks, so finding the target (CSF in the <b>subarachnoid space</b>) is difficult; the back is examined for curvature and interspaces before a neuraxial block.</p><p class=\"rx-why\"><b>Why not the others: </b><b>possibility of altered drug absorption due to spinal curvature</b> is not the concern. <b>increased risk of nerve injury during needle insertion</b> and <b>increased likelihood of spinal cord puncture</b> are not specific to scoliosis; the main problem is finding the interspace.</p><p class=\"rx-pearl\"><i>Scoliosis: the challenge is finding the midline.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "alteration",
+   "anesthesia",
+   "condition",
+   "deviation",
+   "difficult",
+   "interspace",
+   "interspaces",
+   "landmarks",
+   "performing",
+   "subarachnoid"
+  ]
+ },
+ "C27B-10": {
+  "rx": "<p class=\"rx-star\">★ <b>respect patient's decision and offer an alternative technique</b> — if the patient still does not agree after the benefits and risks are explained, the decision is respected (<b>principle of autonomy</b>).</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C27B-10.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>proceed with the technique as it is the best option</b> and <b>convince the patient that the technique is safe</b> disregard the refusal. <b>reschedule the surgery to give patient time to think</b> is not needed when an acceptable alternative exists.</p><p class=\"rx-pearl\"><i>Patient refuses a technique: respect it and offer an alternative.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "acceptable",
+   "anesthesiologist",
+   "disregard",
+   "informing",
+   "particular",
+   "principle"
+  ]
+ },
+ "C27C-1": {
+  "rx": "<p class=\"rx-star\">★ <b>Consider other predictors of difficult airway prior to anesthetic plan.</b> — Mallampati class 4 predicts significant difficulty, and the trans combines it with the interincisor gap and other tests to raise its <b>predictive value</b>; the plan is based on a comprehensive airway assessment.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Proceed with routine intubation after induction of anesthesia.</b> ignores the high likelihood of a difficult airway; visibility is severely limited. <b>Choose awake fiberoptic intubation to avoid potential airway obstruction.</b> is safer for difficult airways but not the first step for every class 4 patient; it depends on the full assessment. <b>Use rapid sequence induction to immediately paralyze the patient.</b> — paralysis before the airway is ensured could end in obstruction and failure to intubate.</p><p class=\"rx-pearl\"><i>Mallampati 4: look at the other predictors before choosing the airway plan.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "33",
+   "331",
+   "anatomical",
+   "assessment",
+   "catastrophic",
+   "challenging",
+   "complications",
+   "comprehensive",
+   "dangerous",
+   "difficulties",
+   "difficulty",
+   "experience",
+   "immediate",
+   "including",
+   "incorrect",
+   "interincisor",
+   "likelihood",
+   "paralysis",
+   "potentially",
+   "predictive",
+   "significant",
+   "structures",
+   "typically",
+   "visibility"
+  ]
+ },
+ "C27C-3": {
+  "rx": "<p class=\"rx-star\">★ <b>III</b> — obesity, an elevated <b>HbA1c</b> and <b>COPD</b> together are severe systemic disease with substantive functional limitation.</p><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> is a normal, healthy patient. <b>II</b> is mild systemic disease (controlled hypertension, mild obesity). <b>IV</b> is severe disease that is a constant threat to life, which does not fit his current status.</p><p class=\"rx-pearl\"><i>Several uncontrolled conditions with limitation = ASA III.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "applicable",
+   "classifications",
+   "controlled",
+   "functional",
+   "hypertension",
+   "limitation",
+   "limitations",
+   "substantive"
+  ]
+ },
+ "C27C-4": {
+  "rx": "<p class=\"rx-star\">★ <b>Discuss expected results and possible side effects and complications.</b> — these are elements of the consent discussion; explaining them answers the patient's specific concern about the <b>needle puncture</b>, relieves fear and builds understanding.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Reassure patient.</b> alone does not answer the specific concern. <b>Avoid details since this will promote further anxiety.</b> withholds information the patient is entitled to. <b>Inform patient of its unpredictability.</b> gives no useful information.</p><p class=\"rx-pearl\"><i>Answer a patient's fear with the expected results and possible complications.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "addresses",
+   "alleviate",
+   "associated",
+   "carefully",
+   "comprehensive",
+   "considered",
+   "discussion",
+   "explaining",
+   "expresses",
+   "information",
+   "punctures",
+   "reassurance",
+   "understanding",
+   "withholds"
+  ]
+ },
+ "C27C-9": {
+  "rx": "<p class=\"rx-star\">★ <b>Encourage deep breathing exercises and incentive spirometry.</b> — a <b>smoker with OSA</b> is at risk of postoperative respiratory complications, and <b>lung expansion</b> techniques are the trans's preventive measure.</p><ul><li>Deep breathing expands the lungs and improves oxygenation, and it can calm the patient's anxiety about anesthesia.</li><li>Incentive spirometry prevents <b>atelectasis</b>, a common postoperative complication in at-risk patients, and gives the patient a role in recovery and a sense of control.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Postpone surgery until patient is relieved of anxiety.</b> — anxiety is addressed by explanation and calming techniques; it is no reason to postpone. <b>Request for chest X-ray.</b> may be warranted with severe pulmonary issues but is not routine and does not address the concern. <b>Exclude discussion of alternatives.</b> — alternatives are part of consent, and open communication builds trust.</p><p class=\"rx-pearl\"><i>Smoker with OSA: deep breathing and incentive spirometry.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "addressed",
+   "addressing",
+   "advisable",
+   "alleviate",
+   "anesthesia",
+   "anxiety-reducing",
+   "appropriate",
+   "atelectasis",
+   "communication",
+   "complication",
+   "complications",
+   "considerations",
+   "decisions",
+   "education",
+   "effective",
+   "encouraging",
+   "especially",
+   "expansion",
+   "explanation",
+   "fostering",
+   "immediate",
+   "implemented",
+   "important",
+   "indications",
+   "involvement",
+   "necessary",
+   "obstructive",
+   "oxygenation",
+   "postoperative",
+   "postponing",
+   "preventive",
+   "providing",
+   "pulmonary",
+   "respiratory",
+   "routinely",
+   "situations",
+   "techniques",
+   "warranted"
+  ]
+ },
+ "C27D-5": {
+  "rx": "<p class=\"rx-star\">★ <b>6 hours.</b> — <b>soymilk</b> is nonhuman milk, which needs a 6-hour fast like formula and a light meal.</p><ul><li>Fasting before induction: <b>8 hours</b> for fatty meals, fried food and meat; <b>6 hours</b> for nonhuman milk (including <b>soymilk</b>), formula and light meals (a usual full meal); <b>4 hours</b> for breast milk; <b>2 hours</b> for clear liquids (water, soda, juices without pulp, tea, black coffee without milk), following the American Society of Anesthesiologists guidelines.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>2 hours.</b> is for clear liquids. <b>4 hours.</b> is for breast milk. <b>8 hours.</b> is for a fatty meal, fried food or meat.</p><p class=\"rx-pearl\"><i>Soymilk = nonhuman milk = 6 hours.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "explanation",
+   "including",
+   "induction",
+   "requirements"
+  ]
+ },
+ "C27D-6": {
+  "rx": "<p class=\"rx-star\">★ <b>Partial visibility of the tonsils and uvula.</b> — Mallampati class II shows the hard and soft palate, the <b>apices of the faucial pillars</b> and <b>most of the uvula</b>; it suggests relatively easy intubation, though the tongue may obstruct part of the view.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Adequate visualization.</b> is class I. <b>Complete obstruction of the oropharyngeal structures.</b> is not a Mallampati class. <b>Difficulty in tongue protrusion.</b> is not what the class grades.</p><p class=\"rx-pearl\"><i>Mallampati II = partial view of pillars and uvula.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "classification",
+   "indicates",
+   "intubation",
+   "relatively"
+  ]
+ },
+ "C26B-1": {
+  "rx": "<p class=\"rx-star\">★ <b>ASA 3</b> — <b>poorly controlled</b> (gestational) diabetes is ASA 3, so she is no longer a normal healthy pregnant patient.</p><div class=\"rx-tbl\"><table><thead><tr><th>ASA PS</th><th>Definition</th><th>Examples</th></tr></thead><tbody><tr><td>1</td><td><b>Normal, healthy</b></td><td>Healthy; non-smoker; no or minimal alcohol (1 shot of soju is not minimal)</td></tr><tr><td>2</td><td><b>Mild systemic disease</b></td><td>Controlled HTN or DM; BMI 30–40; current smoker; social drinker; normal healthy pregnancy</td></tr><tr><td>3</td><td><b>Severe systemic disease</b>, substantive functional limitations</td><td>Poorly controlled HTN or DM; active hepatitis; alcohol dependence; substance abuse; BMI ≥40</td></tr><tr><td>4</td><td>Severe systemic disease, <b>constant threat to life</b></td><td>MI; recent (&lt;3 months) coronary vascular accident or TIA; sepsis; CKD with irregularly scheduled dialysis</td></tr><tr><td>5</td><td><b>Moribund</b>, not expected to survive without the operation</td><td>Ruptured abdominal/thoracic aneurysm; massive trauma; intracranial bleed with mass effect; ischemic bowel with multi-organ failure; ruptured viscus; ruptured uterus</td></tr><tr><td>6</td><td>Declared <b>brain-dead</b>, organs removed for donation</td><td>Organ donors</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>ASA 1</b> is a normal, healthy patient. <b>ASA 2</b> would fit a normal healthy pregnancy or controlled diabetes. <b>ASA 4</b> needs disease that is a constant threat to life.</p><p class=\"rx-pearl\"><i>Pregnancy alone = ASA 2; with poorly controlled DM = ASA 3.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "30",
+   "40",
+   "5",
+   "6",
+   "abdominal",
+   "anesthesia",
+   "brain-dead",
+   "classified",
+   "considered",
+   "dependence",
+   "functional",
+   "hepatitis",
+   "infarction",
+   "intracranial",
+   "irregular",
+   "limitations",
+   "multi-organ",
+   "myocardial",
+   "non-alcoholic",
+   "non-smoker",
+   "operation",
+   "substance",
+   "substantive"
+  ]
+ },
+ "C26B-3": {
+  "rx": "<p class=\"rx-star\">★ <b>Intubation can be potentially difficult</b> — a high BMI, a <b>neck circumference &gt;40 cm</b> and a <b>large tongue</b> are all criteria for difficult intubation.</p><ul><li>Criteria for difficult intubation: mouth opening or <b>inter-incisor gap &lt;3 cm</b> (3 fingerbreadths inside the mouth); <b>TMD &lt;6.5 cm</b>; <b>Mallampati 3 or 4</b>; <b>neck circumference &gt;40 cm</b>; limited TMJ or atlanto-occipital movement; a <b>large tongue</b>; and <b>BMI &gt;26 kg/m²</b> (the stricter Asia-Pacific parameter counts ≥25 kg/m² as obese).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>The uvula will be completely visible on direct laryngoscopy</b> — a large tongue hides the pharynx. <b>Oxygen saturation can be maintained easily at 100%</b> and <b>Bag-mask ventilation will be easy</b> — obesity and a large tongue make ventilation harder.</p><p class=\"rx-pearl\"><i>Obese, thick neck, big tongue = difficult intubation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "25",
+   "26",
+   "3",
+   "4",
+   "6.5",
+   "asia-pacific",
+   "atlanto-occipital",
+   "considered",
+   "fingerbreadths",
+   "inter-incisor",
+   "mallampati",
+   "parameter",
+   "suspected"
+  ]
+ },
+ "C26B-8": {
+  "rx": "<div class=\"rx-note\">Check: labor fasting rules are not in the ANE 01 trans.</div><p class=\"rx-star\">★ <b>Pizza and other fatty meals should be 8 hours before induction of anesthesia</b> — fatty meals, fried food and meat need an <b>8-hour</b> fast.</p><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C26B-8.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Soymilk with cereal is allowed up to 2 hours prior to induction of anesthesia</b> — soymilk with cereal needs 6 hours. <b>Breastfeeding is allowed until induction of anesthesia</b> — breast milk needs 4 hours. <b>Patients in labor have the same NPO internal as non-pregnant patients</b> — pregnancy after 12–20 weeks raises the aspiration risk, so labor is not treated like a non-pregnant patient.</p><p class=\"rx-pearl\"><i>Fatty meal: 8 hours; nonhuman milk/light meal: 6; breast milk: 4; clear: 2.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "12",
+   "20",
+   "4",
+   "6",
+   "aspiration",
+   "pregnancy"
+  ]
+ },
+ "FA26-2": {
+  "rx": "<p class=\"rx-star\">★ <b>Current vital signs</b> — vital signs are taken in the <b>physical examination</b>, not the history.</p><ul><li>Elements of the preoperative history: a <b>focused medical history</b> (cardiovascular, pulmonary including <b>smoking history</b>, endocrine, hematologic and gastrointestinal issues) and pertinent information such as a complete, up-to-date list of all <b>medications</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Smoking history</b>, <b>Medications taken</b> and <b>Hospitalization</b> are all part of the preoperative history.</p><p class=\"rx-pearl\"><i>Vital signs belong to the PE, not the history.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "cardiovascular",
+   "endocrine",
+   "examination",
+   "gastrointestinal",
+   "hematologic",
+   "hospitalizations",
+   "information",
+   "pertinent",
+   "preoperative",
+   "pulmonary",
+   "up-to-date"
+  ]
+ },
+ "S25-4": {
+  "rx": "<div class=\"rx-note\">Check: the history of anesthesia is not in the attached ANE transes.</div><p class=\"rx-star\">★ <b>Nitrous oxide</b> — of the three early inhalation anesthetics, nitrous oxide is, ironically, the <b>only one still in use</b> today.</p><ul><li><b>1772</b>: <b>Joseph Priestley</b> produced nitrous oxide; <b>1880</b> (as printed): <b>Humphry Davy</b> first noted its analgesic properties.</li><li><b>1844</b>: <b>Gardner Colton</b> and <b>Horace Wells</b> are credited with first using it as an anesthetic for <b>dental extractions</b> in humans.</li><li>Its lack of potency (80% gives analgesia but not surgical anesthesia) made its demonstrations less convincing than ether's; it was the least popular of the three because of low potency and asphyxia when used alone.</li><li>Interest revived in <b>1868</b> when <b>Edmund Andrews</b> gave it in 20% oxygen, but ether and chloroform overshadowed it.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Chloroform</b> and <b>Diethyl Ether</b> are no longer used clinically. <b>Halothane</b> is a modern agent, not an ancient one.</p><p class=\"rx-pearl\"><i>Nitrous oxide: the early inhalational agent still in use.</i></p>",
+  "also_rx": {
+   "S25-19": ""
+  },
+  "rx_src": [
+   "1772",
+   "1844",
+   "1880",
+   "80",
+   "analgesia",
+   "analgesic",
+   "clinically",
+   "concentration",
+   "convincing",
+   "demonstrations",
+   "extractions",
+   "priestley",
+   "properties"
+  ]
+ },
+ "S25-5": {
+  "rx": "<p class=\"rx-star\">★ <b>scheduling the patient’s surgery</b> — scheduling is done by the surgeon and the OR, not by the anesthesiologist's <b>pre-operative visit</b>.</p><p class=\"rx-why\"><b>Why not the others: </b><b>explaining the contemplated anesthetic technique</b>, <b>assessing the need for blood reservation</b> and <b>correcting electrolyte imbalances</b> are all part of the anesthesiologist's evaluation and preparation (planning blood loss and replacement, correcting fluid and electrolyte imbalance).</p><p class=\"rx-pearl\"><i>Preop visit: explain the anesthetic, plan blood, correct fluids — not scheduling.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "evaluation",
+   "imbalance",
+   "preparation",
+   "replacement"
+  ]
+ },
+ "S25-6": {
+  "rx": "<p class=\"rx-star\">★ <b>addition of egg white to patient’s diet</b> — the history covers the patient's <b>nutrition</b> and typical diet; the other choices are tests and examination findings.</p><ul><li>Fasting before induction: <b>8 hours</b> for fatty meals, fried food and meat; <b>6 hours</b> for nonhuman milk (including <b>soymilk</b>), formula and light meals (a usual full meal); <b>4 hours</b> for breast milk; <b>2 hours</b> for clear liquids (water, soda, juices without pulp, tea, black coffee without milk), following the American Society of Anesthesiologists guidelines.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>complete blood count on the day of surgery</b> is a laboratory test. <b>patient’s height and weight</b> and <b>manual muscle testing</b> are physical examination findings; none is history.</p><p class=\"rx-pearl\"><i>History = what the patient tells you (including diet), not labs or PE.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "4",
+   "6",
+   "8",
+   "anesthesiologists",
+   "examination",
+   "guidelines",
+   "laboratory",
+   "nutrition",
+   "operation"
+  ]
+ },
+ "S25-7": {
+  "rx": "<p class=\"rx-star\">★ <b>snoring</b> — snoring is a symptom taken in the <b>history</b>; it is not an examination finding.</p><ul><li>Evaluation for intubation uses the <b>Mallampati classification</b>, laryngoscopic grading and the <b>thyromental distance</b>.</li><li>Criteria for difficult intubation: mouth opening or <b>inter-incisor gap &lt;3 cm</b> (3 fingerbreadths inside the mouth); <b>TMD &lt;6.5 cm</b>; <b>Mallampati 3 or 4</b>; <b>neck circumference &gt;40 cm</b>; limited TMJ or atlanto-occipital movement; a <b>large tongue</b>; and <b>BMI &gt;26 kg/m²</b> (the stricter Asia-Pacific parameter counts ≥25 kg/m² as obese).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>range of motion of the neck</b>, <b>neck circumference</b> and <b>mouth opening</b> are all physical findings among the criteria for difficult intubation.</p><p class=\"rx-pearl\"><i>Snoring is history; neck, mouth and TMD are examination.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "25",
+   "26",
+   "3",
+   "4",
+   "40",
+   "6.5",
+   "asia-pacific",
+   "atlanto-occipital",
+   "classification",
+   "considered",
+   "evaluation",
+   "fingerbreadths",
+   "inter-incisor",
+   "laryngoscopic",
+   "mallampati",
+   "parameter",
+   "suspected",
+   "thyromental",
+   "watermark"
+  ]
+ },
+ "S25-8": {
+  "rx": "<p class=\"rx-star\">★ <b>II</b> — seeing the hard and soft palate with the uvula fits class II, in which <b>most of the uvula</b> is visible.</p><div class=\"rx-tbl\"><table><thead><tr><th>Mallampati</th><th>Visible</th><th>Intubation</th></tr></thead><tbody><tr><td>I</td><td>Tonsils, uvula, hard and soft palate, entire palatal arch with both faucial pillars</td><td>Easiest; laryngoscopic view A</td></tr><tr><td>II</td><td>Hard and soft palate, tonsils halfway, <b>most of the uvula</b>, upper faucial pillars</td><td>Relatively easy</td></tr><tr><td>III</td><td>Hard and soft palate, <b>base of the uvula</b></td><td>A little difficult; view C (lift the epiglottis and insert the tube)</td></tr><tr><td>IV</td><td><b>Hard palate only</b></td><td>Most difficult; view D</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> would show the whole uvula, tonsils and faucial pillars. <b>III</b> shows only the soft and hard palate and the base of the uvula. <b>IV</b> shows only the hard palate.</p><p class=\"rx-pearl\"><i>Mallampati II = most of the uvula visible.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "bilateral",
+   "correspond",
+   "corresponds",
+   "difficult",
+   "epiglottis",
+   "including",
+   "larngyoscopic",
+   "laryngoscopic",
+   "visibility"
+  ]
+ },
+ "S25-9": {
+  "rx": "<p class=\"rx-star\">★ <b>4</b> — uncontrolled hypertension on a <b>nicardipine drip</b>, uncontrolled diabetes on an <b>insulin drip</b> and <b>dialysis</b> (end-organ damage) amount to severe disease that is a constant threat to life.</p><ul><li>The samplex's list: PS2 mild disease controlled by medication (psychiatric patients); PS3 severe systemic disease (diabetic patients); PS4 severe disease that is a constant threat to life (end-organ damage, e.g., CKD on dialysis); PS5 moribund, the operation a gamble to improve the prognosis (ruptured abdominal aortic aneurysm, massive trauma, intracranial hemorrhage with possible herniation).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>“2”</b> needs mild, controlled disease. <b>“3”</b> would fit controlled end-organ disease, such as ESRD on regular dialysis without the drips. <b>“5”</b> is a moribund patient who will not survive without the operation.</p><p class=\"rx-pearl\"><i>Disease needing drips + dialysis = ASA 4.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abdominal",
+   "end-organ",
+   "hemorrhage",
+   "herniation",
+   "hypertension",
+   "intracranial",
+   "medication",
+   "moribound",
+   "operation",
+   "prognosis",
+   "psychiatric",
+   "uncontrolled",
+   "undergoing"
+  ]
+ },
+ "S25-60": {
+  "rx": "<p class=\"rx-star\">★ <b>BMI is 30 kg/m2</b> — a <b>BMI &gt;26 kg/m²</b> is a criterion for difficult intubation and ventilation.</p><ul><li>Criteria for difficult intubation: mouth opening or <b>inter-incisor gap &lt;3 cm</b> (3 fingerbreadths inside the mouth); <b>TMD &lt;6.5 cm</b>; <b>Mallampati 3 or 4</b>; <b>neck circumference &gt;40 cm</b>; limited TMJ or atlanto-occipital movement; a <b>large tongue</b>; and <b>BMI &gt;26 kg/m²</b> (the stricter Asia-Pacific parameter counts ≥25 kg/m² as obese).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Thyromental distance is 7.0 cm</b> is above 6.5 cm, which is reassuring. <b>Inter-cisor distance is 3.0 cm</b> is not below 3 cm. <b>Neck circumference is 28 cm</b> is well under 40 cm.</p><p class=\"rx-pearl\"><i>BMI >26 (≥25 Asia-Pacific) predicts difficult intubation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "25",
+   "26",
+   "3",
+   "4",
+   "40",
+   "5.4",
+   "6.5",
+   "7",
+   "asia-pacific",
+   "atlanto-occipital",
+   "considered",
+   "criterion",
+   "fingerbreadths",
+   "inter-incisor",
+   "interincisor",
+   "mallampati",
+   "parameter",
+   "reassuring",
+   "suspected"
+  ]
+ },
+ "S25-62": {
+  "rx": "<p class=\"rx-star\">★ <b>II</b> — diabetes <b>controlled</b> with an oral hypoglycemic agent is mild systemic disease.</p><ul><li>The samplex's list: PS1 normal healthy (non-smoker, not pregnant); PS2 mild disease <b>controlled by medication</b> (e.g., psychiatric patients); PS3 severe systemic disease; PS4 constant threat to life (end-organ damage, e.g., CKD on dialysis); PS5 moribund; PS6 brain-dead organ donor.</li><li>An <b>“E”</b> is added for an emergency operation, e.g., an emergency appendectomy in a physically and biochemically normal patient.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> is a patient with no disease. <b>III</b> needs poorly controlled diabetes (the samplex list also files “diabetic patients” under PS3). <b>IV</b> needs disease that is a constant threat to life.</p><p class=\"rx-pearl\"><i>Diabetes controlled on oral drugs = ASA II.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "abdominal",
+   "appendectomy",
+   "biochemically",
+   "brain-dead",
+   "classification",
+   "controlled",
+   "designate",
+   "emergency",
+   "hemorrhage",
+   "herniation",
+   "intracranial",
+   "medication",
+   "moribound",
+   "operation",
+   "physically",
+   "physiology",
+   "pregnancy",
+   "prognosis",
+   "psychiatric",
+   "undergoing",
+   "watermark"
+  ]
+ },
+ "S25-63": {
+  "rx": "<p class=\"rx-star\">★ <b>Laryngoscopic grade</b> — it is seen only <b>during laryngoscopy</b>, so it cannot be assessed preoperatively.</p><ul><li>Criteria for difficult intubation: mouth opening or <b>inter-incisor gap &lt;3 cm</b> (3 fingerbreadths inside the mouth); <b>TMD &lt;6.5 cm</b>; <b>Mallampati 3 or 4</b>; <b>neck circumference &gt;40 cm</b>; limited TMJ or atlanto-occipital movement; a <b>large tongue</b>; and <b>BMI &gt;26 kg/m²</b> (≥25 kg/m² in the Asia-Pacific).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Thyromental distance</b>, <b>Mallampati Classification</b> and <b>Inter-incisor distance</b> are bedside airway assessments.</p><p class=\"rx-pearl\"><i>Laryngoscopic grade is intraoperative; everything else is bedside.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "25",
+   "26",
+   "3",
+   "4",
+   "40",
+   "6.5",
+   "asia-pacific",
+   "assessments",
+   "atlanto-occipital",
+   "circumference",
+   "considered",
+   "difficult",
+   "fingerbreadths",
+   "interincisor",
+   "intubation",
+   "laryngoscopy",
+   "parameter",
+   "suspected"
+  ]
+ },
+ "S25-64": {
+  "rx": "<p class=\"rx-star\">★ <b>Remove dentures before transport to the operating room.</b> — dentures are removed before the operation because they can <b>obstruct</b> the airway.</p><ul><li>Preoperative preparation (American Society of Anesthesiologists fasting guidelines): usual full meal <b>6 hours</b>, fatty food <b>8 hours</b>, clear liquids <b>2 hours</b>, breast milk <b>4 hours</b>, infant formula 6 hours.</li><li>Also: stop cigarettes (24 hours to 8 weeks) and alcohol; treat acute and chronic problems (e.g., decide whether to continue or stop a hypertensive's antihypertensives); IV fluids and medications; and <b>premedication</b> if needed.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Continue all maintenance medications in the morning of surgery.</b> — ACE inhibitors, ARBs and oral hypoglycemics are held on the day of surgery. <b>Light meal is allowed 4 hours prior to the schedule.</b> — a light meal needs 6 hours. <b>Patient’s option to sign the consent prior to discharge.</b> — consent is obtained before the procedure.</p><p class=\"rx-pearl\"><i>Before transfer to the OR: dentures out.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "24",
+   "6",
+   "8",
+   "anesthesiologists",
+   "antihypertensive",
+   "cigarette",
+   "guidelines",
+   "hypertensive",
+   "hypoglycemics",
+   "inhibitors",
+   "operation",
+   "premedications",
+   "preparation",
+   "procedure"
+  ]
+ },
+ "S25-69": {
+  "rx": "<p class=\"rx-star\">★ <b>risk for airway obstruction during induction</b> — obesity adds <b>adipose tissue</b> in the pharynx that obstructs airflow (snoring during sleep), and anesthesia relaxes the airway muscles, worsening the obstruction; obesity and <b>OSA</b> predict a difficult airway and respiratory depression.</p><ul><li>Reference: Passannante AN, Rock P. Anesthetic management of patients with obesity and sleep apnea. Anesthesiol Clin North America 2005;23(3):479–491.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>requirements for inhalational anesthesia</b>, <b>dose for strong opioids postoperatively</b> and <b>duration of mechanical ventilation</b> are not what the trans links to obesity and snoring; opioids are used judiciously in OSA.</p><p class=\"rx-pearl\"><i>Obesity + snoring = airway obstruction at induction.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2005",
+   "23",
+   "3",
+   "479",
+   "491",
+   "anesthesiology",
+   "anesthetic",
+   "depression",
+   "difficult",
+   "increased",
+   "judiciously",
+   "management",
+   "passannante",
+   "postoperative",
+   "predictors",
+   "requirement",
+   "respiratory"
+  ]
+ },
+ "S25-73": {
+  "rx": "<div class=\"rx-note\">Check: the ANE 01 trans lists anticoagulants and antiplatelets as drugs stopped hours to days before surgery; the samplex follows an older list that continues aspirin.</div><p class=\"rx-star\">★ <b>Aspirin</b> — ACE inhibitors and oral hypoglycemics are held on the day of surgery, so aspirin is the only one of the three continued in the samplex's list.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Before surgery (samplex list)</th></tr></thead><tbody><tr><td><b>Beta blockers</b>, antihypertensives (except ACE inhibitors)</td><td>Continue: take in the morning, at least 2 hours before the operation</td></tr><tr><td><b>Aspirin</b></td><td>Continue</td></tr><tr><td><b>Steroids</b></td><td>Continue if taken &gt;1 week in the last 6 months, to avoid abrupt withdrawal</td></tr><tr><td>Diuretics</td><td>Hold</td></tr><tr><td><b>Oral hypoglycemics</b></td><td>Hold; convert to insulin to avoid swings in blood sugar</td></tr><tr><td><b>ACE inhibitors</b></td><td>Hold: very low BP at induction</td></tr><tr><td><b>Clopidogrel</b></td><td>Stop at least 7–10 days</td></tr><tr><td><b>Ticlopidine</b></td><td>Stop at least 2 weeks</td></tr><tr><td><b>Warfarin</b></td><td>Stop at least 5 days</td></tr><tr><td><b>LMW heparin</b></td><td>Stop at least 12–24 hours (prophylactic vs therapeutic)</td></tr><tr><td>Herbals (most)</td><td>Stop at least 1 week: bleeding, platelet dysfunction</td></tr><tr><td>Ephedra</td><td>24 hours: sympathomimetic like ephedrine; intraoperative instability from depleted catecholamines</td></tr><tr><td>Garlic</td><td>7 days: inhibits platelet aggregation, increases fibrinolysis</td></tr><tr><td>Ginkgo biloba</td><td>36 hours</td></tr><tr><td>Ginseng</td><td>7 days: hypoglycemia, inhibits platelet aggregation</td></tr><tr><td>St. John’s wort</td><td>5 days: for depression; induces cytochrome P450</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>ACE-inhibitor</b> is held because of the risk of hypotension. <b>Oral hypoglycemic</b> is held, with insulin adjusted to blood sugar. <b>ALL of the drugs</b> — two of the three are held.</p><p class=\"rx-pearl\"><i>Continue beta-blockers, aspirin, steroids; hold ACEi, oral hypoglycemics, diuretics, clopidogrel, warfarin, LMWH, herbals.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "anticoagulants",
+   "antiplatelets",
+   "clopidogrel",
+   "continues",
+   "diuretics",
+   "hypoglycemics",
+   "hypotension",
+   "inhibitor",
+   "inhibitors",
+   "molecular",
+   "ticlopidine"
+  ]
+ },
+ "S25-80": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — the <b>Mallampati</b> test examines the size of the <b>tongue</b> relative to the oral cavity: the more it hides the <b>uvula</b> and <b>faucial pillars</b>, the more difficult intubation may be (class III–IV).</p><div class=\"rx-tbl\"><table><thead><tr><th>Mallampati</th><th>Visible</th><th>Intubation</th></tr></thead><tbody><tr><td>I</td><td>Tonsils, uvula, hard and soft palate, entire palatal arch with both faucial pillars</td><td>Easiest; laryngoscopic view A</td></tr><tr><td>II</td><td>Hard and soft palate, tonsils halfway, <b>most of the uvula</b>, upper faucial pillars</td><td>Relatively easy</td></tr><tr><td>III</td><td>Hard and soft palate, <b>base of the uvula</b></td><td>A little difficult; view C (opening hardly seen, epiglottis visible: lift it and insert the tube)</td></tr><tr><td>IV</td><td><b>Hard palate only</b></td><td>Most difficult; view D</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not False: False would ignore the Mallampati principle: if the uvula and pillars cannot be seen, the class is III or IV, which predicts difficulty.</b></p><p class=\"rx-pearl\"><i>Can't see the uvula and pillars = Mallampati III–IV = difficult.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "bilateral",
+   "classification",
+   "correspond",
+   "corresponds",
+   "difficult",
+   "epiglottis",
+   "including",
+   "larngyoscopic",
+   "laryngoscopic",
+   "mallampati",
+   "obstructs",
+   "pharyngeal",
+   "principle",
+   "structures",
+   "visibility",
+   "watermark"
+  ]
+ },
+ "S25-81": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — <b>routine lab testing</b> is not recommended for fit, asymptomatic patients; testing is guided by the <b>history</b>, <b>physical examination</b> and the nature of the procedure.</p><ul><li>Routine tests are expensive, rarely alter management, and inconsequential abnormal values lead to unnecessary testing, delays and costs.</li><li>To be valuable, a test must discriminate an avoidable increased risk when abnormal (risk that stays unknown if not tested) from reduced risk when the abnormality is absent or corrected.</li><li>Useful tests have few false results: a <b>sensitive</b> test has a low false-negative rate (rarely misses an abnormality); a <b>specific</b> test has a low false-positive rate (rarely flags one that is absent).</li></ul><p class=\"rx-why\"><b>Why not False: False would require routine tests in a fit patient, which the trans advises against.</b></p><p class=\"rx-pearl\"><i>Fit, asymptomatic, minor surgery: no routine labs.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abnormality",
+   "asymptomatic",
+   "avoidable",
+   "corrected",
+   "discriminate",
+   "evaluation",
+   "examination",
+   "expensive",
+   "false-negative",
+   "false-positive",
+   "inconsequential",
+   "increased",
+   "management",
+   "performed",
+   "perioperative",
+   "preoperative",
+   "procedure",
+   "recommended",
+   "sensitive",
+   "sensitivity",
+   "specificity",
+   "unnecessary"
+  ]
+ },
+ "S25-82": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — “Will <b>sedative-hypnotic premedication</b> be useful?” is the first question of the <b>anesthetic plan</b>.</p><ul><li>The scope of anesthesia includes <b>assessment</b>, consultation and <b>preparation</b> of patients for anesthesia; relief and prevention of pain during and after surgical, obstetric, therapeutic and diagnostic procedures; and <b>monitoring and maintenance of normal physiology</b> during the perioperative period.</li></ul><p class=\"rx-why\"><b>Why not False: False would leave premedication out of the plan, but the trans lists it there.</b></p><p class=\"rx-pearl\"><i>Premedication is part of the anesthetic plan.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "assessment",
+   "consultation",
+   "definition",
+   "diagnostic",
+   "following",
+   "maintenance",
+   "monitoring",
+   "obstetric",
+   "perioperative",
+   "physiology",
+   "preparation",
+   "prevention",
+   "procedures",
+   "sedative-hypnotic",
+   "therapeutic"
+  ]
+ },
+ "S25-83": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — <b>postoperative ventilation</b> is part of the anesthesiologist's anesthetic plan (intensive care after surgery).</p><ul><li>The scope of anesthesia includes management of <b>critically ill</b> patients; diagnosis and treatment of acute, chronic and cancer-related pain; hospice and palliative care; <b>cardiac, pulmonary and neurological resuscitation</b>; and <b>evaluation of respiratory function and respiratory therapy</b>.</li><li>It also covers clinical, translational and basic research; supervision, teaching and evaluation of medical and allied personnel in perioperative, palliative, critical and pain care; and administrative roles in health facilities and medical schools, per the American Board of Anesthesiology's mission.</li></ul><p class=\"rx-why\"><b>Why not True: True would hand the decision to a pulmonologist, but the trans places postoperative ventilation within the anesthetic plan.</b></p><p class=\"rx-pearl\"><i>Postop ventilation is the anesthesiologist's decision.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "administrative",
+   "anesthesiologist",
+   "anesthesiology",
+   "anesthetic",
+   "application",
+   "appropriate",
+   "cancer-related",
+   "critically",
+   "diagnosis",
+   "evaluation",
+   "facilities",
+   "intensive",
+   "involvement",
+   "management",
+   "neurological",
+   "organizations",
+   "palliative",
+   "performance",
+   "perioperative",
+   "periprocedural",
+   "personnel",
+   "pulmonary",
+   "respiratory",
+   "resuscitation",
+   "supervision",
+   "translational",
+   "treatment"
+  ]
+ },
+ "S25-84": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — the anesthesiologist obtains a <b>separate consent</b> for the anesthetic plan, covering its technique, risks, side effects and alternatives.</p><ul><li>The <b>preoperative visit</b> is the basis of a successful anesthesia practice, done within <b>24 hours</b> or a few minutes before surgery.</li><li>It serves problem identification, <b>risk assessment</b> (ASA classification), the doctor-patient relationship, the anesthesia management plan, instructions for preoperative preparation, and a true, <b>written informed consent</b>.</li><li>The consent is signed by the anesthesiologist and a witness, and by the patient and a witness; it includes the history and PE findings, other problems found, and the plans for the patient.</li></ul><p class=\"rx-why\"><b>Why not True: True would let the surgical consent cover anesthesia, but the anesthesia consent is its own conversation with the anesthesiologist.</b></p><p class=\"rx-pearl\"><i>Surgical consent does not cover anesthesia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "24",
+   "alternatives",
+   "anesthesiologist",
+   "anesthesiology",
+   "anesthetic",
+   "assessment",
+   "classification",
+   "conversation",
+   "developing",
+   "discovered",
+   "doctor-patient",
+   "encountered",
+   "establishing",
+   "evaluating",
+   "examination",
+   "identification",
+   "importance",
+   "instruction",
+   "management",
+   "obtaining",
+   "preoperative",
+   "preparation",
+   "relationship",
+   "successful",
+   "technique",
+   "watermark"
+  ]
+ },
+ "S25-85": {
+  "rx": "<div class=\"rx-note\">Check: oral hygiene is not in the ANE 01 trans.</div><p class=\"rx-star\">★ <b>True</b> — <b>dentures</b> are removed before the operation because they can <b>obstruct the airway</b>.</p><ul><li>Preoperative preparation also checks the <b>ease of intubation</b> and the fast: <b>solid food 6 hours</b>; milk 4 hours (as this samplex lists it).</li></ul><p class=\"rx-why\"><b>Why not False: False would leave dentures in, which the trans says should be removed.</b></p><p class=\"rx-pearl\"><i>Dentures out before anesthesia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "4",
+   "6",
+   "intubation",
+   "milk-fast",
+   "operation",
+   "preoperative"
+  ]
+ },
+ "L25A-1": {
+  "rx": "<div class=\"rx-note\">Check: the history of anesthesia is not in the attached ANE transes.</div><p class=\"rx-star\">★ <b>Queen Victoria</b> — chloroform became popular in <b>1847</b> when <b>John Snow</b> used it to deliver her last two children.</p><ul><li>Chloroform was discovered in <b>1831</b> by Moldenhawer, von Liebig, Guthrie and Soubeiran.</li><li>John Snow studied the physiology of anesthesia and is considered the Father of Anesthesia.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>William Morton</b> demonstrated ether. <b>John Snow</b> gave the chloroform but is famous as the Father of Anesthesia, not as its endorser. <b>Queen Elizabeth</b> is unrelated.</p><p class=\"rx-pearl\"><i>Chloroform's famous endorser: Queen Victoria.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1831",
+   "1847",
+   "2",
+   "anesthesia",
+   "considered",
+   "demonstrated",
+   "discovered",
+   "moldenhawer",
+   "physiology",
+   "soubeiran",
+   "unrelated"
+  ]
+ },
+ "L25A-3": {
+  "rx": "<p class=\"rx-star\">★ <b>Proton pump inhibitor</b> — PPIs reduce the volume and acidity of gastric secretions, preventing or minimizing the impact of <b>aspiration</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Goal of premedication</th><th>Example</th></tr></thead><tbody><tr><td>Sedation, anxiolysis, amnesia</td><td><b>Benzodiazepines</b></td></tr><tr><td>Analgesia</td><td>Opioid, non-opioid</td></tr><tr><td>Reduce airway secretions, reflex excitability</td><td><b>Anticholinergics</b></td></tr><tr><td>Prevent bronchospasm</td><td>Bronchodilators, steroids</td></tr><tr><td>Prevent hypersensitivity</td><td>Antihistamines</td></tr><tr><td>Hemodynamic stability</td><td>Antihypertensives</td></tr><tr><td>Prevent or minimize aspiration</td><td><b>Proton pump inhibitors</b></td></tr><tr><td>Decrease PONV</td><td>Serotonin antagonist, antiemetic, dexamethasone</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Anxiolytic</b> (e.g., benzodiazepines) relieves apprehension and fear. <b>Antihypertensive</b> maintains hemodynamic stability. <b>Bronchodilator</b> prevents bronchospasm in hyperreactive airways.</p><p class=\"rx-pearl\"><i>Aspiration prophylaxis premed = PPI.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "alleviate",
+   "analgesia",
+   "antagonist",
+   "anticholinergics",
+   "antiemetic",
+   "antihistamines",
+   "antihypertensives",
+   "anxiolysis",
+   "apprehension",
+   "asthmatics",
+   "benzodiazepines",
+   "bronchodilators",
+   "bronchospasm",
+   "dexamethasone",
+   "excitability",
+   "hemodynamic",
+   "hyperreactive",
+   "hypersensitivity",
+   "inhibitors",
+   "maintains",
+   "medication",
+   "non-opioid",
+   "postoperative",
+   "preoperative",
+   "secretions",
+   "serotonin",
+   "stability",
+   "watermark"
+  ]
+ },
+ "L25A-4": {
+  "rx": "<div class=\"rx-note\">Check: the history of anesthesia is not in the attached ANE transes.</div><p class=\"rx-star\">★ <b>Late intervention of the hypodermic needle</b> — the hypodermic needle was not invented until <b>1855</b>, so the first general anesthetics were destined to be <b>inhalation agents</b>.</p><p class=\"rx-why\"><b>Why not the others: </b><b>Lack of clinical trials of the other techniques</b> — anesthesia itself was adopted without trials. <b>Early discovery of vaporizers</b> — vaporizers came later. <b>Undesirable effects of cocaine</b> concern local anesthesia, which came after inhalation.</p><p class=\"rx-pearl\"><i>No needles until 1855 → inhalation anesthesia came first.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1855",
+   "anesthetics",
+   "inhalation",
+   "invention"
+  ]
+ },
+ "L25A-5": {
+  "rx": "<div class=\"rx-note\">Check: the ANE 01 trans groups antiplatelets with anticoagulants as drugs stopped before surgery.</div><p class=\"rx-star\">★ <b>Anticoagulant</b> — anticoagulants (and antiplatelets other than aspirin) cause <b>bleeding</b> during surgery and are stopped hours to days before.</p><ul><li>The medication history notes over-the-counter and prescribed drugs, <b>herbal</b> and dietary supplements.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Before surgery (samplex list)</th></tr></thead><tbody><tr><td><b>Beta blockers</b>, antihypertensives (except ACE inhibitors)</td><td>Continue: take in the morning, at least 2 hours before the operation</td></tr><tr><td><b>Aspirin</b></td><td>Continue</td></tr><tr><td><b>Steroids</b></td><td>Continue if taken &gt;1 week in the last 6 months, to avoid abrupt withdrawal</td></tr><tr><td>Diuretics</td><td>Hold</td></tr><tr><td><b>Oral hypoglycemics</b></td><td>Hold; convert to insulin to avoid swings in blood sugar</td></tr><tr><td><b>ACE inhibitors</b></td><td>Hold: very low BP at induction</td></tr><tr><td><b>Clopidogrel</b></td><td>Stop at least 7–10 days</td></tr><tr><td><b>Ticlopidine</b></td><td>Stop at least 2 weeks</td></tr><tr><td><b>Warfarin</b></td><td>Stop at least 5 days</td></tr><tr><td><b>LMW heparin</b></td><td>Stop at least 12–24 hours (prophylactic vs therapeutic)</td></tr><tr><td>Herbals (most)</td><td>Stop at least 1 week: bleeding, platelet dysfunction</td></tr><tr><td>Ephedra</td><td>24 hours: sympathomimetic like ephedrine; intraoperative instability from depleted catecholamines</td></tr><tr><td>Garlic</td><td>7 days: inhibits platelet aggregation, increases fibrinolysis</td></tr><tr><td>Ginkgo biloba</td><td>36 hours</td></tr><tr><td>Ginseng</td><td>7 days: hypoglycemia, inhibits platelet aggregation</td></tr><tr><td>St. John’s wort</td><td>5 days: for depression; induces cytochrome P450</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Beta-blocker</b> and <b>Antihypertensive</b> drugs are continued on the day of surgery, except ACE inhibitors and ARBs. <b>Aspirin</b> is continued in the samplex's list.</p><p class=\"rx-pearl\"><i>Stop anticoagulants before surgery; continue beta-blockers.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "1",
+   "10",
+   "12",
+   "2",
+   "24",
+   "36",
+   "450",
+   "5",
+   "6",
+   "7",
+   "administered",
+   "administration",
+   "aggregation",
+   "anesthesia",
+   "anti-hypertensive",
+   "anticoagulants",
+   "antihypertensives",
+   "antiplatelets",
+   "catecholamines",
+   "clopidogrel",
+   "continued",
+   "converted",
+   "cytochrome",
+   "depending",
+   "depletion",
+   "depression",
+   "discontinue",
+   "diuretics",
+   "dysfunction",
+   "endogenous",
+   "ephedrines",
+   "excessive",
+   "fibrinolysis",
+   "hemodynamic",
+   "hypoglycemia",
+   "hypoglycemic",
+   "induction",
+   "inhibition",
+   "inhibitors",
+   "instability",
+   "intraoperative",
+   "medications",
+   "molecular",
+   "operation",
+   "over-the-counter",
+   "potential",
+   "prescribed",
+   "prophylactic",
+   "supplements",
+   "sympathomimetic",
+   "therapeutic",
+   "ticlopidine",
+   "withdrawals"
+  ]
+ },
+ "L25A-12": {
+  "rx": "<div class=\"rx-note\">Check: the history of anesthesia is not in the attached ANE transes.</div><p class=\"rx-star\">★ <b>Oliver Wendell Holmes</b> — he first proposed the word <b>anesthesia</b> for the state that combines <b>amnesia, analgesia and narcosis</b> to make painless surgery possible (1846; printed as 1946).</p><p class=\"rx-why\"><b>Why not the others: </b><b>Joseph Priestley</b> produced nitrous oxide in <b>1772</b>. <b>John Snow</b> studied the physiology of anesthesia and is the Father of Anesthesia. <b>Valerius Cordus</b> first prepared diethyl ether in <b>1540</b>.</p><p class=\"rx-pearl\"><i>Holmes named it; Snow studied it; Priestley made N₂O; Cordus made ether.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1540",
+   "1772",
+   "1946",
+   "considered",
+   "incorporates",
+   "originally",
+   "physiology"
+  ]
+ },
+ "L25A-21": {
+  "rx": "<p class=\"rx-star\">★ <b>Explain surgical plan</b> — the <b>surgeon</b> explains the surgical plan; the anesthesiologist describes the proposed <b>anesthetic plan</b>.</p><ul><li>Purposes of the preoperative evaluation: identify patients who can still be <b>optimized</b>; identify those whose condition is so poor that surgery might only hasten death; uncover findings that change the anesthetic plan; estimate <b>anesthetic risk</b>; describe the anesthetic plan and obtain informed consent.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Optimize patient prior to surgery</b>, <b>Obtain informed consent</b> and <b>Assess patient’s risk</b> are all listed purposes of the preoperative evaluation.</p><p class=\"rx-pearl\"><i>The anesthesiologist explains the anesthetic plan, not the surgical one.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesiologist",
+   "anesthetic",
+   "condition",
+   "describes",
+   "improving",
+   "opportunity",
+   "optimized"
+  ]
+ },
+ "L25A-27": {
+  "rx": "<p class=\"rx-star\">★ <b>Temporo-mandibular joint immobility</b> — limited <b>TMJ</b> or atlanto-occipital movement is a criterion for <b>difficult intubation</b>.</p><ul><li>A mouth opening or suspected <b>inter-incisor distance &lt;3 cm</b> (less than <b>3 fingerbreadths</b> put inside the mouth) predicts difficulty.</li><li>So do a <b>thyromental distance (TMD) &lt;6.5 cm</b>, <b>Mallampati class 3 or 4</b> and a <b>neck circumference &gt;40 cm</b>.</li><li><b>Limited TMJ or atlanto-occipital (neck) movement</b> and a <b>large tongue</b> are also criteria.</li><li>A <b>BMI &gt;26 kg/m²</b> counts; the Asia-Pacific uses a stricter parameter, where <b>≥25 kg/m²</b> is already obese.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Thyromental distance &gt;6.5 cm</b>, <b>Mallampati class II</b> and <b>Inter-incisor distance &gt;3 cm</b> are reassuring findings that predict easy intubation; the cutoffs flip only below 6.5 cm, at class 3–4 and below 3 cm.</p><p class=\"rx-pearl\"><i>Difficult airway: inter-incisor &lt;3 cm, TMD &lt;6.5 cm, Mallampati 3–4, neck &gt;40 cm, limited TMJ/neck movement, large tongue, BMI &gt;26 (≥25 in Asia-Pacific).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "25",
+   "26",
+   "4",
+   "40",
+   "asia-pacific",
+   "atlanto-occipital",
+   "circumference",
+   "considered",
+   "criterion",
+   "difficult",
+   "fingerbreadths",
+   "interincisor",
+   "parameter",
+   "reassuring",
+   "suspected"
+  ]
+ },
+ "L25A-29": {
+  "rx": "<div class=\"rx-note\">Check: the history of anesthesia is not in the attached ANE transes.</div><p class=\"rx-star\">★ <b>Barbiturates</b> — first synthesized by <b>Fischer and von Mering in 1903</b>, long before the other choices.</p><ul><li><b>Barbiturates</b> were first synthesized by Fischer and von Mering in <b>1903</b>.</li><li><b>Benzodiazepines</b> came later: <b>chlordiazepoxide</b> was made in <b>1955</b> and released for clinical use in <b>1960</b>, and the first benzodiazepines (temazepam, diazepam, etc.) entered clinical practice in the <b>1960s</b>.</li><li><b>Neuromuscular blockers</b> only came to be used in the <b>1940s and 1950s</b>.</li><li><b>Propofol</b> was only introduced in <b>1986</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Benzodiazepines</b> entered practice around 1960. <b>Neuromuscular blockers</b> came in the 1940s–50s and are not anesthetics. <b>Propofol</b> was introduced in 1986.</p><p class=\"rx-pearl\"><i>IV agents in order: barbiturates 1903 → NMBs 1940s–50s → benzodiazepines 1960 → propofol 1986.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1903",
+   "1940",
+   "1950",
+   "1955",
+   "1960",
+   "1986",
+   "50",
+   "anesthesia",
+   "anesthetics",
+   "chlordiazepoxide",
+   "introduced",
+   "synthesized",
+   "temazepam"
+  ]
+ },
+ "L25C-8": {
+  "rx": "<div class=\"rx-note\">Check: the history of anesthesia is not in the attached ANE transes.</div><p class=\"rx-star\">★ <b>False</b> — the first local anesthetic was <b>cocaine</b> from <b>coca leaves</b>; the poppy gives <b>opium</b>.</p><ul><li>In <b>ancient civilizations</b>, surgeons operated with the <b>opium poppy</b> (morphine), <b>coca leaves</b>, <b>mandrake root</b>, <b>hyoscyamus</b> (scopolamine), alcohol, and phlebotomy to the point of unconsciousness.</li><li>Ancient <b>regional anesthesia</b> used <b>compression of nerve trunks</b> (nerve ischemia) and the <b>application of cold</b> (cryoanalgesia).</li><li>For <b>local anesthesia</b>, the <b>Incas chewed coca leaves</b> and let the saliva drip over the wounded area where surgery would be performed, to render it pain-free.</li></ul><p class=\"rx-why\"><b>Why not True: True would credit the poppy, but opium was an ancient systemic method, not a local anesthetic.</b></p><p class=\"rx-pearl\"><i>The first local anesthetic was cocaine (Inca coca leaves); opium from the poppy was a systemic method.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesia",
+   "application",
+   "civilizations",
+   "compression",
+   "conditions",
+   "cryoanalgesia",
+   "hyoscyamus",
+   "operative",
+   "pain-free",
+   "performed",
+   "phlebotomy",
+   "scopolamine",
+   "unconsciousness"
+  ]
+ },
+ "L25C-9": {
+  "rx": "<div class=\"rx-note\">Check: the history of anesthesia is not in the attached ANE transes.</div><p class=\"rx-star\">★ <b>True</b> — <b>August Bier</b> is credited with the <b>first spinal anesthetic</b>, using cocaine in <b>1898</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Scientist</th><th>Cocaine in anesthesia</th></tr></thead><tbody><tr><td><b>Gaedicke</b> (1855)</td><td>Isolated cocaine from coca leaves</td></tr><tr><td><b>Albert Niemann</b> (1860)</td><td>Extracted and purified cocaine from coca leaves</td></tr><tr><td><b>Sigmund Freud</b></td><td>Performed seminal work with cocaine</td></tr><tr><td><b>Carl Koller</b> (1884)</td><td>Credited for applying cocaine to anesthesia; ophthalmologist who demonstrated <b>topical anesthesia of the eye</b></td></tr><tr><td><b>William Halsted</b></td><td>Used cocaine for <b>intradermal infiltration and nerve blocks</b> (facial nerve, brachial plexus, pudendal and posterior tibial nerves)</td></tr><tr><td><b>August Bier</b></td><td><b>1st spinal anesthetic</b> using cocaine in <b>1898</b>; first to describe intravenous regional anesthesia, the intravenous <b>“Bier” block</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not False: False would credit someone else, but the samplex’s table names Bier for the first spinal anesthetic.</b></p><p class=\"rx-pearl\"><i>August Bier: first spinal anesthetic (cocaine, 1898) and the IV regional “Bier” block; Koller (1884): topical cocaine for the eye.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "1855",
+   "1860",
+   "1884",
+   "1898",
+   "anesthetic",
+   "anesthetics",
+   "application",
+   "demonstrated",
+   "description",
+   "extracted",
+   "infiltration",
+   "intradermal",
+   "intravenous",
+   "opthalmologist",
+   "performed",
+   "posterior",
+   "scientist",
+   "utilization"
+  ]
+ },
+ "L25C-11": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — smoking must stop at least <b>6–8 weeks</b> before surgery to reduce secretions and <b>pulmonary complications</b>; 2 hours does not change the outcome.</p><ul><li>The cornerstones of the <b>preoperative evaluation</b> are the <b>medical history</b> and <b>physical examination</b>, which include a complete, up-to-date <b>listing of all medications</b> and the <b>history of known allergies</b>.</li><li>They also cover the <b>responses and reactions to previous anesthetics</b> (if the patient had surgery before) and <b>diagnostic tests, imaging and consultations</b> from other physicians.</li><li><b>Rehabilitation</b> is part of it: <b>smoking cessation</b>, <b>nutritional supplementation</b> (if not fit for surgery in terms of nutrition) and adjustment of medications.</li><li>Prevention of <b>respiratory complications</b> in patients at risk should include <b>cessation of cigarette smoking several weeks before surgery</b> and <b>lung expansion techniques</b> (incentive spirometry) after surgery.</li></ul><p class=\"rx-why\"><b>Why not True: True would credit a 2-hour stop with a benefit, which the trans’s 6–8 week rule does not support.</b></p><p class=\"rx-pearl\"><i>Smoking cessation helps the lungs only when started weeks (6–8) before surgery, not hours.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "6",
+   "8",
+   "adjustment",
+   "allergies",
+   "anesthetics",
+   "cigarette",
+   "complications",
+   "consultations",
+   "cornerstones",
+   "diagnostic",
+   "effective",
+   "evaluation",
+   "examination",
+   "expansion",
+   "following",
+   "incentive",
+   "medications",
+   "nutrition",
+   "nutritional",
+   "physicians",
+   "preoperative",
+   "prevention",
+   "procedural",
+   "procedures",
+   "pulmonary",
+   "rehabilitation",
+   "respiratory",
+   "responses",
+   "secretions",
+   "spirometry",
+   "supplementation-if",
+   "techniques",
+   "up-to-date",
+   "watermark"
+  ]
+ },
+ "L25C-12": {
+  "rx": "<p class=\"rx-star\">★ <b>Justify a pre-set anesthetic plan.</b> — the plan is <b>built from the evaluation</b>, not decided beforehand and then defended.</p><ul><li>The cornerstones of the <b>preoperative evaluation</b> are the <b>medical history</b> and <b>physical examination</b>, which include a complete, up-to-date <b>listing of all medications</b> and the <b>history of known allergies</b>.</li><li>They also cover the <b>responses and reactions to previous anesthetics</b> (if the patient had surgery before) and <b>diagnostic tests, imaging and consultations</b> from other physicians.</li><li><b>Rehabilitation</b> is part of it: <b>smoking cessation</b>, <b>nutritional supplementation</b> (if not fit for surgery in terms of nutrition) and adjustment of medications.</li><li><b>Identify patients who can still be optimized</b> prior to surgery: a 60-year-old scheduled for elective hip arthroplasty who has <b>unstable angina</b> with left main coronary artery disease would most likely survive if <b>CABG</b> is done before the elective orthopedic procedure (elective surgery can be postponed for the more urgent one).</li><li><b>Identify patients whose condition is so poor</b> that surgery might only hasten death without improving the quality of life: e.g. severe chronic lung disease, end-stage kidney disease, liver failure or chronic heart failure would not likely survive an <b>8-hour complex multilevel spinal fusion</b> with instrumentation; identify them and explain to the patient.</li><li><b>Uncover findings that will change the anesthetic plan</b>: a patient who could initially have a <b>spinal anesthetic</b> may turn out, after the history, not to be suited to that technique.</li><li><b>Provide an estimate of anesthetic risks</b> after the history, PE and laboratories, and use the visit to describe the proposed plan, explain anesthetic and some surgical risks and what to expect pre- and postoperatively; only then can one get <b>true informed consent</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Determine the risk for anesthesia using the American Society of Anesthesiologists physical status scoring</b>, <b>Identify patient who needs to be optimized prior to surgery.</b> and <b>9btain informed consent.</b> (obtain informed consent) are all listed purposes of the evaluation.</p><p class=\"rx-pearl\"><i>Preop evaluation goals: optimize, spot the too-sick, uncover plan-changing findings, estimate risk, describe the plan and obtain consent; the plan follows the evaluation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "60",
+   "8",
+   "adjustment",
+   "allergies",
+   "anesthetics",
+   "arthroplasty",
+   "beforehand",
+   "cessation",
+   "condition",
+   "consultations",
+   "cornerstones",
+   "diagnostic",
+   "effective",
+   "examination",
+   "improving",
+   "initially",
+   "instrumentation",
+   "laboratories",
+   "medications",
+   "multilevel",
+   "nutrition",
+   "nutritional",
+   "opportunity",
+   "orthopedic",
+   "performed",
+   "physicians",
+   "postoperatively",
+   "postponed",
+   "preoperative",
+   "preoperatively",
+   "procedural",
+   "procedure",
+   "procedures",
+   "rehabilitation",
+   "responses",
+   "reviewing",
+   "scheduled",
+   "supplementation-if",
+   "technique",
+   "up-to-date"
+  ]
+ },
+ "L25C-15": {
+  "rx": "<div class=\"rx-note\">No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</div><p class=\"rx-star\">★ <b>Inter-incisor distance of 2 cm</b> — a mouth opening below <b>3 cm (3 fingerbreadths)</b> is a criterion for <b>difficult intubation</b>.</p><ul><li>A mouth opening or suspected <b>inter-incisor distance &lt;3 cm</b> (less than <b>3 fingerbreadths</b> put inside the mouth) predicts difficulty.</li><li>So do a <b>thyromental distance (TMD) &lt;6.5 cm</b>, <b>Mallampati class 3 or 4</b> and a <b>neck circumference &gt;40 cm</b>.</li><li><b>Limited TMJ or atlanto-occipital (neck) movement</b> and a <b>large tongue</b> are also criteria.</li><li>A <b>BMI &gt;26 kg/m²</b> counts; the Asia-Pacific uses a stricter parameter, where <b>≥25 kg/m²</b> is already obese.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Mallampati Class II</b> is reassuring (class 3–4 predicts difficulty). <b>Thyromental distance 7 cm</b> is above the 6.5 cm cutoff. <b>Neck circumference 35 cm</b> is below the 40 cm cutoff.</p><p class=\"rx-pearl\"><i>Inter-incisor gap &lt;3 cm (fewer than 3 fingerbreadths) predicts a difficult intubation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "25",
+   "26",
+   "3",
+   "4",
+   "40",
+   "6.5",
+   "asia-pacific",
+   "atlanto-occipital",
+   "considered",
+   "criterion",
+   "fingerbreadths",
+   "parameter",
+   "rationale",
+   "suspected",
+   "watermark"
+  ]
+ },
+ "L25C-16": {
+  "rx": "<div class=\"rx-note\">No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</div><p class=\"rx-star\">★ <b>“3”</b> — <b>poorly controlled hypertension</b> is <b>ASA 3</b>, and an <b>elective</b> case gets no “E”.</p><ul><li><b>ASA PS3</b> is a patient with <b>severe systemic disease</b> with some <b>functional limitations</b>.</li><li>Examples are <b>poorly controlled DM</b> and <b>uncontrolled HTN</b>, <b>morbid obesity</b>, <b>CKD</b>, bronchospastic diseases with intermittent exacerbation, <b>stable angina</b>, and a <b>pacemaker implant</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>“3E”</b> adds the “E” for an emergency, but this case is elective. <b>“4”</b> and <b>“4E”</b> are for severe systemic disease that is a constant threat to life.</p><p class=\"rx-pearl\"><i>Poorly controlled HTN or DM = ASA 3; add “E” only for emergencies.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "bronchospastic",
+   "exacerbation",
+   "functional",
+   "intermittent",
+   "limitations",
+   "pacemaker",
+   "rationale",
+   "uncontrolled"
+  ]
+ },
+ "L25C-18": {
+  "rx": "<p class=\"rx-star\">★ <b>Anxious patient</b> — <b>benzodiazepines</b> are the most widely used premedication; reliable sedatives that give <b>anxiolysis</b> and <b>amnesia</b>.</p><ul><li><b>Benzodiazepines</b> are <b>sedative-hypnotics</b> and the <b>most widely used preoperative medication</b>.</li><li>They are reliable sedatives that make patients <b>calm, relaxed and unafraid</b> (anxiolysis) and give <b>anterograde amnesia</b>.</li><li>They are also <b>anticonvulsants</b>, often the first drug of choice for a patient in an <b>acute seizure</b> attack.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Patient in pain</b> needs an analgesic. <b>Hypersensitive patient</b> needs an antihistamine. <b>Patient prone to nausea and vomiting</b> needs a serotonin antagonist, antiemetic or dexamethasone.</p><p class=\"rx-pearl\"><i>Premedication by goal: anxiety → benzodiazepine; pain → analgesic; allergy → antihistamine; PONV → 5-HT3 antagonist/dexamethasone.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesic",
+   "antagonist",
+   "anterograde",
+   "anti-convulsant",
+   "antiemetic",
+   "antihistamine",
+   "anxiolysis",
+   "benzodiazepines",
+   "dexamethasone",
+   "hypersensitivity",
+   "medication",
+   "premedication",
+   "preoperative",
+   "sedative-hypnotic",
+   "sedatives",
+   "serotonin"
+  ]
+ },
+ "L25D-5": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — <b>functional status</b> (exercise tolerance) is the most powerful predictor of <b>cardiac risk</b> and is asked about in the history.</p><ul><li>A patient presenting for <b>elective surgery</b> needs the <b>medical history</b> and <b>comorbidities</b> well documented; how the patient responded to and recovered from <b>previous anesthetics</b> can be helpful.</li><li>The <b>cardiovascular</b> comorbidities to document are <b>CAD</b>, <b>angina</b>, <b>recent MI</b>, <b>exercise tolerance</b> and <b>HTN</b>.</li></ul><p class=\"rx-why\"><b>Why not False: False would leave out exercise tolerance, which the trans makes central to the cardiovascular history.</b></p><p class=\"rx-pearl\"><i>Document exercise tolerance in every preop history: it is the strongest predictor of cardiac risk.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesia",
+   "anesthetics",
+   "cardiovascular",
+   "comorbidities",
+   "functional",
+   "predictor",
+   "preoperative",
+   "presenting",
+   "recovered",
+   "responded",
+   "typically"
+  ]
+ },
+ "L25D-7": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — <b>routine tests</b> are not recommended for fit, asymptomatic patients; a <b>CBC</b> is ordered when the history, examination or type of surgery calls for it.</p><ul><li>Laboratory or radiographic tests should be <b>guided by the history and physical examination</b>; routine testing is <b>not recommended for fit or asymptomatic patients</b>.</li><li>A <b>CBC</b> is indicated for <b>major surgery</b>; chronic cardiovascular, pulmonary, renal or hepatic disease, or malignancy; known or suspected <b>anemia</b>, bleeding diathesis or myelosuppression; and age <b>&lt;1 year</b>.</li><li><b>Hemoglobin/hematocrit</b> is for procedures where <b>extensive blood loss and transfusion</b> are likely, particularly when there is time to correct anemia beforehand (e.g. with <b>iron supplements</b>).</li></ul><p class=\"rx-why\"><b>Why not True: True would make a CBC routine, but the trans says testing must be guided by the history and physical examination.</b></p><p class=\"rx-pearl\"><i>Preop labs are indication-driven, never routine for fit patients.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "asymptomatic",
+   "cardiovascular",
+   "diathesis",
+   "examination",
+   "extensive",
+   "hematocrit",
+   "hemoglobin",
+   "laboratory",
+   "malignancy",
+   "myelosuppression",
+   "particularly",
+   "preoperatively",
+   "procedure",
+   "pulmonary",
+   "radiographic",
+   "sufficient",
+   "supplements",
+   "suspected",
+   "transfusion"
+  ]
+ },
+ "L25D-8": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — <b>true informed consent</b> is the last item of the <b>anesthetic plan</b> in the samplex, and the trans describes it as part of the plan’s discussion.</p><ul><li>The anesthetic plan asks whether the patient will benefit from a <b>sedative-hypnotic premedication</b> and what type of anesthesia is best: <b>general or regional</b>.</li><li>It plans <b>special intraoperative management</b>: the need for special <b>monitors</b>, the <b>position</b> of the patient, contraindications to specific drugs, and special techniques (<b>intra-arterial or central line</b>).</li><li>It decides how the patient will be <b>managed postoperatively</b>, and ends with <b>true informed consent</b>.</li></ul><p class=\"rx-why\"><b>Why not False: False would leave consent out of the plan, but the plan is presented and agreed through informed consent.</b></p><p class=\"rx-pearl\"><i>The anesthetic plan: premedication, type of anesthesia, intraop issues, postop care, then true informed consent.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "beneficial",
+   "contraindications",
+   "describes",
+   "discussion",
+   "insertion",
+   "intra-arterial",
+   "intraoperative",
+   "management",
+   "postoperatively",
+   "premedication",
+   "presented",
+   "sedative-hypnotic",
+   "techniques"
+  ]
+ },
+ "L25D-9": {
+  "rx": "<div class=\"rx-note\">Check: the history of anesthesia is not in the attached ANE transes.</div><p class=\"rx-star\">★ <b>False</b> — <b>cocaine</b> was the first <b>local</b> anesthetic; the first inhalation anesthetic was <b>diethyl ether</b> (first used in <b>1842</b>).</p><ul><li><b>Diethyl ether</b> was known at the time as <b>“sulfuric ether”</b> because it was produced by a simple reaction between <b>ethyl alcohol and sulfuric acid</b>.</li><li>It was originally prepared in <b>1540</b> by <b>Valerius Cordus</b>.</li><li>It was used for frivolous purposes (<b>“ether frolics”</b>) but not as an anesthetic in humans until <b>1842</b>.</li></ul><p class=\"rx-why\"><b>Why not True: True would make cocaine an inhaled agent, but cocaine was used topically and by injection.</b></p><p class=\"rx-pearl\"><i>First inhaled anesthetic: diethyl ether (1842); first local anesthetic: cocaine.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1540",
+   "1842",
+   "anesthesia",
+   "frivolous",
+   "inhalational",
+   "injection",
+   "originally",
+   "topically"
+  ]
+ },
+ "L25D-13": {
+  "rx": "<p class=\"rx-star\">★ <b>Faucial pillars</b> — <b>class I</b> shows the entire palatal arch including <b>both faucial pillars</b> to their bases; <b>class II</b> shows only their upper part.</p><ul><li>The <b>Mallampati classification</b> examines the <b>size of the tongue</b> in relation to the oral cavity, and also reflects how far the patient can <b>open the mouth</b>.</li><li>The more the tongue obstructs the view of the pharyngeal structures, the <b>more difficult intubation</b> may be; it is scored <b>I to IV</b>.</li><li>Class III is a little difficult (laryngoscopic view “C”): the opening is hardly seen but the <b>epiglottis</b> is still visible, so lift the epiglottis and insert the tube.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Visible</th><th>Intubation</th></tr></thead><tbody><tr><td>I</td><td>Tonsils, uvula, hard and soft palate, entire palatal arch with <b>bilateral faucial pillars</b></td><td>Easiest; likely laryngoscopic view A</td></tr><tr><td>II</td><td>Hard and soft palate, tonsils halfway, <b>most of the uvula</b>, <b>upper part of the faucial pillars</b></td><td>—</td></tr><tr><td>III</td><td>Hard and soft palate, <b>base of the uvula</b></td><td>A little difficult; view C</td></tr><tr><td>IV</td><td><b>Hard palate only</b></td><td>Most difficult; view D</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/L25D-13.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Soft palate</b>, <b>Hard palate</b> and <b>Uvula</b> (mostly) are seen in both class I and class II, so they do not separate the two.</p><p class=\"rx-pearl\"><i>Mallampati I vs II: the whole faucial pillars are seen only in class I.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "bilateral",
+   "classification",
+   "correspond",
+   "corresponds",
+   "different",
+   "difficult",
+   "epiglottis",
+   "including",
+   "intubation",
+   "larngyoscopic",
+   "laryngoscopic",
+   "obstructs",
+   "pharyngeal",
+   "structures",
+   "visibility"
+  ]
+ },
+ "L25D-16": {
+  "rx": "<div class=\"rx-note\">Check: the short-term cessation timeline is not in the ANE 01 trans.</div><p class=\"rx-star\">★ <b>Oxygen levels near normal</b> — within about <b>8 hours</b> of stopping, <b>carbon monoxide</b> falls and oxygen levels approach normal.</p><ul><li>An <b>8-hour</b> stop clears <b>carbon monoxide</b> enough for oxygen to approach normal, but it does not yet clear <b>nicotine</b>.</li><li>Fewer <b>pulmonary complications</b> need cessation <b>6–8 weeks</b> before surgery.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/L25D-16.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Decreased lung complications</b> needs 6–8 weeks of cessation. <b>Better and faster recovery</b> is not a benefit of an 8-hour stop. <b>No nicotine left in the body</b> takes longer than 8 hours.</p><p class=\"rx-pearl\"><i>8 hours off cigarettes: CO falls and O₂ normalizes; lung benefit needs 6–8 weeks.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "01",
+   "6",
+   "cessation",
+   "short-term"
   ]
  }
 }
