@@ -200,55 +200,93 @@
   ]
  },
  "P27b-26": {
-  "rat": [
-   [
-    "While becoming pain-free (A), being prepared for intubation (related to D), and experiencing amnesia (C) are",
-    "While becoming pain-free, being prepared for intubation, and experiencing amnesia are"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>To transition a patient from an awake state to an asleep state.</b> — <b>hypnosis</b> is “to induce sleep”, from the awake to the asleep state.</p><ul><li><b>Induction</b> is the phase where the patient passes from consciousness to <b>unconsciousness</b>, suitable for airway management (e.g. <b>intubation</b>) and the start of maintenance.</li><li>Its primary, immediate goal is to make that transition smoothly and safely; placing an airway device and surgical anesthesia follow.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>To render the patient pain-free and ready for surgery.</b>, <b>To provide moderate sedation in preparation for intubation.</b> and <b>To ensure anterograde amnesia intraoperatively.</b> are aspects or goals of the anesthetic plan, not the primary goal of induction itself.</p><p class=\"rx-pearl\"><i>Induction = awake to asleep, ready for the airway.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "commencement",
+   "consciousness",
+   "experiencing",
+   "high-yield",
+   "immediate",
+   "maintenance",
+   "management",
+   "placement",
+   "rationalization",
+   "rendering",
+   "subsequent",
+   "transitions",
+   "unconscious",
+   "unconsciousness"
   ]
  },
  "C27C-13": {
-  "rat": [
-   [
-    "<p><b>A: False</b></p><p><b>B: True</b></p><p><b>C: False</b></p><p><b>D: False</b></p>",
-    "<p>Treatment of nausea: <b>False</b> · Respiratory depression: <b>True</b> · Not ideal for induction: <b>False</b> · Not suitable for ICU sedation: <b>False</b></p>"
-   ],
-   [
-    "<b>A. Indication",
-    "<b>Indication"
-   ],
-   [
-    "<b>B. Potential",
-    "<b>Potential"
-   ],
-   [
-    "<b>C. Use for",
-    "<b>Use for"
-   ],
-   [
-    "<b>D. Suitability",
-    "<b>Suitability"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>It may cause respiratory depression.</b> — thiopental depresses the medullary <b>respiratory center</b>, decreasing the <b>rate and depth</b> of breathing.</p><ul><li>The depression can be significant, up to <b>apnea</b>.</li><li>Thiopental is ideal for <b>induction</b>: it meets the four criteria for general anesthesia (unconsciousness, analgesia, anterograde amnesia, muscle relaxation) and has a rapid onset of <b>30–45 seconds</b>.</li><li>It is suitable for <b>ICU sedation</b> in cerebral edema and seizure disorders, lowering cerebral metabolic needs and helping manage intracranial pressure.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It may be indicated in the treatment of nausea.</b> is false: it does not prevent nausea and vomiting, which are among its adverse effects. <b>It is not ideal for induction of anesthesia.</b> is false: it is an ideal induction agent. <b>It is not suitable for ICU sedation.</b> is false: it is used for ICU sedation.</p><p class=\"rx-pearl\"><i>Thiopental: respiratory depression (even apnea), good for induction and ICU cerebral protection.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "30",
+   "45",
+   "analgesia",
+   "anesthetic",
+   "anterograde",
+   "associated",
+   "breathing",
+   "considered",
+   "decreased",
+   "decreasing",
+   "depresses",
+   "disorders",
+   "effective",
+   "effectively",
+   "including",
+   "indication",
+   "intracranial",
+   "medullary",
+   "metabolic",
+   "potential",
+   "preventing",
+   "regarding",
+   "relaxation",
+   "requirements",
+   "respiration",
+   "sedative-hypnotic",
+   "significant",
+   "statements",
+   "suitability",
+   "unconsciousness"
   ]
  },
  "L25C-23": {
-  "rat": [
-   [
-    "<p>Watermark</p>",
-    ""
-   ],
-   [
-    "<b>Choice A →</b> Drug ideal",
-    "<b>“It is ideal for patients with seizures” →</b> Drug ideal"
-   ],
-   [
-    "<b>thiopental sodium. Choice C</b> →",
-    "<b>thiopental sodium.</b> “It provides no recall of events prior to drug administration” →"
-   ],
-   [
-    "<b>Choice D</b> → Ketamine",
-    "“It causes hypotension and reflex tachycardia” → Ketamine"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>It allows the patient to protect his airway.</b> — ketamine keeps the <b>cough, gag and swallow</b> reflexes intact.</p><ul><li><b>Ketamine HCl</b> is an <b>NMDA receptor antagonist</b> that also binds <b>opioid receptors</b> (very good analgesia); it is highly lipid soluble, with an IV onset of <b>30–60 seconds</b> and a duration of <b>10–15 minutes</b>, used for short, painful procedures.</li><li>It gives <b>dissociative anesthesia</b> (dissociation between the higher cortical centers and the limbic system): the patient seems awake but feels no pain, with potent analgesia, and amnesia and hallucinations especially in adults and the elderly.</li><li>Reflexes and <b>respiratory function</b> stay intact (depth and rate not depressed); its strong sympathomimetic effect causes hypertension and tachycardia.</li><li>Side effects are increased <b>intracranial pressure</b>, psychotomimetic effects (illusions, hallucinations) and increased salivation; its powder is used as a party drug for its hallucinogenic effects.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is ideal for patients with seizures.</b> is wrong because ketamine raises ICP and cerebral oxygen demand; the drug ideal for seizures is <b>thiopental sodium</b>. <b>It provides no recall of events prior to drug administration.</b> is wrong because its amnesia is anterograde, not of events before the drug; ketamine causes sensory dissociation. <b>It causes hypotension and reflex tachycardia.</b> is wrong because it causes <b>hypertension</b> and tachycardia.</p><p class=\"rx-pearl\"><i>Ketamine keeps airway reflexes and breathing: the patient protects his own airway.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "10",
+   "15",
+   "30",
+   "60",
+   "analgesia",
+   "analgesic",
+   "anesthesia",
+   "antagonist",
+   "anterograde",
+   "depressed",
+   "dissociation",
+   "dissociative",
+   "especially",
+   "hallucinations",
+   "hallucinogen",
+   "hypertension",
+   "increased",
+   "intracranial",
+   "procedures",
+   "psychotomimetic",
+   "receptors",
+   "respiratory",
+   "salivation",
+   "seemingly",
+   "swallowing",
+   "sympathomimetic",
+   "thiopental"
   ]
  },
  "S29-100": {
@@ -4594,6 +4632,1433 @@
    "requiring",
    "resection",
    "surgeries"
+  ]
+ },
+ "S29-24": {
+  "rx": "<div class=\"rx-note\">No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</div><p class=\"rx-star\">★ <b>It produces a reliable anterograde amnesic effect</b> — benzodiazepines are used for <b>anterograde amnesia</b>, and lorazepam’s effect is reliable and prolonged.</p><ul><li><b>Lorazepam</b> is a potent <b>positive allosteric modulator</b> of the GABA-A receptor.</li><li>It produces profound, reliable and prolonged anterograde amnesia, often lasting up to <b>6 hours</b>, so it is an effective preoperative anxiolytic and amnestic agent.</li><li>Its drawbacks are a <b>slow onset</b>, an elimination half-life of <b>10–20 hours</b>, and pain on injection from <b>propylene glycol</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It provides a rapid onset suitable for immediate procedural sedation</b> — Lorazepam has a slow onset of action, making it unsuited for rapid or immediate procedural sedation. <b>It features a short duration of action ensuring early emergence</b> — Lorazepam exhibits an intermediate-to-long duration of action with an elimination half-life of 10 to 20 hours, which can cause prolonged postoperative sedation and delay early emergence. <b>It causes minimal pain on intravenous injection</b> — Parenteral lorazepam is poorly soluble in water and formulated in propylene glycol, which frequently causes pain on injection.</p><p class=\"rx-pearl\"><i>Lorazepam: slow onset, long action, painful (propylene glycol), but reliable prolonged amnesia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "10",
+   "20",
+   "6",
+   "allosteric",
+   "anxiolytic",
+   "benzodiazepines",
+   "effective",
+   "elimination",
+   "formulated",
+   "frequently",
+   "half-life",
+   "incorrect",
+   "intermediate-to-long",
+   "modulator",
+   "parenteral",
+   "postoperative",
+   "preoperative",
+   "prolonged",
+   "propylene",
+   "rationale"
+  ]
+ },
+ "S29-28": {
+  "rx": "<div class=\"rx-note\">No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</div><p class=\"rx-star\">★ <b>A 50-year-old patient with uncontrolled systemic hypertension</b> — ketamine’s <b>sympathomimetic</b> effect raises BP and HR, so it is contraindicated in <b>hypertension</b> and tachycardia.</p><ul><li>Ketamine stimulates central sympathetic outflow and <b>inhibits catecholamine reuptake</b>, producing acute surges in blood pressure and heart rate.</li><li>These surges sharply raise <b>myocardial oxygen demand</b> and the risk of hypertensive crisis, <b>cerebral hemorrhage</b> or acute myocardial ischemia in poorly controlled hypertension.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-24.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>10-year-old child scheduled for reduction of a dislocated shoulder</b> — Ketamine is widely used and safe for procedural sedation and analgesia during brief pediatric orthopedic manipulations (such as closed joint reductions) because it preserves airway reflexes and spontaneous ventilation. <b>A 20-year-old patient presenting with reactive airway disease</b> — Ketamine is actually beneficial and frequently favored in patients with reactive airway disease due to its potent, direct bronchial smooth muscle relaxing and bronchodilatory properties. <b>A 45-year-old patient with well-controlled mild asthma</b> — Mild, well-controlled asthma is an indication where ketamine is advantageous rather than contraindicated, as it reduces airway resistance and prevents reflex bronchospasm upon induction.</p><p class=\"rx-pearl\"><i>Ketamine: avoid in uncontrolled hypertension; favored in asthma and for short painful pediatric procedures.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "advantageous",
+   "analgesia",
+   "beneficial",
+   "bronchial",
+   "bronchodilatory",
+   "bronchospasm",
+   "catecholamine",
+   "controlled",
+   "dramatically",
+   "frequently",
+   "hemorrhage",
+   "hypertensive",
+   "incorrect",
+   "indication",
+   "induction",
+   "manipulations",
+   "myocardial",
+   "orthopedic",
+   "pediatric",
+   "preserves",
+   "procedural",
+   "producing",
+   "properties",
+   "rationale",
+   "reductions",
+   "resistance",
+   "spontaneous",
+   "stimulates",
+   "sympathetic",
+   "sympathomimetic",
+   "tachycardia",
+   "ventilation"
+  ]
+ },
+ "S29-31": {
+  "rx": "<p class=\"rx-star\">★ <b>It possesses significant central sympathomimetic activity</b> — this is the false statement: dexmedetomidine inhibits presynaptic <b>norepinephrine release</b>, which is <b>sympatholytic</b>.</p><ul><li><b>Dexmedetomidine</b> is a centrally acting, selective <b>alpha-2 adrenergic agonist</b>.</li><li>It decreases sympathetic activity rather than stimulating it, giving sedation and analgesia and reducing the requirements for other anesthetics, including <b>inhalational agents</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-31.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It is safely used as an adjunctive agent during general anesthesia</b> — Dexmedetomidine is safely utilized as an adjunct to general anesthesia because it provides sedation and analgesia while reducing the requirements for other anesthetic agents. <b>It helps reduce the incidence of postoperative nausea and vomiting</b> — Dexmedetomidine decreases postoperative nausea and vomiting (PONV), as indicated in the reviewer's discussion of its effects. <b>It functions as a selective alpha-2 adrenergic agonist with analgesic properties</b> — Dexmedetomidine is a selective alpha-2 adrenergic receptor agonist with sedative and analgesic properties. It also reduces inhalational anesthetic requirements.</p><p class=\"rx-pearl\"><i>Dexmedetomidine is sympatholytic (alpha-2 agonist), not sympathomimetic.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "anesthetic",
+   "centrally",
+   "decreases",
+   "discussion",
+   "incorrect",
+   "indicated",
+   "inhalational",
+   "norepinephrine",
+   "presynaptic",
+   "requirements",
+   "stimulating",
+   "sympathetic",
+   "sympatholytic"
+  ]
+ },
+ "S29-32": {
+  "rx": "<p class=\"rx-star\">★ <b>Above 60</b> — BIS values rise toward <b>100</b> as the patient wakes; <b>40–60</b> is the target during surgery.</p><ul><li>A BIS above 60 generally indicates a <b>lighter</b> anesthetic state and may reflect <b>emergence</b>.</li><li>As the patient awakens, the value keeps rising toward 100.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-32.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>51 to 60</b> — A BIS value of 51–60 is near the upper end of the commonly targeted intraoperative range, rather than the usual emergence range. <b>40 to 50</b> — A BIS value of 40–50 is within the recommended intraoperative anesthetic range, indicating an adequate depth of anesthesia. <b>Below 40</b> — A BIS value below 40 indicates a deeper level of anesthesia and is below the usual recommended intraoperative target.</p><p class=\"rx-pearl\"><i>BIS: below 40 too deep, 40–60 target, above 60 light or emerging.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "100",
+   "anesthetic",
+   "generally",
+   "incorrect",
+   "increases",
+   "indicates",
+   "indicating",
+   "intraoperative",
+   "recommended"
+  ]
+ },
+ "S29-34": {
+  "rx": "<p class=\"rx-star\">★ <b>It is safely recommended as the sole primary anesthetic for minor surgeries</b> — this is the false statement: <b>clonidine</b> is an <b>adjunct</b> that lowers anesthetic requirements, not a general anesthetic.</p><ul><li>Clonidine is an <b>alpha-2 adrenergic agonist</b> used as an adjunct to anesthesia, providing sedation, analgesia and reduced anesthetic requirements.</li><li>It does not reliably provide all the <b>components of general anesthesia</b>, so it is not used alone.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-34.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It reduces the overall incidence of postoperative nausea and vomiting</b> — Clonidine helps decrease the incidence of postoperative nausea and vomiting through its anesthetic-sparing and centrally mediated effects. <b>It is effective for perioperative blood pressure management</b> — Clonidine has antihypertensive properties and can be utilized for perioperative blood pressure management by reducing sympathetic activity. <b>It acts as a partial agonist at alpha-2 adrenergic receptors</b> — Clonidine acts as a partial agonist at alpha-2 adrenergic receptors, whereas dexmedetomidine is a full alpha-2 agonist.</p><p class=\"rx-pearl\"><i>Clonidine is an adjunct (partial alpha-2 agonist), never the sole anesthetic.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "anesthesia",
+   "anesthetic-sparing",
+   "antihypertensive",
+   "centrally",
+   "components",
+   "dexmedetomidine",
+   "incorrect",
+   "properties",
+   "providing",
+   "requirements",
+   "sympathetic"
+  ]
+ },
+ "S29-35": {
+  "rx": "<p class=\"rx-star\">★ <b>Ketamine’s potent analgesic property is mediated via GABA receptor antagonism</b> — this is the false statement: ketamine is an <b>NMDA receptor antagonist</b> that also binds <b>opioid receptors</b>.</p><ul><li>Ketamine produces its analgesic and <b>dissociative</b> effects mainly through <b>noncompetitive antagonism</b> of NMDA receptors, which carry excitatory <b>glutamatergic</b> neurotransmission.</li><li>It does not act through GABA receptor antagonism.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-35.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-35_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-35_3.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Diazepam’s prolonged duration of action is due to active metabolites</b> — Diazepam has a prolonged duration of action because of its active metabolites, particularly desmethyldiazepam, which have similar pharmacological activity and longer elimination half-lives. <b>Midazolam’s rapid onset of action reflects its short arm-to-brain circulation time</b> — Midazolam has a rapid onset of action, with an IV onset of approximately 1–3 minutes. Its rapid onset is associated with its short arm-to-brain circulation time. <b>Propofol’s brief duration of action following a single bolus is driven by redistribution</b> — Propofol has a short duration of action following a single IV bolus primarily because of redistribution from the highly perfused brain to peripheral tissues, particularly muscle and fat, rather than immediate elimination from the body.</p><p class=\"rx-pearl\"><i>Ketamine = NMDA antagonist; diazepam lasts long from active metabolites; propofol wears off by redistribution.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "3",
+   "antagonist",
+   "approximately",
+   "associated",
+   "desmethyldiazepam",
+   "dissociative",
+   "elimination",
+   "excitatory",
+   "glutamatergic",
+   "half-lives",
+   "immediate",
+   "incorrect",
+   "neurotransmission",
+   "noncompetitive",
+   "particularly",
+   "peripheral",
+   "pharmacological",
+   "primarily",
+   "receptors"
+  ]
+ },
+ "S29-36": {
+  "rx": "<p class=\"rx-star\">★ <b>Lorazepam can be safely administered in the management of seizure disorders</b> — benzodiazepines are <b>anticonvulsants</b>.</p><ul><li><b>Lorazepam</b> enhances the inhibitory action of <b>GABA</b> at GABA-A receptors, so it can be used to manage seizure disorders.</li><li>Its onset is slower (about <b>5–10 minutes</b>) than midazolam’s (about <b>1–3 minutes</b>).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-36.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-36_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>IV diazepam is the ideal agent for short outpatient procedures</b> — Diazepam is not the ideal agent for short outpatient procedures because it has a relatively prolonged duration of action due to its active metabolites. Midazolam is preferred when rapid onset and shorter duration are desired. <b>IV diazepam is contraindicated in patients with elevated intracranial pressure</b> — Elevated intracranial pressure is not an absolute contraindication to diazepam. Benzodiazepines can be used in selected patients requiring sedation, although their respiratory and cardiovascular effects must be considered. <b>Lorazepam is the preferred agent for brief, non-invasive diagnostic procedures</b> — Lorazepam has a slower onset of action (approximately 5–10 minutes) compared with midazolam (approximately 1–3 minutes). Midazolam is therefore more suitable for brief, non-invasive diagnostic procedures requiring rapid anxiolysis and sedation.</p><p class=\"rx-pearl\"><i>All benzodiazepines are anticonvulsants; midazolam is the one for brief procedures.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "10",
+   "3",
+   "5",
+   "anticonvulsant",
+   "anticonvulsants",
+   "anxiolysis",
+   "approximately",
+   "benzodiazepine",
+   "cardiovascular",
+   "considered",
+   "contraindication",
+   "incorrect",
+   "inhibitory",
+   "metabolites",
+   "midazolam",
+   "prolonged",
+   "properties",
+   "receptors",
+   "relatively",
+   "requiring",
+   "respiratory",
+   "therefore"
+  ]
+ },
+ "S29-38": {
+  "rx": "<p class=\"rx-star\">★ <b>Depth of anesthesia is reflected through shifts in autonomic and physiologic parameters</b> — the <b>physiologic monitor</b> (HR, BP, CO₂, SpO₂) is the most relied-on way to judge depth.</p><ul><li>Depth can be judged from changes in <b>heart rate</b>, <b>blood pressure</b>, respiratory rate and responsiveness to stimulation.</li><li>These changes let the anesthesiologist assess the patient’s response and <b>adjust the anesthetic</b> accordingly.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-38.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-38_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Hemodynamic stability is entirely independent of the depth of anesthesia</b> — Hemodynamic stability is related to anesthetic depth. General anesthesia can produce cardiovascular depression, hypotension, and bradycardia, particularly when the depth becomes excessive. <b>Long-term memory is affected to a greater extent than short-term memory</b> — Anterograde amnesia primarily affects the formation of new memories rather than indicating that long-term memory is affected more than short-term memory. <b>Surgical muscle relaxation can only be produced using neuromuscular blocking agents</b> — Muscle relaxation can be achieved through different anesthetic and pharmacological mechanisms. Although neuromuscular blocking agents are commonly used to produce profound muscle relaxation, they are not the only means of achieving reduced muscle activity.</p><p class=\"rx-pearl\"><i>Anesthetic depth shows in vital signs: read them and adjust.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "accordingly",
+   "achieving",
+   "anesthesiologist",
+   "anesthetic",
+   "anterograde",
+   "bradycardia",
+   "cardiovascular",
+   "depression",
+   "different",
+   "evaluated",
+   "excessive",
+   "formation",
+   "hypotension",
+   "including",
+   "incorrect",
+   "indicating",
+   "mechanisms",
+   "particularly",
+   "pharmacological",
+   "physiological",
+   "primarily",
+   "relied-on",
+   "respiratory",
+   "responsiveness",
+   "stimulation"
+  ]
+ },
+ "S29-39": {
+  "rx": "<p class=\"rx-star\">★ <b>B. It can be safely utilized as a complete standalone primary anesthetic technique</b> — <b>propofol</b> is commonly used in <b>total intravenous anesthesia</b>.</p><ul><li>In <b>TIVA</b>, general anesthesia is induced and maintained with intravenous agents, without inhalational anesthetics.</li><li>Propofol is often combined with other IV agents such as <b>opioids</b> to provide adequate hypnosis and analgesia.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-39.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It is an unsafe technique for surgical cases requiring endotracheal intubation</b> — TIVA is not inherently unsafe for surgical cases requiring endotracheal intubation. Intravenous anesthetic agents can be used to induce and maintain general anesthesia, including in patients requiring airway instrumentation. <b>C. It represents the preferred first-line approach for routine preoperative anxiolysis</b> — TIVA is a general anesthetic technique intended for the induction and maintenance of anesthesia, not simply for routine preoperative anxiolysis. Preoperative anxiolysis is more commonly achieved using sedative medications such as benzodiazepines. <b>D. Emergency airway equipment is unnecessary when performing short TIVA procedures</b> — Emergency airway equipment must always be readily available during anesthesia, including short TIVA procedures, because IV anesthetics can produce respiratory depression, apnea, and cardiovascular complications.</p><p class=\"rx-pearl\"><i>TIVA = induction and maintenance with IV agents only (propofol + opioid); airway equipment always ready.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "anesthetics",
+   "available",
+   "benzodiazepines",
+   "cardiovascular",
+   "combination",
+   "complications",
+   "depression",
+   "including",
+   "incorporated",
+   "incorrect",
+   "induction",
+   "inhalational",
+   "inherently",
+   "instrumentation",
+   "maintained",
+   "maintenance",
+   "medications",
+   "respiratory"
+  ]
+ },
+ "S29-40": {
+  "rx": "<p class=\"rx-star\">★ <b>Proceed normally with the surgical procedure</b> — <b>stable vital signs</b> and <b>no movement</b> on incision mean an adequate level of anesthesia.</p><ul><li>General anesthesia is meant to give <b>unconsciousness</b>, analgesia, <b>anterograde amnesia</b> and <b>immobility</b>.</li><li>A patient with stable vital signs who does not move at incision shows the expected effects, so surgery proceeds while the anesthesiologist keeps monitoring.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-39.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-40.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Call for assistance and prepare for cardiopulmonary resuscitation</b> — Cardiopulmonary resuscitation is indicated when the patient experiences cardiac or respiratory arrest, not when the patient demonstrates stable vital signs under general anesthesia. <b>Provide vigorous tactile stimulation to assess depth</b> — Vigorous tactile stimulation is unnecessary when the patient is appropriately anesthetized and the physiological parameters are stable. Such stimulation may also interfere with the surgical procedure. <b>Cancel the procedure due to anesthetic instability</b> — Stable vital signs and absence of movement do not indicate anesthetic instability. Instead, these findings are consistent with the desired effects of general anesthesia.</p><p class=\"rx-pearl\"><i>Stable vitals and no movement at incision = adequate anesthesia: carry on and keep monitoring.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "anesthesiologist",
+   "anesthetized",
+   "anterograde",
+   "appropriately",
+   "consistent",
+   "continues",
+   "demonstrates",
+   "experiences",
+   "immobility",
+   "incorrect",
+   "indicated",
+   "interfere",
+   "maintains",
+   "monitoring",
+   "parameters",
+   "physiological",
+   "respiratory",
+   "therefore",
+   "unconsciousness",
+   "unnecessary"
+  ]
+ },
+ "S29-66": {
+  "rx": "<p class=\"rx-star\">★ <b>Propofol</b> — it acts through <b>GABA-A</b>, has a rapid onset and is <b>antiemetic</b>, unlike thiopental and etomidate, which cause PONV.</p><ul><li>Propofol is used for the <b>induction and maintenance</b> of general anesthesia.</li><li>It enhances the inhibitory effects of GABA at the GABA-A receptor; GABA is the <b>major inhibitory neurotransmitter</b> in the CNS.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-40.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Ketamine</b> — Primarily an NMDA receptor antagonist. Produces dissociative anesthesia and provides analgesia. It generally preserves airway reflexes and tends to increase sympathetic activity. <b>Etomidate</b> — Acts primarily through GABA-A receptors but is especially known for cardiovascular stability during induction. It does not have the characteristic antiemetic profile of propofol and may cause postoperative nausea and vomiting. <b>Thiopental</b> — A barbiturate that enhances GABA-A receptor activity. It is an older IV induction agent without the characteristic antiemetic properties of propofol.</p><p class=\"rx-pearl\"><i>GABA-A agent with an antiemetic effect = propofol.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "anesthesia",
+   "anesthetic",
+   "antagonist",
+   "anti-emetic",
+   "barbiturate",
+   "cardiovascular",
+   "characteristic",
+   "dissociative",
+   "enhancing",
+   "especially",
+   "generally",
+   "incorrect",
+   "induction",
+   "inhibitory",
+   "intravenous",
+   "maintenance",
+   "neurotransmitter",
+   "postoperative",
+   "preserves",
+   "primarily",
+   "receptors",
+   "stability",
+   "sympathetic"
+  ]
+ },
+ "S29-70": {
+  "rx": "<p class=\"rx-star\">★ <b>To provide complete unconsciousness and secure the airway</b> — a long laparoscopy needs unconsciousness, <b>muscle relaxation</b> and <b>controlled ventilation</b>, which only general anesthesia gives.</p><ul><li>Extensive laparoscopy creates a <b>pneumoperitoneum</b> with CO₂ and significant abdominal distention.</li><li>It therefore needs controlled ventilation, adequate muscle relaxation, and complete unconsciousness and <b>immobility</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-70.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>To eliminate the need for postoperative recovery</b> — General anesthesia requires recovery and postoperative monitoring. <b>To reduce the overall cost of surgical equipment</b> — Cost is not the primary clinical indication for choosing general anesthesia. <b>To prevent the need for hemodynamic monitoring</b> — General anesthesia requires appropriate hemodynamic monitoring because anesthetic drugs and pneumoperitoneum can affect cardiovascular function.</p><p class=\"rx-pearl\"><i>Long laparoscopy (CO₂ pneumoperitoneum) = general anesthesia with a secured airway and relaxation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abdominal",
+   "anesthetic",
+   "appropriate",
+   "cardiovascular",
+   "distention",
+   "immobility",
+   "incorrect",
+   "indication",
+   "laparoscopy",
+   "pneumoperitoneum",
+   "procedures",
+   "significant"
+  ]
+ },
+ "C29A-11": {
+  "rx": "<p class=\"rx-star\">★ <b>Hypnosis</b> — thiopental is mostly used as a <b>hypnotic</b>, to induce sleep before <b>intubation</b>.</p><ul><li><b>Thiopental sodium</b> is an <b>ultrashort-acting barbiturate</b> used mainly to induce hypnosis (loss of consciousness) before intubation.</li><li>Barbiturates can also offer <b>cerebral protection</b>, but that is not why it is given at induction.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-70.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Sedation</b> — Sedation is not appropriate for intubation because it implies that the patient will remain responsive. Intubation requires hypnosis. <b>Cerebral protection</b> — Although barbituates like thiopental sodium can offer cerebral protection, this is not the primary effect that drives induction for intubation. <b>Muscle relaxation</b> — Thiopental sodium does not induce muscle relaxation.</p><p class=\"rx-pearl\"><i>Thiopental before intubation = hypnosis (sleep), not sedation or relaxation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "appropriate",
+   "barbituates",
+   "barbiturate",
+   "consciousness",
+   "incorrect",
+   "induction",
+   "primarily",
+   "responsive",
+   "ultrashort"
+  ]
+ },
+ "C29A-14": {
+  "rx": "<p class=\"rx-star\">★ <b>Its onset via the intravenous route is 5-10 minutes.</b> — lorazepam has the <b>slowest onset</b> of the three benzodiazepines.</p><ul><li><b>Lorazepam</b>’s onset of about <b>5–10 minutes</b> is longer than that of midazolam and diazepam.</li><li>Lorazepam is painful on injection because of <b>propylene glycol</b>, and <b>diazepam</b> is the one whose active metabolites prolong its action.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-14.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It is not painful on injection because of its water solubility.</b> — Lorazepam is painful upon injection due to propylene glycol. <b>It has the most rapid onset among the benzodiazepines.</b> — Midazolam and diazepam have faster intravenous onsets than lorazepam. <b>Its long duration of action is due to the metabolites.</b> — This statement describes diazepam which is metabolized into active long-lasting compounds, which give it a long duration of action.</p><p class=\"rx-pearl\"><i>Benzodiazepine onset: midazolam fastest, lorazepam slowest (5–10 min IV).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "compounds",
+   "incorrect",
+   "long-lasting",
+   "metabolized",
+   "midazolam",
+   "propylene",
+   "relatively"
+  ]
+ },
+ "C29A-15": {
+  "rx": "<p class=\"rx-star\">★ <b>It decreases the required minimum alveolar concentration.</b> — dexmedetomidine reduces the inhalational anesthetic needed to maintain <b>1 MAC</b> by up to <b>90%</b>.</p><ul><li>Dexmedetomidine significantly decreases the <b>MAC</b> of inhaled anesthetics.</li><li>It is <b>anesthetic-sparing</b> and <b>opioid-sparing</b>, and it enhances motor block and muscle relaxation in regional anesthesia.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C29A-15.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It increases the dose requirements for intravenous anesthetics.</b> — Dexmedetomidine has sedative and anesthetic-sparing properties, so it decreases dose requirements for other anesthetics. <b>It increases the need for analgesics in the intra-operative period.</b> — Dexmedetomidine has opioid-sparing effects, thus decreasing the need for analgesics. <b>It decreases the quality of muscle relaxation during spinal anesthesia.</b> — Dexmedetomidine enhances motor block and muscle relaxation during regional anesthesia.</p><p class=\"rx-pearl\"><i>Dexmedetomidine spares everything: lower MAC, fewer IV anesthetics and analgesics, better regional block.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "90",
+   "anesthetic",
+   "anesthetic-sparing",
+   "decreasing",
+   "incorrect",
+   "inhalational",
+   "opioid-sparing",
+   "properties",
+   "significantly"
+  ]
+ },
+ "F28-7": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Muscle paralysis for abdominal relaxation during open cholecystectomy</b> — propofol has <b>no muscle-relaxant</b> action, so relaxation needs a <b>neuromuscular blocker</b>.</p><ul><li>Propofol is a <b>hypnotic</b>: it serves for <b>ICU sedation</b>, induction, and <b>TIVA</b> for neurosurgery.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Sedation of an ICU patient on mechanical ventilator</b>, <b>Induction for general anesthesia of a patient for tonsillectomy</b> and <b>General anesthesia for excision of a brain tumor</b> are all uses where propofol is the agent of choice.</p><p class=\"rx-pearl\"><i>Propofol = sleep, not paralysis; relaxation needs a neuromuscular blocker.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "muscle-relaxant",
+   "neuromuscular",
+   "neurosurgery"
+  ]
+ },
+ "F28-8": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>It decreases the incidence of post-operative nausea and vomiting.</b> — propofol is <b>antiemetic</b>, unlike thiopental.</p><ul><li>Propofol has antiemetic properties and lowers the incidence of <b>PONV</b>.</li><li>It <b>enhances</b> GABA-A receptors and is an <b>anticonvulsant</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is an alpha-2 adrenergic antagonist.</b> is wrong because propofol is not an alpha-2 drug. <b>It inhibits GABA receptors.</b> is wrong because it enhances them. <b>It is contraindicated in patients with seizures.</b> is wrong because it is an anticonvulsant.</p><p class=\"rx-pearl\"><i>Propofol: GABA-A enhancer, antiemetic, anticonvulsant.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anti-emetic",
+   "anticonvulsant",
+   "antiemetic",
+   "properties",
+   "thiopental"
+  ]
+ },
+ "F28-10": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Profound</b> — a <b>BIS of 25</b> is well below the <b>40–60</b> target; 0 is a profoundly anesthetized patient.</p><ul><li>BIS <b>40–60</b> is the target for general anesthesia; values <b>below 40</b> (here 25) mean a profound, excessive level.</li><li>Values of <b>60–80</b> mean light anesthesia or sedation, and <b>above 80</b> near awake.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Light</b> reads 60–80. <b>Adequate</b> reads 40–60. <b>Moderate sedation</b> sits in the light range (60–80), far above 25.</p><p class=\"rx-pearl\"><i>BIS: &lt;40 profound, 40–60 adequate, 60–80 light/sedation, &gt;80 near awake.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0",
+   "40",
+   "60",
+   "80",
+   "anesthetized",
+   "excessive",
+   "profoundly"
+  ]
+ },
+ "S28-15": {
+  "rx": "<p class=\"rx-star\">★ <b>A psychiatric evaluation prior to the procedure</b> — an actively <b>psychotic</b> patient needs <b>specialist assessment</b> and optimization before sedation.</p><ul><li>The trans advises <b>consults</b> for uncontrolled conditions before anesthesia, so that they can be optimized first.</li><li>An unassessed psychiatric condition is the main <b>perioperative risk</b> here, more than ordinary anxiety.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-15.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Preoperative anxiolytic</b> and <b>Non-pharmacologic anxiolysis</b> treat ordinary anxiety, not active psychosis. <b>Monitored anesthesia care</b> is a way to deliver sedation, not a step that lowers the risk from an unassessed psychiatric condition. (Check: psychiatric patients are not discussed in the ANE 02 trans.)</p><p class=\"rx-pearl\"><i>Uncontrolled condition before sedation (here active psychosis) → specialist evaluation first.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "02",
+   "assessment",
+   "condition",
+   "conditions",
+   "discussed",
+   "optimization",
+   "psychosis",
+   "specialist",
+   "unassessed",
+   "uncontrolled"
+  ]
+ },
+ "S28-21": {
+  "rx": "<p class=\"rx-star\">★ <b>Respiratory arrest requiring ventilatory support</b> — <b>apnea</b> marks a level beyond what surgery needs; <b>profound anesthesia</b> is unnecessary and harmful.</p><ul><li>Respiratory arrest is a hallmark of very deep (profound) anesthesia: the patient cannot maintain ventilation and needs <b>mechanical support</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-21.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Tachycardia during vertebral fracture surgery</b> suggests <b>light</b> anesthesia or a painful stimulus, not a deep level. <b>Hypotension in the presence of significant blood loss</b> is more likely from <b>hypovolemia</b> than anesthetic depth. <b>Abdominal muscle contraction during surgical incision</b> means insufficient anesthesia (the patient is reacting to pain).</p><p class=\"rx-pearl\"><i>Apnea needing ventilation = profound anesthesia; tachycardia or movement = too light.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "hypovolemia",
+   "indicates",
+   "insufficient",
+   "mechanical",
+   "unnecessary",
+   "ventilation"
+  ]
+ },
+ "S28-26": {
+  "rx": "<p class=\"rx-star\">★ <b>Preoxygenation delays desaturation.</b> — it fills the lungs (the <b>functional residual capacity</b>) with oxygen, so the apneic patient desaturates later.</p><ul><li><b>Preoxygenation</b> only increases the <b>oxygen reserve</b>; it does not delay the <b>apnea</b> that induction drugs cause.</li><li>No airway evaluation can prevent drug-induced apnea; only the oxygen reserve delays <b>desaturation</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-26.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Preoxygenation delays apnea.</b> — Preoxygenation does NOT delay apnea; it only increases oxygen reserve. <b>Preoperative airway evaluation helps prevent apnea.</b> — Airway evaluation cannot prevent apnea caused by anesthetic drugs. <b>Preoperative airway evaluation helps prevent desaturation.</b> — Airway evaluation does not delay desaturation; oxygen reserve does.</p><p class=\"rx-pearl\"><i>Preoxygenation buys time before desaturation; it does not prevent apnea.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "desaturates",
+   "functional",
+   "incorrect",
+   "increases",
+   "increasing"
+  ]
+ },
+ "S28-28": {
+  "rx": "<p class=\"rx-star\">★ <b>Psychiatric manifesting acute behavioral symptoms</b> — ketamine’s <b>psychotomimetic effects</b> (hallucinations, delusions) can worsen the symptoms.</p><ul><li>Ketamine can <b>exacerbate psychosis</b> or cause severe <b>hallucinations and agitation</b>, so it is contraindicated in a patient with acute behavioral symptoms.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-26.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Hypotensive at risk of cardiovascular collapse</b> is wrong because ketamine raises BP and HR, so it is usually chosen, not avoided, in hypotension (but note the trans’s warning that it depresses the myocardium in catecholamine-depleted patients). <b>Orthopedic requiring stabilization of a femoral fracture with a cast</b> is wrong because a painful fracture procedure suits its analgesia. <b>Asthmatic for an outpatient procedure</b> is wrong because ketamine keeps the airway reflexes and breathing (Check: its bronchodilator effect is not in the ANE 02 trans).</p><p class=\"rx-pearl\"><i>Ketamine: avoid in active psychosis; it suits hypotension, painful fracture care and asthma.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "02",
+   "agitation",
+   "analgesia",
+   "breathing",
+   "bronchodilator",
+   "catecholamine-depleted",
+   "delusions",
+   "depresses",
+   "exacerbate",
+   "hallucinations",
+   "hypotension",
+   "myocardium",
+   "psychosis",
+   "psychotomimetic"
+  ]
+ },
+ "S28-30": {
+  "rx": "<p class=\"rx-star\">★ <b>It provides cardiovascular stability, making it useful for unstable patients.</b> — etomidate causes minimal <b>cardiovascular and respiratory depression</b> and can be used safely in <b>cardiac patients</b>.</p><ul><li>Etomidate acts on <b>GABA-A</b>, enhancing GABA like the other IV agents.</li><li>Its drawbacks are <b>PONV</b> and adrenal suppression.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-30.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It competes with GABA at GABA-A receptors, reducing chloride ion influx.</b> is wrong because general anesthetics enhance GABA and increase chloride influx; they do not compete with GABA. <b>It blocks NMDA receptors, allowing profound analgesic property.</b> describes ketamine. <b>It prevents postoperative nausea and vomiting, especially in high-risk patients.</b> is wrong because etomidate causes PONV.</p><p class=\"rx-pearl\"><i>Etomidate = the hemodynamically stable induction agent (cardiac, unstable patients).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetics",
+   "depression",
+   "describes",
+   "respiratory"
+  ]
+ },
+ "S28-34": {
+  "rx": "<p class=\"rx-star\">★ <b>It is used to control blood pressure intraoperatively.</b> — <b>clonidine</b> is an <b>antihypertensive</b> used for controlled hypotension.</p><ul><li>Clonidine is an <b>analgesic</b> as well as a sedative, and it decreases <b>PONV</b>.</li><li>It decreases the inhalational anesthetic requirement by about <b>50% of MAC</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-34.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-34_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It has poor analgesic properties.</b> is wrong because clonidine is an analgesic as well as a sedative. <b>It causes postoperative nausea and vomiting.</b> is wrong because it decreases PONV. <b>It increases the dose requirement for inhalational anesthetics.</b> is wrong because it decreases the inhalational requirement (by about 50% of MAC).</p><p class=\"rx-pearl\"><i>Clonidine: BP control, sedation, analgesia, less PONV, about 50% lower MAC.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "50",
+   "antihypertensive",
+   "controlled",
+   "decreases",
+   "hypotension"
+  ]
+ },
+ "S28-36": {
+  "rx": "<div class=\"rx-warn\">⚠ Check: the ANE 02 trans does not discuss benzodiazepines and ICP, and the samplex for a related item (S25) says midazolam is not recommended in raised ICP.</div><p class=\"rx-star\">★ <b>Midazolam is safely used in patients with increased intracranial pressure.</b> — keyed by elimination: the other three choices are clearly false.</p><ul><li><b>Midazolam</b> is the ideal premedication, with the <b>fastest onset</b> and <b>shortest half-life</b>.</li><li>Benzodiazepines are <b>anticonvulsants</b>, and <b>diazepam</b>’s active metabolites give it a half-life of <b>20–80 hours</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-36.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Midazolam is a less ideal drug for preoperative medication.</b> is wrong because midazolam is the ideal premedication (fastest onset, shortest half-life). <b>Diazepam is contraindicated for patients with seizure disorders.</b> is wrong because benzodiazepines are anticonvulsants. <b>Diazepam is indicated for short outpatient procedures.</b> is wrong because diazepam’s active metabolites give it a half-life of 20–80 hours, too long for short outpatient procedures.</p><p class=\"rx-pearl\"><i>Midazolam = premedication; diazepam = long-acting; all benzodiazepines are anticonvulsants.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "02",
+   "20",
+   "25",
+   "80",
+   "anticonvulsants",
+   "half-life",
+   "metabolites",
+   "premedication",
+   "recommended"
+  ]
+ },
+ "S28-38": {
+  "rx": "<p class=\"rx-star\">★ <b>It provides muscle relaxation for good surgical working conditions.</b> — <b>immobility and muscle relaxation</b> are one of the four components of general anesthesia.</p><ul><li>General anesthesia is a <b>reversible drug-induced state of unconsciousness</b>, with <b>analgesia</b> and reduced autonomic responsiveness to pain or noxious stimuli.</li><li>It also gives <b>anterograde amnesia</b> and immobility with muscle relaxation.</li><li>Immobility helps because the patient does not move at all, so surgeons get <b>optimal working conditions</b> in the shortest possible time.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It provides a natural sleep state with intravenous or inhalational agents.</b> is wrong because it is a reversible drug-induced unconsciousness, not natural sleep. <b>It maintains cardiovascular stability when supplemented with muscle relaxants.</b> is wrong because cardiovascular function may be impaired, and muscle relaxants do not maintain it. <b>It is associated with loss of recall of short-term and long-term memories.</b> is wrong because the amnesia is anterograde, with no loss of earlier memories.</p><p class=\"rx-pearl\"><i>General anesthesia = unconsciousness + analgesia + anterograde amnesia + immobility.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "anterograde",
+   "autonomic",
+   "beneficial",
+   "components",
+   "drug-induced",
+   "immobility",
+   "responsiveness",
+   "reversible",
+   "unconsciousness"
+  ]
+ },
+ "C28A-14": {
+  "rx": "<p class=\"rx-star\">★ <b>Its long duration of action is due to the metabolites.</b> — diazepam’s <b>active metabolites</b> (desmethyldiazepam, oxazepam, temazepam) are as potent as the parent drug and last longer.</p><ul><li><b>Diazepam</b>’s half-life is <b>20–80 hours</b>.</li><li>It contains <b>propylene glycol</b>, so it is painful on injection; <b>midazolam</b> is the water-soluble one, with the most rapid onset.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-14.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-14_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It is not painful on injection because of its water solubility.</b> is wrong because diazepam contains propylene glycol and is painful on injection; midazolam is the water-soluble one. <b>It has the most rapid onset among the benzodiazepines.</b> is wrong because midazolam has the most rapid onset. <b>Its half-life via the intravenous route is 1 to 2 hours.</b> is wrong because diazepam’s half-life is 20–80 hours.</p><p class=\"rx-pearl\"><i>Diazepam: long-acting from active metabolites, painful from propylene glycol.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "20",
+   "80",
+   "desmethyldiazepam",
+   "midazolam",
+   "propylene",
+   "temazepam",
+   "water-soluble"
+  ]
+ },
+ "C28A-20": {
+  "rx": "<p class=\"rx-star\">★ <b>Conscious sedation</b> — a <b>purposeful response</b> to gentle stimulation, with intact breathing and stable BP, is <b>moderate</b> (conscious) sedation.</p><ul><li>In moderate sedation the patient responds purposefully to <b>verbal or tactile</b> stimulation.</li><li>No airway intervention is required, spontaneous ventilation is adequate and cardiovascular function is usually maintained.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28A-14_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Anxiolysis</b> is fully awake with a normal response to voice. <b>Deep sedation</b> responds only to <b>repeated or painful</b> stimulation. <b>General anesthesia</b> is unarousable.</p><p class=\"rx-pearl\"><i>Purposeful response to gentle stimulation = moderate (conscious) sedation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "breathing",
+   "purposeful",
+   "unarousable"
+  ]
+ },
+ "C28B-13": {
+  "rx": "<p class=\"rx-star\">★ <b>Medulla oblongata</b> — thiopental depresses the <b>medullary vasomotor center</b>, causing <b>hypotension</b> and bradycardia.</p><ul><li>It also depresses the <b>respiratory center</b>: the rate and depth of breathing fall.</li><li>The <b>ventilatory response</b> to hypercapnia and hypoxia is decreased.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Spinal cord</b> is a target for analgesia and immobility. <b>Prefrontal cortex</b> and <b>Amygdala</b> are targets for amnesia.</p><p class=\"rx-pearl\"><i>Thiopental hypotension = medullary vasomotor depression.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "bradycardia",
+   "decreased",
+   "decreasing",
+   "depressed",
+   "depresses",
+   "hypercapnia",
+   "immobility",
+   "medullary",
+   "respiration",
+   "respiratory",
+   "vasomotor",
+   "ventilatory"
+  ]
+ },
+ "C28B-14": {
+  "rx": "<p class=\"rx-star\">★ <b>Water solubility renders it pain free during intravenous injection</b> — midazolam is <b>water-soluble</b> and needs no <b>propylene glycol</b>.</p><ul><li><b>Midazolam</b> has the <b>most rapid onset</b> and the <b>shortest half-life</b> (1.5–2.5 hours) of the benzodiazepines.</li><li><b>Diazepam</b>’s active metabolites cause the hangover effect.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28B-14.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>The hang-over effect is secondary to its metabolites</b> describes diazepam, whose active metabolites cause a hangover. <b>Its slow onset allows hemodynamic stability</b> is wrong because midazolam has the most rapid onset. <b>Its long half life ensures prolonged duration of action</b> is wrong because it has the shortest half-life (1.5–2.5 hours).</p><p class=\"rx-pearl\"><i>Midazolam: water-soluble (painless), fastest onset, shortest half-life.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.5",
+   "2.5",
+   "describes",
+   "half-life",
+   "propylene"
+  ]
+ },
+ "C28B-15": {
+  "rx": "<p class=\"rx-star\">★ <b>It provides anxiolysis</b> — <b>dexmedetomidine</b> is a centrally acting sedative, working via the <b>locus ceruleus</b>.</p><ul><li>It lowers <b>sympathetic output</b>, so <b>bradycardia</b> is its major disadvantage.</li><li>It decreases <b>PONV</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C28B-15.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It causes hypertension and tachycardia</b> is wrong because it lowers sympathetic output, and bradycardia is its major disadvantage. <b>It produces nausea and vomiting</b> is wrong because it decreases PONV. <b>It is painful on injection</b> is wrong because pain on injection is a feature of propofol, etomidate, diazepam and lorazepam, not of dexmedetomidine (Check: not stated for dexmedetomidine in the ANE 02 trans).</p><p class=\"rx-pearl\"><i>Dexmedetomidine: sedation and anxiolysis via the locus ceruleus; bradycardia, not tachycardia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "02",
+   "bradycardia",
+   "centrally",
+   "decreases",
+   "dexmedetomidine",
+   "disadvantage",
+   "etomidate",
+   "lorazepam",
+   "sympathetic"
+  ]
+ },
+ "F27-7": {
+  "rx": "<p class=\"rx-star\">★ <b>It is contraindicated in patients with seizures</b> — this is the false statement: propofol is an <b>anticonvulsant</b>.</p><ul><li>Propofol is the <b>most commonly used IV induction agent</b>, giving a rapid onset of <b>hypnosis</b> along with anxiolysis.</li><li>It is safely and commonly used for prolonged <b>sedation in the ICU</b>.</li><li>It can cause <b>respiratory depression</b> and hypotension, and excitatory movements (<b>myoclonus</b>), yet it is not contraindicated in seizures and is even useful in <b>status epilepticus</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is the most used intravenous induction agent</b> is true: it is the most popular IV induction agent. <b>It provides anxiolysis and hypnosis</b> is true. <b>It is safely used for sedation in the intensive care unit</b> is true: it is used for long-term ICU sedation.</p><p class=\"rx-pearl\"><i>Propofol is anticonvulsant despite occasional myoclonus.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "anticonvulsant",
+   "anxiety-reducing",
+   "anxiolytic",
+   "depression",
+   "epilepticus",
+   "excitatory",
+   "explanation",
+   "generally",
+   "high-yield",
+   "hypotension",
+   "long-term",
+   "movements",
+   "myoclonus",
+   "prolonged",
+   "properties",
+   "rationalization",
+   "respiratory",
+   "unconsciousness"
+  ]
+ },
+ "F27-8": {
+  "rx": "<p class=\"rx-star\">★ <b>It decreases intra-cranial pressure</b> — thiopental is a potent <b>cerebral vasoconstrictor</b>, used for cerebral protection and barbiturate coma in cerebral edema.</p><ul><li>Thiopental is a <b>barbiturate</b> that enhances GABA at <b>GABA-A</b> receptors: an agonist, not an antagonist.</li><li>It causes rapid hypnosis and lowers <b>cerebral blood flow</b> and ICP, which makes it useful in neurosurgery.</li><li>Its amnesia is less reliable than that of the <b>benzodiazepines</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is an alpha-2 adrenergic antagonist</b> is wrong: thiopental is not an alpha-2 drug (dexmedetomidine is an alpha-2 agonist). <b>It inhibits GABA receptors</b> is wrong: it enhances them. <b>It provides reliable anterograde amnesia</b> is less true: its amnesia is not as reliable as the benzodiazepines’.</p><p class=\"rx-pearl\"><i>Thiopental lowers CBF and ICP (cerebral vasoconstriction) → cerebral protection.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "barbiturate",
+   "benzodiazepines",
+   "considered",
+   "decreased",
+   "decreasing",
+   "dexmedetomidine",
+   "effective",
+   "enhancing",
+   "explanation",
+   "gamma-aminobutyric",
+   "high-yield",
+   "inhibitory",
+   "intracranial",
+   "intravenous",
+   "mechanism",
+   "neurosurgical",
+   "neurotransmitter",
+   "primarily",
+   "properties",
+   "protection",
+   "rationalization",
+   "vasoconstrictor"
+  ]
+ },
+ "F27-10": {
+  "rx": "<p class=\"rx-star\">★ <b>anxiolytic property.</b> — both are <b>benzodiazepines</b> that produce <b>anxiolysis</b>; their onset, half-life and metabolites differ.</p><ul><li>Benzodiazepines enhance <b>GABA</b>’s inhibitory action; their effects are anxiolysis, sedation/hypnosis, <b>anterograde amnesia</b> and muscle relaxation.</li><li>They differ in pharmacokinetics (onset, duration, metabolism) but share these core pharmacodynamic effects.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>onset.</b> differs: midazolam is faster, from its higher lipid solubility and ring structure. <b>duration of action.</b> differs: diazepam lasts longer from its active metabolites and slower elimination. <b>side effects of metabolites.</b> differ: diazepam’s active metabolites (nordiazepam, temazepam) prolong its effect and can accumulate, while midazolam’s alpha-hydroxymidazolam is short-acting and quickly conjugated and excreted (its metabolites are largely inactive).</p><p class=\"rx-pearl\"><i>Midazolam vs diazepam: same anxiolysis, different kinetics.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "accumulation",
+   "alpha-hydroxymidazolam",
+   "anesthesia",
+   "anterograde",
+   "anxiolysis",
+   "anxiolytics",
+   "benzodiazepines",
+   "conjugated",
+   "contribute",
+   "effective",
+   "elimination",
+   "enhancing",
+   "explanation",
+   "generally",
+   "half-life",
+   "high-yield",
+   "including",
+   "inhibitory",
+   "metabolism",
+   "metabolite",
+   "nordiazepam",
+   "pharmacodynamic",
+   "pharmacokinetic",
+   "potential",
+   "primarily",
+   "prolonged",
+   "properties",
+   "rationalization",
+   "relaxation",
+   "short-acting",
+   "solubility",
+   "structure",
+   "temazepam",
+   "typically"
+  ]
+ },
+ "P27a-37": {
+  "rx": "<p class=\"rx-star\">★ <b>Maintain the dose of the general anesthetic.</b> — a <b>BIS of 50</b> is within the <b>40–60</b> target.</p><ul><li>A value of 50 indicates an <b>adequate level</b> of anesthesia for surgery, so no change is needed at that moment.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Administer an alpha-2 adrenergic receptor agonist.</b>, <b>Administer a sedative hypnotic drug.</b> and <b>Increase the dose of the general anesthetic.</b> would all deepen an already adequate level.</p><p class=\"rx-pearl\"><i>BIS 40–60 = adequate: keep the dose.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "40",
+   "60",
+   "anesthesia",
+   "indicates",
+   "necessary",
+   "sedative-hypnotic",
+   "suggesting",
+   "typically"
+  ]
+ },
+ "P27a-39": {
+  "rx": "<p class=\"rx-star\">★ <b>No significant hypotension</b> — etomidate causes minimal <b>cardiovascular and respiratory depression</b>, so it is safe in <b>cardiac patients</b>.</p><ul><li>It is favored for induction in patients at risk of <b>hypotension</b>, because it does not cause cardiovascular instability.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Slow onset</b> is wrong because its onset is rapid (30–60 seconds). <b>Slow redistribution</b> is wrong because its redistribution half-time is short (2 minutes). <b>No pain on injection</b> is wrong because it is painful on injection (propylene glycol).</p><p class=\"rx-pearl\"><i>Etomidate’s selling point: hemodynamic stability at induction.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "30",
+   "60",
+   "cardiovascular",
+   "depression",
+   "half-time",
+   "instability",
+   "particularly",
+   "propylene",
+   "respiratory"
+  ]
+ },
+ "P27a-41": {
+  "rx": "<p class=\"rx-star\">★ <b>It directly depresses myocardial function and causes vasodilation.</b> — thiopental depresses the <b>medullary vasomotor center</b>, and the resulting <b>vasodilation</b> and reduced output lower the BP.</p><ul><li>Blood pressure falls from reduced <b>cardiac output</b> and reduced <b>vascular resistance</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It stimulates the parasympathetic nervous system, reducing heart rate and contractility.</b> is wrong because the bradycardia comes from medullary depression, not parasympathetic stimulation. <b>It increases sympathetic activity, causing vasoconstriction.</b> and <b>It releases norepinephrine and increases peripheral vascular resistance.</b> describe effects that would raise the BP, as ketamine does.</p><p class=\"rx-pearl\"><i>Thiopental hypotension = vasomotor depression + vasodilation + myocardial depression.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "bradycardia",
+   "decreased",
+   "depression",
+   "medullary",
+   "resulting",
+   "stimulation",
+   "vasodilatio",
+   "vasomotor"
+  ]
+ },
+ "P27a-43": {
+  "rx": "<div class=\"rx-note\">Note the trans’s caution: in <b>catecholamine-depleted</b> patients ketamine acts as a direct myocardial depressant.</div><p class=\"rx-star\">★ <b>A patient with hypotension or risk of cardiovascular collapse.</b> — ketamine stimulates the <b>sympathetic</b> system and raises BP, HR and <b>cardiac output</b>.</p><ul><li>Ketamine gives <b>analgesia</b> while keeping <b>cardiovascular stability</b>, which suits such patients.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>A patient with a history of psychiatric disorders.</b> is wrong because its psychotomimetic effects can worsen psychiatric disorders. <b>A patient requiring deep sedation with minimal dissociative effects.</b> is wrong because ketamine is the dissociative anesthetic. <b>A patient undergoing a procedure requiring muscle paralysis.</b> is wrong because ketamine does not paralyze; a neuromuscular blocker is needed.</p><p class=\"rx-pearl\"><i>Ketamine is the induction agent that supports BP, unless catecholamines are depleted.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "anesthetic",
+   "catecholamine-depleted",
+   "depressant",
+   "maintains",
+   "myocardial",
+   "neuromuscular",
+   "psychotomimetic",
+   "stability",
+   "stimulates",
+   "sympathetic"
+  ]
+ },
+ "P27a-45": {
+  "rx": "<p class=\"rx-star\">★ <b>Displaces Midazolam from receptor sites</b> — <b>flumazenil</b> is a <b>competitive benzodiazepine antagonist</b>.</p><ul><li>It blocks midazolam’s binding to the <b>GABA-A receptor</b>, which reverses the sedation.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Competes with GABA at GABA-A receptors</b> is wrong because it competes with the benzodiazepine, not with GABA. <b>Blocks NMDA receptors</b> is ketamine’s action. <b>Enhances glutamate release</b> is not how it works.</p><p class=\"rx-pearl\"><i>Flumazenil competitively displaces benzodiazepines from their site.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "antagonist",
+   "benzodiazepine",
+   "competitive",
+   "counteracts"
+  ]
+ },
+ "P27a-51": {
+  "rx": "<div class=\"rx-warn\">⚠ The samplex’s own rationale also says diazepam is generally indicated for short outpatient procedures; that clashes with its 20–80 hour half-life, so this bank treats that choice as false.</div><p class=\"rx-star\">★ <b>Midazolam is safely used as a pre-operative medication.</b> — it has the <b>most rapid onset</b> and <b>shortest half-life</b>, which suits premedication.</p><ul><li>Midazolam is commonly used for sedation in pre-operative settings because of its <b>safety profile</b>.</li><li><b>Diazepam</b> is not contraindicated in seizure disorders; it is often used to manage them.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Midazolam is contraindicated in patients with increased intracranial pressure.</b> is stated in the samplex’s own rationale but is not in the trans (Check: S28-36 keys the opposite statement as true). <b>Diazepam is contraindicated in patients with seizure disorders.</b> is wrong because benzodiazepines are anticonvulsants. <b>Diazepam is indicated for short, out-patient procedures.</b> is wrong because diazepam’s half-life (20–80 hours) is too long for short outpatient procedures.</p><p class=\"rx-pearl\"><i>Midazolam = premedication; diazepam = anticonvulsant but too long-acting for outpatients.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "20",
+   "241",
+   "80",
+   "anticonvulsants",
+   "conditions",
+   "contraindications",
+   "generally",
+   "half-life",
+   "outpatient",
+   "premedication",
+   "rationale",
+   "recommended",
+   "sedatives",
+   "statement",
+   "statements",
+   "surgeries"
+  ]
+ },
+ "P27a-70": {
+  "rx": "<p class=\"rx-star\">★ <b>Reassure the patient to reduce his anxiety and prevent excessive sedation.</b> — <b>non-pharmacologic</b> measures come first, and sedatives are added only if they are insufficient.</p><ul><li><b>Reassurance</b> can manage anxiety effectively, which is crucial for safe anesthesia.</li><li>A patient with <b>generalized anxiety disorder</b> may already be on medication, so extra sedatives risk <b>drug interactions</b> and excessive sedation.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Administer an anxiolytic regardless of possible drug interactions.</b> is wrong because drug interactions with his anxiety medication must be considered. <b>Discuss monitored anesthesia care since patient is under medication.</b> is wrong because being on medication is not by itself a reason for MAC. <b>Provide high dose intravenous agent for rapid loss of consciousness.</b> is wrong because a CT scan needs only sedation, not loss of consciousness.</p><p class=\"rx-pearl\"><i>Anxious patient for a painless scan: reassure first, sedate only if needed.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "administration",
+   "considered",
+   "effectively",
+   "insufficient",
+   "non-pharmacologic",
+   "providing",
+   "reassurance",
+   "sedatives"
+  ]
+ },
+ "P27a-99": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — general anesthesia can be given entirely <b>intravenously</b> (<b>TIVA</b>, commonly with <b>propofol</b>).</p><ul><li>IV agents can induce and maintain the desired <b>depth of anesthesia</b> without inhalational agents.</li></ul><p class=\"rx-why\"><b>Why not False: False would make inhalational agents mandatory, but propofol is commonly used in total intravenous anesthesia.</b></p><p class=\"rx-pearl\"><i>TIVA: general anesthesia with no inhalational agent.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "achieving",
+   "administered",
+   "effective",
+   "induction",
+   "intravenous",
+   "intravenously",
+   "mandatory"
+  ]
+ },
+ "P27b-23": {
+  "rx": "<p class=\"rx-star\">★ <b>Moderate</b> — a <b>purposeful response</b> to verbal stimulation with depressed consciousness is <b>moderate</b> (conscious) sedation.</p><ul><li>Levels of sedation are defined by <b>responsiveness</b>.</li><li>Moderate sedation means depressed consciousness with a purposeful response to <b>verbal or light tactile</b> stimulation; opening the eyes to a verbal stimulus fits it.</li><li>General anesthesia means no response even to <b>painful stimuli</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Minimal</b> sedation has a normal response to verbal stimuli, without depressed consciousness. <b>Heavy</b> (deep) sedation responds purposefully only after <b>repeated or painful</b> stimulation.</p><p class=\"rx-pearl\"><i>Opens eyes to voice with depressed consciousness = moderate sedation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesia",
+   "characterized",
+   "conscious",
+   "decreased",
+   "high-yield",
+   "indicates",
+   "purposeful",
+   "purposefully",
+   "rationalization",
+   "responding",
+   "responsiveness",
+   "stimulation",
+   "unresponsiveness"
+  ]
+ },
+ "P27b-24": {
+  "rx": "<p class=\"rx-star\">★ <b>Respiratory depression</b> — in deep sedation <b>spontaneous ventilation</b> may be inadequate and <b>airway intervention</b> may be needed.</p><ul><li>Heavy sedation depresses the CNS, including the <b>brainstem respiratory centers</b>.</li><li>As sedation deepens, the risk of respiratory and <b>cardiovascular compromise</b> rises; respiratory depression is a key concern in moderate to heavy sedation.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Hypertension</b>, <b>Tachycardia</b> and <b>Hypothermia</b> are not primary or universal effects of heavy sedation itself, although specific drugs might cause them.</p><p class=\"rx-pearl\"><i>Deeper sedation → respiratory depression first.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "associated",
+   "brainstem",
+   "cardiovascular",
+   "compromise",
+   "depresses",
+   "high-yield",
+   "inadequate",
+   "including",
+   "increases",
+   "intervention",
+   "medications",
+   "rationalization",
+   "significant",
+   "significantly",
+   "spontaneous",
+   "universal",
+   "ventilation"
+  ]
+ },
+ "P27b-32": {
+  "rx": "<p class=\"rx-star\">★ <b>NMDA receptor antagonist</b> — ketamine is a <b>non-competitive antagonist</b> at the <b>N-methyl-D-aspartate</b> receptor and also binds <b>opioid receptors</b>.</p><ul><li>This NMDA blockade in the CNS gives its <b>analgesic</b> and dissociative effects.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>NMDA receptor agonist</b> is the opposite action. <b>GABA receptor antagonist</b> is not an anesthetic mechanism. <b>GABA receptor agonist</b> is the mechanism of thiopental, propofol, etomidate and the benzodiazepines.</p><p class=\"rx-pearl\"><i>Ketamine = NMDA antagonist; the other IV agents = GABA-A agonists.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "benzodiazepines",
+   "etomidate",
+   "n-methyl-d-aspartate",
+   "non-competitive",
+   "primarily",
+   "rationalization",
+   "receptors",
+   "thiopental"
+  ]
+ },
+ "P27b-38": {
+  "rx": "<p class=\"rx-star\">★ <b>It produces a hyperpolarized state preventing depolarization.</b> — benzodiazepines enhance <b>GABA-A</b>, increasing <b>chloride</b> influx and hyperpolarizing the neuron.</p><ul><li><b>Diazepam</b> enhances the effect of <b>GABA</b> (gamma-aminobutyric acid), the primary inhibitory neurotransmitter of the CNS.</li><li>It binds the GABA-A receptor and increases the <b>frequency</b> of chloride channel opening; negatively charged chloride flowing in makes the membrane less excitable.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It competitively inhibits the GABA A to initiate a neuronal excitatory state.</b> is wrong because diazepam enhances GABA-A and causes inhibition, not excitation. <b>It decreases intracellular chloride entry producing intracellular negative charge.</b> is wrong because it increases chloride entry. <b>It initiates neuronal depolarization to allow sedation.</b> is wrong because it prevents depolarization.</p><p class=\"rx-pearl\"><i>Benzodiazepines: more frequent chloride channel opening → hyperpolarization → no depolarization.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "benzodiazepine",
+   "benzodiazepines",
+   "excitable",
+   "excitation",
+   "frequency",
+   "gamma-aminobutyric",
+   "hyperpolarization",
+   "hyperpolarizing",
+   "increases",
+   "increasing",
+   "inhibition",
+   "inhibitory",
+   "negatively",
+   "neurotransmitter",
+   "rationalization"
+  ]
+ },
+ "P27b-40": {
+  "rx": "<p class=\"rx-star\">★ <b>It decreases the dose requirement for inhalational general anesthetics.</b> — dexmedetomidine reduces the inhalational anesthetic needed to maintain <b>1 MAC</b> by up to <b>90%</b>.</p><ul><li>Dexmedetomidine is a highly selective <b>alpha-2 adrenergic agonist</b> used for sedation and analgesia, which reduces the requirements for other anesthetic agents.</li><li>Its approved uses are <b>ICU sedation</b> and procedural sedation.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is an ideal intravenous general anesthetic.</b> is wrong because it is not a complete general anesthetic. <b>It is recommended for chronic pain management.</b> is wrong because that is not one of its typical uses. <b>It prevents intraoperative bradycardia.</b> is wrong because its sympatholytic effect causes <b>bradycardia and hypotension</b>.</p><p class=\"rx-pearl\"><i>Dexmedetomidine: sedative-analgesic adjunct that lowers MAC; causes bradycardia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2",
+   "90",
+   "adrenergic",
+   "analgesia",
+   "considered",
+   "hypotension",
+   "including",
+   "procedural",
+   "providing",
+   "rationalization",
+   "requirements",
+   "selective",
+   "sympatholytic",
+   "typically"
+  ]
+ },
+ "P27b-82": {
+  "rx": "<p class=\"rx-star\">★ <b>Nasal cannula</b> — it delivers <b>supplemental oxygen</b>, not a general anesthetic.</p><ul><li>General anesthesia is given by <b>inhalation</b> (through a <b>face mask</b>, <b>laryngeal mask airway</b> or <b>endotracheal tube</b>) or intravenously.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Endotracheal tube</b>, <b>Laryngeal mask airway</b> and <b>Face mask</b> are the trans’s options for delivering general anesthesia.</p><p class=\"rx-pearl\"><i>GA airways: face mask, LMA, ETT; a nasal cannula only gives oxygen.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "administering",
+   "anesthetic",
+   "delivering",
+   "inhalation",
+   "intravenously",
+   "rationalization",
+   "supplemental",
+   "technique"
+  ]
+ },
+ "C27A-13": {
+  "rx": "<p class=\"rx-star\">★ <b>causes allergic reactions.</b> — thiopental causes significant <b>histamine release</b>, so caution is needed in patients with <b>allergies</b>.</p><ul><li>Thiopental is used as an <b>induction</b> agent.</li><li>It decreases the brain’s <b>metabolic requirement</b>, so it is used for cerebral edema and ICU sedation.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It has anti-emetic effects.</b> is wrong because thiopental causes <b>postoperative nausea and vomiting</b>. <b>It is not ideal for induction of anesthesia.</b> is wrong because it is an induction agent. <b>It is not suitable for ICU sedation.</b> is wrong because it is used for ICU sedation in cerebral edema.</p><p class=\"rx-pearl\"><i>Thiopental: histamine release (allergy risk) and PONV, but good for induction and cerebral protection.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "allergies",
+   "decreases",
+   "histamine",
+   "metabolic",
+   "postoperative",
+   "requirement",
+   "significant",
+   "wrong-thiopental"
+  ]
+ },
+ "C27C-12": {
+  "rx": "<p class=\"rx-star\">★ <b>General anesthesia allows its use for out-patient procedures.</b> — propofol’s <b>short duration</b> and <b>rapid recovery</b> make it suited to outpatient cases.</p><ul><li>Propofol is frequently used in <b>outpatient procedures</b>, including in children, because of its rapid recovery and <b>low incidence of nausea</b> compared with other anesthetics.</li><li>Elderly patients may have a faster induction because <b>lower protein levels</b> bind less of the drug.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Amnesia contraindicates its use in the elderly.</b> is wrong: propofol can cause anterograde amnesia, but that is no contraindication, and it is considered safe in the elderly when given properly. <b>Emesis makes it unsuitable for pediatric patients with vomiting.</b> is wrong: it is used in children (this rationale mentions PONV, but propofol’s nausea rate is low). <b>Muscle relaxation contraindicates its use in paraplegics.</b> is misleading: nothing contraindicates it in paraplegics (this rationale credits propofol with relaxation, though elsewhere in the bank relaxation needs a neuromuscular blocker).</p><p class=\"rx-pearl\"><i>Propofol’s quick, clean recovery makes it the outpatient anesthetic.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "achieving",
+   "administered",
+   "anesthetic",
+   "anesthetics",
+   "anterograde",
+   "beneficial",
+   "circumstances",
+   "conditions",
+   "considered",
+   "contraindicated",
+   "contraindication",
+   "controlled",
+   "demographics",
+   "emphasizes",
+   "experience",
+   "frequently",
+   "highlights",
+   "immobility",
+   "inaccurate",
+   "incidence",
+   "including",
+   "incorrect",
+   "induction",
+   "misleading",
+   "outpatient",
+   "paraplegic",
+   "postoperative",
+   "specifically",
+   "statement"
+  ]
+ },
+ "C27C-14": {
+  "rx": "<p class=\"rx-star\">★ <b>Hallucinations reflect its psychotomimetic effect.</b> — ketamine causes <b>hallucinations</b> and delusions, especially in <b>adults and the elderly</b>.</p><ul><li>Ketamine dissociates the <b>higher cortical centers</b> from the <b>limbic system</b>.</li><li>It does not usually depress breathing (reflexes stay intact) and it <b>stimulates</b>, rather than depresses, the cardiovascular system.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Respiratory depression requires close monitoring.</b> is wrong because ketamine does not depress the rate and depth of respiration. <b>Cardiovascular depression leads to hypotension.</b> is wrong because it stimulates the cardiovascular system and raises BP. <b>Dissociative anesthesia causes sympathetic stimulation.</b> is wrong because the sympathetic stimulation comes from central sympathetic stimulation and blocked norepinephrine reuptake, not from the dissociation.</p><p class=\"rx-pearl\"><i>Ketamine: psychotomimetic (hallucinations), cardiostimulant, breathing preserved.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "delusions",
+   "dissociates",
+   "dissociation",
+   "especially",
+   "including",
+   "norepinephrine",
+   "particularly",
+   "rationale",
+   "respiration",
+   "stimulates",
+   "typically"
+  ]
+ },
+ "C27C-17": {
+  "rx": "<p class=\"rx-star\">★ <b>It may be used in conjunction with regional anesthetic techniques.</b> — dexmedetomidine <b>enhances and prolongs analgesia</b> and motor block with <b>spinal and epidural</b> anesthesia.</p><ul><li>Dexmedetomidine is a useful <b>adjunct</b> in various surgical procedures.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>An analgesic with no sedative property.</b> is false: it has sedative properties and gives analgesia too. <b>A partial agonist at alpha-2 adrenergic receptors.</b> is false: it is a <b>full agonist</b>, which gives its sedative and analgesic effects. <b>It provides a state of general anesthesia.</b> is false: it facilitates sedation but does not induce full unconsciousness on its own.</p><p class=\"rx-pearl\"><i>Dexmedetomidine: full alpha-2 agonist, sedative-analgesic adjunct that boosts regional blocks.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "alongside",
+   "analgesia",
+   "contributes",
+   "facilitate",
+   "procedures",
+   "properties",
+   "providing",
+   "statement",
+   "unconsciousness"
+  ]
+ },
+ "C27D-17": {
+  "rx": "<p class=\"rx-star\">★ <b>It is contraindicated in patients with uncontrolled seizures.</b> — this is the false statement: thiopental is an <b>anticonvulsant</b> used for <b>barbiturate coma</b> in intractable seizures.</p><ul><li>Thiopental is indicated in <b>cerebral edema</b> and is often used as an <b>induction agent</b>, which makes it useful in many settings, seizure management included.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is used as a main drug for general anesthesia.</b>, <b>It is used as an induction agent for general anesthesia.</b> and <b>It is indicated in patients with cerebral edema.</b> are all true of thiopental.</p><p class=\"rx-pearl\"><i>Thiopental treats intractable seizures; it is not contraindicated in them.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthetic",
+   "anticonvulsant",
+   "barbiturate",
+   "including",
+   "intractable",
+   "management",
+   "scenarios",
+   "statement"
+  ]
+ },
+ "C26A-15": {
+  "rx": "<p class=\"rx-star\">★ <b>Moderate Sedation</b> — a sleeping patient who wakes and responds <b>purposefully to voice</b> is in <b>moderate</b> (conscious) sedation.</p><ul><li>In moderate sedation the patient may close the eyes but responds appropriately when their <b>name</b> is called or the shoulder is gently tapped (minimal stimulation).</li><li>In <b>dissociative anesthesia</b> (ketamine), the higher cortical centers are dissociated from the limbic system: the patient seems fully awake yet feels no pain.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th></th><th>Minimal</th><th>Moderate</th><th>Deep</th><th>General anesthesia</th></tr></thead><tbody><tr><td>AKA</td><td>Anxiolysis</td><td>Conscious sedation</td><td>–</td><td>–</td></tr><tr><td>Response</td><td>Normal to verbal stimulation</td><td>Purposeful to <b>verbal or tactile</b> stimulation</td><td>Purposeful after <b>repeated or painful</b> stimulation</td><td><b>Unarousable</b> even with painful stimulus</td></tr><tr><td>Airway</td><td>Unaffected</td><td>No intervention</td><td>Intervention may be required</td><td>Intervention often required</td></tr><tr><td>Ventilation</td><td>Unaffected</td><td>Adequate</td><td>May be inadequate</td><td>Frequently inadequate</td></tr><tr><td>Cardiovascular</td><td>Unaffected</td><td>Usually maintained</td><td>Usually maintained</td><td>May be impaired</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Mild Sedation</b> is fully awake but no longer anxious. <b>Heavy Sedation</b> responds only to repeated or painful stimulation. <b>Dissociative Anesthesia</b> is ketamine’s state, in which the patient seems awake but feels no pain.</p><p class=\"rx-pearl\"><i>Asleep but wakes to voice = moderate sedation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2",
+   "6",
+   "analgesia",
+   "anesthetics",
+   "anxiolysis",
+   "appropriately",
+   "cardiovascular",
+   "conscious",
+   "dissocation",
+   "dissociation",
+   "following",
+   "inadequate",
+   "intervention",
+   "maintained",
+   "purposeful",
+   "purposefully",
+   "spontaneous",
+   "unaffected",
+   "ventilation"
+  ]
+ },
+ "C26A-20": {
+  "rx": "<p class=\"rx-star\">★ <b>anterograde amnestic effect</b> — benzodiazepines such as <b>midazolam</b> produce <b>anterograde amnesia</b>.</p><ul><li>Midazolam has the <b>shortest half-life</b> of the benzodiazepines, and its metabolites are <b>inactive</b>.</li><li>It is <b>water-soluble</b>, so it is not painful on injection.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/C26A-20.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Long duration of action</b> is wrong because midazolam has the shortest half-life. <b>Active Metabolite</b> is wrong because its metabolites are inactive. <b>Painful on Injection</b> is wrong because it is water-soluble and not painful on injection.</p><p class=\"rx-pearl\"><i>Midazolam: amnesia, short action, inactive metabolites, painless injection.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "benzodiazepines",
+   "half-life",
+   "metabolites",
+   "water-soluble"
+  ]
+ },
+ "C26B-15": {
+  "rx": "<p class=\"rx-star\">★ <b>General Anesthesia</b> — a patient who is <b>unarousable</b> even with painful stimulation is under general anesthesia.</p><ul><li><b>Reflex withdrawal</b> from a painful stimulus is not considered a <b>purposeful response</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th></th><th>Minimal</th><th>Moderate</th><th>Deep</th><th>General anesthesia</th></tr></thead><tbody><tr><td>AKA</td><td>Anxiolysis</td><td>Conscious sedation</td><td>–</td><td>–</td></tr><tr><td>Response</td><td>Normal to verbal stimulation</td><td>Purposeful to <b>verbal or tactile</b> stimulation</td><td>Purposeful after <b>repeated or painful</b> stimulation</td><td><b>Unarousable</b> even with painful stimulus</td></tr><tr><td>Airway</td><td>Unaffected</td><td>No intervention</td><td>Intervention may be required</td><td>Intervention often required</td></tr><tr><td>Ventilation</td><td>Unaffected</td><td>Adequate</td><td>May be inadequate</td><td>Frequently inadequate</td></tr><tr><td>Cardiovascular</td><td>Unaffected</td><td>Usually maintained</td><td>Usually maintained</td><td>May be impaired</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>MIld sedation</b> responds normally to voice. <b>Moderate sedation</b> responds purposefully to voice or touch. <b>Heavy Sedation</b> still responds purposefully after repeated or painful stimulation.</p><p class=\"rx-pearl\"><i>No purposeful response even to pain = general anesthesia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "anxiolysis",
+   "cardiovascular",
+   "conscious",
+   "considered",
+   "following",
+   "frequently",
+   "inadequate",
+   "intervention",
+   "maintained",
+   "purposeful",
+   "purposefully",
+   "responsivenes",
+   "spontaneous",
+   "unaffected",
+   "unarousable",
+   "ventilation",
+   "withdrawal"
+  ]
+ },
+ "S25-13": {
+  "rx": "<p class=\"rx-star\">★ <b>all of the above</b> — <b>barbiturate coma</b> in the ICU lowers the brain’s metabolic needs in <b>cerebral edema</b> and controls <b>intractable seizures</b>.</p><ul><li><b>Thiopental</b> is rarely used as a sedative (others are better and safer); it is mostly a hypnotic and a general anesthetic for short procedures.</li><li>As an <b>anticonvulsant</b> it is used for seizures; barbiturate coma is its ICU use and the first drug of choice for cerebral edema (decreased consciousness, increased ICP) or seizure disorders.</li><li>It “quiets down the brain” and decreases its metabolic requirements; in <b>intractable</b> seizures (when the drugs given fail), a temporary coma is induced and monitored with <b>EEG</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>decrease cerebral edema</b>, <b>prevent seizures</b> and <b>provide barbiturate coma</b> are each true on their own, so choosing only one of them is incomplete.</p><p class=\"rx-pearl\"><i>Thiopental in the ICU = barbiturate coma for cerebral edema and intractable seizures.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "administered",
+   "anesthetic",
+   "anti-convulsant",
+   "consciousness",
+   "decreases",
+   "disorders",
+   "incomplete",
+   "increased",
+   "ineffective",
+   "intracranial",
+   "intractable",
+   "management",
+   "manifesting",
+   "metabolic",
+   "monitored",
+   "procedures",
+   "requirements",
+   "temporary"
+  ]
+ },
+ "S25-14": {
+  "rx": "<p class=\"rx-star\">★ <b>bi-spectral index value 40</b> — a <b>BIS of 40</b> is at the deep end of the <b>40–60</b> target, between the intermediate and deep levels.</p><ul><li>Deep anesthesia shows a <b>burst suppression</b> pattern: flat periods alternating with bursts of alpha and beta activity; it is for painful surgery such as bone resection.</li><li>The BIS runs from <b>0</b> (profound anesthesia) to <b>100</b> (fully awake); 40–60 is ideal, with a low incidence of recall.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>flat EEG tracing</b> is profound anesthesia, which is harmful. <b>hypertension</b> and <b>tachycardia</b> are signs of light anesthesia with a response to pain.</p><p class=\"rx-pearl\"><i>BIS 40 / burst suppression = deep; flat EEG = profound.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0",
+   "100",
+   "60",
+   "alternating",
+   "bispectral",
+   "incidence",
+   "intermediate",
+   "numerical",
+   "orthopedic",
+   "requiring",
+   "resection",
+   "suppression",
+   "surgeries",
+   "watermark"
+  ]
+ },
+ "S25-20": {
+  "rx": "<p class=\"rx-star\">★ <b>Decrease beta, increased alpha and delta activities in the EEG</b> — this is the pattern of <b>light or intermediate</b> anesthesia, too light for a painful stimulus.</p><ul><li>Intermediate anesthesia shows further decreased beta and increased alpha and delta activity (the <b>anteriorization</b> pattern), for surgery that is not very painful.</li><li>The next level is <b>deep anesthesia</b>, for painful surgery.</li><li>On the BIS, 100 is fully awake, 0 profound anesthesia, and <b>40–60</b> the ideal; inadequate or impaired cardiovascular and respiratory function is a sign of deep anesthesia that needs intervention or support.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Decrease in HR and BP</b>, <b>Decrease is rate and depth of respiration</b> and <b>Bi-spectral index value of 35</b> are all signs that anesthesia is already deep or too deep, which calls for less anesthetic, not more.</p><p class=\"rx-pearl\"><i>Light-pattern EEG → deepen; falling vitals or BIS &lt;40 → lighten.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0",
+   "100",
+   "40",
+   "60",
+   "anesthetic",
+   "anteriorization",
+   "breathing",
+   "decreased",
+   "depressed",
+   "inadequate",
+   "intermediate",
+   "intervention",
+   "respiratory",
+   "surgeries"
+  ]
+ },
+ "S25-25": {
+  "rx": "<p class=\"rx-star\">★ <b>Dose of a drug does not effectively predict the level of sedation.</b> — the same dose can give <b>minimal sedation</b> in one patient and <b>moderate or deep</b> sedation in another.</p><ul><li>There is no set dose for each depth: <b>1 mg</b> may give patient A minimal sedation and patient B moderate sedation.</li><li>Sedation therefore relies on the <b>patient’s response</b> to the sedatives given.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is unnecessary to prepare airway adjuncts if moderate sedation is targeted.</b> and <b>It is unnecessary to prepare an oxygen source if mild sedation is targeted.</b> are wrong because sedation is a continuum: airway adjuncts and oxygen must be ready whatever level is targeted. <b>Hypertension is a common side effect.</b> is wrong because sedation tends to lower, not raise, the BP.</p><p class=\"rx-pearl\"><i>Titrate sedation to the patient’s response; keep oxygen and airway adjuncts ready at every level.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "continuum",
+   "sedatives",
+   "watermark"
+  ]
+ },
+ "S25-32": {
+  "rx": "<p class=\"rx-star\">★ <b>augmenting glutaminergic pathways</b> — <b>glutamate</b> is excitatory; anesthetics such as <b>ketamine</b> block its <b>NMDA receptor</b> instead.</p><ul><li>The <b>NMDA</b> (N-methyl-D-aspartate) receptor is an ion channel stimulated by <b>glycine and glutamine</b> (excitatory neurotransmitters); it opens when they bind its recognition sites.</li><li>Ketamine binds inside the ion channel and shows a <b>trapping block</b>: it enters when the channel opens and cannot escape when it closes, so the receptor cannot work.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>increasing potassium conductance</b> hyperpolarizes neurons (Check: not in the ANE 02 trans). <b>binding of ligand to GABA receptor</b> is the main mechanism of IV anesthetics. <b>reducing cerebral glucose metabolism</b> goes with CNS depression, as with thiopental.</p><p class=\"rx-pearl\"><i>Anesthetics block excitation (NMDA) or boost inhibition (GABA); boosting glutamate does the opposite.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "02",
+   "anesthetics",
+   "antagonism",
+   "depression",
+   "excitatory",
+   "glutamate",
+   "glutamine",
+   "hyperpolarizes",
+   "mechanism",
+   "n-methyl-d-aspartate",
+   "recognition",
+   "stimulated",
+   "thiopental"
+  ]
+ },
+ "S25-61": {
+  "rx": "<p class=\"rx-star\">★ <b>Midazolam</b> — benzodiazepines are the <b>most widely used premedication</b> and reliably relieve <b>anxiety</b>.</p><ul><li>Benzodiazepines potentiate <b>GABA</b> by increasing the <b>frequency</b> of chloride channel opening.</li><li>They are not true general anesthetics: they cannot produce the CNS depression of thiopental and propofol, so they are <b>not reliable</b> for general anesthesia.</li><li>They are reliable sedative-hypnotics that make patients calm, relaxed and unafraid, with <b>anterograde amnesia</b>; as anticonvulsants they are often the first drug for an acute seizure.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Propofol</b> and <b>Thiopental</b> are induction agents that cause unconsciousness and hypotension, not premedication. <b>Ketamine</b> raises BP and HR, which would worsen the hypertension.</p><p class=\"rx-pearl\"><i>Preoperative anxiety → benzodiazepine (midazolam).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesia",
+   "anesthetic",
+   "anterograde",
+   "anti-convulsant",
+   "benzodiazepines",
+   "classified",
+   "depression",
+   "frequency",
+   "hypotension",
+   "increasing",
+   "induction",
+   "medication",
+   "potentiates",
+   "premedication",
+   "preoperative",
+   "sedative-hypnotic",
+   "therefore",
+   "unconsciousness"
+  ]
+ },
+ "S25-67": {
+  "rx": "<p class=\"rx-star\">★ <b>increasing the concentration of inhalational agent</b> — a rising <b>BP and HR</b> during surgery means anesthesia is <b>too light</b> for the stimulus.</p><ul><li>More inhalational agent brings the patient from the <b>excitement stage</b> (2nd stage) to the desired <b>surgical stage</b> (3rd stage) of anesthesia (Anesthesia: Techniques and Agents, Basicmedical Key, 2017).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S25-67.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>administration of a strong opioid</b> adds analgesia but is not the samplex’s answer for an inadequate depth. <b>additional dose of neuromuscular blocker</b> relaxes muscle but does nothing for awareness or the stress response. <b>administration of a beta blocker</b> treats the sign and leaves the cause.</p><p class=\"rx-pearl\"><i>Tachycardia and hypertension under anesthesia = too light: deepen the anesthetic.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "15",
+   "2",
+   "2017",
+   "2022",
+   "3",
+   "6",
+   "analgesia",
+   "anesthesia",
+   "anesthetic",
+   "awareness",
+   "basicmedical",
+   "beta-blocker",
+   "excitement",
+   "inadequate",
+   "operative",
+   "retrieved",
+   "techniques",
+   "watermark"
+  ]
+ },
+ "L25A-9": {
+  "rx": "<p class=\"rx-star\">★ <b>It may be used to maintain a state of general anesthesia</b> — thiopental meets all four criteria of a <b>general anesthetic</b> and is used as one for <b>short procedures</b>.</p><ul><li><b>Thiopental</b> is 2-thio-5-ethyl-sec-pentyl barbituric acid; it <b>precipitates with acidic drugs</b> (e.g. neuromuscular blocking agents), so they are not given simultaneously.</li><li>Dose <b>3–6 mg/kg IV</b>; protein binding <b>72–86%</b> (albumin); absorption (arm-brain circulation time) <b>30–45 seconds</b>, hence its rapid onset.</li><li>It is rarely used as a sedative (others are better and safer) and mostly as a hypnotic, an anticonvulsant, and for <b>barbiturate coma</b> in the ICU: first choice in cerebral edema (decreased consciousness, increased ICP) or intractable seizures, quieting the brain and lowering its metabolic needs, monitored by EEG.</li><li><b>Propofol</b> is now the induction agent of choice.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is not used as an induction agent</b> is wrong because thiopental is an induction (hypnotic) agent. <b>It may not be used to maintain a state of general anesthesia</b> is the opposite of the answer. <b>It is the most used induction agent</b> is wrong because propofol is now the most used.</p><p class=\"rx-pearl\"><i>Thiopental can induce and maintain general anesthesia, but propofol is now the usual induction agent.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "3",
+   "30",
+   "45",
+   "5",
+   "6",
+   "72",
+   "86",
+   "absorption",
+   "administered",
+   "anesthetic",
+   "anti-convulsant",
+   "arm-brain",
+   "barbiturate",
+   "barbituric",
+   "circulation",
+   "consciousness",
+   "contradicts",
+   "disorders",
+   "ethyl-sec-pentyl",
+   "increased",
+   "ineffective",
+   "intracranial",
+   "intractable",
+   "management",
+   "manifesting",
+   "metabolic",
+   "monitored",
+   "neuromuscular",
+   "pharmacodynamics",
+   "precipitates",
+   "procedures",
+   "requirements",
+   "simultaneously",
+   "temporary",
+   "watermark"
+  ]
+ },
+ "L25A-11": {
+  "rx": "<p class=\"rx-star\">★ <b>It causes nausea and vomiting</b> — <b>PONV</b> is a listed adverse effect of thiopental (propofol, by contrast, is antiemetic).</p><ul><li>Depression of the medullary <b>vasomotor center</b> gives hypotension with an initial reflex <b>tachycardia</b>; at deeper levels, hypotension with <b>bradycardia</b>.</li><li>Depression of the <b>respiratory center</b> decreases the rate and depth of ventilation, and the patient may become apneic.</li><li>Significant <b>histamine release</b> ranges from mild skin rashes to <b>laryngospasm and bronchospasm</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It prevents nausea and vomiting</b> is the opposite. <b>It is a cardiovascular stimulant</b> is wrong because thiopental depresses the vasomotor center and causes hypotension. <b>It is a respiratory stimulant</b> is wrong because it depresses the respiratory center.</p><p class=\"rx-pearl\"><i>Thiopental adverse effects: hypotension, respiratory depression, PONV, histamine release.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anti-emetic",
+   "bradycardia",
+   "bronchospasm",
+   "clinically",
+   "decreased",
+   "depresses",
+   "depression",
+   "histamine",
+   "hypotension",
+   "laryngospasms",
+   "manifests",
+   "medullary",
+   "post-operative",
+   "significant",
+   "tachycardia",
+   "vasomotor",
+   "ventilation"
+  ]
+ },
+ "L25A-15": {
+  "rx": "<p class=\"rx-star\">★ <b>It is not an ideal general anesthetic drug</b> — benzodiazepines do not produce the level of <b>unconsciousness</b> that thiopental or propofol do.</p><ul><li><b>Midazolam (Dormicum)</b> has the <b>most rapid onset</b> and the <b>shortest half-life</b> of the benzodiazepines.</li><li>It is <b>water-soluble</b> (no propylene glycol needed), so it is not painful on injection; in the body it becomes highly lipid soluble.</li><li>Its metabolites, 1-hydroxymidazolam and 4-hydroxymidazolam, are both <b>inactive</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It has active metabolites</b> is wrong because its metabolites are inactive. <b>It has slow onset</b> is wrong because it has the most rapid onset of the benzodiazepines. <b>It is painful on injection</b> is wrong because it is water-soluble and not painful on injection.</p><p class=\"rx-pearl\"><i>Midazolam: fast, short, painless, inactive metabolites, but not a general anesthetic.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "4",
+   "benzodiazepines",
+   "half-life",
+   "hydroxymidazolam",
+   "propylene",
+   "structure",
+   "thiopental",
+   "unconsciousness",
+   "water-soluble"
+  ]
+ },
+ "L25A-16": {
+  "rx": "<p class=\"rx-star\">★ <b>It increases blood pressure and heart rate</b> — ketamine has strong <b>sympathomimetic</b> effects (<b>hypertension</b> and <b>tachycardia</b>).</p><ul><li>It gives <b>dissociative anesthesia</b> (dissociation between the higher cortical centers and the limbic system): the patient seems awake but feels no pain, with potent analgesia, and amnesia and hallucinations especially in adults and the elderly.</li><li>Reflexes (coughing, swallowing, gag) and <b>respiratory function</b> stay intact; depth and rate are not depressed.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is rarely used pediatric patients</b> is wrong because ketamine is often used in children. <b>It has a poor analgesic property but causes profound sedation</b> is wrong because it is a potent analgesic. <b>It may be safely used in patients with seizures</b> is wrong because it increases ICP and cerebral oxygen demand.</p><p class=\"rx-pearl\"><i>Ketamine raises BP and HR; it is a potent analgesic used often in children.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "analgesia",
+   "anesthesia",
+   "depressed",
+   "dissociation",
+   "dissociative",
+   "especially",
+   "hallucinations",
+   "hypertension",
+   "respiratory",
+   "seemingly",
+   "swallowing",
+   "sympathomimetic",
+   "tachycardia",
+   "watermark"
+  ]
+ },
+ "L25A-28": {
+  "rx": "<p class=\"rx-star\">★ <b>“100”</b> — on the <b>BIS</b> scale, 100 is <b>fully awake</b> and 0 is profoundly anesthetized.</p><ul><li>The <b>bispectral index</b> is derived from EEG parameters: a sensor on the patient’s <b>forehead</b> sends waveforms to the machine, which gives a value from <b>0 to 100</b>.</li><li><b>100</b> is fully awake and <b>0</b> is profound anesthesia; the ideal value is <b>40–60</b>, between the intermediate and deep levels, with a low incidence of recall.</li><li>It is <b>not widely used</b>, because factors in the OR can give false values: electrical gadgets (e.g. a cautery machine), other drugs (opioids, analgesics, neuromuscular blocking agents) and EEG abnormalities (e.g. seizures, inherent abnormalities).</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>“0”</b> is profound anesthesia. <b>“40”</b> and <b>“60”</b> are the limits of the intraoperative target range.</p><p class=\"rx-pearl\"><i>BIS: 100 awake, 40–60 target, 0 profound.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abnormalities",
+   "analgesics",
+   "anesthesia",
+   "anesthetized",
+   "bispectral",
+   "electrical",
+   "incidence",
+   "intermediate",
+   "intraoperative",
+   "mechanism",
+   "neuromuscular",
+   "numerical",
+   "profoundly",
+   "waveforms"
+  ]
+ },
+ "L25A-31": {
+  "rx": "<p class=\"rx-star\">★ <b>Unconsciousness</b> — the <b>thalamus</b>, <b>cerebral cortex</b> and <b>reticular activating system</b> are the targets for unconsciousness (a comatose-like state).</p><div class=\"rx-tbl\"><table><thead><tr><th>Target area</th><th>Effect under anesthesia</th></tr></thead><tbody><tr><td><b>Thalamus</b>, reticular activating system</td><td><b>Unconsciousness</b> (comatose-like state)</td></tr><tr><td>Hypothalamus, brainstem</td><td>Reduced autonomic responsiveness to noxious stimuli</td></tr><tr><td>Hippocampus, prefrontal cortex, amygdala</td><td>Anterograde amnesia</td></tr><tr><td>Spinal cord</td><td>Immobility and muscle relaxation</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Anterograde amnesia</b> comes from the hippocampus, prefrontal cortex and amygdala. <b>Immobility</b> comes from the spinal cord. <b>Reduced sympathetic response to noxious stimuli</b> comes from the hypothalamus and brainstem (and spinal cord).</p><p class=\"rx-pearl\"><i>Thalamus, cortex, RAS = unconsciousness.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "activating",
+   "anesthesia",
+   "autonomic",
+   "brainstem",
+   "comatose-like",
+   "hippocampus",
+   "hypothalamus",
+   "prefrontal",
+   "relaxation",
+   "responsiveness",
+   "reticular"
+  ]
+ },
+ "L25C-25": {
+  "rx": "<div class=\"rx-warn\">⚠ “Provide a state of neuronal hyperpolarization” is also true per the trans; the key stays as printed.</div><p class=\"rx-star\">★ <b>Are non-competitive GABA A receptor agonists</b> — each drug has its <b>own binding site</b>, so they do not compete with GABA or with each other.</p><ul><li>The main mechanism is <b>GABA-A receptor agonism</b>; GABA is the major inhibitory neurotransmitter in the CNS.</li><li>The GABA-A receptor is a <b>pentameric ligand-gated ion channel</b> (2 alpha, 2 beta and 1 gamma subunit) with a chloride channel in the middle; 2 GABA molecules, binding between the alpha and beta subunits, activate it.</li><li>When <b>chloride enters</b>, the cell hyperpolarizes and neurotransmission is blocked, which makes GABA inhibitory.</li><li>Since there is no competition for binding sites, the drugs can be given <b>simultaneously</b> and can act synergistically.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Inhibit chloride ion opening</b> is wrong because they open, not inhibit, the chloride channel. <b>Initiate afferent neuronal transmission in the brain and spinal cord</b> is wrong because they inhibit, not initiate, transmission. <b>Provide a state of neuronal hyperpolarization</b> is also true (see the warning above), but it is not the keyed answer.</p><p class=\"rx-pearl\"><i>IV anesthetics: non-competitive GABA-A agonists → chloride in → hyperpolarization.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2",
+   "administer",
+   "anesthetic",
+   "antagonizing",
+   "competition",
+   "gamma-aminobutyric",
+   "hyperpolarizes",
+   "inhibitory",
+   "ligand-gated",
+   "mechanism",
+   "neurotransmission",
+   "neurotransmitter",
+   "neurotransmitters",
+   "pentameric",
+   "simultaneously",
+   "synergistic",
+   "therefore"
+  ]
+ },
+ "L25C-29": {
+  "rx": "<p class=\"rx-star\">★ <b>Light</b> — a <b>BIS of 90</b> is close to <b>fully awake</b> (100).</p><ul><li>The BIS measures sub-parameters or waveforms of the <b>EEG</b> and gives a value from <b>0 to 100</b>: 100 fully awake (90 is near it), 0 profound anesthesia.</li><li>The ideal is <b>40–60</b>, between intermediate and deep, with a low incidence of <b>recall</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Intermediate</b> and <b>Deep</b> are in the 40–60 range. <b>Profound</b> is near 0.</p><p class=\"rx-pearl\"><i>BIS 90 = light, near awake.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0",
+   "100",
+   "40",
+   "60",
+   "bispectral",
+   "incidence",
+   "numerical",
+   "parameters",
+   "waveforms"
+  ]
+ },
+ "L25C-32": {
+  "rx": "<p class=\"rx-star\">★ <b>It has a rapid onset</b> — midazolam has the <b>most rapid onset</b> (<b>1–3 minutes</b>) of the benzodiazepines.</p><ul><li>It has the <b>shortest half-life</b> and is <b>water-soluble</b> (no propylene glycol), so it is not painful on injection; in the body it changes its structure and becomes highly lipid soluble.</li><li>Its metabolites, 1-hydroxymidazolam and 4-hydroxymidazolam, are both <b>inactive</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is painful on injection</b> is wrong because it is water-soluble and not painful. <b>It has active metabolites</b> is wrong because its metabolites are inactive. <b>It is an ideal general anesthetic drug</b> is wrong because benzodiazepines are not reliable general anesthetics.</p><p class=\"rx-pearl\"><i>Midazolam = fastest onset, shortest half-life.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "3",
+   "4",
+   "anesthetics",
+   "benzodiazepine",
+   "benzodiazepines",
+   "half-life",
+   "hydroxymidazolam",
+   "propylene",
+   "structure",
+   "water-soluble",
+   "watermark"
+  ]
+ },
+ "L25D-20": {
+  "rx": "<p class=\"rx-star\">★ <b>Safe to use in patients with increased intracranial pressure</b> — thiopental decreases the brain’s <b>metabolic needs</b> and is used in <b>cerebral edema</b>.</p><ul><li>It is desired in cerebral edema (decreased consciousness, increased ICP) and <b>seizure disorders</b>, to “quiet down the brain”.</li><li>In <b>intractable</b> seizures (when the drugs given fail), a temporary coma is induced and monitored with <b>EEG</b>.</li><li>Its absorption (arm-brain circulation time) is <b>30–45 seconds</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Ideal for patients with nausea and vomiting</b> is wrong because thiopental causes PONV. <b>Contraindicated in patients with epilepsy</b> is wrong because it is an anticonvulsant. <b>Contraindicated in patients with hypertension</b> is wrong because it lowers BP, so it is not contraindicated in hypertension.</p><p class=\"rx-pearl\"><i>Thiopental: good for raised ICP and seizures; causes PONV and hypotension.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "30",
+   "45",
+   "absorption",
+   "administered",
+   "anticonvulsant",
+   "arm-brain",
+   "circulation",
+   "consciousness",
+   "decreases",
+   "disorders",
+   "ineffective",
+   "intractable",
+   "manifesting",
+   "metabolic",
+   "monitored",
+   "requirements",
+   "temporary"
+  ]
+ },
+ "L25D-21": {
+  "rx": "<p class=\"rx-star\">★ <b>Contraindicated in patients with myocardial infarction</b> — ketamine raises <b>BP, HR</b>, cardiac output and <b>myocardial work</b>.</p><ul><li>Its central sympathetic stimulation raises arterial pressure, heart rate and cardiac output, with more <b>pulmonary artery pressure</b> and myocardial work.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/L25D-21.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Ideal for patients with seizures</b> and <b>Ideal for patients with increased intracranial pressures</b> are wrong because ketamine increases ICP and cerebral oxygen demand. <b>Contraindicated in pediatric patients</b> is wrong because it is used in children.</p><p class=\"rx-pearl\"><i>Ketamine: avoid in MI, raised ICP and seizures; fine in children.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "increases"
+  ]
+ },
+ "L25D-31": {
+  "rx": "<p class=\"rx-star\">★ <b>It produces hangover effects.</b> — diazepam’s <b>active metabolites</b> keep circulating, so the patient may still be drowsy the next day.</p><ul><li><b>Diazepam (Valium)</b> has a rapid onset but the <b>longest half-life</b>.</li><li>Its active metabolites act like the parent compound and last longer (e.g. <b>temazepam</b>, 8–15 hours).</li><li>It contains <b>propylene glycol</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>It is not painful on injection.</b> is wrong because diazepam contains propylene glycol and is painful. <b>It has a slow onset.</b> is wrong because its onset is rapid (1–5 minutes). <b>It is an ideal general anesthetic.</b> is wrong because benzodiazepines are not reliable general anesthetics.</p><p class=\"rx-pearl\"><i>Diazepam: rapid onset, longest half-life, hangover, painful injection.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "15",
+   "5",
+   "8",
+   "anesthetics",
+   "benzodiazepines",
+   "circulating",
+   "half-life",
+   "metabolites",
+   "propylene",
+   "temazepam",
+   "watermark"
   ]
  }
 }
