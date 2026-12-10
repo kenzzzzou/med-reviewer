@@ -855,7 +855,24 @@
    "D": "Doing core needle biopsy"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><p class=\"rx-star\">★ <b>Doing core needle biopsy</b> — it obtains <b>tissue</b> (cells and stromal elements), is safe, accurate and economical, and is the <b>preferred</b> technique for diagnosing soft tissue lesions; <b>image guidance</b> reaches deeper tumors.</p><ul><li><b>FNA</b> gives only cells (no architecture), and <b>excisional biopsy</b> of a suspected sarcoma risks contaminating tissue planes before definitive surgery.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/29C4-23.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Ultrasound of the thigh</b> and <b>MRI of the thigh</b> characterize and stage the mass but cannot confirm a tissue diagnosis. <b>Serum tumor markers</b> do not diagnose soft tissue sarcoma.</p><p class=\"rx-pearl\"><i>Suspected sarcoma → core needle biopsy for diagnosis.</i></p>",
+  "also_rx": {
+   "29C4-23": ""
+  },
+  "rx_src": [
+   "architecture",
+   "aspiration",
+   "contaminating",
+   "definitive",
+   "diagnosing",
+   "economical",
+   "excisional",
+   "fine-needle",
+   "preferred",
+   "suspected",
+   "technique"
+  ]
  },
  "29C4-21": {
   "choices": {
@@ -1382,23 +1399,27 @@
   ]
  },
  "25S2-76": {
-  "rat": [
-   [
-    "Choice A: ",
-    "“The main goal of radiation therapy is to control systemic spread of malignancy”: "
-   ],
-   [
-    "Choice B: ",
-    ""
-   ],
-   [
-    "Choice C: ",
-    "“Hormonal therapy induces inherent antitumor immunity that can destroy cancer cells”: "
-   ],
-   [
-    "Choice D: ",
-    "“In neoadjuvant chemotherapy the response of the cancer to treatment can be assessed”: "
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>In neoadjuvant chemotherapy the response of the cancer to treatment can be assessed</b> — chemotherapy <b>before</b> surgery lets you watch the tumor shrink (or not) in vivo, and the resected specimen shows the pathologic response.</p><ul><li>Neoadjuvant advantages: <b>shrinks</b> bulky tumors for more conservative surgery or easier resection; treats <b>micrometastases</b> without waiting for post-operative recovery (even a small tumor can enter the circulation); lets the <b>response</b> be assessed.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Modality</th><th>Region treated</th><th>Goal</th></tr></thead><tbody><tr><td>Surgery, radiation</td><td><b>Locoregional</b> (cancer still at its primary site or regional nodes)</td><td>Locoregional control</td></tr><tr><td>Systemic therapy</td><td>Whole body</td><td>Control distant foci of subclinical disease; prevent recurrence</td></tr></tbody></table></div><p>Cell-cycle phase-nonspecific drugs: alkylating agents, <b>antitumor antibiotics</b>; phase-specific: antimetabolites, plant alkaloids.</p><p class=\"rx-why\"><b>Why not the others: The main goal of radiation therapy is to control systemic spread of malignancy</b> — radiation is locoregional. <b>Antitumor antibiotics have their major activity during the S phase of the cell cycle</b> — they are phase-nonspecific (antimetabolites are the S-phase drugs). <b>Hormonal therapy induces inherent antitumor immunity that can destroy cancer cells</b> — that defines immunotherapy.</p><p class=\"rx-pearl\"><i>Neoadjuvant chemo = response can be seen before surgery.</i></p>",
+  "also_rx": {
+   "24S2a-73": ""
+  },
+  "rx_src": [
+   "administered",
+   "advantages",
+   "circulation",
+   "conservative",
+   "decreases",
+   "definition",
+   "facilitate",
+   "immunotherapy",
+   "locoregional",
+   "microstases",
+   "nonspecific",
+   "pathologic",
+   "post-operative",
+   "recurrence",
+   "resection",
+   "subclinical"
   ]
  },
  "24L4a-26": {
@@ -5772,6 +5793,1293 @@
    "tolerating",
    "transfuse",
    "worsening"
+  ]
+ },
+ "27C4-70": {
+  "rx": "<div class=\"rx-warn\">⚠ All five exams key 'CDK2 is activated', but the trans quoted in these rationales says the opposite: DNA damage raises p53, which induces p21; p21 binds and blocks cyclin–CDK2, holding the cell in G1 for repair, or the cell undergoes apoptosis. The ANS column keeps the printed key; expect it as printed.</div><p class=\"rx-star\">★ <b>Activation of CDK2 protein</b> — the printed key in all five exams; by the trans, DNA damage instead <b>raises p53</b>, which induces <b>p21</b>, and p21 <b>blocks cyclin–CDK2</b> so the cell is held at the <b>G1 checkpoint</b> for repair, with apoptosis if repair fails.</p><ul><li>The <b>cell cycle</b> is the series of events producing two daughter cells, regulated by <b>cyclins and cyclin-dependent kinases (CDKs)</b> that control transitions between phases. <b>Positive cues</b> (e.g., growth factors) increase their activity; <b>negative cues</b> (e.g., DNA damage) decrease it. These regulatory molecules respond to cues from <b>tumor suppressor genes</b> and <b>proto-oncogenes</b>. CDKs are targets of cancer drugs: <b>CDK inhibition</b> stops cell growth.</li><li>Mutations or altered expression of these genes lead to <b>unregulated growth and proliferation</b> (genome instability, a hallmark of cancer).</li><li><b>p53</b> regulates cell-cycle progression and apoptosis in the stress response after ionizing or UV irradiation, chemotherapy, acidosis, growth factor deprivation or hypoxia. It binds DNA and induces transcription of the <b>21 kD protein p21</b>, which binds G1 cyclin and CDK2 — the drivers past the G1 checkpoint — and blocks them, preventing entry into <b>S phase</b> and DNA replication.</li></ul><p class=\"rx-why\"><b>Why not the others: Activation of apoptosis and cell death</b> follows only if the damage cannot be repaired; the first response is arrest. <b>Delay in the G2 phase of the cell cycle</b> — the G2 checkpoint can hold a damaged cell, but the classic response is G1 arrest. <b>Acceleration of the S phase</b> is the opposite; replication is halted so the damage is not copied.</p><p class=\"rx-pearl\"><i>DNA damage → p53 → p21 → CDK2 blocked → G1 arrest (expect the printed key \"CDK2 activated\").</i></p>",
+  "also_rx": {
+   "26C4-37": "",
+   "25L4a-18": "",
+   "24S2b-40": "",
+   "24L4b-47": ""
+  },
+  "rx_src": [
+   "1",
+   "21",
+   "53",
+   "activated",
+   "checkpoint",
+   "inhibition",
+   "inhibitors",
+   "malignancy",
+   "production",
+   "rationales",
+   "regulated",
+   "replication",
+   "undergoes"
+  ]
+ },
+ "27C4-72": {
+  "rx": "<div class=\"rx-warn\">⚠ 2025 LE4 paper A (25L4a-16) printed EGFR inhibitor. Angiogenesis is targeted by VEGF inhibitors (e.g. bevacizumab), as the other exams key it.</div><p class=\"rx-star\">★ <b>VEGF inhibitor</b> — angiogenesis is driven mainly by <b>VEGF</b> (and PDGF), so it is blocked with VEGF inhibitors such as <b>bevacizumab</b>.</p><ul><li><b>Angiogenesis</b> is the establishment of new blood vessels from a preexisting vascular bed, essential for <b>tumor growth and metastasis</b>; it gives tumor cells their own source of oxygen and nutrients once they outgrow their microenvironment.</li><li>The <b>angiogenic switch</b> occurs when the balance between pro- and anti-angiogenic factors tilts toward vessel formation: growth factors (<b>VEGFs, PDGFs</b>) bind endothelial cells → proteases degrade the <b>basement membrane</b> and extracellular matrix → endothelial cells migrate and proliferate along the gradient into the tumor to form vessels (a multistep, endothelial-mediated process).</li><li>Tumor vessels are <b>leaky</b> and poorly formed, so tumor cells easily enter the bloodstream — angiogenesis becomes the <b>first part of the metastatic process</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: EGFR inhibitor</b> blocks growth-factor signaling (sustained proliferation), not vessel formation. <b>PARP inhibitor</b> blocks DNA repair and is used in BRCA-mutated cancers. <b>PIK3 inhibitor</b> blocks an intracellular growth and survival pathway. (PARP and PI3K inhibitors are not in the transes.)</p><p class=\"rx-pearl\"><i>Angiogenesis hallmark → anti-VEGF (bevacizumab).</i></p>",
+  "also_rx": {
+   "26C4-22": "",
+   "25L4a-16": "",
+   "25L4b-2": "",
+   "24L4b-45": ""
+  },
+  "rx_src": [
+   "16",
+   "2025",
+   "25",
+   "4",
+   "bevacizumab",
+   "brca-mutated",
+   "different",
+   "essential",
+   "establishment",
+   "formation",
+   "growth-factor",
+   "inhibitors",
+   "intracellular",
+   "metastasis",
+   "metastatic",
+   "microenvironment",
+   "multi-step",
+   "preexisting",
+   "proliferation",
+   "signaling",
+   "stimulated",
+   "sufficiently",
+   "sustained",
+   "well-formed"
+  ]
+ },
+ "27C4-73": {
+  "rx": "<p class=\"rx-star\">★ <b>No residual tumor should remain</b> — oncologic resection is <b>en bloc</b> removal of the primary tumor with <b>negative margins</b> (no cancer cells at the cut edge) and the draining lymph nodes.</p><ul><li>It is the <b>definitive treatment for solid tumors</b>: the edge of the removed tissue contains no cancer cells, so all cancer has been removed — no <b>microscopic or macroscopic</b> cancer left behind.</li></ul><p class=\"rx-why\"><b>Why not the others: Microscopic margins are acceptable</b> — a microscopically positive margin is an incomplete resection. <b>Positive margins can be managed with radiation</b> — radiation is an adjunct, not a substitute for clear margins. <b>Macroscopic positive margins are permissible</b> — gross residual tumor is never the goal of curative resection.</p><p class=\"rx-pearl\"><i>Oncologic resection = en bloc, negative margins (R0).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "definitive",
+   "incomplete",
+   "indicates",
+   "management",
+   "microscopically",
+   "post-operative",
+   "substitute",
+   "treatment"
+  ]
+ },
+ "26C4-36": {
+  "rx": "<div class=\"rx-warn\">⚠ Printed key in all versions. By the trans definitions, initiation is the mutation caused by carcinogen exposure and promotion is the survival and expansion of the mutated clone, so the stem reads more like initiation; check your trans.</div><p class=\"rx-star\">★ <b>Promotion</b> — the samplex's table places \"a cell is exposed to a carcinogen and undergoes <b>multiple mutations</b>\" at this step: as the mutated cell divides, <b>additional mutations accumulate</b> that alter its behavior.</p><ul><li><b>Tumorigenesis</b> is the stepwise acquisition of mutations, through <b>chemicals, radiation or viruses</b>, affecting cell division, repair and cell death.</li><li><b>Initiation</b>: damage in one gene that does not yet show as cancer. <b>Promotion</b>: further mutations or exogenous mutagens let the descendants of the initiated cell <b>survive and expand</b>, with continuous growth; the cells can become immortal and form masses.</li><li><b>Progression</b>: cells avoid apoptosis, proliferate and progress to cancer; a tumor without the capability to invade or metastasize stays <b>benign</b>, and one that can is <b>malignant</b>. This stepwise process is evident in all cancer cells.</li></ul><p class=\"rx-why\"><b>Why not the others: Replication</b> is not a named step of tumorigenesis. <b>Progression</b> is the further change that makes the clone invasive or malignant. <b>Initiation</b> is the first genetic damage (by the trans it matches the stem; see the warning).</p><p class=\"rx-pearl\"><i>Initiation (first hit) → promotion (clonal expansion, more mutations) → progression (malignancy).</i></p>",
+  "also_rx": {
+   "25L4a-5": "",
+   "25L4b-14": ""
+  },
+  "rx_src": [
+   "accumulation",
+   "acquisition",
+   "additional",
+   "capability",
+   "considered",
+   "definitions",
+   "developed",
+   "development",
+   "expansion",
+   "indefinitely",
+   "malignant",
+   "metastasis",
+   "metastasize",
+   "radiation",
+   "replicate",
+   "undergoes"
+  ]
+ },
+ "27C4-62": {
+  "rx": "<p class=\"rx-star\">★ <b>Providing palliative care</b> — stage IV cancer has spread to <b>distant sites</b>, so the intent is <b>palliation</b>: controlling symptoms and keeping the best <b>quality of life</b> for the longest possible time.</p><ul><li>The goal depends on the extent of disease: <b>localized</b> cancer without distant metastasis → eradicate it (clinically and pathologically free of disease), <b>cure</b> the patient and <b>prevent recurrence</b>; <b>metastatic</b> cancer → palliation.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C4-62.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Achieving a cure</b> is the goal for localized (stage 0–III) disease. <b>Extending survival</b> may result, but the primary aim is palliation. <b>None of the above</b> — palliation is correct.</p><p class=\"rx-pearl\"><i>Stage IV / metastatic cancer → palliative intent.</i></p>",
+  "also_rx": {
+   "26C4-28": "",
+   "25L4a-2": "",
+   "24L4b-31": ""
+  },
+  "rx_src": [
+   "0",
+   "controlling",
+   "non-operable",
+   "palliation"
+  ]
+ },
+ "27C4-71": {
+  "rx": "<p class=\"rx-star\">★ <b>To determine the therapeutic approach</b> — staging (<b>TNM</b>) describes the <b>anatomic extent</b> of the cancer and is used to select therapy, estimate prognosis, evaluate treatment and exchange information among centers.</p><ul><li>Accurate staging is essential for designing an appropriate treatment for each patient (Schwartz); it comes <b>after</b> the histologic diagnosis.</li><li>It incorporates <b>prognostic factors</b>: tumor <b>size, location, grade</b> and <b>extent</b> of disease (regional lymph nodes or distant sites).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C4-71.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: To evaluate surgical resectability</b> is one part of choosing therapy, but too narrow. <b>To monitor for treatment failure</b> is done with follow-up and tumor markers. <b>To identify potential complications</b> is not the purpose of staging.</p><p class=\"rx-pearl\"><i>Stage the cancer to plan its treatment.</i></p>",
+  "also_rx": {
+   "26C4-27": "",
+   "25L4a-6": "",
+   "24L4b-21": ""
+  },
+  "rx_src": [
+   "appropriate",
+   "describes",
+   "designing",
+   "essential",
+   "follow-up",
+   "individual",
+   "information",
+   "prognosis"
+  ]
+ },
+ "27C4-79": {
+  "rx": "<p class=\"rx-star\">★ <b>Avoiding immune destruction</b> — cancer cells evade detection and destruction by the immune system mainly by <b>up-regulating PD-L1</b> (and PD-L2), which binds <b>PD-1</b> on T cells and stops their proliferation; <b>checkpoint inhibitors</b> block this.</p><ul><li>PD-1/PD-L1 is a normal <b>checkpoint</b> that stops T-cell proliferation and prevents autoimmunity; cancer cells exploit it to protect themselves from T cells.</li><li>Other hallmarks named in the versions: continuous replication making cancer cells' genes <b>unstable</b>, growth-factor promotion, <b>inhibition of apoptosis</b> (resisting programmed cell death) and <b>promotion of angiogenesis</b> (their own blood vessels).</li></ul><p class=\"rx-why\"><b>Why not the others: Evading growth suppressors</b> is loss of growth control (tumor suppressors lost, p53 mutated, no arrest-and-repair). <b>Activating invasion and metastasis</b> is spread from the primary site to form tumors elsewhere. <b>Inducing angiogenesis</b> is forming new blood vessels from a preexisting bed.</p><p class=\"rx-pearl\"><i>Immune evasion = PD-L1 on tumor switches off PD-1 T cells.</i></p>",
+  "also_rx": {
+   "26C4-39": "",
+   "25L4a-12": "",
+   "24L4b-26": ""
+  },
+  "rx_src": [
+   "1",
+   "53",
+   "autoimmunity",
+   "checkpoint",
+   "detection",
+   "establishment",
+   "formation",
+   "inhibitors",
+   "preexisting",
+   "programmed",
+   "proliferation",
+   "receptors",
+   "suppressor",
+   "up-regulating",
+   "upregulation"
+  ]
+ },
+ "26C4-31": {
+  "rx": "<p class=\"rx-star\">★ <b>Presence of two primary cancers</b> — <b>multiple primary malignancies</b> suggest hereditary cancer (e.g., sigmoid colon and stomach; or sarcoma then carcinoma).</p><ul><li>A small subset of cancers are <b>hereditary</b>, from <b>germline mutations</b> carried in every cell; over <b>70 genes</b> are associated with hereditary cancer.</li><li>Clues: (1) tumor at a much <b>younger age</b> than usual (sporadic cancer is more common after 60); (2) <b>bilateral</b> disease (e.g., BRCA → bilateral breast cancer); (3) <b>multiple primary</b> malignancies; (4) cancer in the <b>less affected sex</b> (e.g., male breast cancer); (5) <b>clustering</b> of the same cancer in relatives; (6) cancer with other conditions (e.g., intellectual disability or pathognomonic skin lesions).</li></ul><p class=\"rx-why\"><b>Why not the others: Chemoresistant breast cancer</b> is tumor biology, not heredity. <b>Recurrent sarcoma after wide excision</b> is a local recurrence, not a new primary. <b>Initial diagnosis of advanced-stage lung cancer</b> is late presentation, not a hereditary clue.</p><p class=\"rx-pearl\"><i>Hereditary cancer clues: young, bilateral, multiple primaries, unusual sex, family clusters, syndromes.</i></p>",
+  "also_rx": {
+   "25L4a-11": "",
+   "24S2a-64": "",
+   "24L4b-50": ""
+  },
+  "rx_src": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "60",
+   "associated",
+   "association",
+   "bilateral",
+   "carcinoma",
+   "clustering",
+   "conditions",
+   "development",
+   "eventually",
+   "incidence",
+   "malignancies",
+   "occurrence",
+   "pathognomonic",
+   "presentation",
+   "recurrence",
+   "relatives",
+   "retardation",
+   "syndromic"
+  ]
+ },
+ "27C4-64": {
+  "rx": "<div class=\"rx-warn\">⚠ 2027 CE4 (27C4-64) printed blood cancers. Benzidine is a classic bladder carcinogen (Schwartz's occupational carcinogen table), as the other three exams key it.</div><div class=\"rx-note\">Benzidine is not in the four SUR PS transes; this follows Schwartz's carcinogen table (Table 10-5, p. 327).</div><p class=\"rx-star\">★ <b>Urinary bladder</b> — <b>benzidine</b>, an aromatic amine of the dye and rubber industries, is a classic occupational <b>bladder</b> carcinogen.</p><ul><li>The carcinogen table also links agents to: hepatocellular carcinoma; gastritis, gastric ulcer and carcinoma; <b>acute non-lymphocytic leukemia</b> (benzene); lung and mesothelial cancer; viral cancers — cervical, vulvar and vaginal, penile/anal, oropharyngeal, nasopharyngeal; leukemia (radiation); <b>Kaposi's sarcoma</b>; skin cancer; non-Hodgkin's lymphoma.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C4-64.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L4a-25.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C4-64_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Skin</b> — UV and ionizing radiation and arsenic. <b>Blood</b> — benzene causes acute non-lymphocytic leukemia (one exam printed this; see the warning). <b>Nasopharynx</b> — formaldehyde and EBV.</p><p class=\"rx-pearl\"><i>Benzidine (aniline dyes) → bladder cancer.</i></p>",
+  "also_rx": {
+   "25L4a-25": "",
+   "24S2a-81": "",
+   "27C4-64": ""
+  },
+  "rx_src": [
+   "10",
+   "2027",
+   "27",
+   "327",
+   "4",
+   "5",
+   "64",
+   "carcinogen",
+   "formaldehyde",
+   "industries",
+   "non-lymphocytic",
+   "occupational",
+   "radiation"
+  ]
+ },
+ "28S2-15": {
+  "rx": "<p class=\"rx-star\">★ <b>Fine needle aspiration</b> — FNA aspirates cells and fluid through a <b>small-bore needle</b>, needs <b>no anesthesia</b>, leaves <b>no scar</b> and gives <b>fast results</b>; ultrasound-guided FNA is the standard minimally invasive first biopsy for a <b>thyroid nodule</b> (and a rapid first look at a superficial neck mass).</p><div class=\"rx-tbl\"><table><thead><tr><th>Biopsy</th><th>What it takes</th><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td><b>Fine needle aspiration cytology</b></td><td><b>Cell suspension</b> (small-bore needle)</td><td>No scar, no anesthesia, fast; tells atypical from malignant to plan treatment (thyroid nodule)</td><td>Cannot tell invasive from non-invasive; false positives</td></tr><tr><td>Core needle</td><td>Tissue core (cells and stroma), can be US-guided</td><td><b>Tissue architecture</b>: invasive vs non-invasive, cell-surface receptors</td><td>Scar; needs anesthesia</td></tr><tr><td>Incisional</td><td>A <b>representative part</b> of the tumor</td><td>When a needle biopsy is nondiagnostic or not feasible</td><td>Hematoma, tumor dissemination</td></tr><tr><td>Excisional</td><td>The whole tumor with some normal tissue</td><td>Small tumors; needs negative margins</td><td>Scar, anesthesia</td></tr></tbody></table></div><p>A punch biopsy is the other small skin technique.</p><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L4b-1.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Core needle</b> takes a tissue core with a larger needle, so it is more invasive. <b>Excision</b> and <b>Incision</b> are open surgical biopsies that need anesthesia and leave a scar.</p><p class=\"rx-pearl\"><i>Thyroid nodule → US-guided FNA first.</i></p>",
+  "also_rx": {
+   "24L4b-1": "",
+   "28S2-15": ""
+  },
+  "rx_src": [
+   "anesthesia",
+   "architecture",
+   "aspirating",
+   "attendant",
+   "differentiate",
+   "dissemination",
+   "excisional",
+   "formation",
+   "incisional",
+   "malignant",
+   "non-invasive",
+   "nondiagnostic",
+   "receptors",
+   "representative",
+   "small-bore",
+   "suspensions",
+   "technically",
+   "tolerated",
+   "treatment",
+   "ultrasound"
+  ]
+ },
+ "25L4b-31": {
+  "rx": "<p class=\"rx-star\">★ <b>Curative</b> — a solid tumor <b>localized without distant metastasis</b> is treated to <b>eradicate</b> it (clinically and pathologically free of disease) and cure the patient.</p><ul><li>Surgery is the <b>oldest</b> and most invasive cancer treatment and the method that can produce <b>curative</b> outcomes; its primary goal is <b>oncologic resection</b>.</li><li>Goals by extent: localized → cure and <b>prevent recurrence</b>; spread beyond the local site (metastatic) → <b>palliative</b> care, symptom control and maximum quality of life for the longest time.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L4b-31.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S2b-1.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Prevention of recurrence</b> is part of the goal, but the overall aim is cure. <b>Palliation</b> is the goal once the cancer has spread (stage IV).</p><p class=\"rx-pearl\"><i>Localized solid tumor → curative resection.</i></p>",
+  "also_rx": {
+   "24S2b-1": "",
+   "24L4a-41": "",
+   "24L4b-34": ""
+  },
+  "rx_src": [
+   "eradicate",
+   "localized",
+   "metastasis"
+  ]
+ },
+ "27C4-61": {
+  "rx": "<p class=\"rx-star\">★ <b>Chemotherapy</b> — <b>systemic</b> treatment circulates throughout the body, so it reaches <b>distant metastases</b> and micrometastatic disease; in documented distant metastatic disease it is usually the <b>primary modality</b>.</p><ul><li>Chemotherapy decreases tumor burden and prevents <b>distant recurrence</b>; it targets specific processes in the cell cycle. <b>Adjuvant</b> chemotherapy is given to patients at high risk of distant recurrence without evident distant disease, to eradicate micrometastases, <b>decrease relapse</b> and <b>improve survival</b> — given for most cancers.</li><li><b>Surgery</b> is the definitive treatment for <b>localized</b> solid tumors: en bloc removal of the primary tumor with <b>negative margins</b> and the draining lymph nodes (sampling or resection of the node basin); sarcomas rarely spread to nodes, while most carcinomas need node removal. Surgery can also resect metastases curatively (negative margins) or palliate most stage IV cancers.</li><li><b>Radiation</b> is a <b>locoregional</b> adjunct: it causes single- and double-strand breaks in the sugar-phosphate backbone of DNA, ending reproductive integrity, to decrease <b>locoregional recurrence</b>; it can be given pre- or post-op, and is itself a carcinogen.</li><li><b>Immunotherapy (biologic therapy)</b> induces or potentiates antitumor immunity so T cells recognize and destroy cancer cells; it is used mainly as adjuvant treatment for <b>melanoma and lung cancer</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Surgical intervention</b> treats localized cancer. <b>Radiotherapy</b> is local or regional. <b>Immunotherapy</b> is an emerging, mainly adjuvant modality for melanoma and lung cancer; chemotherapy remains primary for metastatic disease.</p><p class=\"rx-pearl\"><i>Distant metastases → systemic chemotherapy.</i></p>",
+  "also_rx": {
+   "26C4-35": "",
+   "25L4a-3": ""
+  },
+  "rx_src": [
+   "circulates",
+   "definitive",
+   "incorrect",
+   "localized",
+   "melanomas",
+   "metastases",
+   "micrometastatic",
+   "primarily",
+   "recurrence",
+   "throughout",
+   "treatment"
+  ]
+ },
+ "27C4-69": {
+  "rx": "<p class=\"rx-star\">★ <b>Angiogenesis</b> — the formation of <b>new blood vessels from a preexisting vascular bed</b>, stimulated by <b>VEGF and PDGF</b>, essential for tumor growth and metastasis.</p><ul><li>It is a multi-step process: once a tumor outgrows the oxygen and nutrient supply of its microenvironment, it undergoes an <b>angiogenic switch</b>, producing and releasing growth factors.</li><li>Tumor vessels are <b>leaky</b> and poorly formed, so angiogenesis becomes the <b>first part of the metastatic process</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Tumor growth</b> is the result angiogenesis supports. <b>Invasion</b> is local spread into surrounding tissue. <b>Metastasis</b> is spread from the primary site to form new tumors in distant sites.</p><p class=\"rx-pearl\"><i>Angiogenesis = new vessels from old ones (VEGF, PDGF).</i></p>",
+  "also_rx": {
+   "26C4-21": "",
+   "25L4a-26": ""
+  },
+  "rx_src": [
+   "different",
+   "essential",
+   "establishment",
+   "formation",
+   "incorrect",
+   "involving",
+   "metastatic",
+   "microenvironment",
+   "multi-step",
+   "pre-existing",
+   "preexisting",
+   "stimulated",
+   "sufficiently",
+   "surrounding",
+   "well-formed"
+  ]
+ },
+ "27C4-77": {
+  "rx": "<p class=\"rx-star\">★ <b>Complete surgical resection</b> — <b>stage I</b> cancer is <b>operable and curable</b>; en bloc resection with <b>negative margins</b> and the draining lymph nodes is the definitive treatment for solid tumors.</p><ul><li>Surgical management is <b>locoregional</b> therapy whose primary goal is oncologic resection — margins away from the tumor (as in excisional biopsy, which includes normal tissue).</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L4b-28.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Neoadjuvant chemotherapy</b> is systemic therapy given before surgery to shrink <b>bulky</b> tumors. <b>Radiation therapy</b> is locoregional, used when margins cannot be determined or resection is impossible. <b>Chemoprevention</b> is giving agents to prevent cancer developing (e.g., <b>tamoxifen, celecoxib</b>).</p><p class=\"rx-pearl\"><i>Stage I solid tumor → complete resection.</i></p>",
+  "also_rx": {
+   "26C4-29": "",
+   "25L4b-28": ""
+  },
+  "rx_src": [
+   "administered",
+   "administration",
+   "celecoxib",
+   "definitive",
+   "determined",
+   "development",
+   "high-risk",
+   "locoregional",
+   "management",
+   "oncologic",
+   "prevention",
+   "secondary",
+   "tamoxifen",
+   "therapeutic"
+  ]
+ },
+ "26C4-23": {
+  "rx": "<p class=\"rx-star\">★ <b>Physical carcinogen</b> — physical carcinogens act through <b>DNA damage</b> (ionizing and UV radiation) or through <b>prolonged inflammation</b> and cell proliferation (<b>foreign bodies</b> such as asbestos and silica).</p><div class=\"rx-tbl\"><table><thead><tr><th>Carcinogen type</th><th>Mechanisms</th></tr></thead><tbody><tr><td>Chemical</td><td><b>Genotoxins</b> initiate carcinogenesis by causing mutation; <b>cocarcinogens</b> enhance the potency of genotoxins</td></tr><tr><td><b>Physical</b></td><td><b>Inflammation and cell proliferation</b> over time (foreign-body induced); exposure to physical agents that <b>induce DNA damage</b></td></tr><tr><td>Viral / infectious</td><td>About <b>15% of human tumors</b> worldwide; direct transformation, expression of <b>oncogenes</b> that interfere with cell-cycle checkpoints or DNA repair, expression of cytokines or growth factors, alteration of the immune system</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24S2b-28.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Chemical carcinogen</b> — genotoxins cause mutation directly. <b>Viral carcinogen</b> — direct transformation and oncogene expression. <b>Cocarcinogen</b> enhances genotoxins but does not initiate.</p><p class=\"rx-pearl\"><i>Physical carcinogens: radiation (DNA damage) and foreign bodies (chronic inflammation).</i></p>",
+  "also_rx": {
+   "25L4a-7": "",
+   "24S2b-28": ""
+  },
+  "rx_src": [
+   "15",
+   "alteration",
+   "body-induced",
+   "carcinogenesis",
+   "carcinogens",
+   "cell-cycle",
+   "checkpoints",
+   "cytokines",
+   "different",
+   "expression",
+   "genotoxins",
+   "infectious",
+   "interfere",
+   "mechanism",
+   "mechanisms",
+   "oncogenes",
+   "proliferation",
+   "promoters",
+   "properties",
+   "radiation",
+   "transformation",
+   "worldwide"
+  ]
+ },
+ "26C4-25": {
+  "rx": "<p class=\"rx-star\">★ <b>G1</b> — the <b>G1 checkpoint</b>, controlled by <b>p53</b>, checks <b>DNA integrity</b> before S phase, so a cell with carcinogen-induced DNA damage is stopped before it can replicate its DNA.</p><div class=\"rx-tbl\"><table><thead><tr><th>Checkpoint</th><th>Checks</th><th>If a problem is found</th></tr></thead><tbody><tr><td><b>G1</b></td><td><b>DNA integrity</b>, cell size, growth factors</td><td>Cycle stops until repair; otherwise proceeds to S</td></tr><tr><td>G2</td><td>Complete <b>DNA replication</b> (chromosome duplication)</td><td>Programmed cell death, so damaged genes are not passed on</td></tr><tr><td>M</td><td><b>Kinetochore attachment</b> to spindles; correct distribution to daughter cells</td><td>Division waits</td></tr></tbody></table></div><ul><li>Phases: <b>G1</b> (growth, synthesis of proteins needed for DNA replication); <b>S</b> (DNA replicated into two sister chromatids, 10–12 hours in humans); <b>G2</b> (growth, organelle replication, condensation of genetic material, protein synthesis and spindle formation); <b>M</b> (mitosis — two daughter cells).</li></ul><p class=\"rx-why\"><b>Why not the others: M</b> is the spindle checkpoint. <b>G2</b> checks that replication is complete before mitosis. <b>S</b> is the phase of DNA synthesis, not a checkpoint.</p><p class=\"rx-pearl\"><i>DNA damage stops the cell at G1 (p53).</i></p>",
+  "also_rx": {
+   "25L4a-15": "",
+   "24L4b-29": ""
+  },
+  "rx_src": [
+   "53",
+   "attachment",
+   "available",
+   "carcinogen-induced",
+   "chromosome",
+   "chromosomes",
+   "controlled",
+   "correctly",
+   "distributed",
+   "duplication",
+   "incomplete",
+   "initiates",
+   "integrity",
+   "kinetochore",
+   "kinetochores",
+   "materials",
+   "necessary",
+   "programmed",
+   "replicate",
+   "restriction",
+   "synthesis"
+  ]
+ },
+ "26C4-33": {
+  "rx": "<p class=\"rx-star\">★ <b>p53</b> — the most important <b>tumor suppressor gene</b>; its loss or mutation is the most common genetic change in solid tumors, removing cell-cycle checkpoints, DNA repair and apoptosis.</p><ul><li>In solid tumors, the most common changes are <b>loss of tumor suppressor genes</b>: loss or mutation of p53 → loss of <b>cell-cycle checkpoints</b> and of the ability to arrest and repair DNA damage → accumulated <b>genetic instability</b> and mutations.</li><li>p53 acts as a <b>transcription factor</b> for genes that induce cell-cycle arrest and regulates progression and <b>apoptosis</b> under stress; its loss lets cells with new mutations survive inappropriately.</li><li>Tumor growth depends not only on <b>increased proliferation</b> but also on <b>decreased apoptosis</b> (evading growth suppressors and resisting programmed cell death).</li></ul><p class=\"rx-why\"><b>Why not the others: Cyclin</b> is a normal cell-cycle regulator. <b>Rb1</b> is a tumor suppressor best known in retinoblastoma. <b>RAS</b> is an oncogene mutated in many cancers, but less often than p53.</p><p class=\"rx-pearl\"><i>p53 = most commonly mutated gene in solid tumors.</i></p>",
+  "also_rx": {
+   "25L4a-9": "",
+   "24L4b-16": ""
+  },
+  "rx_src": [
+   "3",
+   "3.3",
+   "apoptosis",
+   "ccumulation",
+   "cell-cycle",
+   "checkpoints",
+   "decreased",
+   "dependent",
+   "effectively",
+   "following",
+   "important",
+   "inappropriate",
+   "increased",
+   "instability",
+   "mechanisms",
+   "mutations",
+   "programmed",
+   "proliferation",
+   "regulator",
+   "replicative",
+   "resisting",
+   "retinoblastoma",
+   "suppressor",
+   "suppressors",
+   "triggering"
+  ]
+ },
+ "28S2-57": {
+  "rx": "<p class=\"rx-star\">★ <b>In-situ cancer</b> — malignant cells that lie <b>exclusively above the basement membrane</b> are carcinoma in situ (CIS, stage 0); <b>invasive</b> cancer has breached it.</p><ul><li>CIS cells have not yet invaded; they can be accompanied by inflammation, evade the immune system and <b>resist apoptosis</b>.</li><li><b>Invasive</b> cancer breaches the basement membrane into surrounding tissue, triggered by loss of <b>cell-to-cell contacts</b> and <b>epithelial-to-mesenchymal transition</b>, which lets cells move to distant sites (metastasis).</li><li><b>Dysplasia</b>: cells that keep growing become different from the original cells; with continued proliferation they can become CIS. <b>Metaplasia</b>: one mature tissue replaced by another not native to that organ — a <b>reactive or reparative</b> response to chronic injury or irritation.</li></ul><p class=\"rx-why\"><b>Why not the others: Invasive cancer</b> breaches the basement membrane. <b>Dysplasia</b> is disordered growth that is not yet malignant. <b>Metaplasia</b> is a reversible replacement of one mature cell type by another.</p><p class=\"rx-pearl\"><i>Above the basement membrane = in situ; through it = invasive.</i></p>",
+  "also_rx": {
+   "24L4a-46": "",
+   "28S2-57": ""
+  },
+  "rx_src": [
+   "0",
+   "carcinoma",
+   "demonstrated",
+   "disordered",
+   "penetrating",
+   "replacement",
+   "reversible",
+   "surrounding"
+  ]
+ },
+ "25S2-18": {
+  "rx": "<p class=\"rx-star\">★ <b>Telomerase</b> — a <b>reverse transcriptase</b> that adds bases to the ends of chromosomes, so telomeres do not shorten and cancer cells pass the <b>Hayflick limit</b> (replicative immortality).</p><ul><li>Normal cells have a finite ability to divide (<b>replicative senescence</b>): telomeres shorten with each mitosis, and at the Hayflick limit (about <b>60 divisions</b>) cells enter <b>G0</b> or apoptosis.</li><li>Telomerase is expressed at <b>high levels</b> in cancers, so cells divide continuously; mutations arise with continuous replication and pass to daughter cells, and continuous division grows the tumor.</li></ul><p class=\"rx-why\"><b>Why not the others: Ribonuclease</b> — RNases are hydrolytic enzymes that degrade RNA, acting at the levels of transcription and translation. <b>Tyrosine kinase</b> — e.g., the <b>RET</b> proto-oncogene's transmembrane receptor tyrosine kinase, for proliferation, migration and differentiation of neural crest cells. <b>Vascular endothelial growth factor</b> drives angiogenesis.</p><p class=\"rx-pearl\"><i>Telomerase = replicative immortality.</i></p>",
+  "also_rx": {
+   "24S2a-62": "",
+   "25L4b-48": "<p><i>(answer key only; choices not released)</i></p>"
+  },
+  "rx_src": [
+   "angiogenesis",
+   "chromosomes",
+   "consequence",
+   "continuous",
+   "continuously",
+   "expressed",
+   "growth-factor",
+   "immortality",
+   "mutations",
+   "proliferate",
+   "proliferation",
+   "receptors",
+   "replication",
+   "replicative",
+   "signaling",
+   "sustained",
+   "telomeres",
+   "transcriptase"
+  ]
+ },
+ "25S2-68": {
+  "rx": "<p class=\"rx-star\">★ <b>Tertiary prevention</b> — adjuvant treatment (hormonal or targeted therapy) given to a patient <b>already treated</b> for cancer — the key word is <b>after</b> surgery — prevents recurrence and second primaries: tertiary prevention.</p><div class=\"rx-tbl\"><table><thead><tr><th>Prevention</th><th>Definition</th><th>Examples</th></tr></thead><tbody><tr><td>Primary</td><td>Prevent <b>initial cancers</b> in healthy individuals</td><td>Lifestyle choices; avoid or quit <b>tobacco</b></td></tr><tr><td>Secondary</td><td>Prevent cancer in people with <b>premalignant</b> conditions — stop the process before full disease, lowering cancer mortality by early detection</td><td><b>Screening</b> of higher-risk healthy groups: mammography, colonoscopy</td></tr><tr><td><b>Tertiary</b></td><td>Prevent <b>second primary</b> cancers in patients cured of their first</td><td><b>Adjuvant</b> treatment; continuing systemic treatments</td></tr></tbody></table></div><ul><li><b>Prophylactic surgery</b> removes tissue at risk: bilateral <b>risk-reducing mastectomy</b> for BRCA1/2 carriers and hereditary cancer syndromes; <b>total proctocolectomy</b> for FAP.</li></ul><p class=\"rx-why\"><b>Why not the others: Prophylactic intervention</b> is surgery or drugs before any cancer develops. <b>Primary prevention</b> prevents a first cancer in healthy people. <b>Secondary prevention</b> prevents cancer in people with premalignant or in-situ lesions.</p><p class=\"rx-pearl\"><i>Adjuvant therapy after cancer treatment = tertiary prevention.</i></p>",
+  "also_rx": {
+   "24S2a-75": "",
+   "25L4b-4": ""
+  },
+  "rx_src": [
+   "categories",
+   "conditions",
+   "individuals",
+   "premalignant",
+   "preventing",
+   "primaries",
+   "recurrence",
+   "treatment"
+  ]
+ },
+ "25L4a-19": {
+  "rx": "<p class=\"rx-star\">★ <b>Unconsciousness</b> — in an unconscious patient the <b>tongue falls back</b> and blood or secretions cannot be cleared, so the airway becomes obstructed.</p><ul><li>A problem with the <b>airway</b> is addressed before any other parameter. Listen for <b>noisy breathing</b> and hoarseness: <b>stridor</b> means upper airway obstruction; <b>snoring</b> means partial obstruction from the tongue falling back.</li><li>Open the airway: scoop out blood clots and use the <b>chin-lift or jaw-thrust</b>, without <b>hyperextending the neck</b> — severe maxillofacial injury is presumed to come with a <b>cervical spine</b> injury, which hyperextension may aggravate; hence cervical spine immobilization is part of the airway step.</li><li>In unconscious victims, a <b>naso- or oropharyngeal</b> tube keeps the tongue from falling back and obstructing the airway.</li></ul><p class=\"rx-why\"><b>Why not the others: Flail chest</b>, <b>Open pneumothorax</b> and <b>Absent breath sound on one side of the chest</b> are breathing problems of the chest wall or pleural space, not airway obstruction.</p><p class=\"rx-pearl\"><i>Unconscious patient → tongue obstructs the airway → airway adjunct.</i></p>",
+  "also_rx": {
+   "25L4b-35": ""
+  },
+  "rx_src": [
+   "addressing",
+   "aggravate",
+   "breathing",
+   "chin-lift",
+   "especially",
+   "hyperextend",
+   "hyperextending",
+   "hyperextension",
+   "immobilization",
+   "immobilize",
+   "jaw-thrust",
+   "maneuvers",
+   "manipulation",
+   "maxillofacial",
+   "obstructed",
+   "obstructing",
+   "parameters",
+   "partially",
+   "presumption",
+   "secretions",
+   "unconscious"
+  ]
+ },
+ "25L4a-23": {
+  "rx": "<p class=\"rx-star\">★ <b>Epstein Barr virus</b> — EBV is the virus linked to <b>nasopharyngeal carcinoma</b> (and Burkitt lymphoma).</p><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L4a-23.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L4b-14.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L4b-14_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p>(One version's rationale carries an unrelated note: a case with decreased BP, normal RR and increased PR, which may indicate blood loss.)</p><p class=\"rx-why\"><b>Why not the others: Human papillomavirus</b> causes cervical, anal, penile and oropharyngeal cancer. <b>Hepatitis B virus</b> causes hepatocellular carcinoma. <b>Human immunodeficiency virus</b> is linked to Kaposi sarcoma, cervical cancer and non-Hodgkin lymphoma.</p><p class=\"rx-pearl\"><i>EBV → nasopharyngeal carcinoma.</i></p>",
+  "also_rx": {
+   "24S2a-80": "",
+   "24L4b-14": ""
+  },
+  "rx_src": [
+   "hepatocellular",
+   "non-hodgkin",
+   "oropharyngeal"
+  ]
+ },
+ "28S2-35": {
+  "rx": "<p class=\"rx-star\">★ <b>Screening mammography</b> — <b>secondary prevention</b> catches cancer at a premalignant or early stage by <b>screening</b> (mammography, Pap smear, colonoscopy) and treats it before it invades.</p><ul><li>Secondary prevention is prevention of cancer in people with <b>premalignant conditions</b> — in situ cancers or those that have not yet invaded; it ends the disease process before full symptoms, and its main result is <b>lower cancer mortality</b> through early detection. The 2028 version: colonoscopy from age 45 to find and remove precancerous polyps.</li><li><b>Primary</b> prevention (initial cancers in healthy people): lifestyle choices, <b>avoiding or quitting tobacco</b>. <b>Tertiary</b> prevention (second primaries in cured patients): <b>adjuvant</b> treatment.</li><li><b>Chemoprevention</b>: systemic or local agents that prevent cancer — <b>tamoxifen</b> for DCIS, <b>celecoxib</b> for FAP. <b>Prophylactic surgery</b>: bilateral risk-reducing mastectomy (BRCA1/2, hereditary syndromes), total proctocolectomy (FAP).</li></ul><p class=\"rx-why\"><b>Why not the others: Adjuvant treatment</b> is tertiary prevention. <b>Lifestyle modification</b> and <b>Tobacco cessation</b> are primary prevention.</p><p class=\"rx-pearl\"><i>Screening (mammography, colonoscopy) = secondary prevention.</i></p>",
+  "also_rx": {
+   "24S2b-57": "",
+   "28S2-35": ""
+  },
+  "rx_src": [
+   "colonoscopy",
+   "conditions",
+   "individuals",
+   "premalignant"
+  ]
+ },
+ "24S2b-29": {
+  "rx": "<p class=\"rx-star\">★ <b>Genotoxin</b> — genotoxins (a type of <b>chemical carcinogen</b>) <b>initiate</b> carcinogenesis by <b>causing mutation</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Carcinogen</th><th>Action</th></tr></thead><tbody><tr><td><b>Genotoxin</b></td><td>Initiates carcinogenesis by <b>causing mutation</b></td></tr><tr><td>Cocarcinogen</td><td><b>Enhances the potency</b> of genotoxins</td></tr><tr><td>Tumor promoter</td><td>Enhances tumor formation when given <b>after</b> exposure to genotoxins</td></tr><tr><td>Physical</td><td>Inflammation and cell proliferation over time (foreign body); physical agents that induce DNA damage</td></tr><tr><td>Viral</td><td>About 15% of tumors worldwide: direct transformation, oncogenes that interfere with cell-cycle checkpoints or DNA repair, alteration of the immune system</td></tr></tbody></table></div><p>(Oncogenes and inherited predisposition genes are genes that predispose cells to develop tumors.)</p><p class=\"rx-why\"><b>Why not the others: Cocarcinogen</b> enhances the potency of genotoxins. <b>Oncogenic virus</b> acts through direct transformation and viral oncogenes. <b>Tumor promoters</b> enhance tumor formation after a genotoxin but do not cause the mutation.</p><p class=\"rx-pearl\"><i>Genotoxin = mutation-causing initiator.</i></p>",
+  "also_rx": {
+   "24L4a-28": "",
+   "24L4b-39": ""
+  },
+  "rx_src": [
+   "alteration",
+   "body-induced",
+   "carcinogenesis",
+   "cell-cycle",
+   "checkpoints",
+   "cocarcinogens",
+   "exposures",
+   "expression",
+   "genotoxins",
+   "inflammation",
+   "interfere",
+   "mechanisms",
+   "oncogenes",
+   "proliferation",
+   "transformation"
+  ]
+ },
+ "29C4-33": {
+  "rx": "<p class=\"rx-star\">★ <b>Hormonal therapy</b> — <b>antiestrogens</b> such as <b>tamoxifen</b> block the estrogen receptor (aromatase inhibitors block estrogen production), so hormone-receptor-positive breast cancer stops growing.</p><ul><li>Hormonal agents inhibit tumor growth by <b>blocking or antagonizing</b> the naturally occurring hormone: androgens, antiandrogens, antiestrogens, estrogens, glucocorticoids, gonadotropin inhibitors, progestins, <b>aromatase inhibitors</b> and somatostatin analogues.</li><li>They are particularly useful for <b>prostate and breast</b> cancers, which are stimulated by <b>estrogen, progesterone and androgens</b>, as systemic treatment; in breast cancer, <b>ER and PR status</b> predicts the success of hormonal therapy. The 2029 version keys <b>endocrine therapy</b> for hormone-dependent tumor growth.</li></ul><p class=\"rx-why\"><b>Why not the others: Chemotherapy</b> kills dividing cells; it is not a receptor blocker. <b>Immunotherapy</b> boosts the immune response (e.g., PD-1/PD-L1 blockade). <b>Targeted therapy</b> targets molecules such as HER2 (trastuzumab), not the estrogen receptor.</p><p class=\"rx-pearl\"><i>ER-positive breast cancer → hormonal (endocrine) therapy, e.g., tamoxifen.</i></p>",
+  "also_rx": {
+   "29C4-33": "<p><i>(answer key only; choices not released)</i></p>"
+  },
+  "rx_src": [
+   "1",
+   "12",
+   "2",
+   "3",
+   "8",
+   "administered",
+   "analogues",
+   "androgens",
+   "antagonizing",
+   "anti-cancer",
+   "antiandrogens",
+   "anticancer",
+   "antiestrogens",
+   "aromatase",
+   "buenaventura",
+   "currently",
+   "estrogens",
+   "glucocorticoids",
+   "gonadotropin",
+   "hormone-like",
+   "hormone-receptor-positive",
+   "inhibitors",
+   "integrity",
+   "molecules",
+   "naturally",
+   "occurring",
+   "particularly",
+   "production",
+   "progesterone",
+   "progestins",
+   "reproductive",
+   "somatostatin",
+   "stimulated",
+   "substance",
+   "tamoxifen",
+   "trastuzumab"
+  ]
+ },
+ "29C4-29": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Adjuvant therapy</b> — chemotherapy given <b>after</b> surgery to eradicate <b>micrometastatic</b> disease, lowering relapse and improving survival; given <b>before</b> surgery it is <b>neoadjuvant</b>.</p><ul><li>The 2029 version: systemic therapy after resection of a colorectal cancer to decrease recurrence — adjuvant therapy.</li></ul><p class=\"rx-why\"><b>Why not the others: Neoadjuvant therapy</b> and <b>Primary systemic therapy</b> are given before surgery to shrink the tumor. <b>Palliative therapy</b> is for incurable disease, to control symptoms.</p><p class=\"rx-pearl\"><i>After surgery = adjuvant; before surgery = neoadjuvant.</i></p>",
+  "also_rx": {
+   "29C4-29": "<p><i>(answer key only; choices not released)</i></p>"
+  },
+  "rx_src": [
+   "2",
+   "2028",
+   "improving",
+   "incurable",
+   "rationale"
+  ]
+ },
+ "29C4-40": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Adenocarcinoma</b> — a carcinoma arises from <b>epithelium</b>; one whose cells grow in a <b>glandular</b> pattern, like colon cancer, is an adenocarcinoma, the most common type.</p><ul><li>The 2029 version: a colonic mass with malignant epithelial cells forming abnormal glandular structures — adenocarcinoma.</li></ul><p class=\"rx-why\"><b>Why not the others: Lymphoma</b> arises from lymphoid tissue. <b>Sarcoma</b> arises from connective or mesenchymal tissue. <b>Squamous Cell Carcinoma</b> arises from squamous, not glandular, epithelium.</p><p class=\"rx-pearl\"><i>Malignant glandular epithelium = adenocarcinoma.</i></p>",
+  "also_rx": {
+   "29C4-40": "<p><i>(answer key only; choices not released)</i></p>"
+  },
+  "rx_src": [
+   "2",
+   "2028",
+   "blood-forming",
+   "carcinomas",
+   "connective",
+   "epithelium",
+   "lymphomas",
+   "mesenchymal",
+   "mesenchyme",
+   "neoplastic",
+   "rationale"
+  ]
+ },
+ "27C4-75": {
+  "rx": "<p class=\"rx-star\">★ <b>Cancer Antigen 15-3</b> — CA 15-3 (and CA 27-29) is the serum marker of <b>breast cancer</b>, most useful in <b>advanced or metastatic</b> disease.</p><ul><li>CA 15-3 is an epitope of a large membrane glycoprotein encoded by the <b>MUC1</b> gene, shed by tumor cells into the bloodstream and measured by a sandwich radioimmunoassay with two monoclonal antibodies.</li><li>It is most useful for <b>following treatment</b> in advanced breast cancer and is <b>infrequently elevated in early</b> disease.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C4-75.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Marker</th><th>Associated conditions</th></tr></thead><tbody><tr><td>Alpha-fetoprotein (AFP)</td><td><b>Primary liver cancer</b>; <b>germ cell tumor</b> (ovary or testicle)</td></tr><tr><td>CA 19-9</td><td><b>Pancreatic</b> cancer</td></tr><tr><td><b>CA 15-3</b></td><td><b>Breast</b> cancer</td></tr><tr><td>Carcinoembryonic antigen (CEA)</td><td>Primary <b>colorectal</b> cancer and other benign conditions</td></tr><tr><td>Prostate-specific antigen (PSA)</td><td>Prostatitis, BPH, prostate cancer</td></tr><tr><td>CA 27-29</td><td>Breast, colon, stomach, kidney, lung, ovary, pancreas, uterus and liver cancer</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Alpha-fetoprotein</b> — hepatocellular carcinoma and germ cell tumors. <b>Cancer Antigen 19-9</b> — pancreatic cancer. <b>Carcinoembryonic antigen</b> — colorectal cancer.</p><p class=\"rx-pearl\"><i>CA 15-3 = breast (advanced disease).</i></p>",
+  "also_rx": {
+   "24L4b-13": ""
+  },
+  "rx_src": [
+   "27",
+   "29",
+   "carcinoma",
+   "colorectal",
+   "conditions",
+   "diagnosed",
+   "following",
+   "hepatocellular",
+   "hyperplasia",
+   "infrequently",
+   "metastatic",
+   "pancreatic",
+   "prostate-specific",
+   "prostatic",
+   "prostatitis",
+   "treatment"
+  ]
+ },
+ "27C4-76": {
+  "rx": "<p class=\"rx-star\">★ <b>Antimetabolites</b> — <b>cell-cycle-specific</b> drugs acting mainly in the <b>S phase</b> (DNA synthesis), with little effect on cells in <b>G0</b>, so they work best in tumors with a <b>high growth fraction</b>.</p><ul><li>They are <b>structural analogues</b> of metabolites used in DNA and RNA synthesis; substituting for <b>purines or pyrimidines</b>, they inhibit critical enzymes of nucleic acid synthesis. Types: <b>folate, purine and pyrimidine antagonists</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Cell-cycle specificity</th><th>Mechanism</th></tr></thead><tbody><tr><td>Alkylating agents</td><td><b>Nonspecific</b> (any phase)</td><td><b>Cross-link</b> the two DNA strands or damage DNA directly → no division, apoptosis if severe; classic alkylators, nitrosoureas, other DNA-binding agents</td></tr><tr><td>Antitumor antibiotics</td><td><b>Nonspecific</b></td><td>Products of microbial fermentation; interfere with DNA or RNA synthesis</td></tr><tr><td><b>Antimetabolites</b></td><td><b>S phase</b></td><td>Purine/pyrimidine substitutes blocking nucleic acid synthesis</td></tr><tr><td>Plant alkaloids</td><td>Specific</td><td><b>Vinca alkaloids</b> bind tubulin and block microtubule polymerization; <b>taxanes</b> over-stabilize microtubules, blocking mitosis; <b>epipodophyllotoxins</b> inhibit <b>topoisomerase II</b>, stopping the cycle in G1</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Alkylating agents</b> are phase-nonspecific. <b>Antitumor antibiotics</b> are mostly phase-nonspecific. <b>Plant alkaloids</b> act mainly in mitosis (spindle).</p><p class=\"rx-pearl\"><i>S-phase drugs = antimetabolites.</i></p>",
+  "also_rx": {
+   "26C4-30": ""
+  },
+  "rx_src": [
+   "0",
+   "1",
+   "alkylators",
+   "analogues",
+   "antagonists",
+   "cell-cycle",
+   "cross-linking",
+   "dna-binding",
+   "effective",
+   "epipodophyllotoxins",
+   "generally",
+   "interfere",
+   "metabolic",
+   "metabolites",
+   "microtubule",
+   "microtubules",
+   "miscellaneous",
+   "naturally",
+   "nitrosoureas",
+   "nonspecific",
+   "occurring",
+   "phase-nonspecific",
+   "phase-specific",
+   "polymerization",
+   "pyrimidine",
+   "pyrimidines",
+   "stability",
+   "structural",
+   "substituting",
+   "synthesis",
+   "synthesized",
+   "therefore",
+   "topoisomerase"
+  ]
+ },
+ "26C4-24": {
+  "rx": "<p class=\"rx-star\">★ <b>Can give targeted treatment</b> — <b>HER2</b> is both <b>prognostic and predictive</b>: HER2-positive tumors respond to HER2-<b>targeted</b> drugs such as trastuzumab.</p><ul><li>In breast cancer, request <b>ER, PR and HER2</b>; these markers are both prognostic and predictive. <b>ER+/PR+/HER2–</b> has a better prognosis than <b>triple-negative</b> disease.</li><li><b>Predictive</b> markers prospectively identify who will benefit from a therapy: hormone-receptor-positive tumors respond to hormonal therapy (<b>tamoxifen, anastrozole</b>); HER2-positive tumors respond to targeted therapy.</li></ul><p class=\"rx-why\"><b>Why not the others: Only prognostic marker</b> — it is also predictive. <b>Associated with better prognosis</b> — HER2-enriched cancers are more aggressive. <b>With high chance of treatment failure</b> — with targeted therapy they respond well.</p><p class=\"rx-pearl\"><i>HER2+ → targeted therapy (trastuzumab).</i></p>",
+  "also_rx": {
+   "25L4a-21": ""
+  },
+  "rx_src": [
+   "3",
+   "5.6",
+   "aggressive",
+   "anastrozole",
+   "diagnostic",
+   "predictive",
+   "progesterone",
+   "receptors",
+   "tamoxifen",
+   "trastuzumab"
+  ]
+ },
+ "26C4-32": {
+  "rx": "<p class=\"rx-star\">★ <b>Squamous cell carcinoma of the cervix</b> — <b>HPV 16 and 18</b> cause cervical cancer, and <b>HPV vaccination</b> prevents it (primary prevention); the <b>hepatitis B</b> vaccine likewise prevents liver cancer.</p><div class=\"rx-tbl\"><table><thead><tr><th>Primary prevention (initial cancers in healthy people)</th><th>Examples</th></tr></thead><tbody><tr><td>Medications</td><td>Reduce risk of breast and colon cancers in those at increased risk</td></tr><tr><td>Lifestyle modifications</td><td><b>Avoid or quit tobacco</b>, limit alcohol, avoid known carcinogens, keep active, avoid obesity</td></tr><tr><td>Treatment of infections</td><td><b>Hepatitis B and C</b>, HIV, <b>H. pylori</b></td></tr><tr><td>Screening tests</td><td>Remove precancerous lesions such as <b>colon polyps</b></td></tr><tr><td><b>Vaccines</b></td><td>Protect against <b>HPV</b> and <b>hepatitis B</b></td></tr><tr><td>Surgery</td><td>Remove tissue at risk, e.g., women at increased risk of breast and ovarian cancer (hereditary cancers)</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Gastric adenocarcinoma</b> is linked to H. pylori, which has no vaccine. <b>Lung small cell carcinoma</b> is linked to smoking. <b>Thyroid follicular cancer</b> is not caused by a vaccine-preventable infection.</p><p class=\"rx-pearl\"><i>Vaccine-preventable cancers: cervical (HPV) and liver (HBV).</i></p>",
+  "also_rx": {
+   "25L4a-20": ""
+  },
+  "rx_src": [
+   "1",
+   "16",
+   "18",
+   "8.1",
+   "carcinogens",
+   "hepatitis",
+   "hereditary",
+   "increased",
+   "individuals",
+   "infection",
+   "infections",
+   "lifestyle",
+   "medications",
+   "modifications",
+   "papillomavirus",
+   "precancerous",
+   "prevention",
+   "screening",
+   "treatments",
+   "vaccination",
+   "vaccine-preventable"
+  ]
+ },
+ "26C4-34": {
+  "rx": "<p class=\"rx-star\">★ <b>Human herpes virus 8</b> — <b>HHV-8</b> is the causative virus of <b>Kaposi sarcoma</b>; <b>HIV</b> is the main risk factor because it lets HHV-8 cause disease.</p><ul><li>The 2025 SE2 version had no HHV-8 option and keyed <b>HIV</b>, the main risk factor.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/26C4-34.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Hepatitis B virus</b> — hepatocellular carcinoma. <b>Human immunodeficiency virus</b> — the main risk factor (keyed in one version), but not the causative virus. <b>Epstein Barr virus</b> — nasopharyngeal carcinoma and Burkitt lymphoma.</p><p class=\"rx-pearl\"><i>Kaposi sarcoma = HHV-8 (with HIV).</i></p>",
+  "also_rx": {
+   "25S2-71": ""
+  },
+  "rx_src": [
+   "2",
+   "2025",
+   "carcinoma",
+   "causative",
+   "hepatocellular",
+   "nasopharyngeal"
+  ]
+ },
+ "28S2-27": {
+  "rx": "<p class=\"rx-star\">★ <b>Cancer Antigen 19-9</b> — CA 19-9 is the marker of <b>pancreatic cancer</b>, used to track progression and recurrence; a raised level with suspicious imaging makes the diagnosis highly likely.</p><div class=\"rx-tbl\"><table><thead><tr><th>Marker</th><th>Use</th></tr></thead><tbody><tr><td>PSA</td><td>Prostatitis, BPH; <b>prostate cancer</b> — treatment effect and recurrence</td></tr><tr><td>CEA</td><td>Primary <b>colorectal</b> cancer and benign conditions; <b>preoperative</b> → prognostic; <b>postoperative</b> → detects recurrence</td></tr><tr><td>AFP</td><td><b>Hepatocellular carcinoma</b> or germ cell tumor; with diagnostic imaging, a raised AFP is enough to call HCC; about <b>60% sensitive</b>; used to screen high-risk populations, with CT/MRI to confirm</td></tr><tr><td><b>CA 19-9</b></td><td><b>Pancreatic cancer</b> — progression of disease</td></tr><tr><td>CA 15-3</td><td>Advanced or metastatic <b>breast</b> cancer</td></tr><tr><td>CA 27-29</td><td>Breast, colon, stomach, kidney, lung, ovary, pancreas, uterus and liver cancer</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Carcinoembryonic antigen</b> — colorectal cancer. <b>Cancer Antigen 15-3</b> — breast cancer. <b>Alpha-Fetoprotein</b> — hepatocellular carcinoma and germ cell tumors.</p><p class=\"rx-pearl\"><i>CA 19-9 = pancreas.</i></p>",
+  "also_rx": {
+   "28S2-27": ""
+  },
+  "rx_src": [
+   "27",
+   "29",
+   "60",
+   "approximately",
+   "carcinoma",
+   "colorectal",
+   "conditions",
+   "conjunction",
+   "detecting",
+   "detection",
+   "diagnostic",
+   "elevation",
+   "evaluation",
+   "hepatocellular",
+   "high-risk",
+   "hyperplasia",
+   "metastatic",
+   "monitoring",
+   "populations",
+   "post-operative",
+   "preoperative",
+   "prognostic",
+   "progression",
+   "prostate-specific",
+   "prostatic",
+   "prostatitis",
+   "recurrence",
+   "screening",
+   "sensitive",
+   "suspicious",
+   "treatment"
+  ]
+ },
+ "25S2-1": {
+  "rx": "<p class=\"rx-star\">★ <b>CEA is also a prognostic marker for colorectal cancer</b> — CEA is used <b>before</b> operation for <b>prognosis</b> and <b>after</b> operation to <b>detect recurrence</b>.</p><ul><li>Each version keys a different true statement; the option lists differ. The 2024 version keys <b>AFP is used to screen for HCC in high-risk populations</b>: AFP (primary liver cancer or germ cell tumor) is about <b>60% sensitive</b> for HCC, specific enough for screening high-risk groups, and used with liver <b>CT/MRI</b> to confirm the diagnosis.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Marker</th><th>Conditions and use</th></tr></thead><tbody><tr><td>PSA</td><td>Prostatitis, BPH; prostate cancer — treatment effect and recurrence</td></tr><tr><td><b>CEA</b></td><td>Primary colorectal cancer and benign conditions; <b>preoperative → prognostic</b>; <b>postoperative → recurrence</b></td></tr><tr><td>AFP</td><td>Primary liver cancer or germ cell tumor; HCC screening in high-risk populations</td></tr><tr><td>CA 27-29</td><td>Breast, colon, stomach, kidney, lung, ovary, pancreas, uterus, liver</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: CA 19-9 is used to screen for pancreatic cancer</b> — it is not a screening test. <b>CA 15-3 levels is used for screening early breast cancer</b> — it is rarely raised in early disease and is used in advanced disease. <b>PSA is highly specific for prostate cancer detection</b> — PSA also rises in prostatitis and BPH.</p><p class=\"rx-pearl\"><i>CEA: prognosis before surgery, recurrence after.</i></p>",
+  "also_rx": {
+   "24S2a-69": ""
+  },
+  "rx_src": [
+   "carcinoembryonic",
+   "conditions",
+   "different",
+   "evaluation",
+   "hyperplasia",
+   "monitoring",
+   "operation",
+   "post-operative",
+   "preoperative",
+   "prognosis",
+   "prostate-specific",
+   "prostatic",
+   "prostatitis",
+   "recurrence",
+   "sensitivity",
+   "specificity",
+   "statement",
+   "treatment"
+  ]
+ },
+ "25S2-3": {
+  "rx": "<p class=\"rx-star\">★ <b>PSA</b> — PSA is used to <b>evaluate treatment</b> and to <b>detect recurrence</b> after treatment of <b>prostate cancer</b>.</p><ul><li>PSA also rises in <b>prostatitis</b> and <b>benign prostatic hyperplasia</b>, so it is not cancer-specific.</li></ul><p class=\"rx-why\"><b>Why not the others: AFP</b> — liver and germ cell tumors. <b>CEA</b> — primary colorectal cancer and benign conditions. <b>CA 19-9</b> — pancreatic cancer.</p><p class=\"rx-pearl\"><i>Prostate cancer recurrence → PSA.</i></p>",
+  "also_rx": {
+   "24S2a-68": ""
+  },
+  "rx_src": [
+   "colorectal",
+   "pancreatic",
+   "recurrence"
+  ]
+ },
+ "25S2-13": {
+  "rx": "<p class=\"rx-star\">★ <b>Surgery</b> — for a localized <b>soft tissue sarcoma</b>, wide <b>en bloc</b> resection with <b>negative margins</b> is the definitive treatment; sarcomas <b>rarely spread to lymph nodes</b>, so node dissection is not needed.</p><ul><li>The primary goal of surgical therapy is <b>oncologic resection/cure</b>; for most solid tumors, surgery remains the definitive treatment and the only realistic hope for cure.</li><li>Not all cancers need lymph node dissection: unlike <b>carcinomas</b>, sarcomas rarely metastasize to nodes.</li></ul><p class=\"rx-why\"><b>Why not the others: Chemotherapy</b>, <b>Radiotherapy</b> and <b>Immunotherapy</b> are adjuncts; none replaces resection as the curative treatment.</p><p class=\"rx-pearl\"><i>Localized sarcoma → wide resection, no node dissection.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "carcinomas",
+   "definitive",
+   "dissection",
+   "localized",
+   "metastasize",
+   "necessary",
+   "oncologic",
+   "realistic",
+   "resection"
+  ]
+ },
+ "25S2-29": {
+  "rx": "<p class=\"rx-star\">★ <b>Tumor Dissemination</b> — excising a presumed malignancy without planning can <b>spill tumor cells</b> and contaminate the field (including through <b>hematoma</b>), compromising the later definitive resection and its margins.</p><ul><li>Other disadvantages: more normal tissue may be removed than necessary (complications, more scarring), or not all abnormal tissue is removed, so further treatment (another operation or radiotherapy) is still needed (NHS Choices).</li><li><b>Incisional</b> biopsy removes only a representative portion; it confirms the diagnosis when an initial biopsy is nondiagnostic and the mass is large — and its main disadvantage, too, is <b>tumor dissemination from hematoma</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Bleeding</b> — hematoma can occur, but the key oncologic disadvantage is dissemination. <b>Low sensitivity</b> and <b>Inadequate tissue sample</b> — excision gives the whole lesion, so neither applies.</p><p class=\"rx-pearl\"><i>Open biopsy of a suspected malignancy risks seeding the tumor.</i></p>",
+  "also_rx": {
+   "24L4b-28": ""
+  },
+  "rx_src": [
+   "complications",
+   "compromises",
+   "contaminate",
+   "definitive",
+   "formation",
+   "malignancy",
+   "necessary",
+   "occasionally",
+   "oncologic",
+   "operation",
+   "radiotherapy",
+   "resection",
+   "treatment"
+  ]
+ },
+ "25S2-32": {
+  "rx": "<p class=\"rx-star\">★ <b>Ten percent of early breast cancer have a germline mutation in either BRCA1 or BRCA2</b> — about <b>5–10%</b> of breast cancers are <b>hereditary</b>, and most of these are BRCA1/BRCA2.</p><ul><li>BRCA1/2 cause <b>hereditary breast–ovarian cancer syndrome</b>: <b>BRCA1</b> — breast and ovarian cancer; <b>BRCA2</b> — breast, ovarian and <b>pancreatic</b> cancer.</li><li>Mutations are seen in women <b>&lt;40</b> years or with <b>early-onset</b> breast cancer; the two genes have <b>distinct expression profiles</b> and raise the risk of other cancers (e.g., ovarian).</li></ul><p class=\"rx-why\"><b>Why not the others: Eighty percent of breast cancers are hereditary</b> — about 80% of cancers are sporadic. <b>BRCA1 and BRCA2 have similar gene expression profiles</b> — they have distinct profiles. <b>BRCA1 mutation confer a decreased risk for colon cancer and prostate cancer</b> — it increases these risks.</p><p class=\"rx-pearl\"><i>Hereditary breast cancer ≈ 5–10%, mostly BRCA1/2.</i></p>",
+  "also_rx": {
+   "24S2a-66": ""
+  },
+  "rx_src": [
+   "10",
+   "5",
+   "80",
+   "breast-ovarian",
+   "decreases",
+   "different",
+   "increases",
+   "pancreatic"
+  ]
+ },
+ "25S2-33": {
+  "rx": "<p class=\"rx-star\">★ <b>23-year old female diagnosed with breast cancer</b> — genetic testing is indicated for cancer at a much <b>younger age</b> than usual (e.g., breast cancer before 30, thyroid cancer in pre-teens), for a strong <b>family history</b> or clustering, and for relatives of a known carrier.</p><ul><li>The other version keys a <b>30-year-old male</b> with breast cancer (cancer in the less affected sex).</li><li><b>Genetic counseling</b> comes before testing: carrying a mutation does not mean a <b>100%</b> chance of developing cancer.</li></ul><p class=\"rx-why\"><b>Why not the others: Screening the general population</b> — genetic testing is not for everyone. <b>Individual who wants to know his cancer risk</b> — not an indication without a suggestive history. <b>Person with 65 year-old relative with colon cancer</b> — a single cancer at a typical age is not a strong indication.</p><p class=\"rx-pearl\"><i>Young age at cancer diagnosis = indication for genetic testing.</i></p>",
+  "also_rx": {
+   "24S2a-65": ""
+  },
+  "rx_src": [
+   "100",
+   "30",
+   "clustering",
+   "counseling",
+   "important",
+   "incidence",
+   "indicated",
+   "indications",
+   "malignancies",
+   "necessarily",
+   "particular",
+   "pre-teens",
+   "relatives",
+   "suggestive",
+   "undergoing"
+  ]
+ },
+ "25S2-39": {
+  "rx": "<p class=\"rx-star\">★ <b>Presence of multiple polyps in the colon and rectum</b> — Lynch syndrome (<b>HNPCC</b>) is \"<b>non-polyposis</b>\": early colorectal cancer without the hundreds of polyps of <b>familial adenomatous polyposis</b>.</p><ul><li><b>Autosomal dominant</b>; colorectal carcinoma at an early age (average <b>40–45</b>), more often in the <b>proximal</b> colon than sporadic cancer, with a <b>better prognosis</b> regardless of stage; risk of synchronous or metachronous colorectal cancer <b>40%</b>.</li><li>Extracolonic cancers: <b>endometrial</b> (most common in women), ovarian, pancreas, stomach, small bowel, biliary and urinary tract.</li><li><b>Amsterdam I criteria</b>: <b>three</b> relatives with histologically verified colorectal adenocarcinoma (one a <b>first-degree</b> relative of the other two), in <b>two successive generations</b>, with <b>one diagnosed before 50</b>. Other related carcinomas should raise suspicion.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L4a-27.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Two successive generations are affected</b>, <b>One case should be diagnosed before the age of 50</b> and <b>Three relatives with associated cancer, one of whom is a first degree relative of the other two</b> are all Amsterdam criteria.</p><p class=\"rx-pearl\"><i>Lynch = Amsterdam 3-2-1, no polyposis.</i></p>",
+  "also_rx": {
+   "24L4a-27": ""
+  },
+  "rx_src": [
+   "40",
+   "45",
+   "adenocarcinoma",
+   "adenomatous",
+   "amsterdam",
+   "autosomal",
+   "carcinoma",
+   "carcinomas",
+   "characterized",
+   "colorectal",
+   "development",
+   "diagnosis",
+   "endometrial",
+   "extracolonic",
+   "first-degree",
+   "histologically",
+   "including",
+   "inherited",
+   "malignancies",
+   "metachronous",
+   "non-polyposis",
+   "polyposis",
+   "prognosis",
+   "regardless",
+   "suspicion",
+   "synchronous"
+  ]
+ },
+ "25S2-43": {
+  "rx": "<p class=\"rx-star\">★ <b>Surgery</b> — a <b>1.5 cm</b> invasive breast cancer with no nodal or distant spread (<b>T1N0M0</b>, stage I) is early, operable and curable; surgery comes first, then adjuvant therapy as the pathology dictates.</p><ul><li>The other version keys the specific operation: <b>wide excision with sentinel lymph node biopsy</b>.</li><li><b>Breast-conserving surgery</b> (wide local excision, lumpectomy) followed by moderate-dose <b>radiation</b> to eradicate microscopic residual disease is an alternative to <b>mastectomy</b> for early breast cancer. Goal: survival <b>equivalent</b> to mastectomy, a cosmetically acceptable breast and a low rate of in-breast recurrence (Sabel, Breast-conserving therapy, UpToDate, retrieved 27 May 2022).</li></ul><p class=\"rx-why\"><b>Why not the others: Chemotherapy</b> is adjuvant after surgery, or neoadjuvant for bulky tumors. <b>Radiation therapy</b> follows breast-conserving surgery; it is not the initial treatment. <b>Observation</b> is not acceptable for invasive cancer.</p><p class=\"rx-pearl\"><i>Stage I breast cancer → surgery (BCS + SLNB) first.</i></p>",
+  "also_rx": {
+   "24S2a-72": ""
+  },
+  "rx_src": [
+   "2022",
+   "27",
+   "acceptable",
+   "alternative",
+   "breast-conserving",
+   "conserving",
+   "cosmetically",
+   "equivalent",
+   "eradicate",
+   "lumpectomy",
+   "mastectomy",
+   "microscopic",
+   "moderate-dose",
+   "neoadjuvant",
+   "pathology",
+   "recurrence",
+   "retrieved",
+   "treatment",
+   "typically"
+  ]
+ },
+ "25S2-45": {
+  "rx": "<div class=\"rx-note\">Not covered in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Field effect</b> — sometimes <b>many cells</b> in a target organ, rather than a single clone, undergo the initiating genetic event, so many normal-appearing cells have <b>increased malignant potential</b> and multiple primaries can arise.</p><ul><li>The initiating events are usually genetic: <b>deletion of tumor-suppressor genes</b> or <b>amplification or mutation of oncogenes</b>; later events add further deleterious mutations to the clone.</li></ul><p class=\"rx-why\"><b>Why not the others: Bystander effect</b> is malignant risk in unirradiated cells near irradiated ones. <b>Multiclonal theory</b> is not the term for this concept. <b>Tissue dissemination</b> is spread of tumor cells, not initiation.</p><p class=\"rx-pearl\"><i>Field effect = a whole field of initiated cells (multiple primaries).</i></p>",
+  "also_rx": {
+   "24S2a-78": ""
+  },
+  "rx_src": [
+   "accumulations",
+   "additional",
+   "amplification",
+   "deleterious",
+   "deletions",
+   "increased",
+   "initiation",
+   "irradiated",
+   "malignant",
+   "mutations",
+   "normal-appearing",
+   "oncogenes",
+   "potential",
+   "primaries",
+   "sometimes",
+   "subsequent",
+   "tumor-suppressor",
+   "unirradiated"
+  ]
+ },
+ "25S2-55": {
+  "rx": "<div class=\"rx-note\">The term is not in the four SUR PS transes; the samplex text is the source.</div><p class=\"rx-star\">★ <b>Bystander effect</b> — even cells <b>not directly irradiated</b> appear to be at risk of malignant transformation, through signals from irradiated neighbors.</p><ul><li>Beyond direct mutagenesis, radiation induces <b>genomic instability</b> that persists for at least <b>30 generations</b>, so irradiated cells stay at risk of new mutations for several generations.</li></ul><p class=\"rx-why\"><b>Why not the others: Field effect</b> — many cells in one organ undergo the initiating event at once; it is not about unirradiated neighbors. <b>Gompertzian effect</b> describes tumor growth kinetics (fast early, slowing as the tumor enlarges). <b>Radiation effect</b> is a generic term, not the named phenomenon.</p><p class=\"rx-pearl\"><i>Bystander effect = radiation risk to non-irradiated neighbor cells.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "30",
+   "carcinogenesis",
+   "constitute",
+   "contribute",
+   "describes",
+   "developing",
+   "generations",
+   "initiating",
+   "instability",
+   "irradiated",
+   "irradiation",
+   "mutagenesis",
+   "mutations",
+   "neighbors",
+   "primaries",
+   "therefore",
+   "unirradiated"
+  ]
+ },
+ "25S2-57": {
+  "rx": "<p class=\"rx-star\">★ <b>Hormonal therapy in patient with ER-positive ductal carcinoma in situ</b> — <b>secondary prevention</b> is prevention of cancer in people with <b>premalignant</b> conditions, especially <b>in situ</b> cancers not yet invaded; the trans says hormonal therapy or surgery can be offered here.</p><ul><li>Both versions key hormonal therapy for ER-positive DCIS — treating a pre-invasive lesion to stop invasive cancer. Other items in this bank call hormonal therapy <b>after surgery for invasive cancer</b> \"tertiary prevention\", so read the stem carefully.</li><li><b>Chemoprevention</b>: <b>tamoxifen</b> for DCIS; <b>celecoxib</b> for FAP. <b>Prophylactic surgery</b>: bilateral risk-reducing mastectomy for <b>BRCA1/2</b> and <b>Li-Fraumeni syndrome</b>; total proctocolectomy for FAP.</li></ul><p class=\"rx-why\"><b>Why not the others: Radiation therapy after wide excision for sarcoma</b> and <b>Chemotherapy after total ammonia hysterectomy with bilateral oophorectomy for ovarian cancer</b> are adjuvant treatment of an invasive cancer already removed. <b>Regular colonoscopy in a patient diagnosed with colon cancer</b> is surveillance after cancer — tertiary prevention.</p><p class=\"rx-pearl\"><i>Treating a premalignant/in-situ lesion = secondary prevention.</i></p>",
+  "also_rx": {
+   "24S2a-74": ""
+  },
+  "rx_src": [
+   "1",
+   "2",
+   "adenomatous",
+   "administration",
+   "carefully",
+   "celecoxib",
+   "chemoprevention",
+   "conditions",
+   "development",
+   "especially",
+   "hysterectomy-bso",
+   "increased",
+   "individuals",
+   "li-fraumeni",
+   "mastectomy",
+   "polyposis",
+   "pre-invasive",
+   "premalignant",
+   "preventing",
+   "primaries",
+   "proctocolectomy",
+   "prophylactic",
+   "risk-reducing",
+   "surveillance",
+   "tamoxifen",
+   "therapeutic",
+   "treatment"
+  ]
+ },
+ "29C4-36": {
+  "rx": "<p class=\"rx-star\">★ <b>Alpha-Fetoprotein</b> — AFP marks <b>hepatocellular (primary liver) cancer</b>: about <b>60% sensitive</b>, specific enough to <b>screen high-risk populations</b> (e.g., chronic hepatitis B), and used with liver <b>CT/MRI</b> to confirm HCC.</p><ul><li>A raised AFP plus a diagnostic imaging finding of liver cancer is enough to call it HCC. AFP also rises with <b>germ cell tumors</b> (ovary, testis).</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Marker</th><th>Conditions</th></tr></thead><tbody><tr><td>PSA</td><td>Prostatitis, BPH; prostate cancer — treatment effect, recurrence</td></tr><tr><td>CEA</td><td>Colorectal cancer and benign conditions; prognosis before, recurrence after surgery</td></tr><tr><td><b>AFP</b></td><td><b>HCC</b>, germ cell tumors</td></tr><tr><td>CA 19-9</td><td>Pancreatic cancer — progression</td></tr><tr><td>CA 15-3</td><td>Advanced or metastatic breast cancer</td></tr><tr><td>CA 27-29</td><td>Breast, colon, stomach, kidney, lung, ovary, pancreas, uterus, liver</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Cancer Antigen 19-9</b> — pancreatic cancer. <b>Cancer Antigen 15-3</b> — advanced breast cancer. <b>Carcinoembryonic antigen</b> — colorectal cancer, for monitoring and recurrence.</p><p class=\"rx-pearl\"><i>Liver mass + hepatitis B → AFP.</i></p>",
+  "also_rx": {
+   "29C4-36": ""
+  },
+  "rx_src": [
+   "27",
+   "29",
+   "60",
+   "approximately",
+   "colorectal",
+   "conditions",
+   "conjunction",
+   "detecting",
+   "detection",
+   "diagnostic",
+   "elevation",
+   "evaluation",
+   "hepatocellular",
+   "high-risk",
+   "hyperplasia",
+   "metastatic",
+   "monitoring",
+   "pancreatic",
+   "populations",
+   "post-operative",
+   "preoperative",
+   "prognostic",
+   "progression",
+   "prostate-specific",
+   "prostatic",
+   "prostatitis",
+   "recurrence",
+   "screening",
+   "sensitive",
+   "treatment"
+  ]
+ },
+ "25L4b-3": {
+  "rx": "<p class=\"rx-star\">★ <b>Evasion of apoptosis</b> — resisting <b>programmed cell death</b> is among the essential alterations of malignant growth: damaged cells that should die keep surviving and dividing.</p><ul><li>In this hallmark (evading growth suppressors and resisting cell death), growth-control mechanisms are lost, so cells acquire replicative ability and evade apoptosis and <b>tumor suppressors</b>.</li><li>Normal mitosis is tightly controlled: <b>pro- and anti-proliferative</b> signals from tumor suppressor genes and <b>proto-oncogenes</b> coordinate the cell cycle; most cancer cells circumvent these through <b>genomic instability</b>.</li><li>Tumor mass grows from <b>more cells</b> and <b>less apoptosis</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Limited angiogenesis</b> — tumors need induced angiogenesis. <b>Sensitivity to growth-inhibitory signals</b> — the hallmark is insensitivity. <b>Presence of tumor suppression</b> — intact tumor suppressors stop division; cancer must evade them.</p><p class=\"rx-pearl\"><i>Cancer survives by evading apoptosis.</i></p>",
+  "also_rx": {
+   "24L4a-35": ""
+  },
+  "rx_src": [
+   "activities",
+   "alterations",
+   "anti-proliferation",
+   "circumvent",
+   "controlled",
+   "coordinate",
+   "essential",
+   "insensitivity",
+   "instability",
+   "mechanisms",
+   "programmed",
+   "protooncogenes",
+   "replicative",
+   "resisting",
+   "suppressor",
+   "suppressors",
+   "surviving"
+  ]
+ },
+ "25L4b-32": {
+  "rx": "<p class=\"rx-star\">★ <b>High sensitivity</b> — a good screening test must be <b>sensitive and specific</b> enough to pick up the disease in people who have it.</p><ul><li>Criteria for screening tests: <b>sensitive and specific</b>; <b>acceptable</b> to the screened population; <b>safe</b>; <b>inexpensive</b>; and <b>benefit must outweigh</b> the physical and psychological harm.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L4b-32.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Low cost</b> is desirable but secondary; a cheap test that misses cancers is useless. <b>Acceptable toxicity</b> is a treatment concept; screening tests should be safe. <b>No adverse reactions</b> — no test is harmless; the criterion is benefit over harm.</p><p class=\"rx-pearl\"><i>Screening test: sensitive, specific, acceptable, safe, cheap, more benefit than harm.</i></p>",
+  "also_rx": {
+   "24S2b-9": ""
+  },
+  "rx_src": [
+   "desirable",
+   "inexpensive",
+   "outweighing",
+   "outweighs",
+   "psychological",
+   "secondary",
+   "sensitive",
+   "tolerably",
+   "treatment"
+  ]
+ },
+ "25S2-48": {
+  "rx": "<p class=\"rx-star\">★ <b>Somatic</b> — <b>somatic (sporadic)</b> mutations account for most cancers (the samplex quotes <b>80–90%</b>); they are acquired alterations within the tumor, driven mainly by lifestyle and <b>environment</b>.</p><ul><li>Somatic mutations: acquired gene alterations in somatic cells, of several classes of DNA sequence change, passed to daughter cells during proliferation; no identifiable inherited gene.</li><li><b>Germline (hereditary)</b> mutations are present in germ cells, inherited from parents and transmitted to offspring — about <b>20%</b> (samplex figure) or fewer of cancer cases.</li></ul><p class=\"rx-why\"><b>Why not the others: Germline</b> mutations are inherited and present in every cell; hereditary cancers are the minority. <b>Familial</b> — clustering in families without a single known germline cause; also a minority. <b>Sex-linked</b> is not a recognized major category of cancer etiology.</p><p class=\"rx-pearl\"><i>Most cancers are sporadic (somatic mutations).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "20",
+   "80",
+   "90",
+   "acquiring",
+   "alterations",
+   "clustering",
+   "environment",
+   "environmental",
+   "hereditary",
+   "identifiable",
+   "inherited",
+   "lifestyle",
+   "mutations",
+   "offspring",
+   "proliferation",
+   "recognized",
+   "transmitted"
+  ]
+ },
+ "24L4a-37": {
+  "rx": "<p class=\"rx-star\">★ <b>Undergo a repair process</b> — at the <b>G1 checkpoint</b>, cell size, growth factors and <b>DNA integrity</b> are assessed; if damage is found, the cycle halts (<b>p53 → p21</b>) so it can be repaired before S phase. Apoptosis follows only if repair fails.</p><div class=\"rx-tbl\"><table><thead><tr><th>Checkpoint</th><th>Checks</th><th>If abnormal</th></tr></thead><tbody><tr><td><b>G1</b></td><td>Cell size, growth factors, <b>DNA integrity</b></td><td>Cycle stops for <b>repair</b></td></tr><tr><td>G2</td><td><b>Incomplete DNA replication</b></td><td>Programmed cell death, so damaged genes are not passed on</td></tr><tr><td>M</td><td>Chromosome distribution; <b>kinetochores</b> attached to spindle fibers</td><td>Division waits</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Stop at M phase</b> — the cell is held at G1. <b>Proceed with apoptosis</b> — the first response is arrest and repair. <b>Proceed to S phase</b> — damaged DNA is not allowed into S phase.</p><p class=\"rx-pearl\"><i>G1 checkpoint catches DNA damage → stop and repair.</i></p>",
+  "also_rx": {
+   "24L4b-40": ""
+  },
+  "rx_src": [
+   "2",
+   "21",
+   "3",
+   "53",
+   "checkpoints",
+   "chromosomes",
+   "correctly",
+   "distributed",
+   "incomplete",
+   "initiates",
+   "integrity",
+   "irreparable",
+   "kinetochores",
+   "programmed",
+   "replication"
+  ]
+ },
+ "28S2-49": {
+  "rx": "<p class=\"rx-star\">★ <b>Mammography</b> — screening mammography is for <b>women aged 40 and above</b>, so a 46-year-old asymptomatic woman qualifies.</p><div class=\"rx-tbl\"><table><thead><tr><th>Cancer site</th><th>Population</th><th>Test</th></tr></thead><tbody><tr><td><b>Breast</b></td><td><b>Women ≥40</b></td><td><b>Mammography</b></td></tr><tr><td>Cervix</td><td>Women 21–65</td><td>Pap test and HPV DNA test</td></tr><tr><td>Colorectal</td><td>Men and women ≥50</td><td>FOBT, FIT, flexible sigmoidoscopy, DCBE, colonoscopy or CT colonography</td></tr><tr><td>Endometrial</td><td>Women at menopause</td><td>—</td></tr><tr><td>Lung</td><td>Current or former smokers 50–74, in good health, ≥30 pack-years</td><td><b>Low-dose CT</b></td></tr><tr><td>Prostate</td><td>Men ≥50</td><td>DRE and PSA</td></tr><tr><td>Cancer-related checkup</td><td>Men and women ≥20</td><td>—</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Colonoscopy</b> — average-risk colorectal screening starts at ≥50. <b>Low dose CT scan of the lung</b> is for older heavy smokers. <b>Transvaginal ultrasound</b> is not a recommended screening test for average-risk women.</p><p class=\"rx-pearl\"><i>Women ≥40 → screening mammography.</i></p>",
+  "also_rx": {
+   "28S2-49": ""
+  },
+  "rx_src": [
+   "20",
+   "21",
+   "30",
+   "40",
+   "50",
+   "65",
+   "74",
+   "average-risk",
+   "colonography",
+   "colorectal",
+   "effective",
+   "endometrial",
+   "menopause",
+   "population",
+   "procedure",
+   "qualifies",
+   "recommended",
+   "sigmoidoscopy",
+   "tomography"
+  ]
+ },
+ "25L4b-34": {
+  "rx": "<p class=\"rx-star\">★ <b>Hormonal therapy</b> — <b>ER/PR-positive DCIS</b> responds to hormonal agents (<b>tamoxifen</b> or an aromatase inhibitor), which block hormone-driven growth and lower the risk of recurrence or a new invasive cancer.</p><ul><li>Hormonal agents inhibit tumor growth by <b>blocking or antagonizing</b> the natural hormone; they are particularly useful for <b>breast and prostate</b> cancers, which are stimulated by estrogen, progesterone and androgens, as systemic treatment.</li><li>Agents: <b>androgens</b> (testosterone), <b>antiandrogens</b>, <b>antiestrogens</b> (tamoxifen), <b>aromatase inhibitors</b> (anastrozole, letrozole). <b>Adjuvant tamoxifen</b> is considered for DCIS with ER-positive disease.</li></ul><p class=\"rx-why\"><b>Why not the others: Chemotherapy</b> is not used for non-invasive DCIS, which does not metastasize. <b>Immunotherapy</b> has no role in DCIS. <b>Targeted therapy</b> (e.g., anti-HER2) — the case gives ER/PR positivity, not HER2.</p><p class=\"rx-pearl\"><i>ER-positive DCIS → adjuvant tamoxifen.</i></p>",
+  "also_rx": {
+   "25L4b-34": "<p><i>(answer key only; choices not released)</i></p>"
+  },
+  "rx_src": [
+   "2",
+   "administered",
+   "anastrozole",
+   "androgens",
+   "antagonizing",
+   "antiandrogens",
+   "anticancer",
+   "antiestrogens",
+   "aromatase",
+   "considered",
+   "er-positive",
+   "hormone-driven",
+   "hormone-like",
+   "inhibitor",
+   "inhibitors",
+   "integrity",
+   "letrozole",
+   "metastasize",
+   "naturally",
+   "non-invasive",
+   "occurring",
+   "particularly",
+   "positivity",
+   "pr-positive",
+   "progesterone",
+   "recurrence",
+   "reproductive",
+   "stimulated",
+   "substance",
+   "tamoxifen",
+   "testosterone"
+  ]
+ },
+ "25L4b-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Proto-oncogene/oncogene</b> — <b>HER2/neu</b> is a proto-oncogene activated by <b>gene amplification</b>; HER2 overexpression increases cell proliferation and migration — one of the most studied and important oncogenes.</p><ul><li><b>Proto-oncogenes</b> are normal genes that stimulate the cell to grow, divide and move through the cycle — the car's <b>gas pedal</b>. Mutation turns them into <b>oncogenes</b>: \"gain-of-function\" genes that drive non-stop growth, from carcinogens, viruses, or inheritance.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Activation mechanism</th><th>Example</th></tr></thead><tbody><tr><td>Translocation</td><td><b>abl</b></td></tr><tr><td>Promoter insertion</td><td><b>c-myc</b></td></tr><tr><td>Point mutation</td><td><b>ras</b></td></tr><tr><td><b>Amplification</b></td><td><b>HER2/neu</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Tumor suppressor gene</b> — the brakes (e.g., p53, Rb), lost by loss-of-function mutations. <b>Cell cycle checkpoint</b> — G1/G2/M control points, not a gene class. <b>Telomerase inhibitors</b> — a drug concept; HER2 is a receptor gene.</p><p class=\"rx-pearl\"><i>HER2/neu = oncogene activated by amplification.</i></p>",
+  "also_rx": {
+   "25L4b-8": ""
+  },
+  "rx_src": [
+   "1",
+   "53",
+   "activated",
+   "amplification",
+   "carcinogenesis",
+   "gain-of-function",
+   "important",
+   "increases",
+   "inherited",
+   "inhibitor",
+   "insertion",
+   "loss-of-function",
+   "migration",
+   "mutations",
+   "oncogenes",
+   "overexpressed",
+   "overexpression",
+   "proliferation",
+   "translocation"
+  ]
+ },
+ "25L4a-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Inadequate margins</b> — surgery for solid tumors aims at en bloc removal with <b>negative margins</b> (the surgical gold standard); a positive or close margin leaves tumor behind and directly raises the risk of <b>local recurrence</b>.</p><ul><li>Post-operative <b>pathologic staging</b> gives the data that guide adjuvant treatment: <b>tumor size</b>, <b>nodal status</b>, <b>margin status</b>, <b>LVI/PNI</b>, <b>grade</b>, and metastasis (clinical or biopsy-proven).</li></ul><p class=\"rx-why\"><b>Why not the others: Presence of comorbid conditions</b> and <b>Elderly patients</b> affect operative risk and fitness for treatment, not the chance the tumor regrows after resection. <b>Advanced stage of the disease</b> worsens overall prognosis and distant failure, but the factor the surgery controls is the margin.</p><p class=\"rx-pearl\"><i>Positive margins → local recurrence.</i></p>",
+  "also_rx": {
+   "25L4a-8": ""
+  },
+  "rx_src": [
+   "metastasis",
+   "operative",
+   "pathologic",
+   "post-operative",
+   "prognosis",
+   "resection",
+   "treatment"
   ]
  }
 }
