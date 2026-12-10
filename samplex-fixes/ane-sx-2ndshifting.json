@@ -3,7 +3,28 @@
   "choices": {
    "C": "Presence of gurgling sounds on the epigastric area",
    "D": "Equal breath sounds on manual ventilation"
-  }
+  },
+  "rx": "<p class=\"rx-star\">★ <b>Equal breath sounds on manual ventilation</b> — equal sounds at both bases and apices, with no epigastric gurgling, is the primary (<b>5-point auscultation</b>) confirmation.</p><ul><li>Several methods confirm ETT placement: <b>capnography</b> (the most reliable), seeing the tube pass through the <b>vocal cords</b>, and a <b>chest X-ray</b>.</li><li>Equal bilateral breath sounds show the tube is in the trachea, not in a mainstem bronchus or the esophagus; <b>chest rise</b> is assessed as well.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Presence of mist in the endotracheal tube</b> can also come from the esophagus and is not used in the trans. <b>Absence of desaturation and cyanosis</b> lags behind a misplaced tube after preoxygenation. <b>Presence of gurgling sounds on the epigastric area</b> means esophageal intubation, the opposite.</p><p class=\"rx-pearl\"><i>Equal breath sounds and no epigastric gurgling = tube in the trachea.</i></p>",
+  "also_rx": {
+   "S28-73": ""
+  },
+  "rx_src": [
+   "5",
+   "assessing",
+   "auscultation",
+   "bilateral",
+   "capnography",
+   "confirmation",
+   "epigastrium",
+   "esophageal",
+   "esophagus",
+   "including",
+   "intubation",
+   "misplaced",
+   "preoxygenation",
+   "rationalization",
+   "visualization"
+  ]
  },
  "P27b-3": {
   "choices": {
@@ -7261,6 +7282,601 @@
    "5.1",
    "mac-blunt",
    "nociceptive"
+  ]
+ },
+ "S29-47": {
+  "rx": "<p class=\"rx-star\">★ <b>Jaw thrust maneuver without head extension</b> — after a vehicular collision a <b>cervical spine injury</b> is suspected, and the jaw thrust opens the airway by moving the jaw, not the neck.</p><ul><li>It is the <b>safest approach</b> and the initial airway maneuver for patients with suspected head and neck injury.</li><li>Procedure: with the patient <b>supine</b> and the clinician at the head of the bed, place the fingers under the <b>angles of the lower jaw</b> and lift the jaw forward with both hands.</li><li>It moves the <b>tongue anteriorly</b> with the mandible, so the tongue cannot obstruct the airway, while <b>movement of the cervical spine is prevented</b>.</li><li>If the airway does not open, use the <b>head tilt-chin lift</b>, because maintaining a patent airway is the priority.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-47.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Head tilt-chin lift maneuver</b> should not be done in a patient with evidence of head or neck trauma or spinal injury. <b>Insertion of a nasopharyngeal airway</b> is contraindicated with a possible <b>midface fracture</b>, as the tube may end up inside the brain. <b>Blind finger sweep of the oropharynx</b> is not the first step.</p><p class=\"rx-pearl\"><i>Suspected cervical spine injury: jaw thrust, no head tilt.</i></p>",
+  "also_rx": {
+   "S28-50": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-50.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "P27a-5": "",
+   "P27a-8": "",
+   "P27b-51": "",
+   "P27b-53": "",
+   "S25-37": ""
+  },
+  "rx_src": [
+   "contraindicated",
+   "incorrect",
+   "suspected",
+   "underwent",
+   "vehicular"
+  ]
+ },
+ "S29-56": {
+  "rx": "<p class=\"rx-star\">★ <b>Lift the mandible anteriorly to extend the neck and open the airway</b> — the <b>E</b> (middle, ring and little fingers) sits on the <b>bony part of the mandible</b>; the C seals the mask.</p><ul><li>In the <b>C-E clamp</b> (one-hand) technique, the <b>thumb and index finger</b> form a C on top of the mask and seal it over the face.</li><li>The <b>middle, ring and little fingers</b> form an E over the bony portion of the mandible to lift the jaw, extend the neck and open the airway, doing the head tilt-chin lift.</li><li><b>Lifting the jaw</b> is essential for airway patency; sealing the mask is important but secondary, pressing on the soft tissues is not advisable because it can obstruct the airway, and preventing vomiting is only an indirect benefit.</li><li>Keeping the tongue from falling back against the pharynx is a <b>secondary function</b> of the E fingers.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-56.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Create an airtight seal between the mask cushion and the face</b> is the job of the C fingers. <b>Prevent the tongue from falling backward against the pharynx</b> is only a secondary function of the E fingers. <b>Stabilize the upper border of the mask against the nasal bridge</b> is also the job of the C fingers.</p><p class=\"rx-pearl\"><i>C seals the mask; E lifts the jaw.</i></p>",
+  "also_rx": {
+   "S28-60": "",
+   "P27a-15": "",
+   "P27b-60": "",
+   "S25-46": ""
+  },
+  "rx_src": [
+   "incorrect",
+   "secondary"
+  ]
+ },
+ "S29-60": {
+  "rx": "<p class=\"rx-star\">★ <b>Cuffed endotracheal tube</b> — a patient who has not completed the fasting period has a <b>potentially full stomach</b>, and only the ETT isolates the trachea from gastric contents.</p><ul><li>A full stomach raises the risk of <b>pulmonary aspiration</b>, in which gastric contents enter the tracheobronchial tree; <b>protection against aspiration</b> is the indication for intubation in bowel obstruction for an emergency laparotomy.</li><li>Clinically important features of <b>ETT</b> use: it protects against aspiration, but it may be difficult to place and needs more training, requires a <b>deeper level of anesthesia</b>, is a stimulus for <b>bronchospasm</b>, and can give <b>high peak inspiratory pressures</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-60.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Oropharyngeal airway with bag-mask ventilation</b> helps keep the airway patent but does not isolate the trachea from gastric contents. <b>Laryngeal mask airway (LMA)</b> is a supraglottic airway that sits above the glottis and does not give the aspiration protection of a cuffed ETT. <b>Non-rebreather face mask</b> gives supplemental oxygen but does not secure or protect the airway.</p><p class=\"rx-pearl\"><i>Full stomach = cuffed endotracheal tube.</i></p>",
+  "also_rx": {
+   "S28-68": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-68.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "S28-70": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-70.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "P27a-24": "",
+   "P27a-25": "",
+   "P27b-70": "",
+   "S25-49": "<ul><li>This paper keys “Higher peak inspiratory pressure”, which is on the list of ETT features but is not what protects against aspiration; the protection comes from the <b>cuffed tube</b> in the trachea, as explained above.</li></ul>"
+  },
+  "rx_src": [
+   "9",
+   "completed",
+   "considered",
+   "incorrect",
+   "increases",
+   "potentially",
+   "recommended",
+   "regurgitated",
+   "supplemental",
+   "supraglottic",
+   "tracheobronchial"
+  ]
+ },
+ "S29-84": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — an <b>OPA</b> is indicated only in an <b>unconscious</b> patient with <b>no gag reflex</b>; in an awake or semi-conscious patient it provokes gagging.</p><ul><li>Inserting it with intact airway reflexes can stimulate <b>gagging, vomiting</b> or <b>laryngospasm</b>, and potentially <b>aspiration</b> of gastric contents; an intact gag reflex is an absolute contraindication.</li><li>It can elicit the gag reflex just as a finger pushed at the back of the tongue does.</li><li>OPA contraindications are a <b>semi-conscious</b> or awake patient and an <b>eyelash reflex</b>; dementia, hemophilia (caution needed) and hypertension are not contraindications.</li><li>One paper lists nasal polyposis, major epistaxis and midface fracture (the tube might end up inside the brain) here too; those are the contraindications of the nasal airway.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-84.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would allow an OPA in a patient whose airway reflexes are intact, the exact group the trans lists as a contraindication; an NPA is the adjunct for conscious or semi-conscious patients.</b></p><p class=\"rx-pearl\"><i>OPA only if unconscious with no gag reflex.</i></p>",
+  "also_rx": {
+   "S28-59": "",
+   "P27a-14": "",
+   "P27b-59": "",
+   "S25-39": ""
+  },
+  "rx_src": [
+   "aspiration",
+   "conscious",
+   "contraindicated",
+   "contraindication",
+   "indicated",
+   "insertion",
+   "potentially",
+   "semi-conscious",
+   "stimulate",
+   "unconscious"
+  ]
+ },
+ "S29-85": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — the NPA may enter the <b>cranial cavity</b> through a disrupted skull base, causing serious <b>intracranial injury</b>.</p><ul><li>NPA contraindications are <b>nasal polyposis</b>, <b>major epistaxis</b>, and a <b>midface or basilar skull fracture</b> (the tube may end up inside the brain).</li><li>In an unconscious patient with a midface fracture, the <b>oropharyngeal airway</b> is the adjunct to use.</li><li>Both adjuncts relieve obstruction: the OPA <b>moves the tongue forward</b>; the NPA <b>bypasses the tongue</b>.</li><li>A risk of aspiration is important but not an absolute contraindication, and nasal sinus congestion complicates use but does not strictly contraindicate it.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-85.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not False: False would allow an NPA through a broken skull base or midface, where the tube can pass into the cranial cavity.</b></p><p class=\"rx-pearl\"><i>Midface or basilar skull fracture: no NPA; use an OPA.</i></p>",
+  "also_rx": {
+   "S28-58": "",
+   "P27a-13": "",
+   "P27b-58": "",
+   "S25-42": ""
+  },
+  "rx_src": [
+   "contraindication",
+   "disrupted",
+   "epistaxis",
+   "fractures",
+   "intracranial",
+   "polyposis",
+   "potentially"
+  ]
+ },
+ "S29-55": {
+  "rx": "<p class=\"rx-star\">★ <b>Withdraw the airway and attempt insertion in the other nostril</b> — the NPA must <b>not be forced</b>; the obstruction may be a <b>nasal polyp</b>.</p><ul><li>If it cannot be inserted at first pass, <b>rotate the tube gently</b> while advancing; this may help but is not the primary recommendation.</li><li>Never <b>push harder</b>: forcing the tube causes injury, with bleeding and mucosal damage.</li><li>Abandoning the technique and intubating is a <b>last resort</b>, not preferred while other methods are available.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-55.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Rotate the tube forcefully until it advances</b> is not indicated once resistance is felt. <b>Apply greater force to push past the resistance</b> forces the tube, which the trans forbids. <b>Immediately place a supraglottic airway device aw thrust maneuver</b> skips the simple fix of the other nostril.</p><p class=\"rx-pearl\"><i>Resistance on NPA insertion: do not force it; use the other nostril.</i></p>",
+  "also_rx": {
+   "P27a-12": "",
+   "P27b-57": "",
+   "S25-41": ""
+  },
+  "rx_src": [
+   "important",
+   "incorrect",
+   "indicated",
+   "obstruction"
+  ]
+ },
+ "S29-57": {
+  "rx": "<p class=\"rx-star\">★ <b>Reassess and reposition the face mask seal and head position</b> — minimal chest rise means a <b>leak</b> or an <b>obstruction</b>, so fix the seal and reopen the airway first.</p><ul><li>Before escalating to more invasive steps, check whether air is actually entering the lungs.</li><li>Reopen the airway with a <b>head tilt-chin lift</b> or <b>jaw thrust</b>, and use an <b>airway adjunct</b> if needed.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-57.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Immediately administer an intravenous neuromuscular blocker</b> is used in selected airway situations, but only after assessing the airway and ventilation strategy. <b>Increase the ventilation rate to 20–24 breaths per minute</b> does not correct an obstruction or a leak, and excessive ventilation causes <b>gastric insufflation</b>, regurgitation and aspiration. <b>Abandon bag-mask ventilation and attempt endotracheal intubation</b> is not the first step while a correctable seal or position problem exists.</p><p class=\"rx-pearl\"><i>No chest rise: fix the mask seal and head position first.</i></p>",
+  "also_rx": {
+   "S28-62": "",
+   "P27a-17": "",
+   "P27b-64": ""
+  },
+  "rx_src": [
+   "3",
+   "aspiration",
+   "assessing",
+   "correctable",
+   "escalating",
+   "excessive",
+   "immediate",
+   "inadequate",
+   "incorrect",
+   "insufflation",
+   "interventions",
+   "management",
+   "obstruction",
+   "positioning",
+   "potentially",
+   "regurgitation",
+   "situations",
+   "tilt-chin"
+  ]
+ },
+ "S29-58": {
+  "rx": "<p class=\"rx-star\">★ <b>Two-handed, two-rescuer technique</b> — one rescuer holds the mask with <b>both hands</b> while the second squeezes the bag; it is preferred when <b>prolonged or difficult</b> ventilation is anticipated.</p><ul><li>Two rescuers let one person focus on the <b>mask seal and airway patency</b> and the other on squeezing the bag and watching chest rise, which reduces <b>fatigue</b> and improves ventilation over time.</li><li>The two-handed grip is the <b>V-E clamp</b>: the <b>thenar eminences</b> sit parallel to each other on the mask, which is more comfortable to maintain for a long time.</li><li>The one-handed <b>C-E clamp</b> is the conventional grip but is hard to keep up for long periods.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-58.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>One-handed C-E clamp technique</b> makes a single rescuer seal with one hand and squeeze with the other, which leads to fatigue and mask leak. <b>One-handed V-E clamp technique</b> is not a standard recommended technique; the conventional one-hand grip is the C-E. <b>Two-handed C-E clamp technique performed by a single rescuer</b> is impossible: one rescuer cannot hold a two-handed seal and squeeze the bag at once.</p><p class=\"rx-pearl\"><i>Prolonged bag-mask ventilation: two rescuers, two-handed V-E grip.</i></p>",
+  "also_rx": {
+   "S29-86": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-86.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "S28-63": "",
+   "P27b-63": "",
+   "S25-47": ""
+  },
+  "rx_src": [
+   "4",
+   "conventional",
+   "difficult",
+   "incorrect",
+   "mask-holding",
+   "preferred",
+   "prolonged",
+   "recommended",
+   "simultaneously",
+   "squeezing",
+   "tilt-chin"
+  ]
+ },
+ "S29-63": {
+  "rx": "<p class=\"rx-star\">★ <b>Continuous waveform capnography</b> — the trans names <b>5-point auscultation</b> as the primary confirmation and <b>waveform capnography</b> as the secondary one.</p><ul><li>It measures and displays the <b>CO₂</b> in exhaled air over time and is the <b>gold standard</b> for confirming and continuously monitoring ETT placement in patients with a perfusing circulation.</li><li>A CO₂ detector attached to the ETT and connected to the cardiac monitor detects CO₂ at the end of expiration; there should be <b>persistent detection of CO₂</b> over <b>6 breaths</b> to be sure the tube is in the trachea.</li><li>Watching chest rise and listening to breath sounds help confirm placement; oxygen saturation shows respiratory status but is not definitive for intubation success.</li><li>Successful intubation prevents <b>hypoxia</b> from inadequate ventilation.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-63.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>5-point chest and epigastric auscultation</b> is a useful bedside check but less reliable; breath sounds can mislead. <b>Continuous peripheral pulse oximetry reading</b> measures oxygen saturation, not tube location; it may stay normal for a while with a misplaced tube. <b>Manual palpation of the endotracheal tube pilot balloon</b> shows that the cuff may be inflated, not that the tube is in the trachea.</p><p class=\"rx-pearl\"><i>Persistent CO₂ on waveform capnography = tube in the trachea.</i></p>",
+  "also_rx": {
+   "S29-89": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-89.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "P27a-28": "",
+   "P27b-29": "",
+   "S25-55": "",
+   "S25-56": ""
+  },
+  "rx_src": [
+   "13",
+   "2",
+   "6",
+   "additional",
+   "assessment",
+   "circulation",
+   "concentration",
+   "confirming",
+   "continuously",
+   "establish",
+   "gold-standard",
+   "incorrect",
+   "incorrectly",
+   "misleading",
+   "monitoring",
+   "perfusing",
+   "persistent",
+   "positioned",
+   "saturation",
+   "temporarily"
+  ]
+ },
+ "S29-88": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — the LMA is a <b>supraglottic</b> device that sits above the glottis and does not seal the trachea like a <b>cuffed endotracheal tube</b>.</p><ul><li>It is relatively <b>contraindicated as a routine airway</b> in patients with a risk of <b>regurgitation</b> or active vomiting, or a large amount of <b>blood in the upper airway</b>.</li><li>So it is not the preferred device in a stab wound patient with <b>inadequate fasting</b>; a patient at risk needs an ETT.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-88.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would credit the LMA with the protection that only a cuffed tube inside the trachea gives.</b></p><p class=\"rx-pearl\"><i>LMA = no aspiration protection; a full stomach needs a cuffed ETT.</i></p>",
+  "also_rx": {
+   "S28-71": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-71.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "P27b-71": "",
+   "S25-87": ""
+  },
+  "rx_src": [
+   "endotracheal",
+   "supraglottic"
+  ]
+ },
+ "S28-61": {
+  "rx": "<p class=\"rx-star\">★ <b>Create a seal between the mask and face.</b> — the C (<b>thumb and index finger</b>) holds the mask and seals it against the face to <b>prevent air leaks</b>.</p><ul><li>The <b>E</b> (middle, ring and last fingers) sits over the bony portion of the jaw (<b>mandible</b>) to lift it, extend the neck and open the airway, doing the head tilt-chin lift.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Keep the mouth closed during ventilation.</b> is not the aim; the airway is kept open, not closed. <b>Minimize the risk of pulmonary aspiration.</b> is not something the mask grip does; only an ETT protects against aspiration. <b>Lift the tongue away from the oropharynx.</b> is done by the E fingers lifting the jaw, not by the C.</p><p class=\"rx-pearl\"><i>C seals the mask; E lifts the jaw.</i></p>",
+  "also_rx": {
+   "P27a-16": "",
+   "P27b-61": "",
+   "S25-44": ""
+  },
+  "rx_src": [
+   "chin-lift",
+   "something"
+  ]
+ },
+ "S28-75": {
+  "rx": "<p class=\"rx-star\">★ <b>Remove the tube and reintubate</b> — sudden loss of the <b>CO₂ waveform</b> with <b>no chest rise</b> after repositioning means the tube has been <b>displaced outside the trachea</b>.</p><ul><li>The trans says recheck with <b>5-point auscultation</b>, then reinsert and re-intubate; rapid identification is crucial to prevent <b>hypoxia</b>.</li><li>On reassessment, confirm the tube position and secure it, consider other problems such as a <b>pneumothorax</b> or a deflated cuff, and make sure the capnograph itself works.</li><li>With correct placement, CO₂ is detected persistently over <b>6 tidal breaths</b>, and end-tidal CO₂ is about <b>28–30 mmHg</b> (5–8 mmHg lower than arterial CO₂); leftover CO₂ from swallowed air is not maintained for 6 breaths.</li><li>A waveform that becomes <b>flat</b>, with no peaks, means CO₂ is no longer coming from the lungs.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-75.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-75_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Advance the tube further into the trachea.</b> does not fix a tube that has come out of the trachea. <b>Inflate the cuff more to ensure a better seal.</b> treats a leak, but a flat waveform means no tracheal ventilation at all. <b>Withdraw the tube slightly until equal breath sounds are heard.</b> corrects a right mainstem intubation, which still gives a CO₂ waveform and some chest rise.</p><p class=\"rx-pearl\"><i>Flat capnogram + no chest rise after moving the patient = displaced tube: reintubate.</i></p>",
+  "also_rx": {
+   "P27a-30": "",
+   "P27b-75": "",
+   "S25-57": ""
+  },
+  "rx_src": [
+   "5",
+   "auscultation",
+   "displaced",
+   "intubation",
+   "re-intubate"
+  ]
+ },
+ "S28-85": {
+  "rx": "<p class=\"rx-star\">★ <b>2,1,5,4,3</b> — <b>preoxygenate</b>, put the patient to sleep, check that <b>mask ventilation</b> works, give the <b>muscle relaxant</b>, then intubate.</p><ul><li>The full sequence is equipment preparation, patient preparation and positioning, <b>preoxygenation</b>, <b>induction</b> of general anesthesia, mask ventilation, administration of <b>neuromuscular blocking agents</b>, airway placement and confirmation, then maintenance of general anesthesia.</li><li>In agents, that is <b>oxygen → propofol → sevoflurane → neuromuscular blocking agent</b> (pre-oxygenation, propofol, muscle relaxant).</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-85.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1,2,3,4,5</b> induces before preoxygenating and intubates before paralysis. <b>1,4,2,5,4</b> repeats a step and leaves out intubation. <b>5,2,1,4,3</b> checks ventilation before the patient is asleep; the check comes after induction and before the relaxant.</p><p class=\"rx-pearl\"><i>Oxygen, sleep, check ventilation, paralyze, intubate.</i></p>",
+  "also_rx": {
+   "P27a-79": "",
+   "P27b-28": "",
+   "S25-66": ""
+  },
+  "rx_src": [
+   "induction",
+   "intubates",
+   "intubation",
+   "paralysis",
+   "preoxygenating",
+   "ventilation"
+  ]
+ },
+ "S29-46": {
+  "rx": "<p class=\"rx-star\">★ <b>Increase the patient's functional residual capacity oxygen reserve</b> — preoxygenation (<b>denitrogenation</b>) with <b>100% O₂</b> fills the alveoli with oxygen and gives more time to <b>secure the airway</b>.</p><ul><li>It is the most effective way to prevent <b>desaturation and hypoxemia</b> during induction and advanced airway insertion.</li><li>First attach the standard monitors: <b>ECG</b>, blood pressure monitor and <b>pulse oximeter</b>.</li><li>Give <b>100% oxygen for 3 minutes</b> of normal tidal volume breathing; for faster preoxygenation, <b>8 deep breaths over one minute</b> or until the fraction of expired oxygen is over <b>90%</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-46.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Deepen the plane of anesthesia prior to laryngoscopy</b> is the job of the induction agents, not of oxygen. <b>Eliminate carbon dioxide from the circulating blood</b> is not its purpose; it replaces nitrogen with oxygen. <b>Prevent passive regurgitation of gastric contents</b> depends on fasting and on an ETT, not on oxygen.</p><p class=\"rx-pearl\"><i>Preoxygenation = an oxygen reserve in the FRC = more time to secure the airway.</i></p>",
+  "also_rx": {
+   "P27b-46": "",
+   "S25-34": ""
+  },
+  "rx_src": [
+   "100",
+   "2",
+   "denitrogenation",
+   "important",
+   "incorrect",
+   "preooxygenation",
+   "procedures"
+  ]
+ },
+ "S29-48": {
+  "rx": "<p class=\"rx-star\">★ <b>Posterior displacement of the tongue</b> — under sedation or anesthesia the tongue loses muscle tone and <b>falls back</b> against the pharynx.</p><ul><li>The <b>tongue falling backwards</b> is the most common airway obstruction in a patient who is <b>asleep, sedated</b> or under general anesthesia.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-48.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Accumulation of oral secretions</b> can obstruct and is suctioned, but it is not the most common cause. <b>Reflex laryngospasm</b> and <b>Acute bronchospasm</b> are reflex events, not the usual obstruction in an unconscious supine patient.</p><p class=\"rx-pearl\"><i>Unconscious + supine = the tongue falls back.</i></p>",
+  "also_rx": {
+   "S28-49": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-49.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
+   "P27b-49": ""
+  },
+  "rx_src": [
+   "anesthesia",
+   "incorrect",
+   "posteriorly",
+   "suctioned"
+  ]
+ },
+ "S29-51": {
+  "rx": "<p class=\"rx-star\">★ <b>Corner of the mouth to the angle of the mandible</b> — held against the face, the OPA should span from the <b>lips</b> to the <b>angle of the mandible</b>.</p><ul><li>The OPA is used for <b>unconscious</b> patients with <b>no gag reflex</b>.</li><li>Measure from the <b>corner of the mouth</b> to the <b>angle of the jaw</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-51.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Corner of the mouth to the tip of the nose</b> is not a sizing method. <b>Bridge of the nose to the tip of the chin</b> is how the face mask is sized. <b>Earlobe to the center of the lips</b> mixes up the NPA landmark (nostril to tragus or earlobe).</p><p class=\"rx-pearl\"><i>OPA size: corner of the mouth to the angle of the jaw.</i></p>",
+  "also_rx": {
+   "P27b-55": "",
+   "S25-38": ""
+  },
+  "rx_src": [
+   "incorrect"
+  ]
+ },
+ "S29-52": {
+  "rx": "<div class=\"rx-note\">The versions offer different choices, so the keyed answer differs between them; each key fits its own option list.</div><p class=\"rx-star\">★ <b>Inadequate depth of anesthesia</b> — an OPA is for a patient with <b>no gag reflex</b>, so <b>gagging and retching</b> mean the oropharyngeal reflexes are still present.</p><ul><li>Gagging and retching are a <b>reflex reaction</b> of the oropharynx, so the anesthesia is <b>inadequate</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-52.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>The OPA selected is too large</b> and <b>The OPA was inserted upside down</b> are insertion problems that obstruct the airway; they do not explain intact reflexes. <b>Immediate oral suctioning is required</b> may apply if the patient vomits, but it does not say what the gag means.</p><p class=\"rx-pearl\"><i>Gag on OPA insertion = the reflexes are intact, so the patient is not deep enough.</i></p>",
+  "also_rx": {
+   "P27a-11": "<p class=\"rx-star\">★ <b>Replace with nasopharyngeal airway</b> — gagging shows intact reflexes, and the NPA is the adjunct tolerated by semi-conscious patients.</p>",
+   "P27b-56": "<p class=\"rx-star\">★ <b>Giving a sedative-hypnotic</b> — gagging shows the patient is not deep enough, so deepening sedation lets the OPA be tolerated.</p>"
+  },
+  "rx_src": [
+   "different",
+   "incorrect",
+   "indicates",
+   "indicator",
+   "insertion",
+   "oropharynx"
+  ]
+ },
+ "S29-61": {
+  "rx": "<p class=\"rx-star\">★ <b>It is inserted blindly and sits directly above the glottic opening</b> — the LMA is a <b>supraglottic</b> device inserted through the mouth without a laryngoscope until its cuff rests over the <b>laryngeal inlet</b>.</p><ul><li>Advantages over an ETT: <b>ease of placement</b> without a laryngoscope (in emergency airway management it can be placed blindly, even by a lay person), quick insertion, a <b>lower risk of bronchospasm</b>, less hemodynamic response, less pain, lower peak inspiratory pressures, and it is less invasive.</li><li>Drawbacks: <b>no protection against aspiration</b> in at-risk patients, and no protection against <b>laryngospasm</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-61.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It requires direct laryngoscopic visualization of the vocal cords for placement</b> is wrong; LMA insertion is generally blind. <b>It provides complete protection against full-volume gastric aspiration</b> is wrong; it does not isolate the trachea like a cuffed ETT. <b>It requires a deeper level of anesthesia than endotracheal intubation</b> is wrong; it needs enough depth to suppress the airway reflexes, but not inherently more than ETT insertion.</p><p class=\"rx-pearl\"><i>LMA: blind, supraglottic and easy, but no aspiration protection.</i></p>",
+  "also_rx": {
+   "P27a-26": "",
+   "S25-51": ""
+  },
+  "rx_src": [
+   "8",
+   "anesthetic",
+   "generally",
+   "hypopharynx",
+   "incorrect",
+   "inherently",
+   "insertion",
+   "laryngoscope",
+   "performed",
+   "supraglottic",
+   "visualizing"
+  ]
+ },
+ "S29-82": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — a blind finger sweep may <b>push the foreign body deeper</b> into the oropharynx, worsening the obstruction.</p><ul><li>Remove a foreign body only when it is <b>directly visible</b>; this applies to a <b>denture</b> dislodged during airway manipulation too.</li><li>Airway check: <b>suction</b> oropharyngeal secretions, inspect for foreign bodies (e.g. dentures), and watch for visible <b>chest rise</b> or assist breathing with bag-mask ventilation; no chest rise can mean an obstruction.</li><li>The <b>tongue falling backwards</b> is the most common airway obstruction in a patient who is asleep, sedated or under general anesthesia.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-61.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would recommend the very maneuver the trans warns against.</b></p><p class=\"rx-pearl\"><i>Only remove what you can see; never sweep blindly.</i></p>",
+  "also_rx": {
+   "P27b-48": "",
+   "S25-36": ""
+  },
+  "rx_src": [
+   "contraindicated",
+   "inadvertently",
+   "manoeuvre",
+   "obstruction",
+   "oropharynx",
+   "recommend",
+   "worsening"
+  ]
+ },
+ "S29-83": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — the head tilt–chin lift involves <b>neck extension</b>, so it is avoided with a suspected <b>cervical spine injury</b>.</p><ul><li>The <b>jaw-thrust</b> maneuver is recommended instead: it opens the airway by moving the <b>mandible anteriorly</b> without extending or moving the neck.</li><li>So the head tilt-chin lift is not done in an unconscious <b>vehicular trauma</b> victim, to avoid worsening a cervical spine injury.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-83.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-83_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would extend the neck of a patient whose spine may be unstable, which can worsen the neurologic injury.</b></p><p class=\"rx-pearl\"><i>Suspected cervical spine injury: jaw thrust, not head tilt.</i></p>",
+  "also_rx": {
+   "P27a-6": "",
+   "P27a-7": "",
+   "P27b-52": ""
+  },
+  "rx_src": [
+   "anteriorly",
+   "contraindicated",
+   "extending",
+   "extension",
+   "generally",
+   "jaw-thrust",
+   "neurologic",
+   "tilt-chin"
+  ]
+ },
+ "S29-90": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — gurgling over the <b>epigastrium</b> means <b>esophageal intubation</b>: air is entering the stomach rather than the lungs.</p><ul><li>On <b>5-point auscultation</b>, no gurgling should be heard in the epigastric area; gurgling there means the tip is inside the esophagus, not the trachea. Correct it by deflating the cuff, removing the tube and <b>re-intubating</b>.</li><li>A <b>right mainstem</b> intubation instead gives louder breath sounds on the right; correct it by pulling the tube back a few centimeters until breath sounds are equal.</li><li>The tip of the tube must be placed at the <b>carina</b>, before the bifurcation of the left and right bronchus.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-83.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not True: True would confuse the two tube errors: epigastric gurgling is esophageal, and unequal (right-sided) breath sounds are mainstem.</b></p><p class=\"rx-pearl\"><i>Epigastric gurgling = esophagus: reintubate. Louder right side = right mainstem: pull back.</i></p>",
+  "also_rx": {
+   "P27b-72": "",
+   "P27b-74": "",
+   "S25-54": ""
+  },
+  "rx_src": [
+   "anesthetic",
+   "epigastrium",
+   "esophageal",
+   "esophagus",
+   "intubation",
+   "right-sided"
+  ]
+ },
+ "S28-47": {
+  "rx": "<p class=\"rx-star\">★ <b>Remove blood &amp; secretions in the airway</b> — suction keeps the airway <b>patent</b> before bag-mask ventilation, most often of <b>saliva</b> and sometimes of <b>blood</b> in trauma.</p><ul><li>The main goal is to clear the airway of secretions that can <b>obstruct breathing</b>, so the patient can ventilate effectively.</li><li>Suctioning is not primarily meant to give medication, remove invisible foreign bodies or check for the <b>reflexes</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-47.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Deliver supplemental oxygen</b> is done by the mask or device, not by suction. <b>Stimulate cough and gag reflexes</b> is a side effect to avoid, not the aim. <b>Improve FRC and lung compliance</b> is not something oropharyngeal suction does.</p><p class=\"rx-pearl\"><i>Suction clears secretions and blood to keep the airway open.</i></p>",
+  "also_rx": {
+   "P27a-2": ""
+  },
+  "rx_src": [
+   "oropharyngeal",
+   "something",
+   "sometimes",
+   "ventilation"
+  ]
+ },
+ "S28-64": {
+  "rx": "<p class=\"rx-star\">★ <b>Chest rises</b> — <b>visible chest rise</b> is how you know the breaths are effective.</p><ul><li><b>Proper position</b>: in the absence of neck injury, tilt the forehead back and lift the chin.</li><li><b>Tight seal</b>: use the E-C clamp, the letters E and C formed by the fingers and thumb over the mask.</li><li><b>Ventilate</b>: squeeze the bag over <b>one second</b> until the chest rises, without over-ventilating, and give one breath every <b>5 to 6 seconds</b> (squeeze, count “one one thousand” up to “five one thousand”, then squeeze).</li><li>No chest rise can indicate an <b>obstruction</b>, most commonly the tongue falling backwards; suction the secretions and inspect for foreign bodies such as dentures.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Heart rate decreases</b> and <b>Blood pressure increases</b> are not signs used to judge ventilation, and a falling heart rate can mean hypoxia. <b>SpO2 is maintained at 100%</b> lags behind and can stay normal for a while even when the breaths are not getting in.</p><p class=\"rx-pearl\"><i>Effective bag-mask breath = visible chest rise.</i></p>",
+  "also_rx": {
+   "P27a-19": "",
+   "S25-45": ""
+  },
+  "rx_src": [
+   "5",
+   "6",
+   "technique",
+   "ventilate"
+  ]
+ },
+ "S28-65": {
+  "rx": "<p class=\"rx-star\">★ <b>Inserting an advanced airway device</b> — if ventilation is still difficult with an <b>airway adjunct</b> and the <b>two-person two-hand</b> technique, the trans says to insert an advanced airway immediately.</p><ul><li>The same holds when the chest does not rise and oxygenation is poor despite a good mask seal: proceed to <b>endotracheal intubation</b> or another advanced airway.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-65.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Providing faster ventilation rates</b> and <b>Giving higher tidal volume breaths</b> do not fix a mask that is not ventilating and risk gastric insufflation; the rate stays at 10 to 12 breaths a minute. <b>Administering a neuromuscular blocker</b> is done only once ventilation is secured, never in a patient who cannot be ventilated.</p><p class=\"rx-pearl\"><i>Cannot ventilate despite an adjunct and two hands = advanced airway.</i></p>",
+  "also_rx": {
+   "P27a-20": ""
+  },
+  "rx_src": [
+   "10",
+   "12",
+   "difficult",
+   "immediately",
+   "insufflation",
+   "ventilated",
+   "ventilating"
+  ]
+ },
+ "S28-66": {
+  "rx": "<p class=\"rx-star\">★ <b>Vallecula</b> — the curved (<b>Macintosh</b>) blade tip goes into the vallecula, the space between the base of the tongue and the epiglottis, and <b>lifts the epiglottis</b>.</p><ul><li>The straight (<b>Miller</b>) blade tip goes <b>under the epiglottis</b> instead.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Blade</th><th>Where the tip goes</th></tr></thead><tbody><tr><td>Curved (<b>Macintosh</b>)</td><td><b>Vallecula</b></td></tr><tr><td>Straight (<b>Miller</b>)</td><td><b>Under the epiglottis</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-66.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-66_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Epiglottis</b> is where the straight blade tip goes, under the epiglottis. <b>Uvula</b> and <b>Tonsils</b> are landmarks passed on the way in, not where the blade tip sits.</p><p class=\"rx-pearl\"><i>Curved blade → vallecula; straight blade → under the epiglottis.</i></p>",
+  "also_rx": {
+   "P27a-21": ""
+  },
+  "rx_src": [
+   "landmarks",
+   "macintosh"
+  ]
+ },
+ "S28-74": {
+  "rx": "<p class=\"rx-star\">★ <b>Withdraw the tube slightly until equal breath sounds are heard.</b> — louder sounds on the right mean the tip has entered the <b>right mainstem bronchus</b>.</p><ul><li><b>5-point auscultation</b>: squeeze the bag and listen at the chest and the epigastric area; breath sounds should be equal at the 2 lung bases and 2 apices.</li><li>To correct a right mainstem tube, deflate the cuff, <b>pull the tube back a few centimeters</b> and listen again until breath sounds are equal.</li><li>Make sure both lungs are ventilated and keep monitoring vital signs and <b>oxygenation</b>; advancing the tube would worsen the misplacement.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-74.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Advance the tube further into the trachea.</b> pushes it further into the right bronchus. <b>Inflate the cuff more to ensure a better seal.</b> does not change where the tip sits. <b>Remove the tube and reintubate</b> is for esophageal intubation or a displaced tube; a mainstem tube is still in the trachea and only needs pulling back.</p><p class=\"rx-pearl\"><i>Louder on the right = right mainstem: pull back and listen again.</i></p>",
+  "also_rx": {
+   "P27a-29": "",
+   "S25-59": ""
+  },
+  "rx_src": [
+   "centimeters",
+   "displaced",
+   "esophageal"
+  ]
+ },
+ "P27a-9": {
+  "rx": "<p class=\"rx-star\">★ <b>Nasopharyngeal airway</b> — the NPA is suitable for <b>conscious</b>, semi-conscious and unconscious patients, even with an intact <b>gag reflex</b>.</p><ul><li>It relieves airway obstruction in a patient with an intact gag reflex, where the <b>oropharyngeal airway</b> is contraindicated because it elicits gagging.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Oropharyngeal airway</b> is contraindicated in a conscious or semi-conscious patient because it provokes gagging. <b>Laryngeal mask airway</b> and <b>Supraglottic airway</b> (the generic name of the LMA) are advanced airways placed after induction of anesthesia, not in an awake patient.</p><p class=\"rx-pearl\"><i>Awake or gag reflex intact = NPA, not OPA.</i></p>",
+  "also_rx": {
+   "P27b-54": "",
+   "S25-43": ""
+  },
+  "rx_src": [
+   "anesthesia",
+   "contraindicated",
+   "indicated",
+   "induction",
+   "semi-conscious",
+   "unconscious"
+  ]
+ },
+ "S29-53": {
+  "rx": "<p class=\"rx-star\">★ <b>Tip of the nose to the tragus of the ear</b> — the NPA is measured from the <b>nostril</b> to the <b>tragus</b> of the ear (earlobe).</p><ul><li>The NPA is used in <b>conscious, semi-conscious or unconscious</b> patients with a gag reflex.</li><li>The <b>OPA</b> is sized instead from the corner of the mouth to the angle of the jaw.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-53.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Bridge of the nose to the angle of the mandible</b> is not a sizing method. <b>Corner of the mouth to the angle of the jaw</b> sizes the OPA. <b>Tip of the chin to the earlobe</b> is not a sizing method.</p><p class=\"rx-pearl\"><i>NPA: nostril to tragus; OPA: corner of the mouth to the angle of the jaw.</i></p>",
+  "also_rx": {
+   "S25-40": ""
+  },
+  "rx_src": [
+   "incorrect"
+  ]
+ },
+ "S29-59": {
+  "rx": "<p class=\"rx-star\">★ <b>1 breath every 5 to 6 seconds</b> — about <b>10–12 breaths per minute</b>, for any device and any age.</p><ul><li>Too-rapid ventilation increases the risk of <b>gastric insufflation</b> and <b>aspiration</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-59.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>1 breath every 1 to 2 seconds</b> is excessively rapid. <b>1 breath every 10 to 12 seconds</b> is too slow, about 5–6 breaths/min. <b>1 breath every 20 seconds</b> is extremely inadequate, only 3 breaths/min.</p><p class=\"rx-pearl\"><i>Rescue breathing: 1 breath every 5–6 seconds (10–12 per minute).</i></p>",
+  "also_rx": {
+   "P27b-62": ""
+  },
+  "rx_src": [
+   "13",
+   "3",
+   "approximately",
+   "aspiration",
+   "corresponds",
+   "excessively",
+   "extremely",
+   "inadequate",
+   "incorrect",
+   "increases",
+   "insufflation"
+  ]
+ },
+ "S29-81": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — bag-mask ventilation is the <b>cornerstone of basic airway management</b>, providing essential <b>oxygenation and ventilation</b> to patients who cannot breathe adequately on their own.</p><ul><li>It is a <b>lifesaving skill</b> that every healthcare worker must be proficient in.</li><li>Basic airway steps: <b>suction</b> secretions, inspect for foreign bodies (e.g. dentures), then watch for visible <b>chest rise</b> or assist breathing with bag-mask ventilation; no chest rise can mean an obstruction, most commonly the tongue falling backwards in a patient who is asleep, sedated or under general anesthesia.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S29-59.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not False: False would demote the one airway skill the trans says every healthcare worker must have.</b></p><p class=\"rx-pearl\"><i>Bag-mask ventilation is the basic airway skill every healthcare worker needs.</i></p>",
+  "also_rx": {
+   "S25-33": ""
+  },
+  "rx_src": [
+   "breathing",
+   "essential",
+   "life-saving",
+   "lifesaving",
+   "oxygenation",
+   "proficient",
+   "spontaneous"
+  ]
+ },
+ "S28-46": {
+  "rx": "<p class=\"rx-star\">★ <b>6-8x deep breathing with 100% oxygen for 1 minute</b> — when there is no time for <b>3 minutes</b> of tidal breathing on 100% O₂, <b>vital capacity breaths</b> over 1 minute are used.</p><ul><li>Both methods use <b>100% oxygen</b> to denitrogenate the lungs and build an oxygen reserve; room air is not enough.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-46.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>30 seconds tidal breathing with 100% oxygen</b> is too short and not as effective; tidal breathing needs 3 minutes. <b>3-5 minutes tidal breathing at room air</b> and <b>1 minute vital capacity breathing at room air</b> use only <b>21% oxygen</b>, which does not give sufficient oxygenation.</p><p class=\"rx-pearl\"><i>Preoxygenate with 100% O₂: 3 minutes of tidal breathing, or 6–8 deep breaths in 1 minute.</i></p>",
+  "also_rx": {
+   "P27a-1": ""
+  },
+  "rx_src": [
+   "2",
+   "21",
+   "denitrogenate"
+  ]
+ },
+ "S28-48": {
+  "rx": "<p class=\"rx-star\">★ <b>Manual extraction after visualization</b> — only remove a foreign body you can <b>see</b>, to avoid further complications.</p><ul><li>The same rule applies to any airway <b>foreign body</b>, such as a dislodged denture: <b>visualize</b> it first, then extract it.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-46.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Vigorous suctioning</b> can push or lose the tooth and injure the airway. <b>Blind finger sweep</b> may push it deeper down the oropharynx. <b>Continuous bag-mask ventilation</b> would blow the tooth further into the airway.</p><p class=\"rx-pearl\"><i>Dislodged tooth: see it, then remove it by hand.</i></p>",
+  "also_rx": {
+   "P27a-3": ""
+  },
+  "rx_src": [
+   "oropharynx"
+  ]
+ },
+ "S28-67": {
+  "rx": "<p class=\"rx-star\">★ <b>I</b> — in Cormack-Lehane <b>grade I</b> the whole <b>glottic opening</b> (the vocal cords, an inverted V) and the <b>epiglottis</b> are seen.</p><ul><li>The <b>Cormack-Lehane</b> grade describes how much of the larynx is seen at <b>laryngoscopy</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Grade</th><th>What is seen</th></tr></thead><tbody><tr><td><b>I</b></td><td>Whole glottic opening and epiglottis</td></tr><tr><td><b>II</b></td><td>Only the <b>posterior</b> part of the glottic opening</td></tr><tr><td><b>III</b></td><td>Epiglottis only, <b>no glottic opening</b></td></tr><tr><td><b>IV</b></td><td>Neither; only the <b>base of the tongue</b></td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-67.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>“II”</b> shows only the posterior part of the glottic opening. <b>“III”</b> shows the epiglottis but no glottic opening. <b>“IV”</b> shows neither, only the base of the tongue.</p><p class=\"rx-pearl\"><i>Grade I = whole glottis and epiglottis seen.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "cormack-lehane",
+   "posterior"
+  ]
+ },
+ "S28-69": {
+  "rx": "<p class=\"rx-star\">★ <b>Direct</b> — seeing the <b>vocal cords</b> with your own eyes through the mouth is <b>direct</b> (conventional) laryngoscopy.</p><ul><li><b>Indirect</b> laryngoscopy views the cords through a <b>camera, monitor or scope</b> instead.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-69.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Indirect</b> sees the cords through a camera or monitor, as in video laryngoscopy. <b>Fiberoptic</b> and <b>Flexible</b> are indirect methods that view the cords through a scope, not directly.</p><p class=\"rx-pearl\"><i>Own eyes through the mouth = direct laryngoscopy.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "conventional"
+  ]
+ },
+ "S28-82": {
+  "rx": "<p class=\"rx-star\">★ <b>It protects the airway from blood and secretions during surgery.</b> — the cuffed <b>ETT</b> sits in the trachea and keeps <b>blood</b> and foreign material out of the lungs while the surgeon works in the <b>shared airway</b>.</p><ul><li><b>Tonsillectomy</b> is a procedure that requires general endotracheal anesthesia.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/S28-82.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>It allows spontaneous breathing without airway instrumentation.</b> is the opposite of GETA, which places a tube. <b>It avoids the need for muscle relaxation during induction.</b> is not the reason; relaxants are often given to improve intubating conditions. <b>It eliminates the risk of bronchospasm.</b> is wrong; the ETT is itself a stimulus for bronchospasm.</p><p class=\"rx-pearl\"><i>Shared airway with bleeding = cuffed ETT.</i></p>",
+  "also_rx": {
+   "S25-22": ""
+  },
+  "rx_src": [
+   "conditions",
+   "intubating",
+   "relaxants"
+  ]
+ },
+ "P27a-4": {
+  "rx": "<p class=\"rx-star\">★ <b>displacing the tongue forward.</b> — pushing the forehead back while lifting the chin brings the <b>tongue</b> off the <b>posterior pharynx</b>, relieving the obstruction.</p><ul><li>One hand applies downward pressure on the <b>forehead</b> while the tips of the index and middle fingers of the other hand lift the mandible at the <b>mentum</b>, which lifts the tongue from the posterior pharynx.</li><li>If a <b>cervical spine injury</b> is suspected, the <b>jaw thrust</b> is preferred because it minimizes neck movement while still opening the airway.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>moving the tongue upward.</b> is not what relieves the obstruction; the tongue must come forward. <b>unlocking the temporomandibular joint.</b> is not part of the maneuver; the jaw thrust moves the mandible forward. <b>preventing pooling of secretions.</b> is done by suction, not by positioning.</p><p class=\"rx-pearl\"><i>Head tilt-chin lift = tongue forward, off the pharynx.</i></p>",
+  "also_rx": {
+   "S25-35": ""
+  },
+  "rx_src": [
+   "effectively",
+   "manoeuvre",
+   "minimizes",
+   "obstruction",
+   "positioning",
+   "posterior",
+   "preferred",
+   "suspected",
+   "technique"
+  ]
+ },
+ "P27a-23": {
+  "rx": "<p class=\"rx-star\">★ <b>nasotracheal intubation.</b> — for head and neck surgery, especially oral surgery such as <b>tonsillectomy</b>, the tube goes through the <b>nose</b> to give the surgeon room and better isolation.</p><ul><li>It gives better <b>access and control</b> during the procedure; it is also the preferred technique in adults for <b>maxillofacial surgery</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>laryngeal mask insertion.</b> sits in the hypopharynx where the surgeon works and does not protect against aspiration of blood. <b>oropharyngeal airway insertion.</b> and <b>nasopharyngeal airway insertion.</b> are adjuncts for mask ventilation, not airways for general anesthesia.</p><p class=\"rx-pearl\"><i>Oral or maxillofacial surgery in an adult = nasotracheal tube.</i></p>",
+  "also_rx": {
+   "P27b-68": ""
+  },
+  "rx_src": [
+   "aspiration",
+   "especially",
+   "facilitates",
+   "hypopharynx",
+   "isolation",
+   "procedure",
+   "undergoing",
+   "ventilation"
+  ]
+ },
+ "S28-72": {
+  "rx": "<p class=\"rx-star\">★ <b>at the level just above the carina.</b> — equal breath sounds over both bases and apices mean the tip is in the <b>trachea</b> before the <b>carina</b>, ventilating both lungs.</p><ul><li>Correct positioning ensures effective <b>gas exchange</b> and prevents complications.</li><li>Auscultate both lungs and the <b>epigastric area</b> to confirm placement; louder sounds on one side suggest a <b>mainstem bronchus</b> and need further assessment.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>in the left mainstem bronchus.</b> and <b>in the right mainstem bronchus.</b> would give louder sounds on that side, most often the right. <b>at the esophageal opening.</b> gives gurgling over the epigastrium and no breath sounds.</p><p class=\"rx-pearl\"><i>Equal breath sounds = tip just above the carina.</i></p>",
+  "also_rx": {
+   "S28-72": ""
+  },
+  "rx_src": [
+   "assessment",
+   "auscultate",
+   "complications",
+   "correctly",
+   "effective",
+   "epigastric",
+   "epigastrium",
+   "facilitate",
+   "misplacement",
+   "necessary",
+   "placement",
+   "positioned",
+   "positioning",
+   "potential",
+   "reassessing",
+   "regarding",
+   "technique",
+   "ventilating",
+   "ventilation"
   ]
  }
 }
