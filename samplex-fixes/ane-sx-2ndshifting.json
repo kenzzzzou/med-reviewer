@@ -380,11 +380,32 @@
   ]
  },
  "F28-82": {
-  "rat": [
-   [
-    "B, C and D all have",
-    "The other three options all have"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>The patient shall be continually monitored and treated during transport from the OR to the PACU.</b> — qualified <b>anesthesia personnel</b> attend the transfer, with monitoring (e.g. <b>pulse oximetry</b>, blood pressure) and any needed treatment.</p><ul><li>The anesthesia provider stays responsible until a formal <b>hand-off</b> with a <b>verbal report</b> to qualified PACU staff.</li><li>By law the anesthesiologist cannot leave the patient, even one who seems awake, or they can be charged with <b>abandonment</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Once patient is fit for transfer to the PACU, the anesthesiologists may endorse the case to the OR nurse and leave.</b>, <b>Once at the PACU, members of the anesthesia team may leave as soon as the patient is being seen by the PACU nurses.</b> and <b>The anesthesia team may leave the patient with the OR nurse as long as post-operative instructions are written clearly on the chart.</b> all have the team leave before the hand-off report; the patient must be endorsed to a PACU nurse or another anesthesiologist first, and written instructions do not replace the verbal report.</p><p class=\"rx-pearl\"><i>Monitor during transport and hand over in person.</i></p>",
+  "also_rx": {
+   "F28-82": ""
+  },
+  "rx_src": [
+   "abandonment",
+   "accompany",
+   "anesthesiologist",
+   "complications",
+   "continuous",
+   "detecting",
+   "essential",
+   "explanation",
+   "high-yield",
+   "including",
+   "maintaining",
+   "monitoring",
+   "necessary",
+   "operating",
+   "personnel",
+   "providing",
+   "qualified",
+   "rationalization",
+   "responsible",
+   "transition",
+   "treatment"
   ]
  },
  "C29A-20": {
@@ -9689,6 +9710,694 @@
    "receptors",
    "transduction",
    "transmission"
+  ]
+ },
+ "F28-78": {
+  "rx": "<p class=\"rx-star\">★ <b>Recognition that many preventable deaths occurred immediately following anesthesia</b> — that is how the <b>PACU</b>, the old <b>recovery room</b>, came to be.</p><ul><li>PACUs were set up in the mid-20th century after it was realized that many serious complications and deaths happened in the <b>immediate postoperative period</b>, in unsupervised or poorly monitored settings.</li><li>Dedicated recovery areas with <b>trained staff</b> and <b>monitoring</b> sharply reduced these preventable incidents.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Observation that many patients have delayed emergence</b> is one PACU problem but not the reason the unit exists. <b>Identification of a space where patients can rest after surgery</b> understates it; the PACU is for safety and close monitoring, not just rest. <b>Provision of an area where high risk patients can be taken cared of until they recover from their diseases.</b> is wrong because the PACU is for recovery from anesthesia and surgery, not for treating underlying diseases.</p><p class=\"rx-pearl\"><i>The PACU exists because deaths right after anesthesia were preventable.</i></p>",
+  "also_rx": {
+   "F28-78": ""
+  },
+  "rx_src": [
+   "20",
+   "centralized",
+   "complications",
+   "dedicated",
+   "development",
+   "environments",
+   "establishing",
+   "explanation",
+   "high-yield",
+   "hospitals",
+   "immediate",
+   "inadequately",
+   "incidents",
+   "intensive",
+   "life-saving",
+   "long-term",
+   "management",
+   "monitored",
+   "monitoring",
+   "morbidity",
+   "mortality",
+   "occurrence",
+   "postoperative",
+   "primarily",
+   "qualified",
+   "rationalization",
+   "realization",
+   "recovering",
+   "significant",
+   "significantly",
+   "specifically",
+   "underlying",
+   "understates",
+   "unsupervised"
+  ]
+ },
+ "F28-81": {
+  "rx": "<p class=\"rx-star\">★ <b>35 year-old obese post nephrectomy who cannot sustain wakefulness 1 hour after admission at the PACU</b> — <b>delayed emergence</b> is failure to regain consciousness within the expected time after <b>general anesthesia</b>.</p><ul><li>The expected time is typically within <b>60–90 minutes</b> after the anesthetics are stopped; delayed emergence is not complications that show late in recovery.</li><li>Causes include <b>residual drug effect</b> (the most common), metabolic and neurological causes, and <b>hypothermia</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>An irritable neonate who has been in the PACU for 2 hours crying incessantly</b> is awake, so there is no delayed emergence. <b>6 year-old post herniorrhaphy who has a dermatomal block of T6 8 hours postoperatively</b> has a persisting regional block, not a failure to awaken; a block lasting beyond 6 hours raises the question of a hematoma instead. <b>26 year-old post Caesarean section who intermittently wakes up but complains of still being sleepy 2 hours after the procedure.</b> is regaining consciousness, only slowly, which can be within normal recovery.</p><p class=\"rx-pearl\"><i>Not awake an hour after general anesthesia = delayed emergence.</i></p>",
+  "also_rx": {
+   "F28-81": ""
+  },
+  "rx_src": [
+   "60",
+   "90",
+   "anesthesia",
+   "anesthetic",
+   "anesthetics",
+   "consciousness",
+   "definition",
+   "depending",
+   "discontinuation",
+   "especially",
+   "experiencing",
+   "explanation",
+   "high-yield",
+   "hypothermia",
+   "inability",
+   "including",
+   "intermittent",
+   "metabolic",
+   "neurological",
+   "persisting",
+   "rationalization",
+   "regaining",
+   "sleepiness",
+   "techniques",
+   "timeframe",
+   "typically"
+  ]
+ },
+ "F28-85": {
+  "rx": "<p class=\"rx-star\">★ <b>Temperature</b> — at least <b>one temperature</b> measurement must be obtained and documented in the PACU, because patients can become <b>hypothermic</b> or hyperthermic.</p><ul><li><b>Pulse oximetry</b> and ECG run continuously, and BP, HR and RR are taken <b>every 5 minutes for 15 minutes</b> or until stable, then every 15 minutes.</li><li>Temperature is not taken every 15 minutes like the other vital signs; it is documented at least once, usually on arrival.</li><li>Pain, nausea, hydration and output, and the level of consciousness are assessed as well.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Blood Pressure</b> is taken repeatedly, not once. <b>Pulse oximetry</b> is continuous. <b>Pain</b> is assessed at regular intervals, not documented just once.</p><p class=\"rx-pearl\"><i>PACU: temperature at least once; the rest continuously or every few minutes.</i></p>",
+  "also_rx": {
+   "F28-85": ""
+  },
+  "rx_src": [
+   "15",
+   "2",
+   "5",
+   "assessment",
+   "consciousness",
+   "continuous",
+   "continuously",
+   "documentation",
+   "explanation",
+   "frequently",
+   "high-yield",
+   "hydration",
+   "hyperthermia",
+   "hypothermia",
+   "initially",
+   "intermittently",
+   "intervals",
+   "measurement",
+   "monitoring",
+   "parameter",
+   "periodically",
+   "postoperatively",
+   "rationalization",
+   "repeatedly",
+   "respiratory",
+   "saturation",
+   "thereafter",
+   "typically"
+  ]
+ },
+ "F28-55": {
+  "rx": "<p class=\"rx-star\">★ <b>Decreased duration of exposure</b> — the longer the exposure, the greater the total <b>tissue uptake</b> and the slower the emergence, so a shorter exposure speeds it.</p><ul><li>Emergence from IV anesthesia depends on how quickly the drug leaves the brain, through <b>metabolism</b> and <b>redistribution</b>; a shorter infusion leaves less drug accumulated in peripheral tissues.</li><li>The same holds for <b>inhalational</b> agents: a shorter exposure hastens emergence, and emergence speed is directly proportional to <b>alveolar ventilation</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Increased concentration of the drug</b> raises the total dose and delays emergence. <b>Increased blood solubility</b> is an inhaled-agent concept and slows both onset and emergence. <b>Decreased respiratory rate</b> is hypoventilation, which delays emergence from inhaled agents and does not clear IV ones.</p><p class=\"rx-pearl\"><i>Shorter exposure = faster emergence.</i></p>",
+  "also_rx": {
+   "F28-55": ""
+  },
+  "rx_src": [
+   "accumulation",
+   "administered",
+   "anesthetic",
+   "anesthetics",
+   "continuous",
+   "determined",
+   "eliminated",
+   "elimination",
+   "explanation",
+   "generally",
+   "high-yield",
+   "hypoventilation",
+   "influenced",
+   "metabolism",
+   "particularly",
+   "peripheral",
+   "primarily",
+   "proportional",
+   "rationalization",
+   "redistribution",
+   "respiration",
+   "typically",
+   "ventilation"
+  ]
+ },
+ "F28-56": {
+  "rx": "<p class=\"rx-star\">★ <b>metabolism and elimination.</b> — after a long infusion the peripheral tissues are <b>saturated</b>, so recovery depends on how fast the liver and kidneys clear the drug: the <b>context-sensitive half-time</b>.</p><ul><li>Recovery from most IV agents is normally by <b>redistribution</b> away from the brain, but as the total dose rises, termination of action depends more and more on metabolism and elimination.</li><li>The same applies after 4 hours of <b>total intravenous anesthesia</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>redistribution.</b> governs recovery after a single dose or a short infusion, not after six hours. <b>alveolar ventilation.</b> is how inhaled agents are cleared, not IV ones. <b>duration of anesthesia.</b> is what saturated the tissues, not the route of recovery.</p><p class=\"rx-pearl\"><i>Long infusion = recovery by metabolism and elimination.</i></p>",
+  "also_rx": {
+   "F28-56": ""
+  },
+  "rx_src": [
+   "administered",
+   "anesthetics",
+   "compartments",
+   "context-sensitive",
+   "dependence",
+   "effective",
+   "eliminated",
+   "explanation",
+   "half-time",
+   "high-yield",
+   "increasingly",
+   "influencing",
+   "metabolized",
+   "peripheral",
+   "primarily",
+   "prolonged",
+   "rationalization",
+   "saturated",
+   "saturation",
+   "termination"
+  ]
+ },
+ "F28-57": {
+  "rx": "<p class=\"rx-star\">★ <b>the anesthesiologist's assistant.</b> — qualified <b>anesthesia personnel</b> must attend the transfer to the PACU, whatever the patient’s state of <b>wakefulness</b>.</p><ul><li>Transport needs continuous monitoring by someone familiar with the patient’s anesthetic and surgical course and able to manage <b>immediate complications</b>: the anesthesia provider or another member of the <b>anesthesia care team</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>the scrub nurse.</b> works in the sterile field and is not responsible for transport. <b>his relatives.</b> are not medically trained. <b>an intern.</b> is not part of the anesthesia team that gave the anesthetic.</p><p class=\"rx-pearl\"><i>Transfer to the PACU = anesthesia personnel, always.</i></p>",
+  "also_rx": {
+   "F28-57": ""
+  },
+  "rx_src": [
+   "accompany",
+   "anesthesia",
+   "anesthetic",
+   "appropriate",
+   "complications",
+   "continuous",
+   "explanation",
+   "high-yield",
+   "immediate",
+   "individual",
+   "medically",
+   "monitoring",
+   "personnel",
+   "postoperative",
+   "potential",
+   "professional",
+   "qualified",
+   "rationalization",
+   "responsibility",
+   "responsible",
+   "themselves",
+   "transport",
+   "treatment",
+   "typically",
+   "wakefulness"
+  ]
+ },
+ "F28-58": {
+  "rx": "<p class=\"rx-star\">★ <b>Duration of the operation</b> — it affects <b>fluid requirements</b>, the risk of <b>hypothermia</b> and the stress response, so it belongs in the hand-off.</p><ul><li>The <b>verbal report</b> covers the relevant preoperative history, the anesthetic (type, drugs, level of block), the surgery (procedure, duration, complications), intraoperative events, vital signs, fluid balance, expected problems, anticipated medication needs and the post-anesthesia orders.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Menstrual history</b> has no bearing on recovery unless related to the surgery. <b>History of present illness</b> is part of the preoperative record and matters less than what happened during the operation. <b>Amount of professional fees</b> is administrative.</p><p class=\"rx-pearl\"><i>Hand-off = anesthetic, surgery and what to expect next.</i></p>",
+  "also_rx": {
+   "F28-58": ""
+  },
+  "rx_src": [
+   "administrative",
+   "anesthetic",
+   "anticipated",
+   "complications",
+   "continuity",
+   "essential",
+   "explanation",
+   "generally",
+   "high-yield",
+   "hypothermia",
+   "immediate",
+   "important",
+   "influence",
+   "information",
+   "intraoperative",
+   "irrelevant",
+   "management",
+   "medication",
+   "post-anesthesia",
+   "postoperative",
+   "potential",
+   "preoperative",
+   "procedure",
+   "rationalization",
+   "requirements"
+  ]
+ },
+ "F28-59": {
+  "rx": "<p class=\"rx-star\">★ <b>Patency of airway</b> — the first priority on arrival is a <b>patent airway</b> and adequate ventilation, since respiratory complications are among the most common and critical.</p><ul><li>Airway patency, <b>vital signs</b>, <b>oxygenation</b> and <b>level of consciousness</b> are assessed immediately; checking the airway first prevents hypoxia and respiratory arrest.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Fullness of diaper</b> belongs to the later check on hydration and output. <b>wound dressing</b> is part of the assessment for surgical bleeding, after the airway. <b>patient's personal belongings</b> is not a clinical assessment.</p><p class=\"rx-pearl\"><i>PACU arrival: airway first.</i></p>",
+  "also_rx": {
+   "F28-59": ""
+  },
+  "rx_src": [
+   "assessing",
+   "assessment",
+   "breathing",
+   "complications",
+   "consciousness",
+   "explanation",
+   "high-yield",
+   "hydration",
+   "immediate",
+   "important",
+   "management",
+   "non-clinical",
+   "oxygenation",
+   "postoperative",
+   "rationalization",
+   "respiratory",
+   "secondary",
+   "ventilation"
+  ]
+ },
+ "F28-60": {
+  "rx": "<p class=\"rx-star\">★ <b>Blood pressure</b> — the <b>sympathetic block</b> of a spinal or epidural causes <b>vasodilation</b>, a fall in systemic vascular resistance and <b>hypotension</b>.</p><ul><li>Blood pressure is the vital sign most directly affected and needs close monitoring and management.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Heart Rate</b> can fall when the T1–T4 cardioaccelerator fibers are blocked, but it changes after the blood pressure. <b>SpO2</b> and <b>ECG</b> are monitored in every PACU patient and are not what a neuraxial block most affects.</p><p class=\"rx-pearl\"><i>After a spinal or epidural, watch the blood pressure.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "4",
+   "cardioaccelerator",
+   "complication",
+   "continuously",
+   "explanation",
+   "high-yield",
+   "hypotension",
+   "important",
+   "indicated",
+   "management",
+   "monitoring",
+   "neuraxial",
+   "rationalization",
+   "requirement",
+   "requiring",
+   "resistance",
+   "respiratory",
+   "saturation",
+   "secondary",
+   "significantly",
+   "sympathetic",
+   "universal",
+   "vasodilation"
+  ]
+ },
+ "F28-61": {
+  "rx": "<p class=\"rx-star\">★ <b>PONV.</b> — <b>postoperative nausea and vomiting</b> is the most common immediate complication after general anesthesia, in about <b>30%</b> or more of patients.</p><ul><li>Its incidence has fallen with modern anesthetic techniques and <b>antiemetics</b>, but it is still the commonest.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>hypotension.</b> is the commonest circulatory complication but not the commonest overall. <b>hypothermia.</b> and <b>agitation.</b> are frequent too, and the trans calls agitation uncommon.</p><p class=\"rx-pearl\"><i>Commonest PACU complication = PONV.</i></p>",
+  "also_rx": {
+   "F28-61": ""
+  },
+  "rx_src": [
+   "30",
+   "anesthetic",
+   "antiemetics",
+   "circulatory",
+   "commonest",
+   "decreased",
+   "encountered",
+   "explanation",
+   "frequently",
+   "high-yield",
+   "incidence",
+   "postoperative",
+   "rationalization",
+   "techniques"
+  ]
+ },
+ "F28-62": {
+  "rx": "<p class=\"rx-star\">★ <b>Shivering</b> — intense shivering causes steep rises in <b>oxygen consumption</b>, CO₂ production and <b>cardiac output</b>, which a patient with cardiac risk tolerates poorly.</p><ul><li>The extra <b>myocardial oxygen demand</b> can exceed supply and cause ischemia and infarction.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Hypertension</b>, <b>Diabetes mellitus</b> and <b>Age</b> are standing risk factors for coronary disease, but the acute event followed the shivering.</p><p class=\"rx-pearl\"><i>Postoperative shivering can tip a cardiac patient into ischemia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "cardiovascular",
+   "conditions",
+   "consumption",
+   "explanation",
+   "high-yield",
+   "impairment",
+   "increased",
+   "increases",
+   "metabolic",
+   "physiological",
+   "postoperative",
+   "potentially",
+   "predisposing",
+   "production",
+   "rationalization",
+   "significantly",
+   "tolerates",
+   "underlying"
+  ]
+ },
+ "F28-63": {
+  "rx": "<p class=\"rx-star\">★ <b>myocardial ischemia.</b> — the circulatory complications the trans lists for the PACU are <b>hypotension</b>, <b>hypertension</b> and <b>arrhythmias</b>.</p><ul><li>Myocardial ischemia is the one considered less common in this setting.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>arrhythmia.</b>, <b>hypotension.</b> and <b>hypertension.</b> are each one of the three, so none is the exception.</p><p class=\"rx-pearl\"><i>PACU circulatory complications: hypotension, hypertension, arrhythmias.</i></p>",
+  "also_rx": {
+   "F28-63": "<p class=\"rx-star\">★ <b>Chest pain</b> — not among the three common circulatory complications (hypotension, hypertension, arrhythmias).</p>"
+  },
+  "rx_src": [
+   "anesthesia",
+   "arrhythmias",
+   "circulatory",
+   "complication",
+   "considered",
+   "exception",
+   "explanation",
+   "high-yield"
+  ]
+ },
+ "F28-65": {
+  "rx": "<p class=\"rx-star\">★ <b>Accompanied by a responsible adult</b> — after anesthesia every outpatient must go home with a <b>responsible adult</b> who will stay overnight, and both get <b>written</b> postoperative instructions.</p><ul><li>The adult helps the patient and watches for <b>delayed complications</b>; verbal and written discharge instructions are given.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Accomplished satisfaction survey</b> is not a safety requirement. <b>Purchased his take home medications</b> matters for ongoing care but is not a prerequisite for discharge. <b>Discharged by a responsible PACU nurse</b> is wrong as put: home readiness is a qualified anesthesia provider’s responsibility, though the authority may be delegated to a nurse applying approved criteria.</p><p class=\"rx-pearl\"><i>No outpatient goes home alone.</i></p>",
+  "also_rx": {
+   "F28-65": ""
+  },
+  "rx_src": [
+   "anesthesia",
+   "authority",
+   "complications",
+   "continued",
+   "delegated",
+   "explanation",
+   "high-yield",
+   "important",
+   "instructions",
+   "medicines",
+   "overnight",
+   "postoperative",
+   "prerequisite",
+   "qualified",
+   "rationalization",
+   "readiness",
+   "receiving",
+   "responsibility",
+   "take-home"
+  ]
+ },
+ "F28-79": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — the period right after surgery carries an increased incidence of potentially life-threatening <b>respiratory</b> and <b>circulatory</b> complications, so the PACU needs heightened vigilance.</p><ul><li>Risks come from <b>residual anesthetic</b> effects, surgical stress and comorbidities: airway obstruction, hypoventilation, apnea and hypoxia; hypotension, hypertension, arrhythmias and myocardial ischemia.</li><li><b>30–50%</b> of otherwise normal patients desaturate during transport alone; constant monitoring by trained staff catches these events early.</li></ul><p class=\"rx-why\"><b>Why not False: False would treat the PACU as a waiting area rather than a monitored unit.</b></p><p class=\"rx-pearl\"><i>PACU = constant monitoring, because airway and circulation can fail.</i></p>",
+  "also_rx": {
+   "F28-79": ""
+  },
+  "rx_src": [
+   "30",
+   "50",
+   "anesthetics",
+   "arrhythmias",
+   "comorbidities",
+   "desaturate",
+   "detection",
+   "essential",
+   "explanation",
+   "heightened",
+   "high-yield",
+   "hypertension",
+   "hypotension",
+   "hypoventilation",
+   "immediate",
+   "importantly",
+   "incidence",
+   "increased",
+   "life-threatening",
+   "management",
+   "myocardial",
+   "obstruction",
+   "otherwise",
+   "postoperative",
+   "pre-existing",
+   "transport",
+   "vigilance"
+  ]
+ },
+ "F28-84": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — the patient is accompanied and endorsed by the <b>anesthesia care team</b>, and supervising recovery is the responsibility of the <b>anesthesiologist</b> who gave the anesthetic.</p><ul><li>Other specialists, such as the internist who gave <b>clearance</b>, are consulted for specific problems.</li></ul><p class=\"rx-why\"><b>Why not True: True would hand immediate post-anesthesia care to a physician who was not in the operating room.</b></p><p class=\"rx-pearl\"><i>PACU supervision = the anesthesiologist.</i></p>",
+  "also_rx": {
+   "F28-84": ""
+  },
+  "rx_src": [
+   "accompanied",
+   "administered",
+   "anesthesia",
+   "anesthesiologist",
+   "anesthetic",
+   "assessing",
+   "consulted",
+   "explanation",
+   "high-yield",
+   "immediate",
+   "management",
+   "operating",
+   "physician",
+   "post-anesthesia",
+   "postoperative",
+   "qualified",
+   "recovering",
+   "specialists"
+  ]
+ },
+ "F28-80": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — emergence speed is directly proportional to <b>alveolar ventilation</b>, so <b>hyperventilation</b> breathes the agent off faster and <b>hastens</b> emergence.</p><ul><li>Inhaled agents are eliminated mainly through the lungs; it is <b>hypoventilation</b> that delays emergence.</li></ul><p class=\"rx-why\"><b>Why not True: True reverses the relationship between ventilation and emergence from inhaled agents.</b></p><p class=\"rx-pearl\"><i>Breathe more, wake faster.</i></p>",
+  "also_rx": {
+   "F28-80": ""
+  },
+  "rx_src": [
+   "anesthetic",
+   "elimination",
+   "explanation",
+   "hastening",
+   "high-yield",
+   "hypoventilation",
+   "increased",
+   "increases",
+   "pressures",
+   "primarily",
+   "proportional",
+   "relationship",
+   "ventilation"
+  ]
+ },
+ "F28-86": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — before the patient is fully awake, pain may show as postoperative <b>restlessness</b> or <b>agitation</b>.</p><ul><li>A drowsy or sedated patient cannot report pain, so look for non-verbal signs: restlessness, agitation, <b>grimacing</b>, moaning, guarding, or a rise in heart rate or blood pressure.</li><li>Pain must be addressed before any <b>sedation</b> is given for agitation.</li></ul><p class=\"rx-why\"><b>Why not False: False would leave pain unrecognized in a patient who cannot yet say so.</b></p><p class=\"rx-pearl\"><i>Agitated and drowsy: think pain first.</i></p>",
+  "also_rx": {
+   "F28-86": ""
+  },
+  "rx_src": [
+   "addressed",
+   "communicated",
+   "explanation",
+   "grimacing",
+   "high-yield",
+   "increased",
+   "non-verbal",
+   "postoperative",
+   "recovering",
+   "unlooked-for"
+  ]
+ },
+ "F28-87": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — nearly all anesthetics decrease <b>sympathetic tone</b>, which blunts the <b>vasoconstriction</b> the body uses to conserve heat.</p><ul><li>Volatile and many IV agents reduce sympathetic activity in a <b>dose-dependent</b> way, so patients lose heat, become <b>hypothermic</b> and shiver.</li></ul><p class=\"rx-why\"><b>Why not False: False would credit the anesthetized patient with an intact heat-conserving response.</b></p><p class=\"rx-pearl\"><i>Anesthesia blocks heat-conserving vasoconstriction.</i></p>",
+  "also_rx": {
+   "F28-87": ""
+  },
+  "rx_src": [
+   "activation",
+   "anesthetic",
+   "anesthetized",
+   "dose-dependent",
+   "explanation",
+   "heat-conserving",
+   "high-yield",
+   "intravenous",
+   "particularly",
+   "vasoconstriction"
+  ]
+ },
+ "F28-88": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — <b>paradoxical</b> (seesaw) movement of the chest and abdomen marks <b>near-total or total obstruction</b>; partial obstruction is <b>sonorous</b>, with snoring and audible air exchange.</p><ul><li>In paradoxical breathing the chest and abdomen move in opposite directions as the diaphragm contracts against an obstructed airway; it is also seen in <b>flail chest</b>.</li></ul><p class=\"rx-why\"><b>Why not True: True would attach the paradoxical pattern to partial obstruction, when it marks the loss of airflow in near-total obstruction.</b></p><p class=\"rx-pearl\"><i>Snoring = partial obstruction; seesaw breathing = near-total obstruction.</i></p>",
+  "also_rx": {
+   "F28-88": ""
+  },
+  "rx_src": [
+   "associated",
+   "conditions",
+   "considered",
+   "contracts",
+   "diaphragm",
+   "diaphragmatic",
+   "directions",
+   "explanation",
+   "forcefully",
+   "high-yield",
+   "near-total",
+   "obstructed",
+   "particularly",
+   "respiration",
+   "respiratory",
+   "statement"
+  ]
+ },
+ "F28-64": {
+  "rx": "<div class=\"rx-note\">Check: the trans gives the Aldrete score as the PACU discharge score without naming the ward as the destination. ✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Aldrete Recovery Score</b> — it scores <b>color</b>, respiration, circulation, <b>consciousness</b> and <b>activity</b> to decide discharge from the PACU.</p><ul><li>The <b>PADSS</b> is the score for discharge home after outpatient surgery.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Score</th><th>Used for</th><th>Items</th></tr></thead><tbody><tr><td><b>Aldrete</b></td><td>Discharge from the <b>PACU</b></td><td>Color, respiration, circulation, consciousness, activity (oxygenation replaces color in the modified version)</td></tr><tr><td><b>PADSS</b></td><td>Discharge <b>home</b> after outpatient surgery (score of 9 or more)</td><td>Vital signs, activity, nausea and vomiting, <b>pain</b>, surgical bleeding</td></tr><tr><td><b>Bromage</b></td><td>Motor block after regional anesthesia</td><td>Movement of the legs, knees and feet</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Post Anesthesia Discharge Scoring System</b> assesses home readiness after outpatient surgery. <b>Bromage Score</b> measures motor block after regional anesthesia. <b>Ramsay Score</b> is a sedation scale and is not in the trans list of discharge scores.</p><p class=\"rx-pearl\"><i>Leaving the PACU: Aldrete. Going home: PADSS.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "circulation",
+   "consciousness",
+   "destination",
+   "outpatient",
+   "oxygenation",
+   "readiness",
+   "respiration"
+  ]
+ },
+ "F28-66": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>Pain</b> — the <b>PADSS</b> scores vital signs, activity, <b>nausea and vomiting</b>, pain and <b>surgical bleeding</b>; 9 or more is needed to go home.</p><ul><li>Color, respiration and consciousness belong to the <b>Aldrete</b> score.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Score</th><th>Used for</th><th>Items</th></tr></thead><tbody><tr><td><b>Aldrete</b></td><td>Discharge from the <b>PACU</b></td><td>Color, respiration, circulation, consciousness, activity (oxygenation replaces color in the modified version)</td></tr><tr><td><b>PADSS</b></td><td>Discharge <b>home</b> after outpatient surgery (score of 9 or more)</td><td>Vital signs, activity, nausea and vomiting, <b>pain</b>, surgical bleeding</td></tr><tr><td><b>Bromage</b></td><td>Motor block after regional anesthesia</td><td>Movement of the legs, knees and feet</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Color</b>, <b>Respiration</b> and <b>Consciousness</b> are criteria of the original Aldrete score, not of PADSS.</p><p class=\"rx-pearl\"><i>PADSS includes pain; Aldrete does not.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "9"
+  ]
+ },
+ "F28-83": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>False</b> — on arrival the patient is re-evaluated and a <b>verbal report</b> is given to the responsible <b>PACU nurse</b> by the team member who came along.</p><ul><li>The anesthesia team must stay until the <b>hand-off</b> is done; written instructions alone are not enough, and leaving early counts as <b>abandonment</b>.</li></ul><p class=\"rx-why\"><b>Why not True: True would allow a hand-off by chart alone.</b></p><p class=\"rx-pearl\"><i>Hand over in person, then leave.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "abandonment",
+   "accompanied",
+   "anesthesiologist",
+   "re-evaluated",
+   "responsible"
+  ]
+ },
+ "F28-89": {
+  "rx": "<div class=\"rx-note\">✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>False</b> — home readiness does not mean fitness to <b>drive</b>; complete <b>psychomotor recovery</b> often takes <b>24 to 72 hours</b>.</p><ul><li>The patient must go home with a <b>responsible adult</b>.</li></ul><p class=\"rx-why\"><b>Why not True: True would let a patient drive while still impaired enough to need an escort overnight.</b></p><p class=\"rx-pearl\"><i>Discharged after anesthesia: no driving, go with an adult.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "24",
+   "72",
+   "anesthesia",
+   "discharged",
+   "overnight",
+   "psychomotor",
+   "readiness",
+   "responsible",
+   "themselves"
+  ]
+ },
+ "F28-90": {
+  "rx": "<div class=\"rx-note\">Check: the trans does not spell out the admission rule for monitored anesthesia care with no drug given. ✎ Rationale written for this bank.</div><p class=\"rx-star\">★ <b>False</b> — any procedure under <b>anesthesia care</b>, monitoring included, ends in the <b>PACU</b>, so a patient monitored throughout is still admitted and <b>observed</b>.</p><ul><li>This is <b>monitored anesthesia care</b>, and it carries the same period of observation.</li></ul><p class=\"rx-why\"><b>Why not True: True would skip the observation period the PACU exists for.</b></p><p class=\"rx-pearl\"><i>Monitored by anesthesia = recovered in the PACU.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "admission",
+   "anesthesia",
+   "monitoring",
+   "observation",
+   "requiring"
+  ]
+ },
+ "F27-49": {
+  "rx": "<div class=\"rx-note\">Check: the trans does not name this exception; it says the PACU receives patients after procedures requiring anesthesia.</div><p class=\"rx-star\">★ <b>Post excision of lipoma under local anesthesia given by the surgeon</b> — with no <b>anesthesia care team</b> involved, the patient usually recovers in a standard area or the ward, not the <b>PACU</b>.</p><ul><li>The PACU receives patients recovering from <b>general</b>, <b>regional</b> or <b>monitored anesthesia care</b> or sedation, or after procedures needing close monitoring.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>Fully awake patient after spinal anesthesia</b> still needs watching for hypotension, regression of the block and complications such as PDPH. <b>Patient given total intravenous anesthesia during endoscopy</b> had a general anesthetic. <b>Patient who underwent minor surgery, was not given any anesthetic but was monitored by the anesthesiologist throughout the procedure</b> had monitored anesthesia care, which is still admitted.</p><p class=\"rx-pearl\"><i>No anesthesia team involved = no PACU needed.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "complications",
+   "especially",
+   "exception",
+   "explanation",
+   "high-yield",
+   "hypotension",
+   "infiltrated",
+   "intensive",
+   "monitoring",
+   "observation",
+   "postoperative",
+   "potential",
+   "procedures",
+   "rationalization",
+   "receiving",
+   "recovering",
+   "regression",
+   "requiring",
+   "typically"
+  ]
+ },
+ "F27-59": {
+  "rx": "<p class=\"rx-star\">★ <b>Post Anesthesia Discharge Scoring System</b> — the <b>PADSS</b> was developed to assess <b>home readiness</b> after <b>outpatient</b> surgery; a score of 9 or more is required.</p><ul><li>The Aldrete and modified Aldrete scores judge readiness to leave the PACU (Phase I) for Phase II recovery or the ward.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Score</th><th>Used for</th><th>Items</th></tr></thead><tbody><tr><td><b>Aldrete</b></td><td>Discharge from the <b>PACU</b></td><td>Color, respiration, circulation, consciousness, activity (oxygenation replaces color in the modified version)</td></tr><tr><td><b>PADSS</b></td><td>Discharge <b>home</b> after outpatient surgery (score of 9 or more)</td><td>Vital signs, activity, nausea and vomiting, <b>pain</b>, surgical bleeding</td></tr><tr><td><b>Bromage</b></td><td>Motor block after regional anesthesia</td><td>Movement of the legs, knees and feet</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Aldrete Recovery Score</b> and <b>Modified Aldrete Criteria</b> are for discharge from the PACU within the hospital, not for going home. <b>Bromage score</b> measures the degree of motor block.</p><p class=\"rx-pearl\"><i>Going home: PADSS of 9 or more.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "9",
+   "comprehensive",
+   "determine",
+   "developed",
+   "discharged",
+   "explanation",
+   "high-yield",
+   "outpatient",
+   "primarily",
+   "rationalization",
+   "readiness",
+   "specifically",
+   "typically"
+  ]
+ },
+ "F27-61": {
+  "rx": "<p class=\"rx-star\">★ <b>Activity</b> — the ability to <b>move all extremities</b> is one of the five Aldrete items: <b>color</b>, respiration, circulation, <b>consciousness</b> and activity.</p><ul><li>In the <b>modified</b> Aldrete score, oxygenation (oxygen saturation) replaces color.</li><li>Urinating freely is not required before PACU discharge, except in patients with a history of <b>urinary retention</b> or diabetes.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Score</th><th>Used for</th><th>Items</th></tr></thead><tbody><tr><td><b>Aldrete</b></td><td>Discharge from the <b>PACU</b></td><td>Color, respiration, circulation, consciousness, activity (oxygenation replaces color in the modified version)</td></tr><tr><td><b>PADSS</b></td><td>Discharge <b>home</b> after outpatient surgery (score of 9 or more)</td><td>Vital signs, activity, nausea and vomiting, <b>pain</b>, surgical bleeding</td></tr><tr><td><b>Bromage</b></td><td>Motor block after regional anesthesia</td><td>Movement of the legs, knees and feet</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Pain</b> belongs to PADSS. <b>Temperature</b> is measured in the PACU but is not an Aldrete item. <b>Able to urinate freely</b> is not an Aldrete item.</p><p class=\"rx-pearl\"><i>Aldrete: color, respiration, circulation, consciousness, activity.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anesthesia",
+   "circulation",
+   "component",
+   "components",
+   "consciousness",
+   "criterion",
+   "discharge",
+   "explanation",
+   "extremities",
+   "high-yield",
+   "monitored",
+   "oxygenation",
+   "parameters",
+   "rationalization",
+   "replacing",
+   "respiration",
+   "retention",
+   "saturation",
+   "typically",
+   "urinating"
+  ]
+ },
+ "F27-87": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — too much opioid depresses <b>respiration</b>, and too little leaves <b>incisional pain</b> that makes the patient <b>splint</b>; both are causes of <b>hypoventilation</b>.</p><ul><li>Opioid overdose reduces the brain’s sensitivity to <b>CO₂</b>: a slow rate with large tidal volumes in a somnolent patient.</li><li>Underdosing leaves pain, and pain-related splinting gives shallow breathing.</li></ul><p class=\"rx-why\"><b>Why not False: False would miss that both opioid-induced respiratory depression and splinting from pain cause hypoventilation.</b></p><p class=\"rx-pearl\"><i>Opioids: too much depresses breathing; too little makes the patient splint.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "according",
+   "assessment",
+   "breathing",
+   "considered",
+   "contribute",
+   "contributing",
+   "depresses",
+   "depression",
+   "especially",
+   "explanation",
+   "high-yield",
+   "inadequate",
+   "incisional",
+   "indicates",
+   "indirectly",
+   "opioid-induced",
+   "overdosage",
+   "pain-induced",
+   "pain-related",
+   "potential",
+   "potentially",
+   "rationalization",
+   "respiration",
+   "respiratory",
+   "sensitivity",
+   "somnolent",
+   "splinting",
+   "statement",
+   "underdosage",
+   "underdosing",
+   "ventilation"
   ]
  }
 }
