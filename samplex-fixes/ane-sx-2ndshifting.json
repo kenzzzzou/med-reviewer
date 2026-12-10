@@ -1,0 +1,255 @@
+{
+ "S28-73": {
+  "choices": {
+   "C": "Presence of gurgling sounds on the epigastric area",
+   "D": "Equal breath sounds on manual ventilation"
+  }
+ },
+ "P27b-3": {
+  "choices": {
+   "B": "III"
+  },
+  "note": "The samplex printed “II” twice; the repeat was replaced with “III” for this bank."
+ },
+ "C27A-21": {
+  "choices": {
+   "A": "Agent A",
+   "B": "Agent B",
+   "C": "Agent C",
+   "D": "Agent D"
+  },
+  "rat": [
+   [
+    "★ D. The agent",
+    "★ Agent D. The agent"
+   ],
+   [
+    "<p><b>D. Boiling Point:",
+    "<p><b>Agent D. Boiling Point:"
+   ]
+  ]
+ },
+ "C28A-21": {
+  "choices": {
+   "A": "Agent A",
+   "B": "Agent B",
+   "C": "Agent C",
+   "D": "Agent D"
+  }
+ },
+ "C28A-1": {
+  "rat": [
+   [
+    "which fits C;",
+    "which fits ASA 3;"
+   ]
+  ]
+ },
+ "P27b-19": {
+  "rat": [
+   [
+    "may be necessary (option C), but ensuring comprehension (option D) is",
+    "may be necessary, but ensuring comprehension is"
+   ]
+  ]
+ },
+ "P27b-22": {
+  "rat": [
+   [
+    "mild pain relief (A) or contribute to preparing the patient for induction (B) and potentially reduce awareness (D) if",
+    "mild pain relief or contribute to preparing the patient for induction and potentially reduce awareness if"
+   ]
+  ]
+ },
+ "C27A-1": {
+  "rat": [
+   [
+    "The samplex prints the key as “D/B”; the bank shows D, the first letter printed.",
+    "The samplex prints two keys (CXR and awake fiberoptic intubation); the bank keys the CXR, the first one printed."
+   ],
+   [
+    "The samplex printed the key as “D/B”: imaging defines the deviation, and awake fiberoptic intubation (B) is",
+    "The samplex printed two keys: imaging defines the deviation, and awake fiberoptic intubation is"
+   ]
+  ]
+ },
+ "C27B-6": {
+  "rat": [
+   [
+    "A, C and D proceed",
+    "The other three options proceed"
+   ]
+  ]
+ },
+ "C27B-9": {
+  "rat": [
+   [
+    "A, B and C all try",
+    "The other three options all try"
+   ]
+  ]
+ },
+ "P27b-26": {
+  "rat": [
+   [
+    "While becoming pain-free (A), being prepared for intubation (related to D), and experiencing amnesia (C) are",
+    "While becoming pain-free, being prepared for intubation, and experiencing amnesia are"
+   ]
+  ]
+ },
+ "C27C-13": {
+  "rat": [
+   [
+    "<p><b>A: False</b></p><p><b>B: True</b></p><p><b>C: False</b></p><p><b>D: False</b></p>",
+    "<p>Treatment of nausea: <b>False</b> · Respiratory depression: <b>True</b> · Not ideal for induction: <b>False</b> · Not suitable for ICU sedation: <b>False</b></p>"
+   ],
+   [
+    "<b>A. Indication",
+    "<b>Indication"
+   ],
+   [
+    "<b>B. Potential",
+    "<b>Potential"
+   ],
+   [
+    "<b>C. Use for",
+    "<b>Use for"
+   ],
+   [
+    "<b>D. Suitability",
+    "<b>Suitability"
+   ]
+  ]
+ },
+ "L25C-23": {
+  "rat": [
+   [
+    "<p>Watermark</p>",
+    ""
+   ],
+   [
+    "<b>Choice A →</b> Drug ideal",
+    "<b>“It is ideal for patients with seizures” →</b> Drug ideal"
+   ],
+   [
+    "<b>thiopental sodium. Choice C</b> →",
+    "<b>thiopental sodium.</b> “It provides no recall of events prior to drug administration” →"
+   ],
+   [
+    "<b>Choice D</b> → Ketamine",
+    "“It causes hypotension and reflex tachycardia” → Ketamine"
+   ]
+  ]
+ },
+ "S29-100": {
+  "rat": [
+   [
+    "its own rationale says “Relationship: A”",
+    "its own rationale says the relationship is direct (more of 1, more of 2)"
+   ]
+  ]
+ },
+ "C28B-23": {
+  "rat": [
+   [
+    "chronic ethanol (C) and hypernatremia (D) as factors that increase MAC too, as the samplex note says for D; only B does not fit.",
+    "chronic ethanol and hypernatremia as factors that increase MAC too, as the samplex note says for hypernatremia; only hypothyroidism does not fit."
+   ]
+  ]
+ },
+ "P27a-84": {
+  "rat": [
+   [
+    "<b>C: 1 = 2 (both",
+    "<b>1 = 2 (both"
+   ]
+  ]
+ },
+ "F28-82": {
+  "rat": [
+   [
+    "B, C and D all have",
+    "The other three options all have"
+   ]
+  ]
+ },
+ "C29A-20": {
+  "choices": {
+   "D": "General anesthesia"
+  },
+  "rat": [
+   [
+    "<p>Anesthesia and Intravenous Anesthetics</p><p>C if 1 = 2.</p>",
+    ""
+   ]
+  ]
+ },
+ "C27B-17": {
+  "rat": [
+   [
+    "<p>A. Thiopental",
+    "<p>Maintenance drug: thiopental"
+   ],
+   [
+    "<p>B. Same explanation.</p>",
+    "<p>Induction agent: same explanation.</p>"
+   ],
+   [
+    "<p>C. It is desired",
+    "<p>Increased intracranial pressure: it is desired"
+   ],
+   [
+    "<p>D. It causes hypotension",
+    "<p>Hypertension: it causes hypotension"
+   ]
+  ]
+ },
+ "S28-80": {
+  "rat": [
+   [
+    "<p>A. Cardiovascular</p>",
+    "<p><b>Cardiovascular</b></p>"
+   ]
+  ]
+ },
+ "P27b-94": {
+  "rat": [
+   [
+    "<b>A. Induction with",
+    "<b>Induction with"
+   ]
+  ]
+ },
+ "P27b-81": {
+  "stem": [
+   [
+    ". Based on",
+    "Based on"
+   ]
+  ]
+ },
+ "P27b-85": {
+  "stem": [
+   [
+    ". Which of",
+    "Which of"
+   ]
+  ]
+ },
+ "S25-31": {
+  "stem": [
+   [
+    "I n which",
+    "In which"
+   ]
+  ]
+ },
+ "S25-53": {
+  "stem": [
+   [
+    "FIve-point",
+    "Five-point"
+   ]
+  ]
+ }
+}
