@@ -167,7 +167,17 @@
    "D": "Carotid sinus and aortic arch"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Carotid sinus and aortic arch</b> — the <b>arterial baroreceptors</b> sit here; a fall in arterial pressure reduces their firing, which releases <b>sympathetic outflow</b> (tachycardia, vasoconstriction).</p><ul><li><b>Low-pressure volume receptors</b> are in the atria; <b>chemoreceptors</b> are in the carotid and aortic bodies.</li></ul><p class=\"rx-why\"><b>Why not the others: Carotid body and aortic body</b> hold the chemoreceptors (O₂, CO₂, H⁺), not the baroreceptors. <b>Right atrium and great veins</b> hold the low-pressure volume (stretch) receptors. <b>Medulla oblongata</b> holds the vasomotor center that receives the signals.</p><p class=\"rx-pearl\"><i>Baroreceptors: carotid SINUS and aortic ARCH; chemoreceptors: carotid and aortic BODIES.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "chemoreceptors",
+   "low-pressure",
+   "receptors",
+   "sympathetic",
+   "tachycardia",
+   "vasoconstriction"
+  ]
  },
  "29C3-2": {
   "choices": {
@@ -177,7 +187,13 @@
    "D": "Arterial oxygen tension, carbon dioxide tension, and hydrogen ion concentration"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Arterial oxygen tension, carbon dioxide tension, and hydrogen ion concentration</b> — the peripheral chemoreceptors (carotid and aortic bodies) respond to a <b>fall in PO₂</b> and a <b>rise in PCO₂ and H⁺</b>, which occur as shock progresses.</p><p class=\"rx-why\"><b>Why not the others: Arterial blood pressure, pulse pressure, and heart rate</b> are sensed by baroreceptors. <b>Serum sodium, plasma osmolality, and the effective circulating blood volume in the great veins</b> are sensed by hypothalamic osmoreceptors and volume receptors. <b>Serum glucose, lactate, and potassium concentration</b> are not what the chemoreceptors sense.</p><p class=\"rx-pearl\"><i>Chemoreceptors sense ↓PO₂, ↑PCO₂, ↑H⁺.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "progresses"
+  ]
  },
  "29C3-4": {
   "choices": {
@@ -187,7 +203,16 @@
    "D": "Decreased renal perfusion pressure and sympathetic arterial stimulation"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Decreased renal perfusion pressure and sympathetic arterial stimulation</b> — renin is released from the <b>juxtaglomerular cells</b> in response to low renal perfusion pressure (afferent arteriolar stretch), <b>sympathetic (β1) stimulation</b> and reduced NaCl at the macula densa.</p><ul><li>The resulting <b>angiotensin II</b> and <b>aldosterone</b> raise vascular tone and retain salt and water.</li></ul><p class=\"rx-why\"><b>Why not the others: Increased plasma osmolality sensed by the hypothalamus</b> triggers ADH, not renin. <b>Increased sodium delivery to the macula densa</b> suppresses renin; low NaCl stimulates it. <b>Release of atrial natriuretic peptide from the stretched atria in response to falling volume</b> — ANP is released by atrial stretch (high volume) and inhibits renin.</p><p class=\"rx-pearl\"><i>Renin: low renal perfusion + β1 sympathetic drive + low NaCl at the macula densa.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "aldosterone",
+   "angiotensin",
+   "arteriolar",
+   "resulting"
+  ]
  },
  "29C3-5": {
   "choices": {
@@ -197,7 +222,17 @@
    "D": "Adrenal medulla"
   },
   "ans": "C",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Hypothalamus</b> — ADH (vasopressin) is synthesized in the <b>supraoptic and paraventricular nuclei</b> and carried to the <b>posterior pituitary</b>, where it is stored and released in response to hypovolemia and raised osmolality.</p><p class=\"rx-why\"><b>Why not the others: Posterior pituitary</b> stores and releases ADH but does not make it. <b>Anterior pituitary</b> makes ACTH, TSH, GH and other trophic hormones. <b>Adrenal medulla</b> makes epinephrine and norepinephrine.</p><p class=\"rx-pearl\"><i>ADH: made in the hypothalamus, released from the posterior pituitary.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "hypovolemia",
+   "osmolality",
+   "paraventricular",
+   "supraoptic",
+   "transported",
+   "vasopressin"
+  ]
  },
  "29C3-6": {
   "choices": {
@@ -207,7 +242,13 @@
    "D": "Stimulation of insulin release with increased peripheral glucose uptake and protein synthesis in muscle"
   },
   "ans": "C",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Facilitation of hepatic gluconeogenesis and inhibition of glucose uptake in skeletal muscle</b> — cortisol promotes <b>hepatic gluconeogenesis</b> and causes <b>peripheral insulin resistance</b>, raising blood glucose.</p><ul><li>It also mobilizes <b>amino acids</b> from muscle protein.</li></ul><p class=\"rx-why\"><b>Why not the others: Increased glucose uptake in skeletal muscle and storage as glycogen</b> is an insulin effect. <b>Inhibition of lipolysis and promotion of fat storage in adipose tissue</b> — cortisol promotes lipolysis. <b>Stimulation of insulin release with increased peripheral glucose uptake and protein synthesis in muscle</b> — cortisol is catabolic and anti-insulin.</p><p class=\"rx-pearl\"><i>Cortisol in stress: gluconeogenesis + insulin resistance + muscle breakdown → hyperglycemia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "mobilizes",
+   "resistance"
+  ]
  },
  "29C3-7": {
   "choices": {
@@ -217,7 +258,22 @@
    "D": "Start high-dose steroids for all patients"
   },
   "ans": "A",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Measure serum lactate level</b> — the Surviving Sepsis bundle starts with a <b>serum lactate</b> (re-measured if raised) to gauge hypoperfusion.</p><ul><li>The rest of the bundle: <b>blood cultures before antibiotics</b>, broad-spectrum antibiotics <b>within 1 hour</b>, <b>30 mL/kg crystalloid</b> for hypotension or lactate ≥4 mmol/L, and vasopressors for a <b>MAP &lt;65 mmHg</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Delay antibiotics until cultures return</b> — antibiotics are given within the hour, after cultures are drawn. <b>Give colloids instead of crystalloids</b> — crystalloids are the first fluid. <b>Start high-dose steroids for all patients</b> — steroids are reserved for vasopressor-refractory shock.</p><p class=\"rx-pearl\"><i>Sepsis bundle: lactate, cultures, antibiotics within 1 h, 30 mL/kg fluid, pressors for MAP &lt;65.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "30",
+   "4",
+   "65",
+   "broad-spectrum",
+   "crystalloid",
+   "hypotension",
+   "measuring",
+   "re-measuring",
+   "surviving",
+   "vasopressors"
+  ]
  },
  "29C3-10": {
   "choices": {
@@ -227,7 +283,12 @@
    "D": "Carbon dioxide"
   },
   "ans": "B",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Lactic acid</b> — without oxygen, <b>pyruvate is converted to lactate</b> instead of entering the Krebs cycle, so anaerobic metabolism in shock produces lactic acid and <b>metabolic acidosis</b>.</p><p class=\"rx-why\"><b>Why not the others: Pyruvate</b> is the substrate that gets converted, not the end product. <b>Ketone bodies</b> come from fat oxidation in starvation or diabetes. <b>Carbon dioxide</b> is the end product of aerobic metabolism.</p><p class=\"rx-pearl\"><i>No O₂ → pyruvate → lactate → lactic acidosis.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "converted"
+  ]
  },
  "29C3-12": {
   "choices": {
@@ -237,7 +298,16 @@
    "D": "Suppression of the renin–angiotensin system and natriuresis"
   },
   "ans": "B",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Reflex respiratory stimulation and selective peripheral splanchnic vasoconstriction</b> — hypoxia and acidosis activate chemoreceptors, which drive <b>reflex hyperventilation</b> and add to sympathetic <b>vasoconstriction</b> of splanchnic and other non-essential beds, diverting flow to the heart and brain.</p><p class=\"rx-why\"><b>Why not the others: Reflex bradycardia and generalized peripheral vasodilation</b> is the opposite of the shock response. <b>Respiratory depression with increased splanchnic blood flow and generalized peripheral vasodilation</b> — ventilation is stimulated and splanchnic flow is reduced. <b>Suppression of the renin–angiotensin system and natriuresis</b> — RAAS is activated and sodium retained.</p><p class=\"rx-pearl\"><i>Chemoreceptors in shock: breathe faster, clamp the gut circulation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "chemoreceptor",
+   "diverting",
+   "hyperventilation",
+   "non-essential",
+   "sympathetic"
+  ]
  },
  "29C3-13": {
   "choices": {
@@ -247,7 +317,15 @@
    "D": "Reduced tubular sodium and water reabsorption"
   },
   "ans": "C",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Preservation of Glomerular Filtration Rate despite reduced total renal blood flow</b> — angiotensin II constricts the <b>efferent</b> arteriole more than the afferent, keeping glomerular capillary pressure up, so <b>GFR is preserved</b> even though renal blood flow falls (<b>filtration fraction rises</b>).</p><p class=\"rx-why\"><b>Why not the others: Increase in total renal blood flow and filtration rate</b> — renal blood flow falls in shock. <b>A fall in Glomerular Filtration Rate with diuresis and loss of sodium and water in the urine</b> — efferent constriction defends GFR, and the kidney retains salt and water. <b>Reduced tubular sodium and water reabsorption</b> — reabsorption increases.</p><p class=\"rx-pearl\"><i>Efferent constriction by angiotensin II = GFR kept, filtration fraction up.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "arteriole",
+   "capillary",
+   "constricts",
+   "preserved"
+  ]
  },
  "29C3-14": {
   "choices": {
@@ -257,7 +335,12 @@
    "D": "Hyperglycemia from reduced hepatic output paired with preserved muscle mass and fat storage"
   },
   "ans": "A",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Hyperglycemia driven by unsuppressed hepatic gluconeogenesis paired with accelerated skeletal muscle catabolism</b> — stress hormones (<b>cortisol, epinephrine, glucagon</b>) keep hepatic gluconeogenesis going despite insulin, and break down <b>muscle protein</b> for amino acids: the catabolic stress response.</p><p class=\"rx-why\"><b>Why not the others: Hypoglycemia from increased peripheral glucose uptake paired with net skeletal muscle protein synthesis and lipogenesis</b> is the anabolic, insulin-dominant state. <b>Normal glucose with suppressed gluconeogenesis and increased storage of glycogen in the liver</b> — stress hormones do the opposite. <b>Hyperglycemia from reduced hepatic output paired with preserved muscle mass and fat storage</b> — hepatic output rises and muscle is broken down.</p><p class=\"rx-pearl\"><i>Stress metabolism = hyperglycemia + muscle catabolism.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "catabolic"
+  ]
  },
  "29C3-16": {
   "choices": {
@@ -267,7 +350,15 @@
    "D": "Reduced capillary hydrostatic pressure from widespread precapillary arteriolar constriction in the microcirculation"
   },
   "ans": "C",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Disruption of endothelial cell-cell junctional proteins and cell contraction induced by inflammatory mediators</b> — cytokines, histamine, bradykinin and <b>VEGF</b> make endothelial cells contract and lose junctional proteins (e.g., <b>VE-cadherin</b>), opening gaps through which fluid and protein leak: the <b>capillary leak</b> of SIRS.</p><p class=\"rx-why\"><b>Why not the others: Increased plasma oncotic pressure drawing fluid out of the interstitium into capillaries</b> would reduce edema, not cause leak. <b>Thickening of the capillary basement membrane from collagen deposition by fibroblasts</b> is a chronic change. <b>Reduced capillary hydrostatic pressure from widespread precapillary arteriolar constriction in the microcirculation</b> would also reduce filtration.</p><p class=\"rx-pearl\"><i>SIRS capillary leak = mediator-induced loss of endothelial junctions.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "bradykinin",
+   "cytokines",
+   "histamine",
+   "ve-cadherin"
+  ]
  },
  "29C3-17": {
   "choices": {
@@ -277,7 +368,13 @@
    "D": "Transfusion to a hemoglobin of 10 g/dL"
   },
   "ans": "B",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Control of bleeding source</b> — fluids and blood only buy time; definitive management of hemorrhagic shock is <b>control of the bleeding</b> (surgery, angioembolization, pelvic stabilization), done as early as possible.</p><p class=\"rx-why\"><b>Why not the others: Crystalloid infusion until normotensive</b> dilutes clotting factors and can dislodge clot (permissive hypotension is preferred). <b>Vasopressor support</b> is not used in hemorrhagic shock before volume is restored. <b>Transfusion to a hemoglobin of 10 g/dL</b> is not the definitive step.</p><p class=\"rx-pearl\"><i>Hemorrhagic shock is cured by stopping the bleeding.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "angioembolization",
+   "stabilization"
+  ]
  },
  "29C3-18": {
   "choices": {
@@ -287,7 +384,17 @@
    "D": "Endotracheal intubation"
   },
   "ans": "C",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Closed tube thoracostomy</b> — absent breath sounds, <b>distended neck veins</b> and shock after a chest stab wound mean <b>tension pneumothorax</b> (obstructive shock).</p><ul><li>Immediate <b>needle or finger decompression</b> relieves it; the definitive treatment is closed tube thoracostomy.</li></ul><p class=\"rx-why\"><b>Why not the others: Pericardiocentesis</b> is for tamponade (muffled heart sounds, clear breath sounds). <b>Emergency thoracotomy</b> is for arrest or massive bleeding not controlled otherwise. <b>Endotracheal intubation</b> with positive pressure would worsen a tension pneumothorax before it is decompressed.</p><p class=\"rx-pearl\"><i>Tension pneumothorax: decompress, then chest tube.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "decompression",
+   "definitive",
+   "immediate",
+   "obstructive",
+   "pneumothorax",
+   "treatment"
+  ]
  },
  "29C3-19": {
   "choices": {
@@ -297,7 +404,13 @@
    "D": "Immediate exploratory laparotomy"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Immediate exploratory laparotomy</b> — a <b>hemodynamically unstable</b> patient (BP 70/30, HR 148, unresponsive) with a <b>penetrating abdominal wound</b> needs immediate laparotomy to control bleeding.</p><ul><li>Imaging or FAST must not delay it.</li></ul><p class=\"rx-why\"><b>Why not the others: CT scan of the abdomen</b> is only for stable patients. <b>FAST examination, then observation</b> — observation is unsafe in shock. <b>Local wound exploration</b> is for stable patients with possibly superficial wounds.</p><p class=\"rx-pearl\"><i>Unstable + penetrating abdominal trauma = straight to laparotomy.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "hemodynamically",
+   "penetrating"
+  ]
  },
  "29C3-20": {
   "choices": {
@@ -307,7 +420,16 @@
    "D": "Increase in heart rate"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><div class=\"rx-note\">✎ Rationale written for this bank (no samplex rationale).</div><p class=\"rx-star\">★ <b>Increase in heart rate</b> — chemoreceptor stimulation increases <b>ventilation</b> and causes <b>peripheral vasoconstriction</b>; its direct effect on the heart is <b>vagal slowing</b>, so a rise in heart rate is the exception.</p><ul><li>Tachycardia in shock comes mainly from the <b>baroreceptor</b> reflex.</li></ul><p class=\"rx-why\"><b>Why not the others: Increase in respiratory rate</b>, <b>Peripheral vasoconstriction</b> and <b>Increase in minute ventilation</b> are all direct chemoreceptor effects.</p><p class=\"rx-pearl\"><i>Chemoreceptors drive breathing and vasoconstriction; baroreceptors drive the tachycardia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "baroreceptor",
+   "chemoreceptor",
+   "exception",
+   "increases",
+   "tachycardia"
+  ]
  },
  "25L2b-5": {
   "choices": {
@@ -317,7 +439,31 @@
    "D": "Baroreceptors play no part in starting the response to shock"
   },
   "ans": "A",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><p class=\"rx-star\">★ <b>Receptors in the aortic arch and carotid bodies inhibit the ANS when stretched</b> — baroreceptors are also an important <b>afferent pathway</b> in starting the adaptive responses to shock.</p><ul><li><b>Volume receptors</b> in the atria sense chamber pressure and wall stretch; they are activated by <b>low-volume hemorrhage</b> or mild falls in right atrial pressure.</li><li>Receptors in the <b>aortic arch and carotid</b> respond to changes in pressure or stretch of the arterial wall, reacting to <b>larger</b> reductions in volume or pressure. Normally they <b>inhibit</b> the ANS.</li><li>When activated by a fall in pressure they diminish their output, <b>dis-inhibiting</b> the ANS, which raises its output mainly by <b>sympathetic activation</b> at the brain-stem vasomotor centers, constricting peripheral vessels (Schwartz, p. 134).</li></ul><p class=\"rx-why\"><b>Why not the others: They respond only to chemical changes such as hypoxia and acidosis</b> — that is the chemoreceptors. <b>Atrial volume receptors are activated only after massive blood loss and not by mild reductions in pressure</b> — they respond to low-volume hemorrhage. <b>Baroreceptors play no part in starting the response to shock</b> — they are a key afferent pathway.</p><p class=\"rx-pearl\"><i>Baroreceptors brake the sympathetic system; low pressure releases the brake.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "134",
+   "activation",
+   "alterations",
+   "centrally",
+   "constric-tion",
+   "dis-inhibiting",
+   "hemorrhage",
+   "important",
+   "increases",
+   "induction",
+   "initiation",
+   "intravascular",
+   "peripheral",
+   "principally",
+   "producing",
+   "respond-ing",
+   "responses",
+   "sensitive",
+   "sympathetic",
+   "vasomotor"
+  ]
  },
  "25L2b-11": {
   "choices": {
@@ -327,7 +473,18 @@
    "D": "Generalized arteriolar vasodilation"
   },
   "ans": "B",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><p class=\"rx-star\">★ <b>Sympathetic stimulation to increase HR</b> — compensation in hypovolemic shock works through <b>β1-adrenergic</b> stimulation, raising cardiac output by increasing <b>heart rate and contractility</b> (Schwartz, p. 135).</p><p class=\"rx-why\"><b>Why not the others: Vagal stimulation to slow the HR</b> is the opposite. <b>Decreased renin release by the kidney</b> — renin release increases. <b>Generalized arteriolar vasodilation</b> — arterioles constrict.</p><p class=\"rx-pearl\"><i>Hypovolemia → β1 sympathetic drive → tachycardia and contractility.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "135",
+   "adrenergic",
+   "compensation",
+   "contractility",
+   "increased",
+   "receptors"
+  ]
  },
  "25L2b-26": {
   "choices": {
@@ -337,7 +494,25 @@
    "D": "Spontaneous bleeding"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><p class=\"rx-star\">★ <b>Spontaneous bleeding</b> — in decompensated shock the sympathetic system loses control of the <b>precapillary sphincters</b> while the <b>postcapillary sphincters</b> stay closed, so blood pools and progresses to <b>disseminated intravascular coagulation (DIC)</b>.</p><ul><li>Source: Richard Main, N. (2020). Compensated shock, decompensated shock, and irreversible shock (retrieved 1 October 2022).</li></ul><p class=\"rx-why\"><b>Why not the others: Warm, flushed extremities</b> is early septic or neurogenic shock. <b>Normal mentation</b> — mentation is impaired in late shock. <b>Increased urine output</b> — output falls (oliguria or anuria).</p><p class=\"rx-pearl\"><i>Decompensated shock → microcirculatory pooling → DIC → spontaneous bleeding.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "2020",
+   "2022",
+   "coagulation",
+   "compensated",
+   "disseminated",
+   "intravascular",
+   "mentioned",
+   "microcirculation",
+   "postcapillary",
+   "precapillary",
+   "retrieved",
+   "sphincters",
+   "sympathetic"
+  ]
  },
  "25L2b-34": {
   "choices": {
@@ -347,7 +522,10 @@
    "D": "Oxygen saturation"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><p class=\"rx-star\">★ <b>Oxygen saturation</b> — the classification of hemorrhage uses <b>blood loss</b> (mL and %), <b>heart rate</b>, <b>blood pressure</b> and <b>CNS symptoms</b> (with urine output and respiratory rate in ATLS), not oxygen saturation.</p><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/25L2b-34.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Heart rate</b>, <b>Systolic blood pressure</b> and <b>Urine output</b> are all parameters of the classification.</p><p class=\"rx-pearl\"><i>Hemorrhage class is judged by loss, HR, BP, mental status and urine output — not SpO₂.</i></p>",
+  "also_rx": {},
+  "rx_src": []
  },
  "25L2b-37": {
   "choices": {
@@ -357,7 +535,26 @@
    "D": "Increased sodium reabsorption in the renal tubules to increase blood pressure"
   },
   "ans": "D",
-  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "rx": "<div class=\"rx-note\">Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.</div><p class=\"rx-star\">★ <b>Increased sodium reabsorption in the renal tubules to increase blood pressure</b> — renal <b>reabsorption and conservation of salt and water</b> is one of the responses to shock.</p><ul><li>Initial physiologic responses are driven by <b>tissue hypoperfusion</b> and the developing cellular energy deficit; many are aimed at keeping <b>cerebral and coronary</b> perfusion.</li><li>The responses: stretch receptors and <b>baroreceptors</b> (carotid sinus and aortic arch), <b>chemoreceptors</b>, cerebral ischemia responses, release of endogenous <b>vasoconstrictors</b>, shifting of fluid into the intravascular space, and renal conservation of salt and water.</li></ul><p class=\"rx-why\"><b>Why not the others: Decreased ADH secretion from the posterior pituitary to promote free water loss in the urine</b> — ADH rises to retain water. <b>Vasodilation of the splanchnic circulation</b> — the splanchnic bed constricts. <b>Decreased cortisol release to limit gluconeogenesis</b> — cortisol rises and promotes gluconeogenesis.</p><p class=\"rx-pearl\"><i>Shock: kidneys hold on to salt and water.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "baroreceptors",
+   "chemoreceptors",
+   "conservation",
+   "developing",
+   "endogenous",
+   "hypoperfusion",
+   "intravascular",
+   "maintaining",
+   "organ-specific",
+   "pathophysiology",
+   "perfusion",
+   "receptors",
+   "responses",
+   "vasculature",
+   "vasoconstrictors"
+  ]
  },
  "29C4-1": {
   "choices": {
@@ -880,39 +1077,91 @@
   ]
  },
  "24L2-44": {
-  "rat": [
-   [
-    "Choice A",
-    "“Norepinephrine”"
-   ],
-   [
-    "Choice B",
-    "“Epinephrine”"
-   ],
-   [
-    "Choice D",
-    "“Dopamine”"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>Norepinephrine</b> — it is the <b>first-line</b> vasopressor in septic shock, titrated to a <b>MAP of 65 mmHg</b> when fluid resuscitation is inadequate (a last resort).</p><ul><li><b>Epinephrine</b> is the second agent; <b>arginine vasopressin</b> (a potent vasoconstrictor) counters arterial resistance to catecholamines.</li><li>Septic (vasodilatory) shock is peripheral vasodilation with hypotension and <b>resistance to vasopressors</b>, from endothelial and vascular dysfunction caused by inflammatory mediators and cells (or prolonged severe hypoperfusion). Despite the hypotension, <b>plasma catecholamines are elevated</b> and <b>RAAS is activated</b>; carbon monoxide poisoning is among its metabolic causes.</li><li><b>Dopamine</b> belongs to cardiogenic shock — pump failure with diminished forward flow and tissue hypoxia despite adequate intravascular volume.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L2-44.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Epinephrine</b> is the next agent added. <b>Arginine vasopressin</b> is added for resistance to catecholamines. <b>Dopamine</b> is not first line in septic shock.</p><p class=\"rx-pearl\"><i>Septic shock pressors: norepinephrine → epinephrine → vasopressin.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "65",
+   "activated",
+   "cardiogenic",
+   "catecholamine",
+   "catecholamines",
+   "characterized",
+   "circulating",
+   "circulatory",
+   "counteract",
+   "development",
+   "diminished",
+   "dysfunction",
+   "endothelium",
+   "hypoperfusion",
+   "hypotension",
+   "inadequate",
+   "inflammatory",
+   "intravascular",
+   "mediators",
+   "peripheral",
+   "poisoning",
+   "prolonged",
+   "resistance",
+   "resultant",
+   "resuscitation",
+   "secondary",
+   "subsequent",
+   "treatment",
+   "vasculature",
+   "vasoconstrictor",
+   "vasodilation",
+   "vasodilatory",
+   "vasopressors"
   ]
  },
  "24L2-45": {
-  "rat": [
-   [
-    "Choice A",
-    "“Increased insulin levels and hypoglycemia are commonly seen”"
-   ],
-   [
-    "Choice B",
-    "“Insulin therapy reduces episodes of septicemia”"
-   ],
-   [
-    "Choice C",
-    "“Mortality is affected by hyperglycemia”"
-   ],
-   [
-    "Choice D",
-    "“Insulin resistance is due to the defective insulin produced by the pancreas”"
-   ]
+  "rx": "<p class=\"rx-star\">★ <b>Insulin therapy reduces episodes of septicemia</b> — in a meta-analysis, intensive insulin therapy cut episodes of septicemia by <b>46%</b>, shortened antibiotic therapy and reduced the need for prolonged ventilation and <b>renal replacement therapy</b> (tight glucose management is part of septic shock care).</p><ul><li><b>Hyperglycemia and insulin resistance</b> are typical in critically ill and septic patients, even without diabetes.</li><li>Hyperglycemia is prevalent in ICU patients, especially with sepsis, and is linked to immune disorder, <b>oxidative stress</b>, susceptibility to infection and endothelial dysfunction; it is independently associated with increased mortality in sepsis because it enhances the inflammatory response.</li><li>Sepsis is an <b>insulin-resistant state</b>, its degree proportional to the severity of the stress response. <b>IL-1 and TNF-α</b> cause hyperglycemia and peripheral insulin resistance by inducing stress hormones and by altering insulin receptor signaling.</li><li>Sources: Song F. et al. (2014), Intensive insulin therapy for septic patients: a meta-analysis of RCTs, BioMed Research International, doi 10.1155/2014/698265; Khan M.S. et al. (2020), Insulin resistance as a prognostic indicator in severe sepsis, septic shock and multiorgan dysfunction, Int J Med Public Health 10(1):47–50, doi 10.5530/ijmedph.2020.1.10.</li></ul><p class=\"rx-why\"><b>Why not the others: Increased insulin levels and hypoglycemia are commonly seen</b> — hyperglycemia with insulin resistance is typical. <b>Mortality is affected by hyperglycemia</b> is also supported by research, but the samplex keys insulin therapy. <b>Insulin resistance is due to the defective insulin produced by the pancreas</b> — the resistance comes from inflammatory mediators and stress hormones acting on the receptors, not defective insulin.</p><p class=\"rx-pearl\"><i>Sepsis = insulin resistance and hyperglycemia; tight glucose control helps.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "10",
+   "10.1155",
+   "10.5530",
+   "2014",
+   "2020",
+   "2020.1",
+   "46",
+   "47",
+   "50",
+   "698265",
+   "antibiotic",
+   "associated",
+   "controlled",
+   "critically",
+   "decreased",
+   "dysfunction",
+   "endothelial",
+   "especially",
+   "including",
+   "independently",
+   "indicator",
+   "infection",
+   "inflammatory",
+   "intensive",
+   "interleukin-",
+   "international",
+   "management",
+   "mediators",
+   "meta-analysis",
+   "multiorgan",
+   "oxidative",
+   "peripheral",
+   "prevalent",
+   "prognostic",
+   "prolonged",
+   "proportional",
+   "randomized",
+   "replacement",
+   "signaling",
+   "susceptibility",
+   "underlying",
+   "ventilatory"
   ]
  },
  "29C4-6": {
@@ -1056,11 +1305,18 @@
   ]
  },
  "25L2a-38": {
-  "rat": [
-   [
-    "PLRS (B) is also",
-    "PLRS is also"
-   ]
+  "rx": "<div class=\"rx-warn\">⚠ Printed key. By the samplex's own rationale, PLRS is also isotonic and would equally fit.</div><p class=\"rx-star\">★ <b>D5 NSS</b> — once its dextrose is metabolized, D5NSS behaves like normal saline, an <b>isotonic</b> solution.</p><ul><li><b>Plasma-Lyte, lactated Ringer's and normal saline</b> are isotonic and are used to replace GI losses and correct extracellular volume deficits.</li></ul><p class=\"rx-why\"><b>Why not the others: D5W</b> becomes free water once the dextrose is used, so it is hypotonic. <b>PLRS</b> is isotonic and close to plasma, so it fits the question too (see the warning above). <b>0.45% NSS</b> is hypotonic.</p><p class=\"rx-pearl\"><i>Isotonic crystalloids: NSS, LR, Plasma-Lyte.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "considered",
+   "correcting",
+   "crystalloids",
+   "extracellular",
+   "hypotonic",
+   "metabolized",
+   "plasma-lyte",
+   "rationale",
+   "replacing"
   ]
  },
  "27C4-51": {
@@ -1146,6 +1402,19 @@
     "The amount of fluid to be given as initial fluid to a hypotensive patient from severe sepsis is: Wt: 70 kg",
     "A 70-kg patient is hypotensive from severe sepsis. The amount of fluid to be given as initial fluid is:"
    ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>2100 mL</b> — the Surviving Sepsis Campaign gives <b>30 mL/kg</b> of crystalloid for hypotension or lactate ≥4 mmol/L: 70 kg × 30 mL/kg = <b>2100 mL</b>.</p><p class=\"rx-why\"><b>Why not the others: 1400 mL</b>, <b>1750 mL</b> and <b>2000 mL</b> correspond to 20, 25 and about 28.6 mL/kg, all below the 30 mL/kg target.</p><p class=\"rx-pearl\"><i>Initial sepsis fluid = 30 mL/kg × body weight.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "20",
+   "25",
+   "28.6",
+   "30",
+   "4",
+   "correspond",
+   "crystalloid",
+   "hypotension",
+   "surviving"
   ]
  },
  "25L4a-37": {
@@ -2185,6 +2454,999 @@
    "production",
    "properties",
    "susceptibility"
+  ]
+ },
+ "28S2-13": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Histamine and other mast cell mediators</b> — anaphylaxis is an <b>IgE-mediated</b> release of histamine and other mast cell mediators (<b>tryptase, leukotrienes, prostaglandins</b>), causing vasodilation and capillary leak: a <b>distributive (vasodilatory)</b> shock.</p><p class=\"rx-why\"><b>Why not the others: Cytokines</b> are the main mediators of septic shock. <b>Platelet activating factor</b> contributes, but it is one mast cell product, not the class asked. <b>Endotoxins</b> are bacterial products that drive gram-negative sepsis.</p><p class=\"rx-pearl\"><i>Anaphylaxis = IgE → mast cell histamine release → distributive shock.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "anaphylaxis",
+   "bacterial",
+   "capillary",
+   "contributes",
+   "gram-negative",
+   "ige-mediated",
+   "leukotrienes",
+   "prostaglandins",
+   "rationale",
+   "vasodilation",
+   "vasodilatory"
+  ]
+ },
+ "28S2-30": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Hemorrhage</b> — in surgical and trauma patients, the most common cause of hypovolemic shock is bleeding; shock in a trauma patient is <b>presumed hemorrhagic</b> until proven otherwise.</p><p class=\"rx-why\"><b>Why not the others: Spinal cord injury</b> causes neurogenic shock. <b>Myocardial infarction</b> causes cardiogenic shock. <b>Severe burns</b> cause non-hemorrhagic hypovolemic shock (plasma loss), but less commonly than hemorrhage.</p><p class=\"rx-pearl\"><i>Trauma + shock = hemorrhage until proven otherwise.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "cardiogenic",
+   "hemorrhagic",
+   "neurogenic",
+   "non-hemorrhagic",
+   "operation",
+   "otherwise",
+   "rationale"
+  ]
+ },
+ "28S2-32": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Pump blood forward adequately</b> — cardiogenic shock is <b>circulatory pump failure</b>: low cardiac output despite <b>adequate preload</b> (intravascular volume), most often from <b>acute myocardial infarction</b>.</p><p class=\"rx-why\"><b>Why not the others: Regulate peripheral vascular resistance</b> is the defect in distributive shock. <b>Maintain sympathetic tone</b> is the defect in neurogenic shock. <b>Filter metabolic waste</b> is a renal function.</p><p class=\"rx-pearl\"><i>Cardiogenic shock = pump failure with adequate volume.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "circulatory",
+   "diminished",
+   "distributive",
+   "infarction",
+   "intravascular",
+   "myocardial",
+   "neurogenic",
+   "rationale"
+  ]
+ },
+ "28S2-38": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Distributive</b> — septic shock is a <b>vasodilatory (distributive)</b> shock, in which excessive vasodilation impairs the distribution of blood flow.</p><ul><li><b>Anaphylactic</b> and <b>neurogenic</b> shock are distributive too; traumatic shock shares the mechanism.</li></ul><p class=\"rx-why\"><b>Why not the others: Hypovolemic</b> is loss of intravascular volume. <b>Obstructive</b> is mechanical obstruction to filling or ejection. <b>Cardiogenic</b> is pump failure.</p><p class=\"rx-pearl\"><i>Distributive shock: septic, anaphylactic, neurogenic.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "anaphylactic",
+   "distribution",
+   "excessive",
+   "intravascular",
+   "mechanical",
+   "mechanism",
+   "neurogenic",
+   "obstruction",
+   "rationale",
+   "traumatic",
+   "vasodilation",
+   "vasodilatory"
+  ]
+ },
+ "28S2-42": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Exacerbation of pulmonary edema due to reduced cardiac reserve</b> — a failing ventricle cannot pump extra volume forward, so aggressive crystalloid raises <b>filling pressures</b> and precipitates <b>pulmonary edema</b>.</p><ul><li>Cardiogenic shock is managed with careful volume, <b>inotropes or vasopressors</b>, and <b>revascularization</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Coronary artery spasm</b> is not a result of crystalloid. <b>Rapid increase in Systemic vascular resistance</b> — fluids do not raise the SVR. <b>Dilutional coagulopathy</b> is a concern with massive crystalloid in hemorrhage, not the main risk here.</p><p class=\"rx-pearl\"><i>Cardiogenic shock: go easy on fluids — the lungs flood.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "carefully",
+   "hemorrhage",
+   "inotropes",
+   "precipitate",
+   "pressures",
+   "rationale",
+   "revascularization",
+   "vasopressors",
+   "ventricle"
+  ]
+ },
+ "28S2-44": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Increased heart rate and vasoconstriction</b> — catecholamines released in shock cause <b>tachycardia</b>, increased <b>contractility</b> and <b>vasoconstriction</b>, diverting blood from skin and gut to the heart and brain.</p><p class=\"rx-why\"><b>Why not the others: Systemic vasodilation</b> is the opposite effect. <b>Increased insulin secretion</b> — catecholamines suppress insulin and raise glucose. <b>Decreased heart rate</b> — they increase it.</p><p class=\"rx-pearl\"><i>Catecholamines in shock: faster, stronger heart; tighter vessels.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "catecholamines",
+   "constrict",
+   "contractility",
+   "diverting",
+   "perfusion",
+   "rationale",
+   "tachycardia"
+  ]
+ },
+ "28S2-52": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Transfusion of type-specific or type O blood</b> — a patient who stays hypotensive and tachycardic after 2 L of crystalloid is a <b>non-responder</b> and is still bleeding; the next step is blood (<b>type-specific</b>, or <b>O-negative</b> when there is no time) while the source is found and controlled.</p><ul><li>Give RBCs balanced with plasma and platelets; more crystalloid worsens <b>dilution</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Administering a narcotic for pain control</b> does not treat the hypovolemia and can drop the pressure further. <b>Immediate surgical exploration</b> — the bleeding must be controlled, often in the OR, but the resuscitation step after a failed crystalloid bolus is blood. <b>Reversing the crystalloid infusion</b> is not a recognized step.</p><p class=\"rx-pearl\"><i>Crystalloid non-responder → give blood.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2028",
+   "controlled",
+   "hypovolemia",
+   "non-responder",
+   "o-negative",
+   "platelets",
+   "rationale",
+   "recognized"
+  ]
+ },
+ "28S2-53": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><div class=\"rx-note\">Nitric oxide is not named in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Nitric oxide</b> — in septic shock, inflammatory mediators induce <b>inducible nitric oxide synthase</b> in the vessel wall; excess NO relaxes vascular smooth muscle, giving vasodilation that <b>resists vasopressors</b>.</p><p class=\"rx-why\"><b>Why not the others: Endothelin-1</b> and <b>Angiotensin II</b> are vasoconstrictors. <b>Prostacyclin (PGI2)</b> is a vasodilator, but not the main driver of vasopressor-refractory vasodilation.</p><p class=\"rx-pearl\"><i>Vasopressor-refractory septic vasodilation = iNOS → nitric oxide.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2028",
+   "inducible",
+   "inflammatory",
+   "mediators",
+   "rationale",
+   "vasoconstrictors",
+   "vasodilator",
+   "vasopressor-refractory"
+  ]
+ },
+ "28S2-66": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Prior to definitive surgical control of hemorrhage</b> — permissive (hypotensive) resuscitation keeps the pressure lower than normal (<b>SBP about 70–90 mmHg</b>) until the bleeding is controlled.</p><ul><li>A higher pressure can <b>dislodge clot</b> and dilute clotting factors, increasing bleeding.</li></ul><p class=\"rx-why\"><b>Why not the others: After bleeding has been controlled surgically</b> is when the pressure is allowed to return to normal. <b>During transfer to the intensive care unit</b> — the timing is set by bleeding control, not by location. <b>In patients with known severe hypertension</b> — these patients may need a higher pressure, not a lower one.</p><p class=\"rx-pearl\"><i>Permissive hypotension lasts only until the bleeding is controlled.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "70",
+   "80",
+   "90",
+   "dislodging",
+   "hypotensive",
+   "rationale"
+  ]
+ },
+ "28S2-70": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Heart rate</b> — in early compensated hypovolemic shock, baroreceptors trigger catecholamine release, and <b>tachycardia</b> is the main way cardiac output is kept up while <b>stroke volume falls</b> with the lost preload.</p><p class=\"rx-why\"><b>Why not the others: Stroke volume</b> falls, because venous return falls. <b>Mean arterial pressure</b> is the variable being defended, not the means of maintaining output. <b>Systemic vascular resistance</b> rises to support blood pressure, but it does not raise cardiac output.</p><p class=\"rx-pearl\"><i>Early hypovolemia: CO = HR × falling SV, so HR rises.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "baroreceptors",
+   "catecholamine",
+   "maintained",
+   "maintaining",
+   "rationale",
+   "tachycardia"
+  ]
+ },
+ "28S2-74": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>The renin-angiotensin-aldosterone system and sympathetic nervous system</b> — the compensated phase is driven by the <b>SNS and RAAS</b>; when they can no longer maintain microcirculatory perfusion, capillary permeability rises, cells are injured, acidosis develops and shock becomes <b>progressive</b>.</p><p class=\"rx-why\"><b>Why not the others: The endocrine system's release of thyroid hormone</b> is not part of the acute compensatory response. <b>The Hypothalamic-Pituitary-Adrenal axis</b> contributes through cortisol, but the trans names SNS and RAAS as the actors of the compensatory stage. <b>Local autoregulation in the cerebral and coronary arteries</b> preserves the heart and brain and is lost late, not at this transition.</p><p class=\"rx-pearl\"><i>Compensated → progressive shock when SNS and RAAS fail.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "capillary",
+   "compensated",
+   "contributes",
+   "microcirculatory",
+   "permeability",
+   "preserves",
+   "rationale",
+   "responses"
+  ]
+ },
+ "28S2-79": {
+  "rx": "<div class=\"rx-warn\">⚠ 2028 SE2 was released without an answer key; the key and rationale for this item were written for this bank, not taken from a samplex. Check them against your trans.</div><p class=\"rx-star\">★ <b>Brain</b> — it has a <b>high metabolic rate</b>, almost <b>no energy reserve</b> and depends on a continuous supply of oxygen and glucose, so it is the most ischemia-sensitive organ.</p><ul><li>That is why the compensatory responses in shock preferentially preserve cerebral (and coronary) perfusion.</li></ul><p class=\"rx-why\"><b>Why not the others: Kidney</b> is vulnerable but tolerates hypoperfusion longer, which is why blood is diverted away from it. <b>Skeletal Muscles</b> tolerate ischemia for hours. <b>Liver</b> dysfunction appears later, in the progressive phase.</p><p class=\"rx-pearl\"><i>Brain = most ischemia-sensitive organ in shock.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "2028",
+   "compensatory",
+   "continuous",
+   "dysfunction",
+   "hypoperfusion",
+   "ischemia-sensitive",
+   "perfusion",
+   "preferentially",
+   "preserving",
+   "progressive",
+   "rationale",
+   "responses",
+   "tolerates",
+   "vulnerable"
+  ]
+ },
+ "27C3-3": {
+  "rx": "<p class=\"rx-star\">★ <b>Obtunded</b> — class IV hemorrhage (<b>more than 40%</b> blood loss) causes cerebral hypoperfusion, so the patient is obtunded.</p><div class=\"rx-tbl\"><table><thead><tr><th>Parameter</th><th>Class I</th><th>Class II</th><th>Class III</th><th>Class IV</th></tr></thead><tbody><tr><td>Blood loss (mL)</td><td>&lt;750</td><td>750–1500</td><td>1500–2000</td><td><b>&gt;2000</b></td></tr><tr><td>Blood loss (%)</td><td>&lt;15</td><td>15–30</td><td>30–40</td><td><b>&gt;40</b></td></tr><tr><td>Heart rate (bpm)</td><td>&lt;100</td><td>&gt;100</td><td>&gt;120</td><td><b>&gt;140</b></td></tr><tr><td>Blood pressure</td><td>Normal</td><td>Orthostatic</td><td>Hypotension</td><td><b>Severe hypotension</b></td></tr><tr><td>CNS symptoms</td><td>Normal</td><td>Anxious</td><td>Confused</td><td><b>Obtunded</b></td></tr></tbody></table></div><p>Classification of hemorrhage (Schwartz, p. 142).</p><p class=\"rx-why\"><b>Why not the others: Confused</b> is class III. <b>Anxious</b> is class II. <b>Normal</b> is class I.</p><p class=\"rx-pearl\"><i>Class IV = &gt;40% loss = obtunded.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "11",
+   "142",
+   "27",
+   "3",
+   "4",
+   "40",
+   "classification",
+   "hemorrhage",
+   "hypoperfusion"
+  ]
+ },
+ "27C3-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Decreased cardiac output</b> — cardiogenic shock is <b>pump failure</b>: the cardiac index falls, and compensatory vasoconstriction raises the systemic vascular resistance markedly.</p><ul><li>No key letter is printed for this item in the samplex; the key shown was read from its own rationale.</li><li>Cardiogenic shock profile: <b>mixed venous O₂ saturation DECREASED</b>; systemic vascular resistance <b>severely increased</b> (vasoconstriction); <b>cardiac output decreased</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-8.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Increased mixed venous O₂ saturation</b> — it is decreased, because tissues extract more O₂ from the slow flow. <b>Vasodilation</b> and <b>Decreased systemic vascular resistance</b> — SVR is severely increased (vasoconstriction).</p><p class=\"rx-pearl\"><i>Cardiogenic shock: ↓CO, ↑↑SVR, ↓SvO₂.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "compensatory",
+   "rationale",
+   "vasoconstriction"
+  ]
+ },
+ "27C3-20": {
+  "rx": "<p class=\"rx-star\">★ <b>Hypotension, respiratory distress, jugular venous distension, absent breath sounds</b> — tension pneumothorax is presumed in a patient with <b>respiratory distress and hypotension</b> plus diminished breath sounds, hyperresonance, distended neck veins or tracheal deviation.</p><ul><li>Chest injury lets air accumulate between the <b>parietal and visceral pleura</b> through a <b>one-way valve</b>: air enters but cannot exit, compressing the lungs and heart and causing obstruction.</li><li>Signs and symptoms: respiratory distress, hypotension, <b>diminished breath sounds</b> over one hemithorax, <b>hyperresonance</b> to percussion on the affected side, <b>jugular venous distension</b>, and shift of mediastinal structures to the unaffected side with <b>tracheal deviation</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Hypotension, muffled heart sounds, jugular venous distension</b> is Beck's triad of cardiac tamponade. <b>Hypotension, wide pulse pressure, tachycardia</b> and <b>Hypotension, wide pulse pressure, jugular venous distension</b> — shock narrows the pulse pressure, and these sets leave out the chest findings of tension pneumothorax.</p><p class=\"rx-pearl\"><i>Tension pneumothorax = distress + hypotension + JVD + absent breath sounds (+ tracheal shift).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "5.4",
+   "accumulation",
+   "compresses",
+   "deviation",
+   "diminished",
+   "distended",
+   "hemithorax",
+   "hyperresonance",
+   "mediastinal",
+   "obstruction",
+   "percussion",
+   "structures",
+   "tamponade",
+   "unaffected"
+  ]
+ },
+ "27C3-27": {
+  "rx": "<p class=\"rx-star\">★ <b>Warm skin and extremities</b> — loss of sympathetic vasomotor tone leaves the peripheral vessels dilated, so the skin is <b>warm, flushed and dry</b>, with hypotension and bradycardia.</p><ul><li>Neurogenic shock is diminished tissue perfusion from <b>loss of vasomotor tone</b> to peripheral arterial beds. Losing vasoconstrictor impulses → increased vascular capacitance → decreased venous return → decreased cardiac output.</li><li>Usually from spinal cord injury with vertebral body fractures of the <b>cervical or high thoracic</b> region, which disrupts sympathetic regulation of peripheral vascular tone.</li><li><b>Hypotension and bradycardia</b> with no compensatory tachycardia; warm, flushed, dry extremities; loss of bladder control; <b>paralysis distal to the injury</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/27C3-27.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Cold, moist skin</b> is hypovolemic or cardiogenic shock. <b>Diminished blood volume</b> — volume is normal but pooled in dilated vessels. <b>Increased cardiac output</b> — venous return and output fall.</p><p class=\"rx-pearl\"><i>Neurogenic shock = warm, dry skin + bradycardia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "3",
+   "5.2",
+   "bradycardia",
+   "capacitance",
+   "cardiogenic",
+   "compensatory",
+   "decreased",
+   "disruption",
+   "fractures",
+   "hypotension",
+   "hypovolemic",
+   "manifestations",
+   "paralysis",
+   "perfusion",
+   "peripheral",
+   "regulation",
+   "sympathetic",
+   "tachycardia",
+   "vasoconstrictor",
+   "vasodilation",
+   "vasomotor",
+   "vertebral"
+  ]
+ },
+ "25S1-11": {
+  "rx": "<div class=\"rx-note\">CVP targets are not in the four SUR PS transes, except the Surviving Sepsis target of 8 mmHg or more.</div><p class=\"rx-star\">★ <b>5-10 cm H20</b> — the normal <b>CVP is about 4–12 cm H₂O</b>, and resuscitation aims to bring a low CVP up into the normal range, showing that the right side is adequately filled.</p><ul><li>CVP is a direct measure of the pressure within the <b>right atrium</b>; a normal value indicates the right side is fully filled. (PCWP is the left-sided counterpart.)</li></ul><p class=\"rx-why\"><b>Why not the others: 1-5 cm H20</b> is low — the patient is still under-filled. <b>10-15 cm H20</b> and <b>15-20 cm H20</b> are high, risking fluid overload or pointing to a cardiac or obstructive cause.</p><p class=\"rx-pearl\"><i>Resuscitate to a CVP of about 5–10 cm H₂O.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "12",
+   "2",
+   "4",
+   "8",
+   "adequately",
+   "capillary",
+   "indicates",
+   "obstructive",
+   "pulmonary",
+   "resuscitation",
+   "surviving",
+   "under-filled"
+  ]
+ },
+ "25S1-13": {
+  "rx": "<div class=\"rx-note\">The urine output target is not in the four SUR PS transes; it comes from Schwartz via the samplex.</div><p class=\"rx-star\">★ <b>30</b> — adequate urine output in an adult is <b>0.5 mL/kg/hr</b>: 60 kg × 0.5 mL/kg/hr = <b>30 mL/hr</b>.</p><ul><li>Urine output is a reliable indicator of organ perfusion but takes time to quantitate. Targets: <b>0.5 mL/kg/hr</b> in an adult, <b>1 mL/kg/hr</b> in a child, <b>2 mL/kg/hr</b> in an infant under 1 year.</li></ul><p class=\"rx-why\"><b>Why not the others: 20</b> and <b>25</b> are below 0.5 mL/kg/hr for 60 kg. <b>65</b> is over 1 mL/kg/hr — the child target, not the minimum adequate output for an adult.</p><p class=\"rx-pearl\"><i>Urine output targets: adult 0.5, child 1, infant 2 mL/kg/hr.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0.5",
+   "1",
+   "2",
+   "appropriate",
+   "indicator",
+   "perfusion",
+   "quantitate"
+  ]
+ },
+ "25S1-37": {
+  "rx": "<p class=\"rx-star\">★ <b>Each pleural cavity can hold 2-3 L of blood and can therefore be a site of significant blood loss</b> — when major blood loss is not visible after trauma, suspect <b>intracavitary</b> bleeding (<b>chest, abdomen, pelvis, long bones</b>).</p><ul><li>When major blood loss is not immediately visible in trauma, <b>internal (intracavitary) blood loss</b> should be suspected; each pleural cavity holding 2–3 L makes the chest a site of <b>significant blood loss</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: A goal of 120 mm Hg systolic blood pressure should be maintained in patients with penetrating injuries</b> is the opposite of damage control resuscitation, which allows <b>permissive hypotension</b> (70–90 mmHg systolic) until the bleeding is controlled.</p><p class=\"rx-pearl\"><i>Each hemithorax can hide 2–3 L of blood.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "70",
+   "90",
+   "controlled",
+   "hypotension",
+   "immediately",
+   "intracavitary",
+   "permissive",
+   "resuscitation",
+   "suspected"
+  ]
+ },
+ "25S1-58": {
+  "rx": "<div class=\"rx-note\">Plasma osmolality in shock is not in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>&gt;300</b> — with severe blood loss and dehydration, plasma osmolality rises above normal (about <b>285–295 mOsm/kg</b>).</p><ul><li>Osmolality <b>increases</b> with dehydration and <b>decreases</b> with too much fluid in the blood.</li></ul><p class=\"rx-why\"><b>Why not the others: &lt;290</b>, <b>Normal</b> and <b>265</b> are normal or low values, seen with fluid excess, not with severe volume loss.</p><p class=\"rx-pearl\"><i>Volume loss → osmolality &gt;300.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "285",
+   "295",
+   "decreases",
+   "dehydrated",
+   "dehydration",
+   "increases"
+  ]
+ },
+ "25S1-65": {
+  "rx": "<p class=\"rx-star\">★ <b>PNSS</b> — <b>isotonic crystalloids</b> are the mainstay of volume resuscitation: they stay in the extracellular space and replace both volume and <b>electrolytes</b>.</p><p class=\"rx-why\"><b>Why not the others: 5% Dextrose in water</b> and <b>0.45% PNSS</b> are hypotonic; the free water moves into cells and does little for intravascular volume. <b>D5LRS</b> is a dextrose-containing solution used as maintenance, not the best choice for rapid resuscitation.</p><p class=\"rx-pearl\"><i>Resuscitate volume loss with isotonic crystalloid (PNSS, PLRS).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "component",
+   "crystalloids",
+   "dextrose-containing",
+   "electrolytes",
+   "extracellular",
+   "hypotonic",
+   "intravascular",
+   "maintenance",
+   "resuscitation"
+  ]
+ },
+ "25L2a-34": {
+  "rx": "<div class=\"rx-note\">Not in the four SUR PS transes; many references give plasma as about 4–4.5% of body weight.</div><p class=\"rx-star\">★ <b>5L</b> — the samplex takes plasma volume as <b>5% of body weight</b>: 0.05 × 100 kg = <b>5 L</b>.</p><p class=\"rx-why\"><b>Why not the others: 2L</b>, <b>3L</b> and <b>4L</b> do not match the 5%-of-body-weight rule the samplex uses.</p><p class=\"rx-pearl\"><i>Plasma ≈ 5% of body weight (samplex rule).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0.05",
+   "4.5",
+   "of-body-weight",
+   "references"
+  ]
+ },
+ "25L2a-35": {
+  "rx": "<p class=\"rx-star\">★ <b>Hypotension not responsive to fluids</b> — vasopressors are added when hypotension persists <b>during or after</b> the initial fluid resuscitation (30 mL/kg), to keep a <b>MAP ≥65 mmHg</b>.</p><ul><li>Surviving Sepsis Campaign bundle, started <b>within the first hour</b>: measure serum lactate (re-measure if the first is <b>&gt;2 mmol/L</b>); obtain blood cultures <b>before</b> antibiotics; give broad-spectrum antibiotics; give <b>30 mL/kg crystalloid</b> rapidly for hypotension or lactate <b>≥4 mmol/L</b>; then vasopressors for persistent hypotension.</li></ul><p class=\"rx-why\"><b>Why not the others: MAP of 70mmHg</b> is above the 65 mmHg target, so no vasopressor is needed. <b>Acute renal failure</b> — organ dysfunction alone is not the trigger. <b>BP of 90/60mmHg</b> — fluids are given first; vasopressors come only if hypotension persists.</p><p class=\"rx-pearl\"><i>Vasopressors in sepsis = fluid-refractory hypotension, target MAP 65.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "30",
+   "4",
+   "65",
+   "administer",
+   "administration",
+   "antibiotics",
+   "crystalloid",
+   "dysfunction",
+   "hypotensive",
+   "initiated",
+   "presentation",
+   "remeasure",
+   "resuscitation",
+   "surviving",
+   "vasopressors"
+  ]
+ },
+ "25L2a-36": {
+  "rx": "<p class=\"rx-star\">★ <b>30%</b> — losses up to 15% produce little, and up to 30% only mild signs; <b>obvious</b> signs such as hypotension, marked tachycardia and confusion appear once <b>more than 30%</b> is lost.</p><ul><li>Loss of up to <b>15%</b> (700–750 mL in a 70-kg patient) produces few obvious symptoms; up to <b>30%</b> (1.5 L) gives mild tachycardia, tachypnea and anxiety.</li><li><b>Hypotension</b>, marked tachycardia (pulse above 110–120) and <b>confusion</b> may not be evident until more than 30% is lost; <b>40%</b> (2 L) is immediately life-threatening and generally needs <b>operative control</b> of bleeding.</li></ul><p class=\"rx-why\"><b>Why not the others: 20%</b> is class II, with subtle signs only. <b>40%</b> is beyond the point where signs first become obvious (class IV is above 40%). <b>15%</b> is class I, with almost no signs.</p><p class=\"rx-pearl\"><i>Obvious shock signs (hypotension, confusion) appear after &gt;30% blood loss.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1.5",
+   "110",
+   "120",
+   "2",
+   "70",
+   "700",
+   "750",
+   "according",
+   "circulating",
+   "classified",
+   "confusion",
+   "generally",
+   "hemorrhage",
+   "hypotension",
+   "immediately",
+   "magnitude",
+   "operative",
+   "physiologic",
+   "tachycardia",
+   "tachypnea",
+   "threatening"
+  ]
+ },
+ "25L2a-41": {
+  "rx": "<div class=\"rx-note\">Cytokines are not detailed in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>IL 6</b> — IL-6 rises in response to <b>hemorrhagic shock</b>, major operations or trauma, and its level <b>correlates with mortality</b>.</p><ul><li>It contributes to lung, liver and gut injury after hemorrhagic shock and may play a role in <b>diffuse alveolar damage and ARDS</b>.</li><li><b>IL-6 and IL-1</b> mediate the hepatic <b>acute phase response</b> to injury — enhancing expression of complement, C-reactive protein, fibrinogen, haptoglobin, amyloid A and alpha-antitrypsin — and both promote <b>neutrophil activation</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: TNF</b> rises early and transiently and is not the keyed predictor. <b>IL 1</b> is a local, short-lived mediator. <b>IL 12</b> is not the cytokine linked to shock mortality.</p><p class=\"rx-pearl\"><i>IL-6 = the shock cytokine that predicts mortality.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activation",
+   "alpha-antitrypsin",
+   "c-reactive",
+   "complement",
+   "contributing",
+   "correlate",
+   "correlates",
+   "cytokines",
+   "development",
+   "elevations",
+   "expression",
+   "fibrinogen",
+   "haptoglobin",
+   "mediators",
+   "neutrophil",
+   "operations",
+   "operative",
+   "procedures",
+   "short-lived",
+   "transiently"
+  ]
+ },
+ "25L2a-42": {
+  "rx": "<p class=\"rx-star\">★ <b>Systemic and peripheral vasodilation</b> — in septic (vasodilatory) shock the vascular smooth muscle <b>fails to constrict</b>, so peripheral vasodilation causes hypotension that <b>resists vasopressors</b>.</p><ul><li>Findings: enhanced cardiac output, peripheral vasodilation, fever, leukocytosis, hyperglycemia and tachycardia. The vasodilation involves <b>both arteries and veins</b>.</li><li>Despite the hypotension, <b>plasma catecholamines are elevated</b> and <b>RAAS is activated</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Decreased heart rate causing low CO</b> — septic patients are tachycardic with high output early. <b>Decreased sensitivity to alpha adrenergic receptors</b> contributes to vasopressor resistance but is not the main mechanism of hypotension. <b>Increase levels of NO causing vasoconstriction</b> — NO causes vasodilation.</p><p class=\"rx-pearl\"><i>Septic hypotension = failure of vasoconstriction despite high catecholamines.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activated",
+   "alpha-adrenergic",
+   "appropriately",
+   "catecholamine",
+   "characterized",
+   "constrict",
+   "contributes",
+   "hyperglycemia",
+   "increased",
+   "leukocytosis",
+   "resistance",
+   "resultant",
+   "tachycardia",
+   "tachycardic",
+   "vasodilatory",
+   "vasopressor",
+   "vasopressors"
+  ]
+ },
+ "25L2a-43": {
+  "rx": "<div class=\"rx-note\">Not covered in the four SUR PS transes.</div><p class=\"rx-star\">★ <b>Decreased inflammatory response to hemorrhage</b> — in the vagal inflammatory reflex, the <b>afferent vagus</b> senses peripheral inflammation and the <b>efferent vagus</b> damps it down (the cholinergic anti-inflammatory pathway).</p><ul><li>Efferent vagal <b>cholinergic output</b> to the spleen, liver and GI tract suppresses <b>proinflammatory cytokine</b> release; it has been called a powerful ally against lethal tissue damage after injury and infection, preventing organ dysfunction by abrogating <b>gut injury and lymph toxicity</b> in trauma.</li><li>Selective cholinergic activation of the efferent arm can suppress <b>obesity-associated inflammation</b> and reverse metabolic complications, so dysregulated vagal signalling may contribute to obesity and its comorbidities (Pavlov &amp; Tracey, 2014, The vagus nerve and the inflammatory reflex — linking immunity and metabolism).</li></ul><p class=\"rx-why\"><b>Why not the others: Linked to increased morbidity and mortality</b> and <b>Increases the proinflammatory cytokine production</b> — the reflex does the opposite. <b>Increased production of epinephrine and norepinephrine</b> is a sympathetic response, not the vagal reflex.</p><p class=\"rx-pearl\"><i>Vagal inflammatory reflex = anti-inflammatory brake via cholinergic output.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2014",
+   "abrogating",
+   "activation",
+   "anti-inflammatory",
+   "catecholamine",
+   "cholinergic",
+   "comorbidities",
+   "complications",
+   "contribute",
+   "cytokines",
+   "dysfunction",
+   "dysregulation",
+   "infection",
+   "inflammation",
+   "intriguing",
+   "metabolic",
+   "metabolism",
+   "nerve-mediated",
+   "obesity-associated",
+   "pathogenes",
+   "peripheral",
+   "periphery",
+   "possibility",
+   "selective",
+   "signalling",
+   "suppressing",
+   "sympathetic",
+   "transmitted"
+  ]
+ },
+ "25L2a-44": {
+  "rx": "<p class=\"rx-star\">★ <b>Acidosis is corrected</b> — resuscitation is complete when the <b>O₂ debt is repaid</b>, tissue <b>acidosis is corrected</b> and <b>aerobic metabolism</b> is restored (Schwartz).</p><ul><li>Surrogates for the O₂ debt: <b>serum lactate</b> and <b>base deficit</b>, which correlate with it.</li><li>Damage control resuscitation goal: <b>SBP 70–90 mmHg</b>; above 90 mmHg may reopen coagulated sources of bleeding.</li></ul><p class=\"rx-why\"><b>Why not the others: O2 debt is maintained at a mild level</b> — the debt must be repaid, not kept. <b>Restoration of anaerobic metabolism</b> — aerobic metabolism must be restored. <b>BP maintained at systolic 120mmHg</b> — normal vital signs do not prove adequate perfusion (80–85% of trauma patients are still underperfused when they normalize), and above 90 mmHg risks rebleeding.</p><p class=\"rx-pearl\"><i>Endpoint of resuscitation = O₂ debt repaid (lactate, base deficit normal).</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "70",
+   "80",
+   "85",
+   "90",
+   "coagulated",
+   "correlate",
+   "endpoints",
+   "normalize",
+   "parameters",
+   "perfusion",
+   "surrogate",
+   "underperfused"
+  ]
+ },
+ "25L2a-50": {
+  "rx": "<p class=\"rx-star\">★ <b>65</b> — vasopressors (<b>norepinephrine</b> first) are titrated to a <b>MAP of 65 mmHg</b> in septic shock when fluid resuscitation is inadequate.</p><ul><li>Treatment of vasodilatory shock: start as early as possible (e.g., crystalloids); identify or exclude a source needing control as rapidly as possible; <b>broad-spectrum antibiotics within 1 hour</b>.</li><li>Give at least <b>30 mL/kg IV crystalloid within the first 3 hours</b>; guide further fluids by urine output, or more accurately by <b>CVP</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: 55</b> is too low to perfuse organs. <b>75</b> and <b>85</b> are above the target, with no added benefit and more vasopressor side effects.</p><p class=\"rx-pearl\"><i>Septic shock pressor target: MAP 65.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "3",
+   "30",
+   "5.4",
+   "additional",
+   "antibiotics",
+   "crystalloid",
+   "crystalloids",
+   "diagnosis",
+   "hypoperfusion",
+   "identified",
+   "inadequate",
+   "initiation",
+   "norepinephrine",
+   "resuscitation",
+   "sepsis-induced",
+   "situation",
+   "treatment",
+   "vasodilatory",
+   "vasopressor"
+  ]
+ },
+ "24S1a-61": {
+  "rx": "<p class=\"rx-star\">★ <b>Brain</b> — after trauma and blood loss, the body's response aims to keep good <b>cerebral and coronary</b> circulation; blood is shunted away from <b>intestine, kidney and skin</b>.</p><ul><li>The brain and heart have <b>autoregulatory</b> mechanisms that preserve their flow despite a global decrease in cardiac output.</li></ul><p class=\"rx-why\"><b>Why not the others: Kidney</b>, <b>Lungs</b> and <b>Intestines</b> — blood is diverted away from the kidney and gut, and none of these is what the response protects first.</p><p class=\"rx-pearl\"><i>Shock protects the brain and heart first.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "autoregulatory",
+   "circulation",
+   "corresponding",
+   "essential",
+   "intestine",
+   "mechanisms",
+   "objective",
+   "perfusion"
+  ]
+ },
+ "24S1a-67": {
+  "rx": "<p class=\"rx-star\">★ <b>Increase O2 dept</b> — in shock, oxygen delivery cannot meet demand, so an <b>oxygen debt</b> builds up, and its size tracks the severity and duration of hypoperfusion.</p><ul><li>Shock is the failure to meet the <b>metabolic demands</b> of cells and tissues and the consequences that ensue. Causes: inadequate tissue perfusion (the <b>major factor</b>) and inadequate removal of cell waste products; tissue perfusion is delivered through the vascular system.</li><li>Initial cell injury is <b>reversible</b> but becomes <b>irreversible</b> if hypoperfusion is prolonged and compensation is no longer possible; the irreversible endpoint is <b>cell death</b> (then no more metabolic waste is produced).</li></ul><p class=\"rx-why\"><b>Why not the others: ATP production is increased</b> — ATP falls as cells switch to anaerobic metabolism. <b>Decreased Lactate levels</b> — lactate rises. <b>Metabolic alkalosis is produced</b> — the disturbance is metabolic (lactic) acidosis.</p><p class=\"rx-pearl\"><i>Shock = O₂ debt: ↓ATP, ↑lactate, acidosis.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anaerobic",
+   "compensation",
+   "consequences",
+   "delivered",
+   "disturbance",
+   "hypoperfusion",
+   "inadequate",
+   "irreversible",
+   "metabolism",
+   "perfusion",
+   "prolonged",
+   "reversible"
+  ]
+ },
+ "24S1a-68": {
+  "rx": "<div class=\"rx-note\">The transes describe neurogenic shock only after spinal cord injury.</div><p class=\"rx-star\">★ <b>Neurogenic</b> — pain and severe anxiety can trigger a sudden <b>loss of vasomotor tone</b> with pooling of blood and fainting, which the samplex classes as neurogenic shock.</p><ul><li>Neurogenic shock is diminished tissue perfusion from loss of vasomotor tone to peripheral arterial beds: <b>universal dilatation</b> of arteries and veins (ablation of vascular sympathetic tone), increased venous capacitance and decreased peripheral resistance.</li><li>Hypoperfusion is <b>minimal</b>, with infrequent sequelae. Pitfall: in surgical patients the shock may be due to undetected <b>concomitant hypovolemia</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Hypovolemic</b> needs blood or fluid loss. <b>Cardiogenic</b> needs pump failure. <b>Septic</b> needs infection.</p><p class=\"rx-pearl\"><i>Pain/fright syncope = vasomotor collapse, classed with neurogenic shock.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "capacitance",
+   "concomitant",
+   "decreased",
+   "dilatation",
+   "diminished",
+   "hypoperfusion",
+   "hypovolemia",
+   "increased",
+   "infection",
+   "infrequent",
+   "perfusion",
+   "peripheral",
+   "resistance",
+   "sympathetic",
+   "undergoing",
+   "undetected",
+   "universal",
+   "vasomotor"
+  ]
+ },
+ "24S1a-70": {
+  "rx": "<p class=\"rx-star\">★ <b>Permissive hypotension</b> — damage control resuscitation keeps the <b>systolic pressure at about 70–90 mmHg</b> until bleeding is controlled, uses minimal crystalloid, gives balanced blood products early and adds hemostatic adjuncts.</p><ul><li>In hemorrhagic shock the endpoint in a severely traumatized patient is <b>not</b> to bring the vital signs to normal. Goals: <b>BP 70–90 systolic</b>, <b>Hgb 7–9 g</b>, <b>temperature 36 °C</b> — at this level most organs can be kept alive.</li><li>A <b>temporary plug</b> forms that reduces the bleeding; bringing the vital signs back to normal might dislodge it.</li><li>Controlling the source of blood loss is the <b>third priority</b>; it must be stopped at the earliest possible time.</li></ul><p class=\"rx-why\"><b>Why not the others: Maintain systolic BP at 120</b> — a normal pressure can dislodge clot and increase bleeding. <b>Prevent respiratory acidosis</b> is not a DCR goal; the concern is metabolic acidosis. <b>Adequate urine output</b> is a resuscitation endpoint, not one of the DCR goals.</p><p class=\"rx-pearl\"><i>DCR targets: SBP 70–90, Hgb 7–9, temperature 36 °C.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "36",
+   "7",
+   "70",
+   "9",
+   "90",
+   "controlled",
+   "crystalloid",
+   "hemorrhagic",
+   "hemostatic",
+   "metabolic",
+   "temperature",
+   "temporary",
+   "traumatized"
+  ]
+ },
+ "24S1a-75": {
+  "rx": "<p class=\"rx-star\">★ <b>Decreased blood pH</b> — poor perfusion forces <b>anaerobic metabolism</b>, producing <b>lactic acid</b>, and the resulting <b>metabolic acidosis</b> lowers the pH.</p><ul><li>Causes of metabolic acidosis: inadequate oxygenation or poor tissue perfusion (lactic acid from anaerobic metabolism), and <b>impaired renal function</b> — the kidney cannot excrete H⁺.</li></ul><p class=\"rx-why\"><b>Why not the others: Positive nitrogen balance</b> — stress causes catabolism and a negative balance. <b>Decreased serum Na+ and H2O</b> — the kidneys retain sodium and water in shock. <b>Decreased serum K+</b> — potassium tends to rise with acidosis and cell injury.</p><p class=\"rx-pearl\"><i>Hemorrhagic shock → lactic acidosis → low pH.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "anaerobic",
+   "catabolism",
+   "dysfunction",
+   "formation",
+   "inadequate",
+   "metabolic",
+   "metabolism",
+   "oxygenation",
+   "perfusion",
+   "potassium",
+   "producing"
+  ]
+ },
+ "24S1b-5": {
+  "rx": "<p class=\"rx-star\">★ <b>Type specific blood products are recommended</b> — when crystalloid does not stabilize a bleeding patient, blood is given, ideally <b>type-specific</b> (type O when it cannot wait), in balanced components.</p><ul><li>IV volume resuscitation is the <b>second priority</b>. Plasma loss needs only water and electrolytes; <b>whole blood loss</b> needs plasma and the solid component of blood. Isotonic <b>crystalloids</b> with electrolytes (e.g., D5LRS) remain the mainstay fluid.</li><li>In severe hemorrhage, volume is restored with <b>blood products</b> — whole blood is not advised; use <b>packed RBCs, FFP and platelets</b>, especially when more than <b>4 L</b> of fluid would be needed. Fibrinogen concentrate, cryoprecipitate and prothrombin complex are used when there is objective evidence they are diminished.</li><li>Too little volume (persistent severe hypotension and hypoperfusion) is dangerous, and <b>too vigorous</b> resuscitation may be just as deleterious. Success is measured by <b>urine output</b>, <b>CVP</b> and <b>PCWP</b>. Goal until the source is controlled: BP 70–90 systolic, Hgb 7–9 g, temperature 36 °C.</li><li><b>Hypertonic saline</b> is a resuscitative adjunct in bleeding patients: less reperfusion-mediated injury (usually in the lungs, where crystalloids may increase it), less impairment of immune and coagulation function, less brain swelling in the multi-injured patient, and fewer cases of <b>ARDS and multiple organ failure</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: A goal of 120 mmHg systolic blood pressure should be maintained</b> — permissive hypotension (70–90) is the goal until bleeding is controlled. <b>Colloids continue to be the mainstay fluid of choice</b> — crystalloids are. <b>Isotonic and hypotonic solutions are first line for replacement</b> — only isotonic solutions; hypotonic fluid does not stay in the vessels.</p><p class=\"rx-pearl\"><i>Hemorrhage: isotonic crystalloid first, then type-specific balanced blood products.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "36",
+   "4",
+   "5",
+   "7",
+   "70",
+   "9",
+   "90",
+   "capillary",
+   "coagulation",
+   "complication",
+   "component",
+   "components",
+   "concentrate",
+   "consequence",
+   "controlled",
+   "cryoprotective",
+   "crystalloid",
+   "crystalloids",
+   "dangerous",
+   "decreased",
+   "deleterious",
+   "diminished",
+   "electrolytes",
+   "especially",
+   "fibrinogen",
+   "hemorrhage",
+   "hypertonic",
+   "hypoperfusion",
+   "hypotension",
+   "impairment",
+   "incidence",
+   "increased",
+   "individuals",
+   "intravascular",
+   "multi-injured",
+   "objective",
+   "parameters",
+   "permissive",
+   "persistent",
+   "platelets",
+   "prothrombin",
+   "pulmonary",
+   "reperfusion",
+   "reperfusion-mediated",
+   "restoration",
+   "resuscitate",
+   "resuscitative",
+   "stabilize",
+   "temperature",
+   "type-specific"
+  ]
+ },
+ "24S1b-25": {
+  "rx": "<p class=\"rx-star\">★ <b>Vasogenic</b> — hypotension and tachycardia with an <b>intra-abdominal abscess</b> are <b>septic (vasogenic) shock</b>, even without fever; temperature can be normal or even low in sepsis.</p><ul><li>Vasogenic/septic shock is the host response to systemic inflammation — the body's response to disruption of the <b>host–microbe equilibrium</b> that results in invasive or severe localized infection.</li><li>An <b>intra-abdominal abscess</b> is a collection of pus or infected fluid surrounded by inflamed tissue inside the belly; it can involve any abdominal organ or settle in the folds of the bowel (Johns Hopkins Medicine, retrieved 11 October 2021).</li></ul><p class=\"rx-why\"><b>Why not the others: Traumatic</b> needs tissue injury from trauma. <b>Obstructive</b> is mechanical obstruction to cardiac filling or ejection. <b>Distributive</b> — septic shock is distributive, but the samplex keys the specific term vasogenic.</p><p class=\"rx-pearl\"><i>Infection source + hypotension + tachycardia = septic (vasogenic) shock, fever or not.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "11",
+   "2021",
+   "abdominal",
+   "collection",
+   "disruption",
+   "equilibrium",
+   "host-microbe",
+   "hypotension",
+   "infection",
+   "inflammation",
+   "localized",
+   "mechanical",
+   "obstruction",
+   "retrieved",
+   "surrounded",
+   "tachycardia",
+   "temperature"
+  ]
+ },
+ "24S1b-27": {
+  "rx": "<p class=\"rx-star\">★ <b>Neurogenic</b> — the hypotension comes from <b>loss of sympathetic vascular tone</b>, so once hypovolemia is ruled out, vasoconstrictors (<b>dopamine, phenylephrine</b>) correct the actual defect.</p><ul><li>In neurogenic shock, <b>potent vasoconstrictors</b> (epinephrine in extreme cases) improve peripheral vascular tone, decrease vascular capacitance and <b>increase venous return</b>.</li><li>In septic shock, <b>norepinephrine</b> is first line, added to reach a <b>MAP of 65 mmHg</b> only if fluid resuscitation is inadequate; epinephrine is second. The samplex adds that vasopressors are used only once shock has become irreversible.</li></ul><p class=\"rx-why\"><b>Why not the others: Septic</b> — vasopressors help but are added only after fluid resuscitation fails. <b>Hypovolemic</b> — the problem is volume, and vasopressors are not given until it is restored. <b>Obstructive</b> — the obstruction must be relieved; vasopressors do not fix it.</p><p class=\"rx-pearl\"><i>Neurogenic shock is the one where vasopressors treat the cause.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "65",
+   "administration",
+   "capacitance",
+   "decreased",
+   "epinephrine",
+   "hypotension",
+   "hypovolemia",
+   "inadequate",
+   "irreversible",
+   "norepinephrine",
+   "obstruction",
+   "peripheral",
+   "phenylephrine",
+   "resuscitation",
+   "sympathetic",
+   "treatment",
+   "undergone",
+   "vasoconstrictors"
+  ]
+ },
+ "24S1b-49": {
+  "rx": "<p class=\"rx-star\">★ <b>Ideal for plasma volume expansion</b> — isotonic <b>crystalloids</b> are the mainstay for restoring intravascular (plasma) volume in shock.</p><ul><li>Crystalloids contain an isotonic component with <b>electrolytes</b> (e.g., D5LRS) and continue to be the mainstay fluid of choice.</li><li><b>Starch-based colloids</b> should be avoided: recent evidence suggests they may be deleterious in <b>sepsis</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Excessive infusion results to impared clotting</b> — over-resuscitation can cause dilutional coagulopathy, but that does not set crystalloids apart. <b>Higher incidence of allergic reactions</b> is a colloid problem. <b>Effectively expand the interstitial compartment</b> — the aim is the intravascular compartment.</p><p class=\"rx-pearl\"><i>Crystalloids = mainstay plasma volume expanders; avoid starch colloids.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "5",
+   "coagulopathy",
+   "component",
+   "crystalloids",
+   "deleterious",
+   "dilutional",
+   "electrolytes",
+   "intravascular",
+   "over-resuscitation",
+   "restoring",
+   "resuscitation",
+   "starch-based"
+  ]
+ },
+ "24S1b-68": {
+  "rx": "<p class=\"rx-star\">★ <b>Hypoxemia and hypoxia</b> — low perfusion causes <b>tissue hypoxia</b>, and the patient hyperventilates to raise oxygen delivery and blow off the <b>CO₂</b> from lactic acidosis.</p><ul><li>Hypovolemia → ↓blood volume → ↓venous return → ↓cardiac output → peripheral vasoconstriction (initially); left unremedied it proceeds to vasodilation.</li><li>Hypovolemic shock raises <b>minute ventilation</b> (tachypnea, hyperventilation) and lowers arterial PCO₂. Unless the lungs are abnormal, this is at first <b>not from hypoxemia</b> but from increased <b>deadspace ventilation</b> after pulmonary perfusion falls, so more ventilation is needed to clear the same CO₂ (Groeneveld, Critical Care Medicine, 3rd ed., 2008, pp. 485–520).</li></ul><p class=\"rx-why\"><b>Why not the others: Diaphragm paralysis</b> would reduce breathing, not cause tachypnea. <b>Respiratory acidosis</b> — tachypnea lowers CO₂, giving respiratory alkalosis as compensation. <b>Metabolic alkalosis</b> — the disturbance is metabolic acidosis.</p><p class=\"rx-pearl\"><i>Tachypnea in hypovolemic shock: hypoxia, acidosis and deadspace ventilation.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "032304841",
+   "10.1016",
+   "2",
+   "2008",
+   "3",
+   "485",
+   "5.50029",
+   "520",
+   "7",
+   "978",
+   "abnormalities",
+   "breathing",
+   "compensation",
+   "complicated",
+   "deadspace",
+   "disturbance",
+   "eliminate",
+   "groeneveld",
+   "hyperventilates",
+   "hyperventilation",
+   "hypoperfusion",
+   "initially",
+   "necessary",
+   "perfusion",
+   "peripheral",
+   "production",
+   "pulmonary",
+   "resulting",
+   "unattended",
+   "vasoconstriction",
+   "vasodilation",
+   "ventilation",
+   "ventilatory"
+  ]
+ },
+ "24S1b-69": {
+  "rx": "<p class=\"rx-star\">★ <b>3, 2, 1, 4</b> — resuscitate first with <b>fluids</b>, then control the <b>source</b>, give <b>antibiotics</b>, and add <b>vasopressors</b> only if hypotension persists; the samplex places source control before antibiotics because it is the definitive treatment.</p><ul><li>Core principles: treatment begins as early as possible; a source needing control is identified or excluded as rapidly as possible; <b>outcome-based treatment</b> — \"If I do the evacuation now, will the patient survive?\", since general anesthesia in a severe insult is another severe insult.</li><li>Broad-spectrum antibiotics <b>within the first hour</b>; their spectrum depends on the perceived organisms, so empiric antibiotics are chosen carefully.</li><li>At least <b>30 mL/kg IV crystalloid within the first 3–4 hours</b>, more as resuscitation parameters require; <b>norepinephrine</b> to a MAP of 65 mmHg if fluids are inadequate (last resort), then epinephrine; <b>arginine vasopressin</b> counters arterial resistance to catecholamines.</li></ul><p class=\"rx-why\"><b>Why not the others: 2, 3, 1, 4</b> puts source control before resuscitation, so the patient goes to surgery unresuscitated. <b>3, 1, 4, 2</b> and <b>3, 4, 2, 1</b> put source control last and vasopressors too early.</p><p class=\"rx-pearl\"><i>Sepsis order: fluids → source control → antibiotics → vasopressors.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "30",
+   "65",
+   "according",
+   "additional",
+   "administering",
+   "anesthesia",
+   "carefully",
+   "catecholamines",
+   "counteract",
+   "crystalloid",
+   "definitive",
+   "development",
+   "epinephrine",
+   "evacuation",
+   "everything",
+   "first-line",
+   "hypoperfusion",
+   "hypotension",
+   "identified",
+   "inadequate",
+   "initiation",
+   "instituting",
+   "intravenous",
+   "microorganisms",
+   "necessary",
+   "norepinephrine",
+   "outcome-based",
+   "parameters",
+   "perceived",
+   "principles",
+   "resistance",
+   "resuscitate",
+   "sepsis-induced",
+   "treatment",
+   "unresuscitated",
+   "vasoconstrictor",
+   "vasopressin"
+  ]
+ },
+ "24L2-29": {
+  "rx": "<p class=\"rx-star\">★ <b>Irreversible</b> — persistent hypoperfusion causes parenchymal and microvascular injury so severe that fluids and vasopressors fail, and <b>cardiovascular collapse</b> follows.</p><ul><li><b>Compensated</b> shock: inadequate perfusion persists despite normal BP and heart rate; the <b>neuroendocrine response</b> maintains hemodynamics after the initial blood loss.</li><li><b>Decompensation</b>: with continued, perhaps unrecognized hypoperfusion, cell injury and death are ongoing.</li><li><b>Vicious cycle</b>: untreated cellular effects compromise function at the organ-system level.</li><li><b>Expedient operative resuscitation</b> is mandatory to limit activation of multiple mediator systems and abort the microcirculatory changes that may evolve insidiously into irreversible hemorrhagic shock.</li></ul><p class=\"rx-why\"><b>Why not the others: Compensated</b> — neuroendocrine responses still maintain perfusion. <b>Decompensation</b> — compensation fails and damage worsens, but resuscitation can still reverse it. <b>Vicious cycle</b> describes the organ-level spiral, not the end-stage collapse.</p><p class=\"rx-pearl\"><i>Irreversible shock = collapse despite fluids and pressors.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "activation",
+   "compensate",
+   "compensation",
+   "compromise",
+   "continued",
+   "expedient",
+   "hemodynamics",
+   "hemorrhagic",
+   "inadequate",
+   "insidiously",
+   "magnitude",
+   "mandatory",
+   "microcirculatory",
+   "microvascular",
+   "neuroendocrine",
+   "normalization",
+   "operative",
+   "parenchymal",
+   "perfusion",
+   "primarily",
+   "refractory",
+   "responses",
+   "resuscitation",
+   "unrecognized",
+   "untreated",
+   "vasopressors"
+  ]
+ },
+ "24L2-30": {
+  "rx": "<p class=\"rx-star\">★ <b>Packed RBC, platelets, FFP</b> — damage control resuscitation gives <b>packed RBCs, plasma and platelets</b> in about a <b>1:1:1</b> ratio, similar to whole blood.</p><ul><li>In severe hemorrhage, volume is restored with <b>blood products</b>; whole blood is not advised. Always use packed RBCs, FFP and platelets, especially when more than <b>4 L</b> of fluid would be needed.</li></ul><p class=\"rx-why\"><b>Why not the others: Fresh whole blood, platelets, cryoprecipitate</b> and <b>Fresh whole blood, platelets, FFP</b> — the protocol uses components, not whole blood. <b>Packed RBC, platelets, cryoprecipitate</b> — cryoprecipitate is added according to the fibrinogen level; plasma is the 1:1:1 component.</p><p class=\"rx-pearl\"><i>DCR = RBCs, plasma and platelets 1:1:1.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "1",
+   "4",
+   "according",
+   "component",
+   "components",
+   "crystalloids",
+   "especially",
+   "fibrinogen",
+   "hemorrhage",
+   "individuals",
+   "intravascular",
+   "restoration",
+   "resuscitate"
+  ]
+ },
+ "24L2-31": {
+  "rx": "<p class=\"rx-star\">★ <b>Excessive fluid resuscitation must be done to maintain a normal blood pressure</b> — the target in hemorrhagic shock is <b>not</b> normal vital signs: <b>systolic 70–90 mmHg</b>, <b>Hgb 7–9 g/dL</b> and <b>temperature 36 °C</b> until the bleeding is controlled.</p><ul><li>At this level most organs can be kept alive. A <b>temporary plug</b> forms that reduces the bleeding; bringing the vital signs back to normal might <b>dislodge</b> it.</li></ul><p class=\"rx-why\"><b>Why not the others: Prompt control of active hemorrhage</b>, <b>Volume resuscitation with blood products and with limited crystalloid</b> and <b>Unrecognized or inadequately corrected hypoperfusion increases morbidity and mortality</b> are all core principles.</p><p class=\"rx-pearl\"><i>Hemorrhagic shock: don't chase a normal BP before the bleeding stops.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "36",
+   "7",
+   "70",
+   "9",
+   "90",
+   "controlled",
+   "hemoglobin",
+   "principles",
+   "temperature",
+   "temporary",
+   "traumatized"
+  ]
+ },
+ "24L2-35": {
+  "rx": "<p class=\"rx-star\">★ <b>Hypovolemic shock</b> — hypotension, <b>high lactate</b> and a <b>low cardiac output</b> with a very <b>low CVP (2 cmH₂O)</b> mean an empty circulation.</p><ul><li><b>Serum lactate and base deficit</b> help estimate and monitor the extent of bleeding and shock.</li><li>In hypovolemia the CVP is expected to be <b>below 4</b>, if not 0 — sometimes even negative.</li></ul><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L2-35.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/surg/surg-sx-2ndshifting/24L2-35_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Congestive heart failure</b> and <b>Cardiac tamponade</b> both raise the CVP. <b>Septic shock</b> has a high cardiac output early.</p><p class=\"rx-pearl\"><i>Low CO + low CVP = hypovolemia.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "0",
+   "4",
+   "circulation",
+   "hypotension",
+   "measurements",
+   "sometimes"
+  ]
+ },
+ "24L2-36": {
+  "rx": "<div class=\"rx-warn\">⚠ Printed key. The trans and Schwartz both show the SVR markedly increased in cardiogenic shock as compensation, so \"Increased systemic vascular resistance\" is in fact a characteristic; the samplex's own rationale also describes initial vasoconstriction. Check this key against your trans.</div><p class=\"rx-star\">★ <b>Increased systemic vascular resistance</b> — the samplex keys it as the exception.</p><ul><li>Cardiogenic shock is <b>circulatory pump failure</b>. There is <b>initial vasoconstriction</b> from the pump failure, but no effect on venous capacitance, since perfusion — not the vessels — is the main problem.</li></ul><p class=\"rx-why\"><b>Why not the others: Hypotension</b>, <b>Reduced cardiac index</b> and <b>Elevated pulmonary artery wedge pressure</b> are all diagnostic features of cardiogenic shock (SBP below 90 for 30 minutes, CI below 2.2, PAWP above 15).</p><p class=\"rx-pearl\"><i>Cardiogenic shock criteria: SBP &lt;90 for 30 min, CI &lt;2.2, PAWP &gt;15.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "15",
+   "2.2",
+   "30",
+   "90",
+   "affectation",
+   "capacitance",
+   "circulatory",
+   "compensation",
+   "describes",
+   "diagnostic",
+   "perfusion",
+   "rationale",
+   "vasoconstriction"
+  ]
+ },
+ "24L2-37": {
+  "rx": "<p class=\"rx-star\">★ <b>Acute extensive myocardial infarction</b> — AMI is the <b>most common</b> cause of cardiogenic shock, through a <b>vicious cycle</b> of ischemia → myocardial dysfunction → more ischemia.</p><div class=\"rx-tbl\"><table><thead><tr><th>Category</th><th>Causes of cardiogenic shock</th></tr></thead><tbody><tr><td>Acute MI</td><td><b>Pump failure</b> (most common); mechanical complications — <b>acute mitral regurgitation</b>, <b>acute VSD</b>, <b>free wall rupture</b>, pericardial tamponade</td></tr><tr><td>Other myocardial</td><td>Arrhythmia, end-stage cardiomyopathy, viral myocarditis, severe myocardial contusion</td></tr><tr><td>LV outflow obstruction</td><td>Aortic stenosis, hypertrophic obstructive cardiomyopathy</td></tr><tr><td>LV filling obstruction</td><td>Left atrial myxoma, acute aortic insufficiency</td></tr><tr><td>Other</td><td>Metabolic, drug reactions</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: Direct trauma to the heart</b> (myocardial contusion) is an uncommon cause. <b>Cardiac tamponade</b> and <b>Tension pneumothorax</b> cause obstructive shock.</p><p class=\"rx-pearl\"><i>Cardiogenic shock is most often an extensive acute MI.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "arrhythmia",
+   "cardiomyopathy",
+   "complications",
+   "contusion",
+   "dysfunction",
+   "end-stage",
+   "hypertrophic",
+   "insufficiency",
+   "mechanical",
+   "metabolic",
+   "myocarditis",
+   "obstruction",
+   "obstructive",
+   "pathophysiology",
+   "pericardial",
+   "reactions",
+   "regurgitation",
+   "ventricular"
+  ]
+ },
+ "24L2-46": {
+  "rx": "<p class=\"rx-star\">★ <b>Transfuse blood as deemed necessary</b> — it is not in the first-hour sepsis bundle.</p><ul><li>The <b>Surviving Sepsis Campaign</b> bundle: measure serum lactate (re-measure if <b>&gt;2 mmol/L</b>); obtain <b>blood cultures before antibiotics</b>; give <b>broad-spectrum antibiotics</b>; give <b>30 mL/kg crystalloid</b> rapidly for hypotension or lactate ≥4 mmol/L; use vasopressors for hypotension during or after fluids to keep <b>MAP ≥65 mmHg</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Measure serum lactate level</b>, <b>Obtain blood culture prior to administration of antibiotics</b> and <b>Rapid administration of 30 mL/kg crystalloids for hypotension or lactate 4 mmol/L</b> are all elements of the bundle.</p><p class=\"rx-pearl\"><i>Hour-1 sepsis bundle: lactate, cultures, antibiotics, 30 mL/kg fluid, pressors.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "2",
+   "65",
+   "administer",
+   "broad-spectrum",
+   "crystalloid",
+   "hypotensive",
+   "remeasure",
+   "resuscitation",
+   "vasopressors"
+  ]
+ },
+ "24L2-49": {
+  "rx": "<p class=\"rx-star\">★ <b>Third spacing</b> — the shift of intravascular fluid into the <b>peritoneum, bowel, burned tissue or crush-injury sites</b> after major trauma or surgery, causing non-hemorrhagic volume loss.</p><ul><li>It is the phenomenon of <b>fluid redistribution</b> after major trauma involving blood loss.</li></ul><p class=\"rx-why\"><b>Why not the others: Sepsis</b> is a dysregulated response to infection. <b>Obstructive shock</b> is mechanical obstruction to cardiac filling or ejection. <b>Traumatic shock</b> is the systemic response to tissue injury, which may include third spacing but is not its name.</p><p class=\"rx-pearl\"><i>Third spacing = intravascular fluid lost into gut, peritoneum, burns or crush sites.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "crush-injury",
+   "described",
+   "dysregulated",
+   "infection",
+   "involving",
+   "mechanical",
+   "non-hemorrhagic",
+   "obstruction",
+   "phenomenon",
+   "redistribution"
+  ]
+ },
+ "24L2-50": {
+  "rx": "<p class=\"rx-star\">★ <b>Potent mesenteric vasoconstrictor</b> — ADH (vasopressin) retains water and constricts the <b>mesenteric vessels</b>, shunting blood away from the splanchnic organs to the heart and brain during hypovolemia.</p><ul><li>It acts on the <b>distal tubule and collecting duct</b> to increase water permeability, decrease water and sodium losses and preserve <b>intravascular volume</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Increases urine output</b> — ADH decreases it. <b>Decreases hepatic gluconeogenesis</b> — ADH promotes it. <b>Secretion is maintained by the renin-angiotensin system</b> — ADH is released from the posterior pituitary in response to falling pressure and rising osmolality.</p><p class=\"rx-pearl\"><i>ADH: water retention + splanchnic vasoconstriction.</i></p>",
+  "also_rx": {},
+  "rx_src": [
+   "circulating",
+   "collecting",
+   "constricts",
+   "hypovolemia",
+   "intravascular",
+   "osmolality",
+   "permeability",
+   "pituitary",
+   "posterior",
+   "splanchnic",
+   "vasopressin"
   ]
  }
 }
