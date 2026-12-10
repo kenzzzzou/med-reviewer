@@ -1,0 +1,1121 @@
+{
+ "29C3-22": {
+  "choices": {
+   "A": "GP Ib/IX/V",
+   "B": "GP IIb/IIIa",
+   "C": "P2Y12 receptor",
+   "D": "PAR-1 thrombin receptor"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-24": {
+  "choices": {
+   "A": "Antithrombin III",
+   "B": "Tissue plasminogen activator",
+   "C": "Alpha-2-antiplasmin",
+   "D": "Protein S"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-25": {
+  "choices": {
+   "A": "Factor VII deficiency",
+   "B": "Hemophilia A",
+   "C": "Factor XIII deficiency",
+   "D": "Von Willebrand disease"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-26": {
+  "choices": {
+   "A": "Mild hemophilia A",
+   "B": "Glanzmann thrombasthenia",
+   "C": "Immune thrombocytopenic purpura",
+   "D": "Severe hemophilia A"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-27": {
+  "choices": {
+   "A": "Manage the infection and support depleted platelets and factors when bleeding",
+   "B": "Start a heparin infusion at once to stop further microthrombi from forming in small vessels",
+   "C": "Give tranexamic acid to block the raised fibrinolysis",
+   "D": "Transfuse platelets until the count is normal, then reassess"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-28": {
+  "choices": {
+   "A": "The coagulopathy is caused by dilution from earlier fluids",
+   "B": "The findings point to an inherited factor deficiency",
+   "C": "Clotting tests are unreliable until the patient is warmed",
+   "D": "Trauma-induced coagulopathy can begin before resuscitation"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-29": {
+  "choices": {
+   "A": "Excessive fibrinolysis; tranexamic acid",
+   "B": "Low fibrinogen; cryoprecipitate",
+   "C": "Platelet dysfunction; platelet transfusion",
+   "D": "Factor deficiency; fresh frozen plasma"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-30": {
+  "choices": {
+   "A": "Protamine sulfate",
+   "B": "Vitamin K",
+   "C": "Platelet transfusion",
+   "D": "Desmopressin (DDAVP)"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-34": {
+  "choices": {
+   "A": "AB-positive RBCs and O plasma",
+   "B": "O-negative RBCs and AB plasma",
+   "C": "O-negative RBCs and O plasma",
+   "D": "AB-negative RBCs and A plasma"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-35": {
+  "choices": {
+   "A": "Platelet concentrate",
+   "B": "Cryoprecipitate",
+   "C": "Packed red blood cells",
+   "D": "Albumin 5%"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-36": {
+  "choices": {
+   "A": "Transfusion-related acute lung injury",
+   "B": "Bacterial contamination of the platelet unit",
+   "C": "Febrile non-hemolytic transfusion reaction",
+   "D": "Transfusion-associated circulatory overload"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-37": {
+  "choices": {
+   "A": "VIIa and tissue factor",
+   "B": "VIIIa and IXa",
+   "C": "Va and Xa",
+   "D": "XIa and XIIa"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-39": {
+  "choices": {
+   "A": "Procoagulant",
+   "B": "Fibrinolytic enzyme",
+   "C": "Platelet agonist",
+   "D": "Anticoagulant"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L3a-27": {
+  "choices": {
+   "A": "Hypersplenism",
+   "B": "Aplastic anemia",
+   "C": "Heparin therapy",
+   "D": "Malignancy"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L3a-44": {
+  "choices": {
+   "A": "Prolonged PT from decreased clotting factor synthesis",
+   "B": "Prolonged aPTT",
+   "C": "Thrombocytopenia from hypersplenism",
+   "D": "All of the above"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L3a-47": {
+  "choices": {
+   "A": "Mild",
+   "B": "Moderate",
+   "C": "Severe",
+   "D": "Subclinical (carrier range)"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-1": {
+  "choices": {
+   "A": "Carotid body and aortic body",
+   "B": "Right atrium and great veins",
+   "C": "Medulla oblongata",
+   "D": "Carotid sinus and aortic arch"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-2": {
+  "choices": {
+   "A": "Arterial blood pressure, pulse pressure, and heart rate",
+   "B": "Serum sodium, plasma osmolality, and the effective circulating blood volume in the great veins",
+   "C": "Serum glucose, lactate, and potassium concentration",
+   "D": "Arterial oxygen tension, carbon dioxide tension, and hydrogen ion concentration"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-4": {
+  "choices": {
+   "A": "Increased plasma osmolality sensed by the hypothalamus",
+   "B": "Increased sodium delivery to the macula densa",
+   "C": "Release of atrial natriuretic peptide from the stretched atria in response to falling volume",
+   "D": "Decreased renal perfusion pressure and sympathetic arterial stimulation"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-5": {
+  "choices": {
+   "A": "Posterior pituitary",
+   "B": "Anterior pituitary",
+   "C": "Hypothalamus",
+   "D": "Adrenal medulla"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-6": {
+  "choices": {
+   "A": "Increased glucose uptake in skeletal muscle and storage as glycogen",
+   "B": "Inhibition of lipolysis and promotion of fat storage in adipose tissue",
+   "C": "Facilitation of hepatic gluconeogenesis and inhibition of glucose uptake in skeletal muscle",
+   "D": "Stimulation of insulin release with increased peripheral glucose uptake and protein synthesis in muscle"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-7": {
+  "choices": {
+   "A": "Measure serum lactate level",
+   "B": "Delay antibiotics until cultures return",
+   "C": "Give colloids instead of crystalloids",
+   "D": "Start high-dose steroids for all patients"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-10": {
+  "choices": {
+   "A": "Pyruvate",
+   "B": "Lactic acid",
+   "C": "Ketone bodies",
+   "D": "Carbon dioxide"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-12": {
+  "choices": {
+   "A": "Reflex bradycardia and generalized peripheral vasodilation",
+   "B": "Reflex respiratory stimulation and selective peripheral splanchnic vasoconstriction",
+   "C": "Respiratory depression with increased splanchnic blood flow and generalized peripheral vasodilation",
+   "D": "Suppression of the renin–angiotensin system and natriuresis"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-13": {
+  "choices": {
+   "A": "Increase in total renal blood flow and filtration rate",
+   "B": "A fall in Glomerular Filtration Rate with diuresis and loss of sodium and water in the urine",
+   "C": "Preservation of Glomerular Filtration Rate despite reduced total renal blood flow",
+   "D": "Reduced tubular sodium and water reabsorption"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-14": {
+  "choices": {
+   "A": "Hyperglycemia driven by unsuppressed hepatic gluconeogenesis paired with accelerated skeletal muscle catabolism",
+   "B": "Hypoglycemia from increased peripheral glucose uptake paired with net skeletal muscle protein synthesis and lipogenesis",
+   "C": "Normal glucose with suppressed gluconeogenesis and increased storage of glycogen in the liver",
+   "D": "Hyperglycemia from reduced hepatic output paired with preserved muscle mass and fat storage"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-16": {
+  "choices": {
+   "A": "Increased plasma oncotic pressure drawing fluid out of the interstitium into capillaries",
+   "B": "Thickening of the capillary basement membrane from collagen deposition by fibroblasts",
+   "C": "Disruption of endothelial cell-cell junctional proteins and cell contraction induced by inflammatory mediators",
+   "D": "Reduced capillary hydrostatic pressure from widespread precapillary arteriolar constriction in the microcirculation"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-17": {
+  "choices": {
+   "A": "Crystalloid infusion until normotensive",
+   "B": "Control of bleeding source",
+   "C": "Vasopressor support",
+   "D": "Transfusion to a hemoglobin of 10 g/dL"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-18": {
+  "choices": {
+   "A": "Pericardiocentesis",
+   "B": "Emergency thoracotomy",
+   "C": "Closed tube thoracostomy",
+   "D": "Endotracheal intubation"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-19": {
+  "choices": {
+   "A": "CT scan of the abdomen",
+   "B": "FAST examination, then observation",
+   "C": "Local wound exploration",
+   "D": "Immediate exploratory laparotomy"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C3-20": {
+  "choices": {
+   "A": "Increase in respiratory rate",
+   "B": "Peripheral vasoconstriction",
+   "C": "Increase in minute ventilation",
+   "D": "Increase in heart rate"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L2b-5": {
+  "choices": {
+   "A": "Receptors in the aortic arch and carotid bodies inhibit the ANS when stretched",
+   "B": "They respond only to chemical changes such as hypoxia and acidosis",
+   "C": "Atrial volume receptors are activated only after massive blood loss and not by mild reductions in pressure",
+   "D": "Baroreceptors play no part in starting the response to shock"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L2b-11": {
+  "choices": {
+   "A": "Vagal stimulation to slow the HR",
+   "B": "Sympathetic stimulation to increase HR",
+   "C": "Decreased renin release by the kidney",
+   "D": "Generalized arteriolar vasodilation"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L2b-26": {
+  "choices": {
+   "A": "Warm, flushed extremities",
+   "B": "Normal mentation",
+   "C": "Increased urine output",
+   "D": "Spontaneous bleeding"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L2b-34": {
+  "choices": {
+   "A": "Heart rate",
+   "B": "Systolic blood pressure",
+   "C": "Urine output",
+   "D": "Oxygen saturation"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L2b-37": {
+  "choices": {
+   "A": "Decreased ADH secretion from the posterior pituitary to promote free water loss in the urine",
+   "B": "Vasodilation of the splanchnic circulation",
+   "C": "Decreased cortisol release to limit gluconeogenesis",
+   "D": "Increased sodium reabsorption in the renal tubules to increase blood pressure"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-1": {
+  "choices": {
+   "A": "Platinum ten minutes",
+   "B": "Golden hour",
+   "C": "Trimodal death distribution",
+   "D": "Damage control resuscitation"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-3": {
+  "choices": {
+   "A": "Circulation",
+   "B": "Airway",
+   "C": "Breathing",
+   "D": "Disability"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-4": {
+  "choices": {
+   "A": "12",
+   "B": "13",
+   "C": "11",
+   "D": "10"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones. Key corrected: Eyes 3 + Verbal 4 + Motor 5 adds up to 12; the bank printed 13.",
+  "rat": [
+   [
+    "★ <b>13</b>",
+    "★ <b>12</b>"
+   ],
+   [
+    "Motor 5 (localizes pain) = 13.",
+    "Motor 5 (localizes pain) = 12."
+   ]
+  ]
+ },
+ "29C4-5": {
+  "choices": {
+   "A": "Exposure and environmental control",
+   "B": "Disability",
+   "C": "Circulation with hemorrhage control",
+   "D": "Secondary survey"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-7": {
+  "choices": {
+   "A": "Cardiac tamponade",
+   "B": "Flail chest",
+   "C": "Tension pneumothorax",
+   "D": "Simple pneumothorax"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-9": {
+  "choices": {
+   "A": "Tension pneumothorax",
+   "B": "Pelvic hematoma",
+   "C": "Cardiac tamponade",
+   "D": "Epidural hematoma"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-10": {
+  "choices": {
+   "A": "Medications currently taken",
+   "B": "Mechanism of injury",
+   "C": "Medical history",
+   "D": "Mental status at the time of arrival"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-11": {
+  "choices": {
+   "A": "Treat at the nearest primary care clinic and transfer only if he worsens",
+   "B": "Observe for 24 hours before deciding",
+   "C": "Refer to a trauma center and alert the trauma team",
+   "D": "Discharge with instructions to return"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-19": {
+  "choices": {
+   "A": "Tension pneumothorax",
+   "B": "Massive hemothorax",
+   "C": "Cardiac tamponade",
+   "D": "Aortic rupture"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-20": {
+  "choices": {
+   "A": "Complete all imaging and laboratory work-up before arranging any transfer",
+   "B": "Initiate transfer to an appropriate trauma center while continuing resuscitation",
+   "C": "Admit and observe him in the ward until his vital signs normalize",
+   "D": "Proceed with definitive pelvic surgery in the district hospital before stabilizing him further"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-10": {
+  "choices": {
+   "A": "Identify and treat conditions that constitute an immediate threat to life",
+   "B": "Obtain a complete history and head-to-toe examination",
+   "C": "Arrange definitive care and early transfer of the patient to an appropriate trauma center",
+   "D": "Perform all imaging needed to diagnose every injury"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-13": {
+  "choices": {
+   "A": "A soft cervical collar alone gives enough protection of the cervical spine during airway management in all trauma patients",
+   "B": "Head tilt–chin lift is the preferred maneuver when a cervical spine injury is suspected",
+   "C": "The collar may be removed once the patient is awake even without imaging or examination",
+   "D": "Sandbags on both sides of the head with patient’s forehead taped across is an effective form of neck immobilization"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-37": {
+  "choices": {
+   "A": "200",
+   "B": "800",
+   "C": "400",
+   "D": "1000"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones.",
+  "stem": [
+   [
+    "crystalloid solution’",
+    "crystalloid solution?"
+   ]
+  ]
+ },
+ "25L4b-38": {
+  "choices": {
+   "A": "Patient with an isolated closed wrist fracture",
+   "B": "Blunt trauma patient suspected to have flail chest",
+   "C": "Patient with a superficial scalp laceration",
+   "D": "Patient with a superficial scalp laceration and a minor bruise"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-23": {
+  "choices": {
+   "A": "Ultrasound of the thigh",
+   "B": "MRI of the thigh",
+   "C": "Serum tumor markers",
+   "D": "Doing core needle biopsy"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-21": {
+  "choices": {
+   "A": "Hard consistency with ill-defined margins",
+   "B": "Soft consistency with smooth margins",
+   "C": "Mobile mass with well-defined borders",
+   "D": "Tender mass that varies with the cycle"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-22": {
+  "choices": {
+   "A": "Negative; routine screening",
+   "B": "Probably benign; short-interval follow-up imaging in 6 months",
+   "C": "Suspicious abnormality requiring tissue diagnosis",
+   "D": "Known biopsy-proven malignancy"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-24": {
+  "choices": {
+   "A": "Promotion of cell proliferation in response to growth factors",
+   "B": "Activation of telomerase",
+   "C": "Regulation of cell-cycle arrest and apoptosis",
+   "D": "Stimulation of angiogenesis"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-25": {
+  "choices": {
+   "A": "G1 phase",
+   "B": "S phase",
+   "C": "G2 phase",
+   "D": "M phase"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-26": {
+  "choices": {
+   "A": "Familial adenomatous polyposis",
+   "B": "Lynch syndrome",
+   "C": "Peutz–Jeghers syndrome",
+   "D": "Juvenile polyposis syndrome (SMAD4 mutation)"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-27": {
+  "choices": {
+   "A": "APC and MUTYH",
+   "B": "MLH1 and MSH2",
+   "C": "BRCA1 and BRCA2",
+   "D": "RET and VHL"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-28": {
+  "choices": {
+   "A": "Mutation in a DNA mismatch repair gene",
+   "B": "Mutation in the APC gene",
+   "C": "Mutation in the RB1 gene",
+   "D": "Amplification of the HER2 oncogene in the tumor cells"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-30": {
+  "choices": {
+   "A": "Adjuvant therapy",
+   "B": "Palliative therapy",
+   "C": "Neoadjuvant therapy",
+   "D": "Salvage therapy"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-31": {
+  "choices": {
+   "A": "Treat microscopic disease that remains in the tumor bed after the resection",
+   "B": "Relieve symptoms when cure is no longer possible",
+   "C": "Reduce tumor burden and potentially facilitate surgical resection",
+   "D": "Replace surgery as the definitive treatment of the tumor"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-32": {
+  "choices": {
+   "A": "Shrink the primary tumor so that it can later be resected with clear margins",
+   "B": "Eradicate potential micrometastatic disease and reduce recurrence",
+   "C": "Relieve symptoms in incurable disease",
+   "D": "Confirm the diagnosis and the tumor stage"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-34": {
+  "choices": {
+   "A": "Targeted therapy",
+   "B": "Hormonal therapy",
+   "C": "Cytotoxic chemotherapy",
+   "D": "Immunotherapy"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-35": {
+  "choices": {
+   "A": "Lymphatic spread through mesenteric nodes",
+   "B": "Direct extension of the tumor through the full thickness of the bowel wall",
+   "C": "Transcoelomic seeding of the peritoneum",
+   "D": "Hematogenous spread through the portal circulation"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-37": {
+  "choices": {
+   "A": "Relief of symptoms and improvement of quality of life",
+   "B": "Cure of the gastric cancer",
+   "C": "Accurate staging of the disease",
+   "D": "Prevention of further metastases to the liver and peritoneum"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-38": {
+  "choices": {
+   "A": "Primary prevention",
+   "B": "Secondary prevention",
+   "C": "Primordial prevention",
+   "D": "Tertiary prevention"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "29C4-39": {
+  "choices": {
+   "A": "Rapid rate of growth",
+   "B": "Absence of local invasion and metastasis",
+   "C": "Large size at diagnosis",
+   "D": "Presence of mitotic figures on the histologic sections"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-5": {
+  "choices": {
+   "A": "Exposure to asbestos",
+   "B": "Exposure to aflatoxin",
+   "C": "Exposure to benzene",
+   "D": "Infection with HPV"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-18": {
+  "choices": {
+   "A": "The gene product is a regulator of transcription that controls the cell cycle, differentiation, and apoptosis in normal development",
+   "B": "It is an oncogene, and a single mutated copy inherited from either parent is enough to cause retinoblastoma in a child",
+   "C": "Its protein is activated by phosphorylation, which then holds cells in the G1 phase",
+   "D": "Germline mutations of the gene raise the risk of medullary thyroid cancer only"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-19": {
+  "choices": {
+   "A": "Li-Fraumeni syndrome",
+   "B": "Peutz–Jeghers syndrome",
+   "C": "Cowden syndrome",
+   "D": "Lynch syndrome"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-21": {
+  "choices": {
+   "A": "Breast cancer",
+   "B": "Gastric cancer",
+   "C": "Cervical cancer",
+   "D": "Colorectal cancer"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-22": {
+  "choices": {
+   "A": "Hormonal therapy",
+   "B": "Radiation therapy",
+   "C": "Immunotherapy",
+   "D": "Cytotoxic chemotherapy"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-24": {
+  "choices": {
+   "A": "Hamartomatous polyps",
+   "B": "Mucocutaneous pigmentation",
+   "C": "Medullary thyroid carcinoma",
+   "D": "Osteomas"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-33": {
+  "choices": {
+   "A": "Anatomic–mechanical theory",
+   "B": "Seed and soil theory",
+   "C": "Field cancerization",
+   "D": "Two-hit hypothesis"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-36": {
+  "choices": {
+   "A": "Size and extent of the primary tumor",
+   "B": "Regional lymph node involvement",
+   "C": "Tumor grade",
+   "D": "Distant metastasis"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-39": {
+  "choices": {
+   "A": "After 5 years without recurrence",
+   "B": "After 10 years without recurrence",
+   "C": "After completing adjuvant therapy",
+   "D": "Never"
+  },
+  "ans": "D",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-46": {
+  "choices": {
+   "A": "Mutation in the p53 gene",
+   "B": "Mutation in the APC gene",
+   "C": "Mutation in the BRCA1 gene",
+   "D": "Mutation in the RET gene"
+  },
+  "ans": "A",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-47": {
+  "choices": {
+   "A": "G1 phase",
+   "B": "G0 phase",
+   "C": "S phase",
+   "D": "M phase"
+  },
+  "ans": "B",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-49": {
+  "choices": {
+   "A": "Contact inhibition",
+   "B": "Anchorage dependence",
+   "C": "Immortalization",
+   "D": "Dependence on growth factors"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4b-50": {
+  "choices": {
+   "A": "Tumor cells invade by keeping strong cell–cell adhesion and an intact basement membrane around the primary tumor",
+   "B": "Metastasis happens only through the lymphatic channels and never by direct passage of tumor cells into the blood vessels",
+   "C": "The ability to invade involves changes in adhesion, initiation of motility, and proteolysis of the extracellular matrix",
+   "D": "Epithelial tumor cells must first undergo a mesenchymal-to-epithelial transition before they can invade"
+  },
+  "ans": "C",
+  "note": "Choices written for this bank: this exam released only its answer key, so the three wrong options are not the original ones."
+ },
+ "25L4a-29": {
+  "rat": [
+   [
+    "“Soft cervical collars may be placed if there are wounds on the neck” is the statement that matches ATLS and the 2024 key: every",
+    "ATLS and the 2024 key agree: every"
+   ],
+   [
+    "<li>Choice A</li>",
+    ""
+   ],
+   [
+    "Choice B",
+    "“Soft cervical collars may be placed if there are wounds on the neck”"
+   ],
+   [
+    "<li>Choice C</li>",
+    ""
+   ],
+   [
+    "Choice D",
+    "“Placing sandbags on both sides of the head with the patient’s forehead taped across the bags is not recommended for spine immobilization”"
+   ]
+  ]
+ },
+ "25S2-15": {
+  "rat": [
+   [
+    "Choice A: ",
+    ""
+   ],
+   [
+    "Choice B: ",
+    ""
+   ],
+   [
+    "Choice C: ",
+    ""
+   ],
+   [
+    "Choice D: ",
+    ""
+   ]
+  ]
+ },
+ "25S1-27": {
+  "rat": [
+   [
+    "Choice B and C:",
+    "“Hypotonic solution is the initial fluid of choice” and “Colloids continue to be the mainstay fluid of choice”: "
+   ],
+   [
+    "Choice D:",
+    "“Solute free solution is alternative to blood”: "
+   ]
+  ]
+ },
+ "24L2-44": {
+  "rat": [
+   [
+    "Choice A",
+    "“Norepinephrine”"
+   ],
+   [
+    "Choice B",
+    "“Epinephrine”"
+   ],
+   [
+    "Choice D",
+    "“Dopamine”"
+   ]
+  ]
+ },
+ "24L2-45": {
+  "rat": [
+   [
+    "Choice A",
+    "“Increased insulin levels and hypoglycemia are commonly seen”"
+   ],
+   [
+    "Choice B",
+    "“Insulin therapy reduces episodes of septicemia”"
+   ],
+   [
+    "Choice C",
+    "“Mortality is affected by hyperglycemia”"
+   ],
+   [
+    "Choice D",
+    "“Insulin resistance is due to the defective insulin produced by the pancreas”"
+   ]
+  ]
+ },
+ "29C4-6": {
+  "rat": [
+   [
+    "Choice A: ",
+    ""
+   ],
+   [
+    "Choice B: ",
+    ""
+   ],
+   [
+    "Choice C: ",
+    ""
+   ],
+   [
+    "Choice D: ",
+    ""
+   ]
+  ]
+ },
+ "25S2-28": {
+  "rat": [
+   [
+    "Choice A: ",
+    "“The driver who is unconscious with noisy breathing”: "
+   ],
+   [
+    "Choice B: ",
+    "“A female passenger in the front seat with fractured legs”: "
+   ],
+   [
+    "Choice D: ",
+    "“A male passenger at the back seat dyspneic with a respiratory rate of 35/min”: "
+   ]
+  ]
+ },
+ "25L4b-16": {
+  "rat": [
+   [
+    "Choice B: ",
+    ""
+   ],
+   [
+    "Choice C: ",
+    ""
+   ],
+   [
+    "Choice D: ",
+    ""
+   ]
+  ]
+ },
+ "24L4a-6": {
+  "rat": [
+   [
+    "Choice B: ",
+    ""
+   ],
+   [
+    "Choice C: ",
+    ""
+   ],
+   [
+    "Choice D: ",
+    ""
+   ]
+  ]
+ },
+ "25S2-76": {
+  "rat": [
+   [
+    "Choice A: ",
+    "“The main goal of radiation therapy is to control systemic spread of malignancy”: "
+   ],
+   [
+    "Choice B: ",
+    ""
+   ],
+   [
+    "Choice C: ",
+    "“Hormonal therapy induces inherent antitumor immunity that can destroy cancer cells”: "
+   ],
+   [
+    "Choice D: ",
+    "“In neoadjuvant chemotherapy the response of the cancer to treatment can be assessed”: "
+   ]
+  ]
+ },
+ "24L4a-26": {
+  "rat": [
+   [
+    "Choice A: ",
+    ""
+   ],
+   [
+    "Choice C: ",
+    ""
+   ],
+   [
+    "Choice D: ",
+    ""
+   ]
+  ]
+ },
+ "24L4a-34": {
+  "rat": [
+   [
+    "<li>Choice A</li>",
+    ""
+   ],
+   [
+    "Choice D",
+    "“Two-hit hypothesis”"
+   ]
+  ]
+ },
+ "26C3-31": {
+  "choices": {
+   "A": "Hypercalcemia, hypokalemia, metabolic acidosis"
+  },
+  "rat": [
+   [
+    "“Hypercalcemia, hypokalemia, metabolic acidosis” has the same wording as the keyed choice C; the exam's printed key is C. Hypokalemia, metabolic acidosis – the potassium rises,",
+    "Hypercalcemia – citrate binds calcium, so it falls. Hypokalemia, metabolic acidosis – the potassium rises,"
+   ]
+  ],
+  "note": "The exam printed the keyed choice twice; the repeat was replaced with a wrong option (hypercalcemia, hypokalemia, metabolic acidosis)."
+ },
+ "28C3-11": {
+  "rat": [
+   [
+    "common pathway: Factor V (C), as",
+    "common pathway: Factor V, as"
+   ],
+   [
+    "★ <b>Factor V (C) by the trans",
+    "★ <b>Factor V by the trans"
+   ]
+  ]
+ },
+ "25L2a-38": {
+  "rat": [
+   [
+    "PLRS (B) is also",
+    "PLRS is also"
+   ]
+  ]
+ },
+ "27C4-51": {
+  "rat": [
+   [
+    "Choices B and C refer to overtriage",
+    "“Excessive burden on trauma facilities” and “Minimal adverse consequences or patients” describe overtriage"
+   ]
+  ]
+ },
+ "28S2-58": {
+  "rat": [
+   [
+    "B, C and D – the opposite",
+    "The other three options – the opposite"
+   ]
+  ]
+ },
+ "24L4a-40": {
+  "choices": {
+   "B": "Colorectal: Colonoscopy every 10 years, starting at age 50y, for men and women 50y"
+  },
+  "rat": [
+   [
+    "(choice B) matches the table. B looks like the better answer.",
+    "matches the table, so the colorectal choice looks like the better answer."
+   ],
+   [
+    "B – see the ⚠ note.",
+    "Colonoscopy every 10 years from 50 – see the ⚠ note."
+   ]
+  ]
+ },
+ "24L4b-35": {
+  "rat": [
+   [
+    "A – see the note above.",
+    "Mutation – see the note above."
+   ]
+  ]
+ },
+ "24L4a-24": {
+  "rat": [
+   [
+    "municipal health centers [A])",
+    "municipal health centers)"
+   ]
+  ]
+ },
+ "24L4a-47": {
+  "choices": {
+   "D": "All of the above"
+  }
+ },
+ "25S1-15": {
+  "choices": {
+   "D": "All of the above"
+  }
+ },
+ "25L2a-39": {
+  "stem": [
+   [
+    "The amount of fluid to be given as initial fluid to a hypotensive patient from severe sepsis is: Wt: 70 kg",
+    "A 70-kg patient is hypotensive from severe sepsis. The amount of fluid to be given as initial fluid is:"
+   ]
+  ]
+ },
+ "25L4a-37": {
+  "stem": [
+   [
+    "This scenario depicts under-triaging:",
+    "Which scenario depicts under-triaging?"
+   ]
+  ]
+ }
+}

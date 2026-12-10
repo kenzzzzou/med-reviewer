@@ -851,7 +851,7 @@ try{
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261031b"></script>
 <script src="data/patho.js?v=20261204a"></script>
-<script src="data/surg.js?v=20261203a"></script>
+<script src="data/surg.js?v=20261210a"></script>
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
 <script src="data/epi.js?v=20261204a"></script>
@@ -1356,6 +1356,38 @@ const EXAMS={
     desc:"Instrument identification (UST kit and reviewer photos) · drains and tubes · urinary catheterization · suture materials, needles, and techniques · biopsy techniques · bandaging and splinting",
     tags:["surgery","surg","pms","practical","practicals","minor surgery","instruments","identification","clamps","forceps","kelly","mosquito","kocher","allis","babcock","backhaus","foerster","needle holder","scissors","metzenbaum","mayo","iris","retractor","army-navy","richardson","deaver","weitlaner","scalpel","blade","yankauer","drains","jackson-pratt","penrose","pigtail","redivac","t-tube","chest tube","ngt","ett","foley","urinary catheterization","suture","suturing","knots","needles","biopsy","fna","core needle","incisional","excisional","bandaging","bandage","splint","cast"],
     data:rawBank("SURG_PMS_RAW").map(toQ)},
+  "surg-sx05-hy":{subject:"surg",category:"surg-sx05",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Shock Samplex · Exam 1",
+    desc:"Types of shock and their hemodynamics · Septic shock management · Neurogenic shock · Tension pneumothorax · Classes of hemorrhage · Acid–base changes · Resuscitation fluids",
+    tags:["shock", "hypovolemic", "hemorrhagic", "septic", "cardiogenic", "obstructive", "neurogenic", "sirs", "sepsis", "lactate", "vasopressors", "resuscitation", "crystalloids", "classification of hemorrhage", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("SURG_SX05_HY_RAW").map(toQ)},
+  "surg-sx05-once":{subject:"surg",category:"surg-sx05",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Shock Samplex · Exam 2",
+    desc:"Baroreceptors & chemoreceptors · Renin, ADH & cortisol · Lactic acidosis · SIRS & capillary leak · Definitive control of bleeding · Vasopressors · Fluid volumes in sepsis",
+    tags:["shock", "hypovolemic", "hemorrhagic", "septic", "cardiogenic", "obstructive", "neurogenic", "sirs", "sepsis", "lactate", "vasopressors", "resuscitation", "crystalloids", "classification of hemorrhage", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("SURG_SX05_ONCE_RAW").map(toQ)},
+  "surg-sx06-hy":{subject:"surg",category:"surg-sx06",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Hemostasis Samplex · Exam 1",
+    desc:"Hemophilia & hemarthrosis · Aspirin and clopidogrel before surgery · Liver disease & thrombocytopenia · ITP & Bernard–Soulier · Thromboxane A2 · Stored blood & 2,3-DPG · FFP vs cryoprecipitate · DIC",
+    tags:["hemostasis", "coagulation", "platelets", "hemophilia", "von willebrand", "itp", "dic", "aspirin", "warfarin", "vitamin k", "heparin", "ffp", "cryoprecipitate", "transfusion", "massive transfusion", "tranexamic acid", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("SURG_SX06_HY_RAW").map(toQ)},
+  "surg-sx06-once":{subject:"surg",category:"surg-sx06",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Hemostasis Samplex · Exam 2",
+    desc:"Platelet receptors · Fibrinolysis & antiplasmin · Factor XIII deficiency · Trauma-induced coagulopathy · TEG & tranexamic acid · Warfarin reversal · Blood compatibility · Transfusion reactions",
+    tags:["hemostasis", "coagulation", "platelets", "hemophilia", "von willebrand", "itp", "dic", "aspirin", "warfarin", "vitamin k", "heparin", "ffp", "cryoprecipitate", "transfusion", "massive transfusion", "tranexamic acid", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("SURG_SX06_ONCE_RAW").map(toQ)},
+  "surg-sx07-hy":{subject:"surg",category:"surg-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Surgical Oncology Samplex · Exam 1",
+    desc:"Steps of tumorigenesis · Hallmarks of cancer & angiogenesis · Carcinogens · Hereditary cancer · Biopsy techniques · Staging · Principles of oncologic resection · Palliative care",
+    tags:["oncology", "cancer", "carcinogenesis", "tumorigenesis", "oncogene", "tumor suppressor", "p53", "brca", "fap", "lynch", "biopsy", "staging", "screening", "chemotherapy", "radiation", "neoadjuvant", "adjuvant", "metastasis", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("SURG_SX07_HY_RAW").map(toQ)},
+  "surg-sx07-once":{subject:"surg",category:"surg-sx07",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Surgical Oncology Samplex · Exam 2",
+    desc:"p53, RB1 & the cell cycle · FAP, Lynch & BRCA · BI-RADS · Neoadjuvant and adjuvant therapy · Targeted therapy · Routes of metastasis · Cancer screening · Tumor markers",
+    tags:["oncology", "cancer", "carcinogenesis", "tumorigenesis", "oncogene", "tumor suppressor", "p53", "brca", "fap", "lynch", "biopsy", "staging", "screening", "chemotherapy", "radiation", "neoadjuvant", "adjuvant", "metastasis", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("SURG_SX07_ONCE_RAW").map(toQ)},
+  "surg-sx08-hy":{subject:"surg",category:"surg-sx08",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Trauma Samplex · Exam 1",
+    desc:"Tension & open pneumothorax · Flail chest · Under- and overtriage · Airway and cervical spine protection · FAST · Priorities in the primary survey",
+    tags:["trauma", "atls", "triage", "primary survey", "abcde", "airway", "cervical spine", "pneumothorax", "tension pneumothorax", "flail chest", "tamponade", "fast", "gcs", "ample", "secondary survey", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("SURG_SX08_HY_RAW").map(toQ)},
+  "surg-sx08-once":{subject:"surg",category:"surg-sx08",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Trauma Samplex · Exam 2",
+    desc:"Golden hour · GCS scoring · AMPLE history · Cardiac tamponade · Pelvic injury · Field triage criteria · Transfer to a trauma center",
+    tags:["trauma", "atls", "triage", "primary survey", "abcde", "airway", "cervical spine", "pneumothorax", "tension pneumothorax", "flail chest", "tamponade", "fast", "gcs", "ample", "secondary survey", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("SURG_SX08_ONCE_RAW").map(toQ)},
   "pharma-psychopharmacology": {
     subject: "pharma",category:"pharma-practice",
     icon: "💊",
@@ -1807,6 +1839,16 @@ const CATEGORIES={
   /* end mic samplex */
   "surg-2028":{subject:"surg",parent:"surg-samplex",icon:"📝",color:"#0d9488",cls:"sec-teal",title:"2028 Samplex",
     desc:"Wound Healing · Surgical Infections"},
+  "surg-sx-2ndshifting":{subject:"surg",parent:"surg-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
+    desc:"Topics 05–08"},
+  "surg-sx05":{subject:"surg",parent:"surg-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"05_Shock",
+    desc:"Pathophysiology of shock · Hypovolemic, septic, cardiogenic, obstructive & neurogenic shock · Classification of hemorrhage · Resuscitation"},
+  "surg-sx06":{subject:"surg",parent:"surg-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"06_Hemostasis, Surgical Bleeding & Transfusion",
+    desc:"Platelets & coagulation cascade · Bleeding disorders · Anticoagulants & reversal · Transfusion & massive transfusion"},
+  "surg-sx07":{subject:"surg",parent:"surg-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"07_Surgical Oncology",
+    desc:"Carcinogenesis & hallmarks of cancer · Hereditary cancer syndromes · Screening & biopsy · Staging · Surgery, chemotherapy, radiation & targeted therapy"},
+  "surg-sx08":{subject:"surg",parent:"surg-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"08_Trauma",
+    desc:"Triage · Primary survey (ABCDE) · Airway & cervical spine · Chest injuries · Secondary survey & AMPLE · FAST"},
   "epi-ce2-harm":{subject:"epi",parent:"epi-samplex",icon:"⚠️",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Harm",
     desc:"Study designs for harm · relative risk vs odds ratio · NNH and NNT · validity guides · bias"},
   "epi-ce2-prog":{subject:"epi",parent:"epi-samplex",icon:"📈",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Prognosis",
@@ -2892,7 +2934,7 @@ function renderHome(){
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 9, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 10, 2026</p>
   </div>${rest.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(rest,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
