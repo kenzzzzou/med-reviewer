@@ -899,7 +899,7 @@ try{
 <script src="data/surg.js?v=20261210q"></script>
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
-<script src="data/epi.js?v=20261211b"></script>
+<script src="data/epi.js?v=20261211c"></script>
 <script src="data/micro.js?v=20261209e"></script>
 <script src="data/med1.js?v=20261209b"></script>
 </head>
@@ -1816,7 +1816,7 @@ const toQ=r=>{
   if(tier[0]!=="L"&&tier[0]!=="H")BANK_ISSUES.push('unknown tier "'+(r&&r[0])+'" (treated as HOTS): '+String((r&&r[1])||"").slice(0,70));
   const q={t:tier[0]==="L"?"LOTS":"HOTS",q:r&&r[1],o:r&&r[2],a:r&&r[3],e:r&&r[4],img:(r&&r[5])||""};
   const x=r&&r[6];   /* optional 7th element → image-identification item (practicals): {pics, acc, rej} */
-  if(x&&Array.isArray(x.pics)&&x.mc){q.pics=x.pics;if(Array.isArray(x.caps))q.caps=x.caps;}   /* photo MCQ: {pics, caps, mc:true} → photo on the question, normal multiple choice */
+  if(x&&Array.isArray(x.pics)&&x.mc){q.pics=x.pics;q.fig=true;if(Array.isArray(x.caps))q.caps=x.caps;}   /* photo MCQ: {pics, caps, mc:true} → photo on the question, normal multiple choice */
   else if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];if(Array.isArray(x.caps))q.caps=x.caps;if(Array.isArray(x.parts))q.parts=x.parts;if(x.after)q.after=true;if(x.tbl)q.tbl=x.tbl;}
   return q;
 };
@@ -3003,7 +3003,7 @@ const canShuffle=q=>!(q.o.length===2&&/^true$/i.test(String(q.o[0]).trim())&&/^f
 function mkItem(src,ref,perm){ /* display item from a bank question; perm[k] = original index of the option shown at position k */
   const q={t:src.t,q:src.q,o:src.o.slice(),a:src.a,e:src.e,img:src.img||"",_r:ref};
   if(src.kind==="id"){q.kind="id";q.pics=src.pics;q.acc=src.acc;q.rej=src.rej||[];if(src.caps)q.caps=src.caps;if(src.parts)q.parts=src.parts;if(src.after)q.after=true;if(src.tbl)q.tbl=src.tbl;}
-  else if(src.pics){q.pics=src.pics;if(src.caps)q.caps=src.caps;}   /* photo MCQ */
+  else if(src.pics){q.pics=src.pics;if(src.fig)q.fig=true;if(src.caps)q.caps=src.caps;}   /* photo MCQ */
   if(perm){q.o=perm.map(i=>src.o[i]);q.a=perm.indexOf(src.a);q._p=perm;}
   return q;
 }
@@ -4220,7 +4220,7 @@ const idTyped=i=>(E.typed&&typeof E.typed[i]==="string")?E.typed[i]:null;
 const idClue=i=>!!(E.clue&&E.clue[i]);
 function idPicsHTML(q,small){
   const n=(q.pics||[]).length;if(!n)return "";
-  return `<div class="idpics${small?" sm":""}${n===1?" one":""}">${q.pics.map((src,k)=>`<figure><img src="${esc(src)}" alt="Specimen photo ${k+1}" loading="${small?"lazy":"eager"}" onclick="openLightbox(this.src)"><figcaption>${q.caps&&q.caps[k]!=null?esc(q.caps[k]):n>1?(k===0?"🔬 Microscope field":"🔍 Close-up"):"🔍 Specimen"}</figcaption></figure>`).join("")}</div>`;
+  return `<div class="idpics${small?" sm":""}${n===1?" one":""}">${q.pics.map((src,k)=>`<figure><img src="${esc(src)}" alt="${q.fig?"Figure":"Specimen photo"} ${k+1}" loading="${small?"lazy":"eager"}" onclick="openLightbox(this.src)"><figcaption>${q.caps&&q.caps[k]!=null?esc(q.caps[k]):q.fig?(n>1?`🔍 Figure ${k+1}`:"🔍 Figure"):n>1?(k===0?"🔬 Microscope field":"🔍 Close-up"):"🔍 Specimen"}</figcaption></figure>`).join("")}</div>`;
 }
 /* laptop-width screens: photos in a sticky left column, question + answer + rationalization on the right (no scrolling back up to the picture) */
 function qSplit(media,body){return media?`<div class="qsplit"><div class="qmedia">${media}</div><div class="qbody">${body}</div></div>`:body;}

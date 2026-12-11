@@ -1864,7 +1864,25 @@
    "effective",
    "effectiveness",
    "intervention"
-  ]
+  ],
+  "row": [
+   "L",
+   "You have been asked to make a recommendation on dengue immunization vs the current health promotion and dengue prevention program in your area. The result of your analysis is shown below. Is an incremental cost analysis warranted in this scenario?",
+   [
+    "Yes",
+    "No"
+   ],
+   0,
+   "<p class=\"rx-star\">★ <b>Yes</b> — immunization <b>costs more</b> but <b>saves more lives</b>, so an incremental (<b>ICER</b>) analysis is needed.</p><ul><li>When an intervention is more costly but also more effective, we do a <b>marginal analysis or incremental cost-effectiveness analysis</b>.</li><li>It is the ratio of the <b>difference in cost</b> to the <b>difference in effectiveness</b>.</li></ul><figure class=\"rx-fig\"><img src=\"img/epi/epi-sx-2ndshifting/Q3-26.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: No</b> would be right only if one option were both cheaper and more effective (dominant).</p><p class=\"rx-pearl\"><i>More costly and more effective → do an incremental cost-effectiveness analysis.</i></p><div class=\"rx-also\"><b>Also asked as:</b><ul><li><span class=\"rx-tag\">Q3-26</span> Dengue immunization vs current program: current program ₱800,000 → 8,745 lives saved; dengue immunization ₱2,900,000 → 9,503 lives saved. Is an incremental cost analysis warranted? → <b>Yes — do an incremental cost analysis</b></li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 2 sets: Q3-26 · 26C2A-26</span></div>",
+   "",
+   {
+    "pics": [
+     "img/epi/epi-sx-2ndshifting/Q3-26-q.png?v=2"
+    ],
+    "mc": true
+   }
+  ],
+  "why": "GitHub #25: stem says \"the result of your analysis is shown below\" but the result table was only in the rationale; rendered it as the question picture (Q3-26-q.png), dropped the duplicate rationale table, cleaned the Also-asked line."
  },
  "Q3-15": {
   "rx": "<p class=\"rx-star\">★ <b>Net benefit</b> — net benefit is a <b>monetary</b> result of <b>cost-benefit analysis</b>, not a natural unit used in cost-effectiveness.</p><ul><li>Cost-effectiveness is a <b>full economic analysis</b> comparing options by cost per unit of effectiveness.</li><li>Its outcome is measured in <b>natural units</b> (deaths averted, complications averted, lives saved), and results are expressed in <b>health benefits</b>.</li><li>Example (seen in the demo case of the measles program, 2025 Trans): the cost per case of measles prevented, e.g., PHP 1M for every death averted or PHP 500k for every measles case averted.</li></ul><p class=\"rx-why\"><b>Why not the others: Life years gained</b> is a natural unit used in cost-effectiveness analysis. <b>Disability days saved</b> is a natural unit used in cost-effectiveness analysis. <b>Lives saved</b> is a natural unit used in cost-effectiveness analysis.</p><p class=\"rx-pearl\"><i>Net benefit in money belongs to cost-benefit, not cost-effectiveness.</i></p>",
