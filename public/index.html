@@ -899,7 +899,7 @@ try{
 <script src="data/surg.js?v=20261210q"></script>
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
-<script src="data/epi.js?v=20261204a"></script>
+<script src="data/epi.js?v=20261211a"></script>
 <script src="data/micro.js?v=20261209e"></script>
 <script src="data/med1.js?v=20261209b"></script>
 </head>
@@ -2303,6 +2303,38 @@ const EXAMS={
     desc:"Forest-plot reading (pooled estimate, weight, precision, line of no effect) · heterogeneity (Q, chi², I²) · funnel plot and PRISMA · narrative vs systematic review · validity criteria · T/F items",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","systematic review","meta-analysis","forest plot","funnel plot","publication bias","heterogeneity","i2","chi-squared","prisma","pooling","weight","integrative study","individual patient data"],
     data:rawBank("EPI_SRMA_ONCE_RAW").map(toQ)},
+  "epi-sx05-hy":{subject:"epi",category:"epi-sx05",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Harm Samplex · Exam 1",
+    desc:"Sample size in RCTs · Choosing a design for harm questions · Strengths and weaknesses of each design · Interpreting RR, OR and their CIs",
+    tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("EPI_SX05_HY_RAW").map(toQ)},
+  "epi-sx05-once":{subject:"epi",category:"epi-sx05",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Harm Samplex · Exam 2",
+    desc:"PEO of harm questions · Matching designs to research questions · Temporal relationship and dose-response · NNH · Applying harm results to a patient",
+    tags:["samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("EPI_SX05_ONCE_RAW").map(toQ)},
+  "epi-sx06-hy":{subject:"epi",category:"epi-sx06",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Economic Analysis Samplex · Exam 1",
+    desc:"Direct, indirect and intangible costs · Perspectives of cost · CEA vs CUA vs CBA vs CMA · Incremental analysis · Sensitivity analysis",
+    tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("EPI_SX06_HY_RAW").map(toQ)},
+  "epi-sx06-once":{subject:"epi",category:"epi-sx06",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Economic Analysis Samplex · Exam 2",
+    desc:"Matching research questions to evaluation types · ICER quadrants · QALY and DALY · Microcosting · Cost per unit outcome · Steps of cost-effectiveness analysis",
+    tags:["samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("EPI_SX06_ONCE_RAW").map(toQ)},
+  "epi-sx07-hy":{subject:"epi",category:"epi-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Prognosis Samplex · Exam 1",
+    desc:"Prognostic vs risk factors · Inception cohort and zero time · Completeness of follow-up · Survival curves and median survival · Applying prognosis results",
+    tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("EPI_SX07_HY_RAW").map(toQ)},
+  "epi-sx07-once":{subject:"epi",category:"epi-sx07",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Prognosis Samplex · Exam 2",
+    desc:"Case-based PEO for prognosis · Methodological issues in a cohort · Kaplan-Meier curves · Confidence intervals of estimates · Validity questions from article excerpts",
+    tags:["samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("EPI_SX07_ONCE_RAW").map(toQ)},
+  "epi-sx08-hy":{subject:"epi",category:"epi-sx08",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"SR & Meta-analysis Samplex · Exam 1",
+    desc:"Forest plot parts and study weight · Heterogeneity tests · Publication bias and funnel plots · When to do a meta-analysis",
+    tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("EPI_SX08_HY_RAW").map(toQ)},
+  "epi-sx08-once":{subject:"epi",category:"epi-sx08",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"SR & Meta-analysis Samplex · Exam 2",
+    desc:"PRISMA, PROSPERO, Cochrane and MEDLINE · Search strategy and grey literature · Steps of a meta-analysis · Pooled estimates and their CIs · Subgroup analysis",
+    tags:["samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("EPI_SX08_ONCE_RAW").map(toQ)},
   "med1-sx10-hy":{subject:"med1",category:"med1-sx10",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Musculoskeletal Samplex · Exam 1",
     desc:"Gout and podagra · Osteoarthritis vs inflammatory arthritis · Carpal tunnel tests · Ankylosing spondylitis and Schober test · Reactive, psoriatic and rheumatoid arthritis · Heberden nodes · Musculoskeletal red flags",
     tags:["samplex", "2nd shifting exam", "high-yield", "repeated"],
@@ -2517,14 +2549,26 @@ const CATEGORIES={
     desc:"Carcinogenesis & hallmarks of cancer · Hereditary cancer syndromes · Screening & biopsy · Staging · Surgery, chemotherapy, radiation & targeted therapy"},
   "surg-sx08":{subject:"surg",parent:"surg-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"08_Trauma",
     desc:"Triage · Primary survey (ABCDE) · Airway & cervical spine · Chest injuries · Secondary survey & AMPLE · FAST"},
-  "epi-ce2-harm":{subject:"epi",parent:"epi-samplex",icon:"⚠️",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Harm",
+  "epi-sx-cluster2":{subject:"epi",parent:"epi-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"Cluster Exam 2",
+    desc:"Topics 05–08"},
+  "epi-ce2-harm":{subject:"epi",parent:"epi-sx-cluster2",icon:"⚠️",color:"#b45309",cls:"sec-amber",title:"05_Appraising & Applying Results of Studies on Harm",
     desc:"Study designs for harm · relative risk vs odds ratio · NNH and NNT · validity guides · bias"},
-  "epi-ce2-prog":{subject:"epi",parent:"epi-samplex",icon:"📈",color:"#0369a1",cls:"sec-blue",title:"CE2 · Studies on Prognosis",
-    desc:"Cohort studies · survival curves · prognostic vs risk factors · inception cohort · bias in prognosis studies"},
-  "epi-ce2-econ":{subject:"epi",parent:"epi-samplex",icon:"💰",color:"#0369a1",cls:"sec-blue",title:"CE2 · Economic Analysis",
+  "epi-ce2-econ":{subject:"epi",parent:"epi-sx-cluster2",icon:"💰",color:"#b45309",cls:"sec-amber",title:"06_Clinical Application of Results on Economic Analysis Studies",
     desc:"Perspectives · types of economic analysis · costs · discounting · ICER · decision and sensitivity analysis"},
-  "epi-ce2-srma":{subject:"epi",parent:"epi-samplex",icon:"🧮",color:"#0369a1",cls:"sec-blue",title:"CE2 · Systematic Reviews & Meta-analysis",
+  "epi-ce2-prog":{subject:"epi",parent:"epi-sx-cluster2",icon:"📈",color:"#b45309",cls:"sec-amber",title:"07_Clinical Decisions Using an Article About Prognosis",
+    desc:"Cohort studies · survival curves · prognostic vs risk factors · inception cohort · bias in prognosis studies"},
+  "epi-ce2-srma":{subject:"epi",parent:"epi-sx-cluster2",icon:"🧮",color:"#b45309",cls:"sec-amber",title:"08_Critical Appraisal of Systematic Reviews / Meta-analysis",
     desc:"Forest plots · heterogeneity · publication bias and funnel plots · PRISMA · validity criteria"},
+  "epi-sx-2ndshifting":{subject:"epi",parent:"epi-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
+    desc:"Topics 05–08"},
+  "epi-sx05":{subject:"epi",parent:"epi-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"05_Appraising & Applying Results of Studies on Harm",
+    desc:"Study designs for harm (RCT · cohort · case-control · cross-sectional) · Relative risk & odds ratio · Confidence intervals · Validity of harm studies · Applying results to patients"},
+  "epi-sx06":{subject:"epi",parent:"epi-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"06_Clinical Application of Results on Economic Analysis Studies",
+    desc:"Types of economic evaluation (CMA · CEA · CUA · CBA) · Costs and perspectives · Discounting & inflation · ICER and the cost-effectiveness plane · Sensitivity analysis"},
+  "epi-sx07":{subject:"epi",parent:"epi-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"07_Clinical Decisions Using an Article About Prognosis",
+    desc:"Prognosis vs risk factors · Validity of prognosis studies (sample, follow-up, outcome measurement) · Survival curves · Precision of prognostic estimates · Applying results"},
+  "epi-sx08":{subject:"epi",parent:"epi-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"08_Critical Appraisal of Systematic Reviews / Meta-analysis",
+    desc:"Systematic reviews vs narrative reviews · Literature search & publication bias · PRISMA · Forest plots · Heterogeneity (chi-square, I²) · Funnel plots"},
   "pharma-anticonvulsants":{subject:"pharma",parent:"pharma-practice",icon:"🧠",color:"#7c3aed",cls:"sec-violet",title:"Drugs: Antiseizures, Parkinson & Dementia",
     desc:"Antiseizure agents, anti-Parkinson medications, and drugs for dementia"},
 };
@@ -3606,7 +3650,7 @@ function renderHome(){
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 10, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 11, 2026</p>
   </div>${rest.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(rest,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
