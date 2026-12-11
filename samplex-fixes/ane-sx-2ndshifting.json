@@ -9825,5 +9825,35 @@
    "underdosing",
    "ventilation"
   ]
+ },
+ "F28-14": {
+  "row": [
+   "L",
+   "Recovery of muscle function after non-depolarizing blockade occurs in which sequence?",
+   [
+    "Peripheral muscles → diaphragm → laryngeal muscles",
+    "Laryngeal muscles → facial muscles → diaphragm",
+    "Diaphragm → intercostal muscles → peripheral muscles",
+    "Diaphragm → laryngeal muscles → peripheral muscles"
+   ],
+   3,
+   "<p class=\"rx-star\">★ <b>Diaphragm → laryngeal muscles → peripheral muscles.</b> Recovery runs in reverse of paralysis: the muscles that resist the block longest are paralysed last and recover first. The <b>diaphragm is the most resistant</b>, so it comes back first; the <b>laryngeal (vocal cord)</b> muscles are also resistant and follow; the small <b>peripheral</b> muscles and the pharyngeal muscles are the most sensitive, so they recover last.</p><ul><li>The trans ranks the muscle groups the same way — <b>most sensitive: pharyngeal muscles</b> (paralysed first), <b>most resistant: the diaphragm</b> (recovers first), with the vocal cords among the resistant group and the adductor pollicis and orbicularis oculi among the sensitive ones.</li><li>This is why a patient can be breathing well and still be unsafe to extubate: the diaphragm is back, but the pharyngeal muscles are still weak, so the airway can obstruct and the patient can aspirate.</li></ul><div class=\"rx-warn\">⚠ <b>The trans’s own list is coarser</b> and the two readings disagree. It gives paralysis as <i>face → feet → hands → abdomen → trunk → back → diaphragm</i>, reversed on recovery, which puts the <b>trunk (intercostals)</b> straight after the diaphragm — so “Diaphragm → intercostal muscles → peripheral muscles” also reads correctly from that list. The exam keyed the laryngeal sequence, which matches the trans’s own sensitivity figure. <b>The key stays as printed.</b> If this comes up, read the choices carefully: only one of the two will normally be offered.</div><p>✎ <i>Written for this bank:</i> the samplex printed no rationale for this item.</p><p class=\"rx-why\"><b>Why not the others: “Peripheral muscles → diaphragm → laryngeal”</b> reverses it — the small peripheral muscles are paralysed first and recover last. <b>“Laryngeal muscles → facial muscles → diaphragm”</b> also reverses it, putting the most resistant muscle last. <b>“Diaphragm → intercostal muscles → peripheral muscles”</b> is the trans’s coarse order, which is why it is flagged above.</p><div class=\"rx-also\"><b>Also asked as:</b><ul><li><span class=\"rx-tag\">F28-73</span> True or false: Shade A if the statement is True and B if False. There can still be weakness of the pharyngeal muscles even with recovery of the diaphragm from neuromuscular block risking airway obstruction and aspiration. → <b>True</b></li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: F28-14 · F28-73</span></div>"
+  ],
+  "why": "GitHub issue #22 (2026-12-11): user asked to recheck choices and answer. Key kept (Diaphragm → laryngeal → peripheral). Fixed the missing space in that choice, rewrote the rationale (resistance order, pharyngeal weakness after diaphragm recovery) and turned the hedging into a proper rx-warn saying the trans’s coarser list also supports the intercostal choice."
+ },
+ "F28-20": {
+  "row": [
+   "H",
+   "Which ability demonstrated by the patient is considered the MOST reliable indicator of adequate recovery from neuromuscular blockade?",
+   [
+    "Sustains tidal volume of 5 mL/kg",
+    "Lifts head for 5 seconds",
+    "Opens eyes on command",
+    "Swallows saliva"
+   ],
+   1,
+   "<p class=\"rx-star\">★ <b>Lifts head for 5 seconds.</b> The sustained 5-second head lift is the classic bedside test of adequate recovery because it needs strength in the <b>neck and pharyngeal muscles — the most sensitive to the block, and so the last to recover</b>. A patient who can hold it has essentially no residual blockade left.</p><ul><li>The trans lists the clinical signs of recovery: eye opening without diplopia (&gt;5 s), <b>sustained head or leg lift (&gt;5 s)</b>, following simple instructions, tongue protrusion, forceful hand grip, return of pharyngeal reflexes (swallowing, gagging, coughing) and sufficient spontaneous respiratory effort.</li><li>The trans calls <b>return of adequate spontaneous respiratory effort the most important sign</b> — but with <b>tidal volume and minute ventilation in the normal range</b>, which 5 mL/kg is not. Breathing is also the <b>least</b> reliable guide to full recovery, because the diaphragm is the most resistant muscle and recovers first.</li><li>The objective standard is a <b>train-of-four ratio &gt; 0.9</b> with all four twitches present; the clinical signs are the bedside substitute for it.</li></ul><p>✎ <i>Written for this bank:</i> the samplex printed no rationale for this item.</p><p class=\"rx-why\"><b>Why not the others: “Sustains tidal volume of 5 mL/kg”</b> is below the normal range (about 6–8 mL/kg), and adequate-looking breathing can coexist with a weak airway because the diaphragm returns first. <b>“Opens eyes on command”</b> and <b>“swallows saliva”</b> show wakefulness and returning reflexes, and both can appear while enough block remains to obstruct the airway.</p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: F28-20</span></div>"
+  ],
+  "why": "GitHub issue #23 (2026-12-11): user asked to recheck. Key kept (head lift 5 s). The old star line undercut its own key with a \"(Check: ...)\" aside; rewritten to explain why head lift beats breathing (neck/pharyngeal muscles recover last; diaphragm recovers first) and why 5 mL/kg is not the trans’s normal tidal volume."
  }
 }
