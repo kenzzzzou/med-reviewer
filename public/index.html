@@ -2597,12 +2597,20 @@ const getBest=id=>{try{return JSON.parse(localStorage.getItem(BESTK(id)))}catch(
 const revOK=(id,d)=>{const e=EXAMS[id];return !e||!e.rev||d.rev===e.rev};   /* EXAMS[id].rev bumps when a bank is restructured */
 const curRev=id=>(EXAMS[id]&&EXAMS[id].rev)||undefined;
 const getAtt=id=>{try{const d=JSON.parse(localStorage.getItem(ATT(id)));if(d&&Array.isArray(d.answers)&&revOK(id,d))return d}catch(e){}return null};
-const saveAtt=()=>{if(!E.id)return;try{localStorage.setItem(ATT(E.id),JSON.stringify({id:E.id,rev:curRev(E.id),ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items)}))}catch(e){storageWarn();}};
+/* "started" = they actually got into the exam: answered, marked something, or moved past the first question */
+const attStarted=d=>!!d&&Array.isArray(d.answers)&&(d.answers.some(a=>a!==null)||(d.cur||0)>0||(Array.isArray(d.flags)&&d.flags.some(Boolean))||!!(d.elim&&Object.keys(d.elim).length)||!!(d.typed&&Object.keys(d.typed).length)||!!(d.clue&&Object.keys(d.clue).length));
+const attAt=d=>(d&&d.cur||0)+1;   /* 1-based question they left off on */
+const scratchTtl=id=>isScratch(id)&&EXAMS[id]?{ttl:{title:EXAMS[id].title,short:EXAMS[id].short,icon:EXAMS[id].icon}}:{};   /* custom/high-yield blocks are built at runtime — remember their name so a reload keeps it */
+const saveAtt=()=>{if(!E.id)return;try{
+  const rec={id:E.id,rev:curRev(E.id),ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),...scratchTtl(E.id)};
+  if(!attStarted(rec)){localStorage.removeItem(ATT(E.id));return;}   /* opened and left untouched: leave no orphan record to sync */
+  localStorage.setItem(ATT(E.id),JSON.stringify(rec));
+}catch(e){storageWarn();}};
 const clearAtt=id=>{try{localStorage.removeItem(ATT(id))}catch(e){}};
 /* last finished attempt, kept so a refresh / revisit can still show the results + review */
 const LASTK=id=>"medrev-last-"+id;
 const getLast=id=>{try{const d=JSON.parse(localStorage.getItem(LASTK(id)));if(d&&Array.isArray(d.answers)&&d.last&&revOK(id,d))return d}catch(e){}return null};
-function saveLast(){try{localStorage.setItem(LASTK(E.id),JSON.stringify({id:E.id,rev:curRev(E.id),answers:E.answers,flags:E.flags,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),last:E.last,best:E.best||null,date:Date.now()}))}catch(e){storageWarn();}}
+function saveLast(){try{localStorage.setItem(LASTK(E.id),JSON.stringify({id:E.id,rev:curRev(E.id),answers:E.answers,flags:E.flags,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),last:E.last,best:E.best||null,date:Date.now(),...scratchTtl(E.id)}))}catch(e){storageWarn();}}
 function restoreLast(id,sv){
   const items=restoreItems(sv.items);if(!items)throw new Error("empty");
   let answers=Array.isArray(sv.answers)?sv.answers.slice(0,items.length):[];while(answers.length<items.length)answers.push(null);
@@ -3162,13 +3170,13 @@ function route(){
     if(EXAMS[sid])continue;
     const sv=getAtt(sid);
     if(sv&&Array.isArray(sv.items)&&sv.items.length){
-      try{EXAMS[sid]={...base,data:customSources(sv.items)};}
+      try{EXAMS[sid]={...base,...(sv.ttl||{}),data:customSources(sv.items)};}
       catch(err){console.warn(sid+" could not be restored:",err);clearAtt(sid);}
     }
   }
   if(m=h.match(/^#\/exam\/([a-z0-9-]+)(\/review)?/i)){
     const id=m[1],wantReview=!!m[2];
-    if(wantReview&&isScratch(id)&&!EXAMS[id]&&getLast(id))EXAMS[id]={...SCRATCH[id],data:[]};
+    if(wantReview&&isScratch(id)&&!EXAMS[id]&&getLast(id))EXAMS[id]={...SCRATCH[id],...((getLast(id)||{}).ttl||{}),data:[]};
     if(EXAMS[id]){
       let loadedLast=false;
       if(wantReview&&!(E.id===id&&E.done)){
@@ -3580,7 +3588,7 @@ function todayHTML(prog){
     ?tile("Anki",`${nf(due)} card${due===1?"":"s"} due`,"Ready for review now","Study now","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`)
     :tile("Anki","Nothing due",newN?`${nf(newN)} new cards when you want them`:"You're all caught up","Learn new cards","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`));
   if(prog.length){const x=prog[0],ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length;
-    tiles.push(tile("Pick up where you left off",`${ex.icon} ${esc(ex.short||ex.title)}`,`${d}/${x.att.answers.length} answered${x.att.ts?" · "+agoText(x.att.ts):""}`,"Resume","#/exam/"+x.id,
+    tiles.push(tile("Pick up where you left off",`${ex.icon} ${esc(ex.short||ex.title)}`,`${d?`${d}/${x.att.answers.length} answered`:`left off on Q${attAt(x.att)} of ${x.att.answers.length}`}${x.att.ts?" · "+agoText(x.att.ts):""}`,"Resume","#/exam/"+x.id,
       `<button class="tlink tlink-b" data-clear="${x.id}" title="Discard this unfinished attempt">Discard</button>`));}
   const w=weakestExam();
   if(w)tiles.push(tile("Weakest topic",`${w.e.icon} ${esc(w.e.short||w.e.title)}`,`${w.pct}% correct over ${w.n} answers`,"Review in Anki","#/anki/e-"+w.id));
@@ -3589,7 +3597,7 @@ function todayHTML(prog){
 function renderHome(){
   const officialExams=Object.entries(EXAMS).filter(([id,e])=>!isScratch(id)&&!e.mixed);
   const weakCount=weakList().length;
-  const prog=Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>x.att&&x.att.answers.some(a=>a!==null))
+  const prog=Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>attStarted(x.att))
     .sort((x,y)=>(y.att.ts||0)-(x.att.ts||0));   /* most recently touched first */
   const hasExams=k=>Object.values(EXAMS).some(e=>e.subject===k&&!e.mixed);
   const subCard=([k,s])=>{
@@ -3661,11 +3669,12 @@ let CONT_ALL=false;   /* phone/iPad list: show only the 2 most recent until "Sho
 function continueHTML(prog,variant){
   const side=variant==="side",shown=(side||CONT_ALL)?prog:prog.slice(0,2);
   const item=x=>{const ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length,ago=x.att.ts?syncAgo(x.att.ts):"";
+    const prg=d?`${d}/${x.att.answers.length} answered`:`left off on Q${attAt(x.att)} of ${x.att.answers.length}`;
     return side
       ?`<div class="side-item"><a class="side-title" href="#/exam/${x.id}">${ex.icon} ${esc(ex.short||ex.title)}</a>
-          <div class="side-meta">${d}/${x.att.answers.length} answered${ago?" · "+ago:""}</div>
+          <div class="side-meta">${prg}${ago?" · "+ago:""}</div>
           <div class="side-btns"><a class="btn side-resume" href="#/exam/${x.id}">Resume →</a><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button></div></div>`
-      :`<div class="resumeitem"><div><b>${ex.icon} ${esc(ex.short||ex.title)}</b> <span class="chip skipc">${d}/${x.att.answers.length} answered${ago?" · "+ago:""}</span></div>
+      :`<div class="resumeitem"><div><b>${ex.icon} ${esc(ex.short||ex.title)}</b> <span class="chip skipc">${prg}${ago?" · "+ago:""}</span></div>
           <div class="resume-btns"><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button><a class="btn ghost" href="#/exam/${x.id}">Resume →</a></div></div>`;};
   return `<div class="resume-sec ${side?"side":""}">
     <div class="resume-head">
@@ -3924,7 +3933,7 @@ async function restoreBackup(day){
 function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
   const lots=e.data.filter(q=>q.t==="LOTS").length,hots=e.data.length-lots;
   const b=getBest(id),att=getAtt(id);
-  const inProg=att&&att.answers.some(a=>a!==null);
+  const inProg=attStarted(att);
   const progN=inProg?att.answers.filter(a=>a!==null).length:0;
   const l=LAUNCH[id]||dfltLaunch();
   const lastSv=getLast(id),hist=getHist(id);
@@ -3938,7 +3947,7 @@ function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
       ${b?`<div class="escore"><b>🏆 Best ${b.pct}%</b> · ${b.attempts} attempt${b.attempts>1?"s":""}${hist.length>=2?` · <span title="Your last ${Math.min(5,hist.length)} scores, oldest first">📈 ${hist.slice(-5).map(h=>h.pct).join(" → ")}%</span>`:""}</div>`:""}
     </div>
     <div class="ebtns">
-      ${inProg?`<a class="btn" href="#/exam/${id}">⏯ Resume (${progN}/${att.answers.length})</a>`:`<button class="btn" data-new="${id}">${startLabel(l.mode,false)}</button>`}
+      ${inProg?`<a class="btn" href="#/exam/${id}">⏯ Resume ${progN?`(${progN}/${att.answers.length})`:`· Q${attAt(att)}`}</a>`:`<button class="btn" data-new="${id}">${startLabel(l.mode,false)}</button>`}
       ${(()=>{const sec=[];   /* smaller actions under the main one */
         if(inProg)sec.push(`<button class="btn ghost esec" data-new="${id}" data-np="1">${startLabel(l.mode,true)}</button>`);
         if(lastSv)sec.push(`<a class="btn ghost esec" href="#/exam/${id}/review" title="Reopen your last results (${lastSv.last.pct}%) and review">Last result</a>`);
@@ -4024,8 +4033,8 @@ function tlExamHTML(id,slot,K){
   const cls=slot==="one"?K.cls:"two";   /* Exam 1 carries the family tint; Exam 2 is plain */
   if(!id)return `<span class="tl-ex tl-none" title="${esc(lab.replace(/^\S+\s/,""))} has not been built for this topic yet">—</span>`;
   const e=EXAMS[id],att=getAtt(id),b=getBest(id),n=e.data.length;
-  const inProg=att&&att.answers.some(a=>a!==null),done=inProg?att.answers.filter(a=>a!==null).length:0;
-  const st=inProg?`Resume ${done}/${att.answers.length}`:b?`Best <b class="${b.pct>=80?"sc-hi":b.pct>=60?"sc-mid":"sc-lo"}">${b.pct}%</b>`:"Start";
+  const inProg=attStarted(att),done=inProg?att.answers.filter(a=>a!==null).length:0;
+  const st=inProg?(done?`Resume ${done}/${att.answers.length}`:`Resume Q${attAt(att)}`):b?`Best <b class="${b.pct>=80?"sc-hi":b.pct>=60?"sc-mid":"sc-lo"}">${b.pct}%</b>`:"Start";
   const tip=`${esc(e.title)} · ${n} question${n===1?"":"s"}${!inProg&&b?" · tap to retake":""}`;
   const inner=`<span class="tl-k">${lab}</span><span class="tl-s"><span class="tl-n">${n} Q</span> · ${st}</span>`;
   return inProg?`<a class="tl-ex tl-${cls} tl-on" href="#/exam/${id}" title="${tip}">${inner}</a>`
