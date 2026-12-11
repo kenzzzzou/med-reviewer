@@ -238,7 +238,20 @@
    "prevalence",
    "randomization",
    "susceptible"
-  ]
+  ],
+  "row": [
+   "L",
+   "Which study design has internal validity as its strength and feasibility as its weakness?",
+   [
+    "RCT",
+    "Cohort",
+    "Case-control",
+    "Cross-sectional"
+   ],
+   0,
+   "<p class=\"rx-star\">★ <b>RCT</b> — randomization gives the RCT the best <b>internal validity</b>, but it is often not <b>feasible</b> or ethical for harm.</p><ul><li>RCT: starts from <b>exposure status</b>, assesses adverse event status; strength is internal validity; weaknesses are feasibility, generalizability and ethical issues.</li><li><b>Cohort</b>: starts from exposure status, assesses adverse event status; feasible when randomization of exposure is not possible; susceptible to threats to internal validity.</li><li><b>Case-control</b>: starts from adverse event status, assesses exposure status; overcomes temporal delays and may only require a small sample size; susceptible to threats to internal validity.</li></ul><figure class=\"rx-fig\"><img src=\"img/epi/epi-sx-2ndshifting/28C2B-13.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/epi/epi-sx-2ndshifting/28C2B-13-q_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Cohort</b> is feasible when randomization is not, but is susceptible to threats to internal validity. <b>Case-control</b> overcomes temporal delays but is susceptible to threats to internal validity. <b>Cross-sectional</b> measures prevalence and has weak internal validity for causation.</p><p class=\"rx-pearl\"><i>RCT: strength internal validity; weakness feasibility, generalizability, ethics.</i></p><div class=\"rx-also\"><b>Also asked as:</b><ul><li><span class=\"rx-tag\">26C2B-4</span> Internal validity is the strength of this study design: → <b>RCT</b><div class=\"rx-vx\"><figure class=\"rx-fig\"><img src=\"img/epi/epi-sx-2ndshifting/26C2B-4.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure></div></li><li><span class=\"rx-tag\">25L2-12</span> same question — its rationale adds:</li><li><span class=\"rx-tag\">Q3-203</span> Matching: match the study design to the description. Strength is internal validity, weakness is feasibility → <b>RCT</b></li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 4 sets: 28C2B-13 · Q3-203 · 26C2B-4 · 25L2-12</span></div>"
+  ],
+  "why": "GitHub #24: trans excerpts (design table, cohort-study note) were printed in the question cell and gave the answer away; moved into the rationale."
  },
  "28C2B-15": {
   "q_full": "Which study design is least susceptible to selection bias and confounders?",
@@ -253,7 +266,20 @@
    "strongest",
    "temporality",
    "unmeasured"
-  ]
+  ],
+  "row": [
+   "L",
+   "Which study design is least susceptible to selection bias and confounders?",
+   [
+    "RCT",
+    "Cohort",
+    "Case-control",
+    "Cross-sectional"
+   ],
+   0,
+   "<p class=\"rx-star\">★ <b>RCT</b> — <b>randomization</b> balances known and unknown confounders, so the RCT is least susceptible to <b>selection bias</b>.</p><ul><li>The RCT is the strongest clinical trial design; its randomization cannot be found in other study types.</li><li>In an RCT there are <b>not many confounders</b>; a <b>cohort</b> may have confounders; a <b>case-control</b> study may have even more.</li><li>Cohort and case-control designs are susceptible to <b>unmeasured confounders</b>, so the strength of inference drawn from their results may be limited.</li></ul><figure class=\"rx-fig\"><img src=\"img/epi/epi-sx-2ndshifting/28C2B-13.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/epi/epi-sx-2ndshifting/28C2B-15-q_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: Cohort</b> is susceptible to unmeasured confounders without randomization. <b>Case-control</b> is susceptible to selection bias in choosing controls. <b>Cross-sectional</b> is susceptible to confounding and cannot establish temporality.</p><p class=\"rx-pearl\"><i>RCT is least susceptible to selection bias and confounding because of randomization.</i></p><div class=\"rx-also\"><b>Also asked as:</b><ul><li><span class=\"rx-tag\">25L2-13</span> same question — its rationale adds:</li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 2 sets: 28C2B-15 · 25L2-13</span></div>"
+  ],
+  "why": "GitHub #24: trans excerpts (design table, cohort-study note) were printed in the question cell and gave the answer away; moved into the rationale."
  },
  "24S2-22": {
   "q_full": "Which study design involves selection of subjects with or without the exposure?",
