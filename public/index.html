@@ -895,7 +895,7 @@ try{
 
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261211a"></script>
-<script src="data/patho.js?v=20261204a"></script>
+<script src="data/patho.js?v=20261212a"></script>
 <script src="data/surg.js?v=20261210q"></script>
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
@@ -2058,6 +2058,54 @@ const EXAMS={
     desc:"Photo and text MCQs · head & neck · infectious · CNS & PNS · lung · heart · genes and IHC · MI timeframes · heart failure · meningitis & CNS malformations",
     tags:["practical","practicals","pracs 2","practice exam","mcq","photos","ameloblastoma","braf","myb-nfib","plag1","crtc1-maml2","tuberculosis","hpv","schistosomiasis","gfap","cytokeratin","verocay","s100","glioblastoma","meningioma","oligodendroglioma","ependymoma","asthma","emphysema","alpha-1 antitrypsin","bronchiectasis","lead poisoning","pneumonia","ards","adenocarcinoma","squamous cell carcinoma","myocardial infarction","heart failure","rheumatic","endocarditis","cardiomyopathy","meningitis","lissencephaly","neural tube defects","gliosis"],
     data:rawBank("PATHO_PRAC2_MCQ_RAW").map(toQ)},
+  "patho-sx07-hy":{subject:"patho",category:"patho-sx07",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Head & Neck Samplex · Exam 1",
+    desc:"Necrotizing otitis in diabetics · odontogenic keratocyst & dentigerous cyst · periodontitis · aphthous ulcers · laryngeal papilloma · gingival hyperplasia · Warthin tumor · thyroglossal duct cyst · croup · xerostomia · olfactory neuroblastoma · adenoid cystic carcinoma · nasopharyngeal carcinoma",
+    tags:["head and neck", "oral cavity", "teeth", "odontogenic", "keratocyst", "dentigerous cyst", "ameloblastoma", "gingiva", "aphthous", "leukoplakia", "erythroplakia", "sinusitis", "nasopharyngeal carcinoma", "olfactory neuroblastoma", "larynx", "papilloma", "croup", "otitis", "cholesteatoma", "salivary gland", "pleomorphic adenoma", "warthin", "mucoepidermoid", "adenoid cystic", "thyroglossal", "branchial cyst", "paraganglioma", "hpv", "p16", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PATHO_SX07_HY_RAW").map(toQ)},
+  "patho-sx07-once":{subject:"patho",category:"patho-sx07",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Head & Neck Samplex · Exam 2",
+    desc:"Gingivitis & caries · sinusitis · cholesteatoma · mucocele & ranula · bacterial vs viral pharyngitis · sinonasal papillomas · scarlet fever & diphtheria · pleomorphic adenoma · HPV and p16 · NUT carcinoma · hairy leukoplakia · laryngeal carcinoma · paraganglioma · odontoma · mucoepidermoid & acinic cell carcinoma · HSV-1 · erythroplakia · head & neck SCC",
+    tags:["head and neck", "oral cavity", "teeth", "odontogenic", "keratocyst", "dentigerous cyst", "ameloblastoma", "gingiva", "aphthous", "leukoplakia", "erythroplakia", "sinusitis", "nasopharyngeal carcinoma", "olfactory neuroblastoma", "larynx", "papilloma", "croup", "otitis", "cholesteatoma", "salivary gland", "pleomorphic adenoma", "warthin", "mucoepidermoid", "adenoid cystic", "thyroglossal", "branchial cyst", "paraganglioma", "hpv", "p16", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PATHO_SX07_ONCE_RAW").map(toQ)},
+  "patho-sx08-hy":{subject:"patho",category:"patho-sx08",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Infectious Diseases Samplex · Exam 1",
+    desc:"Histopathology of pulmonary tuberculosis",
+    tags:["infectious diseases", "infection", "tuberculosis", "granuloma", "mucormycosis", "mumps", "schistosoma", "candida", "pertussis", "polio", "herpes", "hsv", "vzv", "anthrax", "bioterrorism", "lyme", "covid", "sars-cov-2", "clostridioides difficile", "superantigen", "histoplasma", "scalded skin", "lemierre", "igra", "rheumatic fever", "amebiasis", "chagas", "immune evasion", "cpc", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PATHO_SX08_HY_RAW").map(toQ)},
+  "patho-sx08-once":{subject:"patho",category:"patho-sx08",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Infectious Diseases Samplex · Exam 2",
+    desc:"Mucormycosis · mumps · schistosomiasis & tissue reaction patterns · Candida & antimicrobial peptides · pertussis · polio · HSV keratitis · VZV latency · anthrax & bioterrorism categories · Lyme disease · COVID-19 lung · C. difficile · superantigens · histoplasmosis · SSSS · Lemierre syndrome · IGRA · rheumatic fever · spore formers · amebiasis · Chagas disease · immune evasion · CPC necrosis",
+    tags:["infectious diseases", "infection", "tuberculosis", "granuloma", "mucormycosis", "mumps", "schistosoma", "candida", "pertussis", "polio", "herpes", "hsv", "vzv", "anthrax", "bioterrorism", "lyme", "covid", "sars-cov-2", "clostridioides difficile", "superantigen", "histoplasma", "scalded skin", "lemierre", "igra", "rheumatic fever", "amebiasis", "chagas", "immune evasion", "cpc", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PATHO_SX08_ONCE_RAW").map(toQ)},
+  "patho-sx09-hy":{subject:"patho",category:"patho-sx09",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"PNS & CNS Samplex · Exam 1",
+    desc:"Vitamin D and multiple sclerosis · vasogenic edema · tonsillar herniation · Alzheimer disease · cervical spinal cord injury · viral meningitis in neonates",
+    tags:["cns", "pns", "brain", "neuropathology", "red neuron", "gliosis", "cerebral edema", "herniation", "hydrocephalus", "neural tube defect", "hematoma", "epidural", "subdural", "stroke", "infarct", "aneurysm", "meningitis", "csf", "multiple sclerosis", "alzheimer", "parkinson", "glioblastoma", "medulloblastoma", "meningioma", "schwannoma", "myasthenia gravis", "guillain-barre", "duchenne", "dermatomyositis", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PATHO_SX09_HY_RAW").map(toQ)},
+  "patho-sx09-once":{subject:"patho",category:"patho-sx09",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"PNS & CNS Samplex · Exam 2",
+    desc:"Red neurons & axonal reaction · glial cells & gliosis · hydrocephalus · holoprosencephaly & myelomeningocele · Dandy-Walker · epidural & subdural hematoma · contrecoup injury · infarcts, emboli & berry aneurysms · meningitis & CSF findings · Parkinson & Alzheimer disease · glioblastoma, medulloblastoma, pilocytic astrocytoma, meningioma · brain metastases · schwannoma & MPNST · myasthenia gravis · Guillain-Barré · Duchenne · dermatomyositis · CNS-infectious CPC case",
+    tags:["cns", "pns", "brain", "neuropathology", "red neuron", "gliosis", "cerebral edema", "herniation", "hydrocephalus", "neural tube defect", "hematoma", "epidural", "subdural", "stroke", "infarct", "aneurysm", "meningitis", "csf", "multiple sclerosis", "alzheimer", "parkinson", "glioblastoma", "medulloblastoma", "meningioma", "schwannoma", "myasthenia gravis", "guillain-barre", "duchenne", "dermatomyositis", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PATHO_SX09_ONCE_RAW").map(toQ)},
+  "patho-sx10-hy":{subject:"patho",category:"patho-sx10",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Pulmonary Samplex · Exam 1",
+    desc:"Asbestosis · ARDS causes, cells & gross lungs · centriacinar emphysema · granulomatosis with polyangiitis · resorption atelectasis · Reid index · atopic vs non-atopic asthma · coal workers · sarcoidosis · secondary & atypical pneumonia · COPD exacerbation · lung cancer types & metastasis · cystic fibrosis & bronchiectasis · coin lesion",
+    tags:["pulmonary", "lung", "ards", "diffuse alveolar damage", "emphysema", "chronic bronchitis", "asthma", "bronchiectasis", "cystic fibrosis", "atelectasis", "pneumoconiosis", "asbestosis", "coal", "sarcoidosis", "pneumonia", "tuberculosis", "lung cancer", "adenocarcinoma", "squamous cell carcinoma", "small cell carcinoma", "egfr", "pleural effusion", "pulmonary hypertension", "cpc", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PATHO_SX10_HY_RAW").map(toQ)},
+  "patho-sx10-once":{subject:"patho",category:"patho-sx10",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Pulmonary Samplex · Exam 2",
+    desc:"Chronic congestion & heart failure cells · smoking and emphysema (GI CPC) · bronchopneumonia · Pseudomonas in CF · lobar pneumonia stages · TB transmission · adenocarcinoma & EGFR in never-smokers · small cell carcinoma · diffuse alveolar damage · pleural tumors & effusions · asthma findings · PFTs · emphysema · interstitial fibrosis · pulmonary hypertension · HIV lung disease",
+    tags:["pulmonary", "lung", "ards", "diffuse alveolar damage", "emphysema", "chronic bronchitis", "asthma", "bronchiectasis", "cystic fibrosis", "atelectasis", "pneumoconiosis", "asbestosis", "coal", "sarcoidosis", "pneumonia", "tuberculosis", "lung cancer", "adenocarcinoma", "squamous cell carcinoma", "small cell carcinoma", "egfr", "pleural effusion", "pulmonary hypertension", "cpc", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PATHO_SX10_ONCE_RAW").map(toQ)},
+  "patho-sx11-hy":{subject:"patho",category:"patho-sx11",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Cardiovascular Samplex · Exam 1",
+    desc:"Reperfusion & contraction band necrosis · hypertrophic cardiomyopathy · Eisenmenger syndrome · viral myocarditis · rheumatic valve disease · atrial septal defect · restrictive cardiomyopathy · cardiac myxoma",
+    tags:["cardiovascular", "heart", "myocardial infarction", "mi", "ischemic heart disease", "heart failure", "cardiomyopathy", "hypertrophic", "dilated", "restrictive", "myocarditis", "rheumatic heart disease", "endocarditis", "valve", "mitral valve prolapse", "aortic stenosis", "congenital heart disease", "tetralogy of fallot", "asd", "coarctation", "eisenmenger", "kawasaki", "aneurysm", "pericarditis", "myxoma", "cor pulmonale", "cpc", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PATHO_SX11_HY_RAW").map(toQ)},
+  "patho-sx11-once":{subject:"patho",category:"patho-sx11",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Cardiovascular Samplex · Exam 2",
+    desc:"Mitral valve prolapse · MI timeline & histology · plaque thrombosis · chronic ischemic heart disease · rheumatic pericarditis · tetralogy of Fallot · systemic emboli · angina vs MI · left & right heart failure · aortic aneurysm · cardiogenic shock · aortic stenosis · cardiomyopathies · MI complications & rupture · Kawasaki disease · infective endocarditis · coarctation · eosinophilic myocarditis CPC · cor pulmonale · subendocardial infarct · sudden cardiac death · heart weight & hypertrophy · congenital heart disease causes",
+    tags:["cardiovascular", "heart", "myocardial infarction", "mi", "ischemic heart disease", "heart failure", "cardiomyopathy", "hypertrophic", "dilated", "restrictive", "myocarditis", "rheumatic heart disease", "endocarditis", "valve", "mitral valve prolapse", "aortic stenosis", "congenital heart disease", "tetralogy of fallot", "asd", "coarctation", "eisenmenger", "kawasaki", "aneurysm", "pericarditis", "myxoma", "cor pulmonale", "cpc", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PATHO_SX11_ONCE_RAW").map(toQ)},
+  "patho-sx12-hy":{subject:"patho",category:"patho-sx12",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Environmental Samplex · Exam 1",
+    desc:"Particulate matter · penicillin drug reactions · alcohol metabolism · smoking-related diseases · organophosphate poisoning · ionizing radiation · SARS-CoV-2",
+    tags:["environmental", "pollution", "air pollution", "climate change", "lead", "mercury", "arsenic", "cadmium", "carbon monoxide", "ozone", "smoking", "tobacco", "alcohol", "drug injury", "acetaminophen", "hormone therapy", "oral contraceptives", "pesticides", "organophosphate", "ddt", "benzene", "vinyl chloride", "radon", "radiation", "burns", "hypothermia", "electrical injury", "noise", "nutrition", "scurvy", "pellagra", "obesity", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PATHO_SX12_HY_RAW").map(toQ)},
+  "patho-sx12-once":{subject:"patho",category:"patho-sx12",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Environmental Samplex · Exam 2",
+    desc:"Rising sea levels · indoor pollution (biomass fuel, VOCs) · lead · PAHs & DDT · malignant hyperthermia · hormone therapy & oral contraceptives · cigarette smoking · ozone · carbon monoxide · arsenic & cadmium · vinyl chloride · blood alcohol · pellagra & scurvy · starvation · swine flu · diet & atherosclerosis · plague · xenobiotics · greenhouse gases · acetaminophen · tobacco carcinogens · mercury · burns & hypothermia · dengue · obesity · electrical injury · benzene · radon · bisphenol A · noise",
+    tags:["environmental", "pollution", "air pollution", "climate change", "lead", "mercury", "arsenic", "cadmium", "carbon monoxide", "ozone", "smoking", "tobacco", "alcohol", "drug injury", "acetaminophen", "hormone therapy", "oral contraceptives", "pesticides", "organophosphate", "ddt", "benzene", "vinyl chloride", "radon", "radiation", "burns", "hypothermia", "electrical injury", "noise", "nutrition", "scurvy", "pellagra", "obesity", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PATHO_SX12_ONCE_RAW").map(toQ)},
   "para-prac2-master":{subject:"para",category:"para-pracs2",rev:3,icon:"📋",cls:"sec-teal",title:"Deck 1 — Master Table",short:"Pracs 2 · Deck 1",
     desc:"Common name, infective stage, diagnostic stage, mode of transmission, and treatment of cestodes, intestinal and free-living amoebae, flagellates, Balantidium, coccidia, hemoflagellates, and Plasmodium",
     tags:["practical","practicals","prac","master table","common name","infective stage","diagnostic stage","mot","mode of transmission","treatment","drug","doc","cestodes","tapeworm","taenia","echinococcus","hymenolepis","dipylidium","diphyllobothrium","amoeba","entamoeba","iodamoeba","endolimax","naegleria","acanthamoeba","giardia","chilomastix","trichomonas","dientamoeba","balantidium","toxoplasma","cryptosporidium","cystoisospora","leishmania","trypanosoma","plasmodium","malaria","knowlesi"],
@@ -2420,6 +2468,20 @@ const CATEGORIES={
     desc:"Lecture-based practice exams · Inflammation & Repair · Diseases of the Immune System"},
   "patho-samplex":{subject:"patho",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past-exam samplexes · Cluster Exam 6 (Cardiovascular & Environmental): high-yield set and Batch 2028"},
+  "patho-sx-2ndshifting":{subject:"patho",parent:"patho-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
+    desc:"Topics 07–12"},
+  "patho-sx07":{subject:"patho",parent:"patho-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"07_Head & Neck Pathology",
+    desc:"Oral cavity & teeth · odontogenic cysts & tumors · nose, sinuses & nasopharynx · larynx · ear · neck cysts & paraganglioma · salivary gland tumors"},
+  "patho-sx08":{subject:"patho",parent:"patho-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"08_Infectious Diseases",
+    desc:"Tissue patterns of infection · immune evasion · bacteria, viruses, fungi & parasites · bioterrorism agents · CNS-infectious CPC case"},
+  "patho-sx09":{subject:"patho",parent:"patho-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"09_PNS & CNS Pathology",
+    desc:"Cellular reactions & edema · herniation & hydrocephalus · malformations · trauma & hematomas · stroke · infections · neurodegeneration & demyelination · CNS tumors · peripheral nerve & muscle"},
+  "patho-sx10":{subject:"patho",parent:"patho-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"10_Pulmonary Pathology",
+    desc:"Atelectasis · ARDS & diffuse alveolar damage · obstructive diseases · interstitial & occupational lung disease · pneumonias & TB · lung tumors · pleura · CPC cases"},
+  "patho-sx11":{subject:"patho",parent:"patho-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"11_Cardiovascular Pathology",
+    desc:"Heart failure · congenital heart disease · ischemic heart disease & MI · valvular disease & endocarditis · cardiomyopathies & myocarditis · pericardium · vessels & aneurysms · cardiac tumors · CPC case"},
+  "patho-sx12":{subject:"patho",parent:"patho-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"12_Environmental Pathology",
+    desc:"Air pollution & climate change · metals & industrial chemicals · tobacco & alcohol · drugs & hormones · physical injury (burns, cold, electricity, radiation, noise) · nutrition · emerging infections"},
   "patho-practicals":{subject:"patho",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
     desc:"Pathology practical-exam reviewers"},
   "ane-practice":{subject:"ane",fixed:true,icon:"📝",color:"#2563eb",cls:"sec-rose",title:"Lecture Exams",
@@ -3658,7 +3720,7 @@ function renderHome(){
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 11, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 12, 2026</p>
   </div>${rest.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(rest,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
