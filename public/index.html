@@ -895,7 +895,7 @@ try{
 
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261211a"></script>
-<script src="data/patho.js?v=20261213b"></script>
+<script src="data/patho.js?v=20261213c"></script>
 <script src="data/surg.js?v=20261210q"></script>
 <script src="data/pharma.js?v=20261213a"></script>
 <script src="data/para.js?v=20261207f"></script>
@@ -1964,6 +1964,10 @@ const EXAMS={
     desc:"Reactive gingival lesions · HSV & viral infections · oral signs of systemic disease · head & neck SCC risks & spread · odontogenic cyst classification · Gorlin syndrome · rhinitis & Kartagener · NK/T-cell lymphoma · sinonasal papilloma variants · NUT & nasopharyngeal carcinoma · larynx · otitis, otosclerosis & ear SCC · branchial cyst · paraganglioma genetics · salivary gland tumors (recurrence, genetics, prognosis)",
     tags:["lecture","lecture exam","gap exam","2nd shifting","ptl 07","head and neck","oral cavity","pyogenic granuloma","giant cell granuloma","tzanck","lichen planus","stevens-johnson","ludwig angina","betel quid","radicular cyst","gorlin","ptch","ameloblastoma","vickers-gorlin","rhinitis","nasal polyp","kartagener","nk/t-cell lymphoma","sinonasal papilloma","olfactory neuroblastoma","nut carcinoma","nasopharyngeal carcinoma","schmincke","regaud","epiglottitis","vocal cord nodule","papillomatosis","otitis media","otosclerosis","branchial cyst","thyroglossal","paraganglioma","sdhb","carotid body","ranula","sialolithiasis","pleomorphic adenoma","warthin","mucoepidermoid","adenoid cystic","acinic cell"],
     data:rawBank("PATHO_L07_GAP_RAW").map(toQ)},
+  "patho-l11-gap":{subject:"patho",category:"patho-l11",icon:"🎯",cls:"sec-rose",title:"Gap Exam — Trans Topics Not in the Samplex",short:"Cardiovascular · Gap Exam",
+    desc:"Wall thickness & circulatory mechanisms · CHF compensation, heart failure cells, nutmeg liver · IHD causes & acute coronary syndromes · Prinzmetal angina · MI pathogenesis, subendocardial vs transmural, ECG leads · atherosclerosis & cardiac markers · sudden cardiac death · hypertensive heart disease & cor pulmonale · MVP · rheumatic fever & Jones criteria · infective & marantic endocarditis · cardiomyopathies · myocarditis types · congenital heart disease · cardiac tumors",
+    tags:["lecture","lecture exam","gap exam","2nd shifting","ptl 11","cardiovascular","heart","heart failure","heart failure cells","nutmeg liver","ischemic heart disease","angina","prinzmetal","myocardial infarction","ecg","atherosclerosis","hdl","foam cells","myoglobin","troponin","ck-mb","sudden cardiac death","hypertensive heart disease","cor pulmonale","mitral valve prolapse","rheumatic fever","jones criteria","anitschkow","infective endocarditis","duke criteria","marantic","cardiomyopathy","dilated","hypertrophic","myocarditis","giant cell","chagas","congenital heart disease","vsd","papillary fibroelastoma","rhabdomyoma"],
+    data:rawBank("PATHO_L11_GAP_RAW").map(toQ)},
   "patho-ce6-hy":{subject:"patho",category:"patho-sx-cluster6",icon:"⭐",cls:"sec-amber",title:"CE6 · High-Yield Samplex — 50 Most-Repeated Items",short:"CE6 High-Yield Samplex",
     desc:"Cardiomyopathies · myxoma · heart failure · congenital heart disease & Eisenmenger · MI timeline & cardiac markers · rheumatic & infective endocarditis · Takayasu · air pollutants · metals & chemicals · ionizing radiation · alcohol & drugs · malnutrition · burns · noise · climate change & emerging infections",
     tags:["cluster exam 6","CE6","samplex","cardiovascular","heart","cardiomyopathy","myocardial infarction","MI","endocarditis","rheumatic","congenital heart disease","environmental","pollution","carbon monoxide","lead","mercury","cadmium","radiation","alcohol","smoking","burns"],
@@ -2565,9 +2569,11 @@ const CATEGORIES={
   "patho-lec-1stshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"1st Shifting",
     desc:"Inflammation & Repair · Diseases of the Immune System"},
   "patho-lec-2ndshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"2nd Shifting",
-    desc:"Gap exams on trans topics the 2nd Shifting samplex never asks · Topic 07"},
+    desc:"Gap exams on trans topics the 2nd Shifting samplex never asks · Topics 07, 11"},
   "patho-l07":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"07_Head & Neck Pathology",
     desc:"Oral cavity & teeth · odontogenic cysts & tumors · nose, sinuses & nasopharynx · larynx · ear · neck cysts & paraganglioma · salivary glands"},
+  "patho-l11":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"11_Cardiovascular Pathology",
+    desc:"Heart failure · ischemic heart disease & MI · atherosclerosis & cardiac markers · hypertensive heart disease · valvular disease & endocarditis · cardiomyopathies & myocarditis · congenital heart disease · cardiac tumors"},
   "patho-samplex":{subject:"patho",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past-exam samplexes · 2nd Shifting Exam · Cluster Exam 6"},
   "patho-sx-2ndshifting":{subject:"patho",parent:"patho-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
