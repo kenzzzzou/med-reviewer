@@ -211,11 +211,10 @@
   .tl-prof{border-color:#8fcfc7;background:#f2faf9}[data-theme="dark"] .tl-prof{border-color:var(--teal-b);background:transparent}
   .tl-gap{border-color:#f3a3b5;background:#fff5f7}[data-theme="dark"] .tl-gap{border-color:var(--rose-b);background:transparent}
   .tl-one .tl-row{grid-template-columns:minmax(0,1fr) 300px}
-  .tl-th{display:flex;align-items:center;gap:8px;min-width:0}.tl-th .tl-topic{flex:1 1 auto}   /* topic cell: name, then the tiny Both chip at its right end */
-  .tl-bp{flex:none;display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:999px;border:1px solid #c7dcf7;background:#f3f8ff;color:var(--blue-d);font:inherit;font-size:11.5px;font-weight:650;white-space:nowrap;cursor:pointer;text-decoration:none;transition:.15s}
-  .tl-bp.tl-on{border-color:var(--blue);background:var(--blue-l)}
-  @media (hover:hover){.tl-bp:hover{border-color:var(--blue);background:var(--blue-l)}}
-  [data-theme="dark"] .tl-bp{border-color:var(--blue);background:transparent;color:var(--ink)}
+  .tl-th{display:flex;align-items:center;gap:12px;min-width:0}.tl-th .tl-num{text-decoration:none}   /* topic cell: number tile, name, "N items · Start all ›" */
+  .tl-tn{color:var(--ink);text-decoration:none}.tl-tn:hover b{color:var(--blue)}
+  .tl-all{display:inline;padding:6px 2px;margin:-6px -2px;border:0;background:none;font:inherit;color:var(--blue);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}   /* Start all: both exams in one run; the padding is the tap area, the negative margin keeps the line height */
+  @media (hover:hover){.tl-all:hover{text-decoration:underline}}
   .tl-ex.tl-on{border-color:var(--blue);background:var(--blue-l)}
   .tl-s b.sc-hi{color:var(--green)}.tl-s b.sc-mid{color:#d97706}.tl-s b.sc-lo{color:var(--red)}
   .tl-k{font-size:13px;font-weight:700}.tl-s{font-size:12px;color:var(--muted)}.tl-on .tl-s{color:var(--blue-d);font-weight:600}
@@ -227,7 +226,7 @@
     .tl-one .tl-row{grid-template-columns:1fr}
     .tl-ex{padding:7px 10px}
     .tl-th{grid-column:1/-1}
-    .tl-bp{height:32px;padding:0 11px;font-size:12px}   /* phone: still easy to tap */
+    .tl-all{padding:9px 4px;margin:-9px -4px}   /* phone: a comfortable tap area */
   }
   .hycard .hy-b{padding:9px 16px;font-size:14px;margin:0;white-space:nowrap}
   @media(max-width:700px){.hycard{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}.hy-btns .hy-b{flex:1 1 0;padding:9px 6px;justify-content:center}}
@@ -4560,17 +4559,14 @@ function creditBoth(){
     const h=getHist(s.id);h.push({t:Date.now(),pct:s.pct,time,n:s.n,mode:E.mode,via:"both"});lsSet(HISTK(s.id),h.slice(-30));
   }
 }
-function tlBothHTML(id){ /* the Both column: a small pill, not a full exam card (user, 2026-12-13) */
+function tlBothHTML(id){ /* "Start all ›" in the topic's "N items" line: both exams in one run (user, 2026-12-13) */
   if(!id)return "";
   const e=EXAMS[id],att=getAtt(id),b=getBest(id),n=e.data.length,inProg=attStarted(att),done=inProg?att.answers.filter(a=>a!==null).length:0;
-  const st=inProg?`Resume ${done?done+"/"+n:"Q"+attAt(att)}`:b?`${b.pct}%`:`${n} Q`;
-  const tip=`${inProg?"Resume ":"Start "}Exam 1 + Exam 2 together · ${n} questions${inProg?" · "+st:""} · your answers also count toward each exam${!inProg&&b?" · best "+b.pct+"%":""}`;
-  const inner=inProg?`🔀 ${done?done+"/"+n:"Resume"}`:"🔀 Both";   /* just a chip; counts and scores are in the tooltip (user: "SMALLER") */
-  return inProg?`<a class="tl-bp tl-on" href="#/exam/${id}" title="${tip}">${inner}</a>`
-               :`<button class="tl-bp" data-new="${id}" data-keep="1" title="${tip}" aria-label="Start both exams, ${n} questions">${inner}</button>`;
+  const tip=`Exam 1 + Exam 2 together · ${n} questions · your answers also count toward each exam${!inProg&&b?" · best "+b.pct+"%":""}`;
+  return inProg?` · <a class="tl-all" href="#/exam/${id}" title="${tip}">Resume ${done?done+"/"+n:"Q"+attAt(att)} ›</a>`
+               :` · <button class="tl-all" data-new="${id}" data-keep="1" title="${tip}">Start all ›</button>`;
 }
 function tlExamHTML(id,slot,K){
-  if(slot==="both")return tlBothHTML(id);
   const lab=(slot==="one"?K.la:K.lb).replace(/^\S+/,id&&EXAMS[id].icon?EXAMS[id].icon:"$&");   /* the label shows the exam's own icon, so the table and the exam card always match */
   const cls=slot==="one"?K.cls:"two";   /* Exam 1 carries the family tint; Exam 2 is plain */
   if(!id)return `<span class="tl-ex tl-none" title="${esc(lab.replace(/^\S+\s/,""))} has not been built for this topic yet">—</span>`;
@@ -4593,11 +4589,11 @@ function topicListHTML(k,cat,tr){
       <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span>${two?`<span>${K.hb}</span>`:""}</div>
       ${rows.map(({t,one,two:r2})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/),
           items=[one,r2].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[one,r2].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
+        const go=`href="#/s/${k}/${t}" title="Open this topic: its description, Anki mode and custom review"`;
         return `<div class="tl-row"><div class="tl-th">
-          <a class="tl-topic" href="#/s/${k}/${t}" title="Open this topic: its description, Anki mode and custom review">
-            <span class="tl-num" style="background:${c.color||SUBJECTS[k].color}">${m?m[1]:c.icon}</span>
-            <span class="tl-name"><b>${esc(m?m[2]:c.title)}</b><small>${nf(items)} items${due?` · <span class="tl-due">${nf(due)} due in Anki</span>`:""}</small></span></a>
-          ${both?tlExamHTML(bothOf(t),"both",K):""}</div>${tlExamHTML(one,"one",K)}${two?tlExamHTML(r2,"two",K):""}</div>`;}).join("")}
+            <a class="tl-num" ${go} tabindex="-1" style="background:${c.color||SUBJECTS[k].color}">${m?m[1]:c.icon}</a>
+            <span class="tl-name"><a class="tl-tn" ${go}><b>${esc(m?m[2]:c.title)}</b></a><small>${nf(items)} items${both?tlBothHTML(bothOf(t)):""}${due?` · <span class="tl-due">${nf(due)} due in Anki</span>`:""}</small></span>
+          </div>${tlExamHTML(one,"one",K)}${two?tlExamHTML(r2,"two",K):""}</div>`;}).join("")}
     </div></div>`;
 }
 function catCardHTML(k,id,c){ /* folder card · counts include the exams in its sub-folders */
