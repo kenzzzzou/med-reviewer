@@ -895,7 +895,7 @@ try{
 
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261211a"></script>
-<script src="data/patho.js?v=20261212a"></script>
+<script src="data/patho.js?v=20261213a"></script>
 <script src="data/surg.js?v=20261210q"></script>
 <script src="data/pharma.js?v=20261031b"></script>
 <script src="data/para.js?v=20261207f"></script>
@@ -3722,7 +3722,7 @@ function renderHome(){
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 12, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 13, 2026</p>
   </div>${rest.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(rest,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
