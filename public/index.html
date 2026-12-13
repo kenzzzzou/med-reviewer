@@ -209,6 +209,8 @@
   .tl-ex:hover{border-color:var(--blue);background:var(--blue-l)}
   .tl-hy{border-color:#f0c46c;background:#fffaf0}[data-theme="dark"] .tl-hy{border-color:var(--amber-b);background:transparent}
   .tl-prof{border-color:#8fcfc7;background:#f2faf9}[data-theme="dark"] .tl-prof{border-color:var(--teal-b);background:transparent}
+  .tl-gap{border-color:#f3a3b5;background:#fff5f7}[data-theme="dark"] .tl-gap{border-color:var(--rose-b);background:transparent}
+  .tl-one .tl-row{grid-template-columns:minmax(0,1fr) 300px}
   .tl-ex.tl-on{border-color:var(--blue);background:var(--blue-l)}
   .tl-s b.sc-hi{color:var(--green)}.tl-s b.sc-mid{color:#d97706}.tl-s b.sc-lo{color:var(--red)}
   .tl-k{font-size:13px;font-weight:700}.tl-s{font-size:12px;color:var(--muted)}.tl-on .tl-s{color:var(--blue-d);font-weight:600}
@@ -217,6 +219,7 @@
     .tl-head{display:none}
     .tl-row{grid-template-columns:1fr 1fr;row-gap:8px;padding:12px}
     .tl-topic{grid-column:1/-1}
+    .tl-one .tl-row{grid-template-columns:1fr}
     .tl-ex{padding:7px 10px}
   }
   .hycard .hy-b{padding:9px 16px;font-size:14px;margin:0;white-space:nowrap}
@@ -2009,11 +2012,11 @@ const EXAMS={
     desc:"55 items (53 multiple choice, 2 True/False) on Environmental trans content that the pooled bank never asks: climate change, toxicology and CYPs, alcohol and drugs, air and noise pollution, metals, industrial and agricultural exposure, thermal, electrical and radiation injury, smoking and nutrition.",
     tags:["lecture", "lecture exam", "gap exam", "2nd shifting", "ptl 12", "patho", "environmental", "toxicology", "gap", "2nd shifting"],
     data:rawBank("PATHO_L12_GAP_RAW").map(toQ)},
-  "patho-ce6-hy":{subject:"patho",category:"patho-sx-cluster6",icon:"⭐",cls:"sec-amber",title:"CE6 · High-Yield Samplex — 50 Most-Repeated Items",short:"CE6 High-Yield Samplex",
+  "patho-ce6-hy":{subject:"patho",category:"patho-sx-cluster6",icon:"⭐",cls:"sec-amber",title:"Exam 1 — 50 Most-Repeated Questions (High-Yield)",short:"CE6 High-Yield Samplex",
     desc:"Cardiomyopathies · myxoma · heart failure · congenital heart disease & Eisenmenger · MI timeline & cardiac markers · rheumatic & infective endocarditis · Takayasu · air pollutants · metals & chemicals · ionizing radiation · alcohol & drugs · malnutrition · burns · noise · climate change & emerging infections",
     tags:["cluster exam 6","CE6","samplex","cardiovascular","heart","cardiomyopathy","myocardial infarction","MI","endocarditis","rheumatic","congenital heart disease","environmental","pollution","carbon monoxide","lead","mercury","cadmium","radiation","alcohol","smoking","burns"],
     data:rawBank("CE6_HY_RAW").map(toQ)},
-  "patho-ce6-b2028":{subject:"patho",category:"patho-sx-cluster6",icon:"📝",cls:"sec-teal",title:"CE6 · Batch 2028 Samplex",short:"CE6 Batch 2028",
+  "patho-ce6-b2028":{subject:"patho",category:"patho-sx-cluster6",icon:"📝",cls:"sec-teal",title:"Exam 2 — Batch 2028 Samplex",short:"CE6 Batch 2028",
     desc:"Cluster Exam 6 (40) · Shifting Exam 2 extracted questions (43) · cardiomyopathies · congenital heart disease · MI & cardiac markers · valvular & rheumatic disease · vasculitis · smoking & alcohol · air pollutants · metals & chemicals · radiation · drugs & hormones · climate change · infections & bioterrorism",
     tags:["batch 2028","2028","samplex","cluster exam 6","CE6","shifting exam 2","cardiovascular","heart","cardiomyopathy","myocardial infarction","congenital heart disease","environmental","pollution","lead","mercury","alcohol","smoking","radiation","anthrax","polio"],
     data:rawBank("CE6_B2028_RAW").map(toQ)},
@@ -2440,35 +2443,35 @@ const EXAMS={
     tags:["mycobacteria", "tuberculosis", "tb", "hrze", "dots", "lowenstein-jensen", "middlebrook", "ogawa", "acid-fast", "xpert", "genexpert", "rpob", "mdr-tb", "igra", "leprae", "leprosy", "tuberculoid", "lepromatous", "dapsone", "clofazimine", "rifampicin", "runyon", "photochromogen", "scotochromogen", "avium", "kansasii", "marinum", "fortuitum", "chelonae", "abscessus", "samplex", "2nd shifting", "shifting exam", "pooled", "past exams", "mic 14", "microbiology", "asked once"],
     data:rawBank("MIC_SX14_ONCE_RAW").map(toQ)},
   /* end mic samplex */
-  "epi-ce2-harm-hy":{subject:"epi",category:"epi-ce2-harm",icon:"⭐",cls:"sec-amber",title:"Studies on Harm — High-Yield (Repeated Questions)",short:"CE2 Harm · High-Yield",
+  "epi-ce2-harm-hy":{subject:"epi",category:"epi-ce2-harm",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"CE2 Harm · High-Yield",
     desc:"Study designs for harm (RCT, cohort, case-control, cross-sectional) · relative risk vs odds ratio · harm questions and PICO · design for rare or late outcomes",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship","high-yield","repeated"],
     data:rawBank("EPI_HARM_HY_RAW").map(toQ)},
-  "epi-ce2-harm-once":{subject:"epi",category:"epi-ce2-harm",icon:"📝",cls:"sec-teal",title:"Studies on Harm — Asked Once",short:"CE2 Harm · Asked Once",
+  "epi-ce2-harm-once":{subject:"epi",category:"epi-ce2-harm",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"CE2 Harm · Asked Once",
     desc:"Choosing designs for scenarios · RR, NNH and NNT · validity guides · surveillance bias · temporal relationship · mRNA-vaccine anaphylaxis case (PEO, risk computation)",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","harm","adverse effects","study design","rct","cohort","case-control","cross-sectional","relative risk","odds ratio","nnh","nnt","surveillance bias","temporal relationship"],
     data:rawBank("EPI_HARM_ONCE_RAW").map(toQ)},
-  "epi-ce2-prog-hy":{subject:"epi",category:"epi-ce2-prog",icon:"⭐",cls:"sec-amber",title:"Studies on Prognosis — High-Yield (Repeated Questions)",short:"CE2 Prognosis · High-Yield",
+  "epi-ce2-prog-hy":{subject:"epi",category:"epi-ce2-prog",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"CE2 Prognosis · High-Yield",
     desc:"Cohort as the prognosis design · survival curves · hard vs soft outcomes · stratification and sensitivity analysis · sampling bias · prognostic factors · inception vs false cohort · follow-up length",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","prognosis","cohort","inception cohort","false cohort","survival curve","zero time","hard outcome","soft outcome","sampling bias","migration bias","measurement bias","susceptibility bias","stratification","multivariate","hazard ratio","prognostic factor","high-yield","repeated"],
     data:rawBank("EPI_PROG_HY_RAW").map(toQ)},
-  "epi-ce2-prog-once":{subject:"epi",category:"epi-ce2-prog",icon:"📝",cls:"sec-teal",title:"Studies on Prognosis — Asked Once",short:"CE2 Prognosis · Asked Once",
+  "epi-ce2-prog-once":{subject:"epi",category:"epi-ce2-prog",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"CE2 Prognosis · Asked Once",
     desc:"Event, event-free and response rates · measurement, migration and susceptibility bias · multivariate analysis · zero time · validity guides · risk vs prognostic factors · T/F items · survival-curve figures",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","prognosis","cohort","inception cohort","false cohort","survival curve","zero time","hard outcome","soft outcome","sampling bias","migration bias","measurement bias","susceptibility bias","stratification","multivariate","hazard ratio","prognostic factor"],
     data:rawBank("EPI_PROG_ONCE_RAW").map(toQ)},
-  "epi-ce2-econ-hy":{subject:"epi",category:"epi-ce2-econ",icon:"⭐",cls:"sec-amber",title:"Economic Analysis — High-Yield (Repeated Questions)",short:"CE2 Econ · High-Yield",
+  "epi-ce2-econ-hy":{subject:"epi",category:"epi-ce2-econ",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"CE2 Econ · High-Yield",
     desc:"Perspectives (societal, hospital, payer, insurance) · discounting and inflation · cost-minimization, cost-effectiveness, cost-utility, cost-benefit · direct vs indirect costs · decision and sensitivity analysis · ICER",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","economic analysis","cost-effectiveness","cost-utility","cost-benefit","cost-minimization","qaly","daly","icer","perspective","societal","discounting","inflation","direct cost","indirect cost","sensitivity analysis","decision analysis","high-yield","repeated"],
     data:rawBank("EPI_ECON_HY_RAW").map(toQ)},
-  "epi-ce2-econ-once":{subject:"epi",category:"epi-ce2-econ",icon:"📝",cls:"sec-teal",title:"Economic Analysis — Asked Once",short:"CE2 Econ · Asked Once",
+  "epi-ce2-econ-once":{subject:"epi",category:"epi-ce2-econ",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"CE2 Econ · Asked Once",
     desc:"Perspective scenarios · direct non-medical costs · time horizon · steps and order of cost-effectiveness analysis · dominance · structural uncertainty · microcosting · cost-per-unit computations",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","economic analysis","cost-effectiveness","cost-utility","cost-benefit","cost-minimization","qaly","daly","icer","perspective","societal","discounting","inflation","direct cost","indirect cost","sensitivity analysis","decision analysis"],
     data:rawBank("EPI_ECON_ONCE_RAW").map(toQ)},
-  "epi-ce2-srma-hy":{subject:"epi",category:"epi-ce2-srma",icon:"⭐",cls:"sec-amber",title:"Systematic Reviews & Meta-analysis — High-Yield (Repeated Questions)",short:"CE2 SR & MA · High-Yield",
+  "epi-ce2-srma-hy":{subject:"epi",category:"epi-ce2-srma",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"CE2 SR & MA · High-Yield",
     desc:"Publication bias · literature search · individual patient data · forest-plot squares and weights · combining dissimilar studies · integrative studies · quality assessment and independent reviewers",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","systematic review","meta-analysis","forest plot","funnel plot","publication bias","heterogeneity","i2","chi-squared","prisma","pooling","weight","integrative study","individual patient data","high-yield","repeated"],
     data:rawBank("EPI_SRMA_HY_RAW").map(toQ)},
-  "epi-ce2-srma-once":{subject:"epi",category:"epi-ce2-srma",icon:"📝",cls:"sec-teal",title:"Systematic Reviews & Meta-analysis — Asked Once",short:"CE2 SR & MA · Asked Once",
+  "epi-ce2-srma-once":{subject:"epi",category:"epi-ce2-srma",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"CE2 SR & MA · Asked Once",
     desc:"Forest-plot reading (pooled estimate, weight, precision, line of no effect) · heterogeneity (Q, chi², I²) · funnel plot and PRISMA · narrative vs systematic review · validity criteria · T/F items",
     tags:["samplex","ce2","cluster exam 2","clinical epidemiology","clin epi","systematic review","meta-analysis","forest plot","funnel plot","publication bias","heterogeneity","i2","chi-squared","prisma","pooling","weight","integrative study","individual patient data"],
     data:rawBank("EPI_SRMA_ONCE_RAW").map(toQ)},
@@ -2610,7 +2613,7 @@ const CATEGORIES={
   "patho-lec-1stshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"1st Shifting",
     desc:"Inflammation & Repair · Diseases of the Immune System"},
   "patho-lec-2ndshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"2nd Shifting",
-    desc:"Gap exams on trans topics the 2nd Shifting samplex never asks · Topics 07, 09, 10, 11, 12"},
+    desc:"Topics 07, 09, 10, 11, 12 · gap exams on trans topics the samplex never asks"},
   "patho-l07":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"07_Head & Neck Pathology",
     desc:"Oral cavity & teeth · odontogenic cysts & tumors · nose, sinuses & nasopharynx · larynx · ear · neck cysts & paraganglioma · salivary glands"},
   "patho-l09":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"09_PNS & CNS Pathology",
@@ -2791,6 +2794,16 @@ const CATEGORIES={
   "pharma-anticonvulsants":{subject:"pharma",parent:"pharma-practice",icon:"🧠",color:"#7c3aed",cls:"sec-violet",title:"Drugs: Antiseizures, Parkinson & Dementia",
     desc:"Antiseizure agents, anti-Parkinson medications, and drugs for dementia"},
 };
+/* one colour per folder type on every subject (user, 2026-12-13): Lecture Exams red, Samplex orange, Practicals teal.
+   Set here from each folder's top folder, so folders added later follow it too. */
+const SECTION_STYLE={practice:{color:"#be123c",cls:"sec-rose"},samplex:{color:"#b45309",cls:"sec-amber"},practicals:{color:"#0f766e",cls:"sec-teal"}};
+for(const c of Object.values(CATEGORIES)){
+  let r=c.parent||null;while(r&&CATEGORIES[r]&&CATEGORIES[r].parent)r=CATEGORIES[r].parent;
+  const root=r||Object.keys(CATEGORIES).find(id=>CATEGORIES[id]===c);   /* top-level folder id, e.g. "patho-samplex" */
+  const st=SECTION_STYLE[String(root).replace(/^[^-]+-/,"")];
+  if(st)Object.assign(c,st);
+}
+
 /* folder names are kept as the user gives them ("07_Intestinal Cestodes"); on screen the "07_" reads "07 · " */
 for(const c of Object.values(CATEGORIES))if(c&&typeof c.title==="string")c.title=c.title.replace(/^(\d+(?:\.\d+)?[a-z]?)_\s*/i,"$1 · ");
 
@@ -4245,7 +4258,9 @@ const TOPIC_KINDS=[
   {cls:"prof",a:/-prof$/, b:/-full$/, ha:"Exam 1 · organism profiles",  hb:"Exam 2 · full reviewer",
    la:"📋 Exam 1", lb:"📚 Exam 2"},
   {cls:"prof",a:/-id$/,   b:/-rev$/,  ha:"Exam 1 · name, stages, MOT & Tx", hb:"Exam 2 · full reviewer",
-   la:"🔎 Exam 1", lb:"📚 Exam 2"}
+   la:"📋 Exam 1", lb:"📚 Exam 2"},
+  {cls:"gap", a:/-gap$/,  b:null,     ha:"Gap exam · trans topics not in the samplex", hb:"",
+   la:"🎯 Gap Exam", lb:""}   /* Lecture Exams gap exams: one exam per topic (user, 2026-12-13) */
 ];
 function topicRows(cat){
   const subs=subCats(cat);if(!subs.length)return null;
@@ -4254,15 +4269,15 @@ function topicRows(cat){
     for(const t of subs){
       if(subCats(t).length){ok=false;break;}
       const ex=Object.keys(EXAMS).filter(id=>EXAMS[id].category===t&&!EXAMS[id].mixed);
-      if(!ex.length||!ex.every(id=>K.a.test(id)||K.b.test(id))){ok=false;break;}
-      rows.push({t,one:ex.find(id=>K.a.test(id)),two:ex.find(id=>K.b.test(id))});
+      if(!ex.length||!ex.every(id=>K.a.test(id)||(K.b&&K.b.test(id)))){ok=false;break;}
+      rows.push({t,one:ex.find(id=>K.a.test(id)),two:K.b?ex.find(id=>K.b.test(id)):undefined});
     }
     if(ok)return {kind:K,rows};
   }
   return null;
 }
 function tlExamHTML(id,slot,K){
-  const lab=slot==="one"?K.la:K.lb;
+  const lab=(slot==="one"?K.la:K.lb).replace(/^\S+/,id&&EXAMS[id].icon?EXAMS[id].icon:"$&");   /* the label shows the exam's own icon, so the table and the exam card always match */
   const cls=slot==="one"?K.cls:"two";   /* Exam 1 carries the family tint; Exam 2 is plain */
   if(!id)return `<span class="tl-ex tl-none" title="${esc(lab.replace(/^\S+\s/,""))} has not been built for this topic yet">—</span>`;
   const e=EXAMS[id],att=getAtt(id),b=getBest(id),n=e.data.length;
@@ -4276,16 +4291,17 @@ function tlExamHTML(id,slot,K){
 function topicListHTML(k,cat,tr){
   const {kind:K,rows}=tr;
   const ids=rows.flatMap(r=>[r.one,r.two].filter(Boolean));
+  const two=rows.some(r=>r.two);   /* a column no topic has an exam in is left out, not shown as a row of dashes (user, 2026-12-13) */
   return `<div class="search-sec"><h3 class="sect-h">Topics</h3>${sessionBarHTML(ids)}
-    <div class="tlist">
-      <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span><span>${K.hb}</span></div>
-      ${rows.map(({t,one,two})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/),
-          items=[one,two].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[one,two].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
+    <div class="tlist${two?"":" tl-one"}">
+      <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span>${two?`<span>${K.hb}</span>`:""}</div>
+      ${rows.map(({t,one,two:r2})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/),
+          items=[one,r2].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[one,r2].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
         return `<div class="tl-row">
           <a class="tl-topic" href="#/s/${k}/${t}" title="Open this topic: its description, Anki mode and custom review">
             <span class="tl-num" style="background:${c.color||SUBJECTS[k].color}">${m?m[1]:c.icon}</span>
             <span class="tl-name"><b>${esc(m?m[2]:c.title)}</b><small>${nf(items)} items${due?` · <span class="tl-due">${nf(due)} due in Anki</span>`:""}</small></span></a>
-          ${tlExamHTML(one,"one",K)}${tlExamHTML(two,"two",K)}</div>`;}).join("")}
+          ${tlExamHTML(one,"one",K)}${two?tlExamHTML(r2,"two",K):""}</div>`;}).join("")}
     </div></div>`;
 }
 function catCardHTML(k,id,c){ /* folder card · counts include the exams in its sub-folders */
