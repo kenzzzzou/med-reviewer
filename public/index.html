@@ -895,7 +895,7 @@ try{
 
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261211a"></script>
-<script src="data/patho.js?v=20261213d"></script>
+<script src="data/patho.js?v=20261213e"></script>
 <script src="data/surg.js?v=20261210q"></script>
 <script src="data/pharma.js?v=20261213a"></script>
 <script src="data/para.js?v=20261207f"></script>
@@ -1974,6 +1974,10 @@ const EXAMS={
     desc:"Pneumocytes & airway structure · hypoplasia & sequestration · edema mechanisms · ARDS phases & neonatal RDS · emphysema types · chronic bronchitis · asthma phases & Curschmann spirals · Young syndrome & cystic fibrosis · IPF & ILD categories · pneumoconioses · pulmonary embolism & infarcts · WHO pulmonary hypertension groups · particle size · pneumonia organisms, stages & complications · COVID-19 · lung tumor precursors & genetics · mesothelioma",
     tags:["lecture", "lecture exam", "gap exam", "2nd shifting", "ptl 10", "pulmonary", "lung", "pneumocyte", "sequestration", "hypoplasia", "atelectasis", "pulmonary edema", "ards", "neonatal rds", "emphysema", "paraseptal", "chronic bronchitis", "asthma", "curschmann", "bronchiectasis", "young syndrome", "cystic fibrosis", "cftr", "ipf", "interstitial lung disease", "caplan", "pneumoconiosis", "pulmonary embolism", "infarct", "pulmonary hypertension", "pneumonia", "klebsiella", "adenovirus", "gray hepatization", "pores of kohn", "covid-19", "squamous cell carcinoma", "adenocarcinoma", "atypical adenomatous hyperplasia", "small cell", "azzopardi", "large cell", "metastasis", "mesothelioma"],
     data:rawBank("PATHO_L10_GAP_RAW").map(toQ)},
+  "patho-l09-gap":{subject:"patho",category:"patho-l09",icon:"🎯",cls:"sec-rose",title:"Gap Exam — Trans Topics Not in the Samplex",short:"PNS & CNS · Gap Exam",
+    desc:"62 items (58 multiple choice, 4 True/False) on PNS & CNS trans content that the pooled bank never asks: malformations, trauma, stroke details, infections, prions, metabolic and toxic injury, tumors, peripheral nerve and muscle.",
+    tags:["lecture", "lecture exam", "gap exam", "2nd shifting", "ptl 09", "patho", "cns", "pns", "gap", "2nd shifting"],
+    data:rawBank("PATHO_L09_GAP_RAW").map(toQ)},
   "patho-ce6-hy":{subject:"patho",category:"patho-sx-cluster6",icon:"⭐",cls:"sec-amber",title:"CE6 · High-Yield Samplex — 50 Most-Repeated Items",short:"CE6 High-Yield Samplex",
     desc:"Cardiomyopathies · myxoma · heart failure · congenital heart disease & Eisenmenger · MI timeline & cardiac markers · rheumatic & infective endocarditis · Takayasu · air pollutants · metals & chemicals · ionizing radiation · alcohol & drugs · malnutrition · burns · noise · climate change & emerging infections",
     tags:["cluster exam 6","CE6","samplex","cardiovascular","heart","cardiomyopathy","myocardial infarction","MI","endocarditis","rheumatic","congenital heart disease","environmental","pollution","carbon monoxide","lead","mercury","cadmium","radiation","alcohol","smoking","burns"],
@@ -2575,9 +2579,11 @@ const CATEGORIES={
   "patho-lec-1stshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"1st Shifting",
     desc:"Inflammation & Repair · Diseases of the Immune System"},
   "patho-lec-2ndshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"2nd Shifting",
-    desc:"Gap exams on trans topics the 2nd Shifting samplex never asks · Topics 07, 10, 11"},
+    desc:"Gap exams on trans topics the 2nd Shifting samplex never asks · Topics 07, 09, 10, 11"},
   "patho-l07":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"07_Head & Neck Pathology",
     desc:"Oral cavity & teeth · odontogenic cysts & tumors · nose, sinuses & nasopharynx · larynx · ear · neck cysts & paraganglioma · salivary glands"},
+  "patho-l09":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"09_PNS & CNS Pathology",
+    desc:"Gap exam for the PNS & CNS trans: topics the pooled bank never asks."},
   "patho-l10":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"10_Pulmonary Pathology",
     desc:"Normal lung & congenital anomalies · atelectasis & edema · ARDS · obstructive diseases · interstitial lung disease · pulmonary embolism & hypertension · pneumonias · lung & pleural tumors"},
   "patho-l11":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"11_Cardiovascular Pathology",
