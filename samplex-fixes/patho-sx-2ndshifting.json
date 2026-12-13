@@ -2790,7 +2790,24 @@
    "tuberculosis",
    "tuberculous",
    "vasculitis"
-  ]
+  ],
+  "row": [
+   "H",
+   "A patient with pulmonary tuberculosis developed tuberculous meningoencephalitis, with steadily rising intracranial pressure and a period of terminal hypoperfusion before death. At autopsy the kidneys show no tuberculous foci. What type of necrosis is seen in the kidney?",
+   [
+    "Coagulative",
+    "Caseous",
+    "Fibrinoid",
+    "Enzymatic fat"
+   ],
+   0,
+   "<p style=\"font-size:13px;color:var(--muted)\"><b>Where this case comes from:</b> the CNS-Infectious CPC — a clinicopathologic conference (CPC), a real case presented in class with the patient's history and autopsy findings. The question gives the findings you need, so it stands on its own.</p><p class=\"rx-star\">★ <b>Coagulative</b> — the kidney showed <b>ischemic injury</b> from terminal hypoperfusion, and ischemia in solid organs causes coagulative necrosis.</p><ul><li>In the CNS-infectious (tuberculous meningoencephalitis) CPC, the kidney showed <b>ischemic injury</b> — the terminal hypoperfusion/shock state produces <b>coagulative necrosis</b> (acute tubular necrosis / infarcts): denatured proteins preserve the outlines of dead tubular cells ('ghost cells') with loss of nuclei. <b>Coagulative necrosis is the characteristic pattern of ischemia in all solid organs except the brain</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Caseous</b> — the granulomatous necrosis of TB itself (seen in the LUNG of this case); would appear in the kidney only with renal tuberculous foci. <b>Fibrinoid</b> — vessel walls in vasculitis/malignant hypertension. <b>Enzymatic fat</b> — pancreatitis.</p><div class=\"rx-tbl\"><table><thead><tr><th>Necrosis</th><th>Mechanism / look</th><th>Classic setting</th></tr></thead><tbody><tr><td><b>Coagulative</b></td><td>Denatured proteins; cell outlines preserved ('ghost cells')</td><td><b>Ischemic infarcts of solid organs</b> (heart, <b>kidney</b>, spleen); acute tubular necrosis</td></tr><tr><td><b>Liquefactive</b></td><td>Enzymatic digestion → fluid</td><td>Brain infarct, abscess</td></tr><tr><td><b>Caseous</b></td><td>Cheesy, granular amorphous debris within granuloma</td><td><b>Tuberculosis</b> (lung, nodes), fungi</td></tr><tr><td><b>Fat (enzymatic)</b></td><td>Lipase → saponification (chalky)</td><td>Acute pancreatitis, breast trauma</td></tr><tr><td><b>Fibrinoid</b></td><td>Immune complexes + fibrin in vessel walls</td><td>Vasculitis, malignant HTN</td></tr><tr><td><b>Gangrenous</b></td><td>Coagulative ± liquefactive (wet)</td><td>Limb ischemia</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Coagulative necrosis is the ischemic pattern in every solid organ except the brain.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B27S4-103</span></div>",
+   "",
+   {
+    "k": "snw4mi"
+   }
+  ],
+  "why": "GitHub #34/#35: stem relied on a \"CPC case discussed in class\" (user: \"No context, what do you mean by CPC case\"). Rewritten as a plain self-contained case with the findings needed; CPC explained once in the rationale; progress key k kept."
  },
  "B27S4-104": {
   "rx": "<p class=\"rx-star\">★ <b>Caseous</b> — the lung of a <b>tuberculosis</b> case shows <b>cheese-like necrosis</b> in the center of granulomas.</p><ul><li>The lung of the tuberculosis case shows <b>caseous necrosis</b> — a distinctive form of coagulative necrosis in the center of <b>tuberculous granulomas</b>: friable, <b>cheese-like</b> yellow-white material; microscopically <b>amorphous granular pink debris</b> surrounded by epithelioid histiocytes, Langhans giant cells and a lymphocyte cuff. Cavitation of caseous foci in the apex = secondary (reactivation) TB; erosion into vessels → miliary spread (to meninges, kidneys, etc.).</li></ul><p class=\"rx-why\"><b>Why not the others: Coagulative</b> — ischemic infarction. <b>Fibrinoid</b> — vascular injury. <b>Fat necrosis</b> — pancreas, breast.</p><div class=\"rx-tbl\"><table><thead><tr><th>Necrosis</th><th>Mechanism / look</th><th>Classic setting</th></tr></thead><tbody><tr><td><b>Coagulative</b></td><td>Denatured proteins; cell outlines preserved ('ghost cells')</td><td><b>Ischemic infarcts of solid organs</b> (heart, <b>kidney</b>, spleen); acute tubular necrosis</td></tr><tr><td><b>Liquefactive</b></td><td>Enzymatic digestion → fluid</td><td>Brain infarct, abscess</td></tr><tr><td><b>Caseous</b></td><td>Cheesy, granular amorphous debris within granuloma</td><td><b>Tuberculosis</b> (lung, nodes), fungi</td></tr><tr><td><b>Fat (enzymatic)</b></td><td>Lipase → saponification (chalky)</td><td>Acute pancreatitis, breast trauma</td></tr><tr><td><b>Fibrinoid</b></td><td>Immune complexes + fibrin in vessel walls</td><td>Vasculitis, malignant HTN</td></tr><tr><td><b>Gangrenous</b></td><td>Coagulative ± liquefactive (wet)</td><td>Limb ischemia</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Caseous necrosis = TB granulomas; coagulative = ischemia; liquefactive = brain and abscess.</i></p>",
@@ -2823,7 +2840,24 @@
    "tuberculous",
    "vasculitis",
    "yellow-white"
-  ]
+  ],
+  "row": [
+   "H",
+   "A patient with pulmonary tuberculosis developed tuberculous meningoencephalitis and died. At autopsy, what type of necrosis is seen in the lungs?",
+   [
+    "Coagulative",
+    "Caseous",
+    "Fibrinoid",
+    "Enzymatic fat"
+   ],
+   1,
+   "<p style=\"font-size:13px;color:var(--muted)\"><b>Where this case comes from:</b> the CNS-Infectious CPC — a clinicopathologic conference (CPC), a real case presented in class with the patient's history and autopsy findings. The question gives the findings you need, so it stands on its own.</p><p class=\"rx-star\">★ <b>Caseous</b> — the lung of a <b>tuberculosis</b> case shows <b>cheese-like necrosis</b> in the center of granulomas.</p><ul><li>The lung of the tuberculosis case shows <b>caseous necrosis</b> — a distinctive form of coagulative necrosis in the center of <b>tuberculous granulomas</b>: friable, <b>cheese-like</b> yellow-white material; microscopically <b>amorphous granular pink debris</b> surrounded by epithelioid histiocytes, Langhans giant cells and a lymphocyte cuff. Cavitation of caseous foci in the apex = secondary (reactivation) TB; erosion into vessels → miliary spread (to meninges, kidneys, etc.).</li></ul><p class=\"rx-why\"><b>Why not the others: Coagulative</b> — ischemic infarction. <b>Fibrinoid</b> — vascular injury. <b>Fat necrosis</b> — pancreas, breast.</p><div class=\"rx-tbl\"><table><thead><tr><th>Necrosis</th><th>Mechanism / look</th><th>Classic setting</th></tr></thead><tbody><tr><td><b>Coagulative</b></td><td>Denatured proteins; cell outlines preserved ('ghost cells')</td><td><b>Ischemic infarcts of solid organs</b> (heart, <b>kidney</b>, spleen); acute tubular necrosis</td></tr><tr><td><b>Liquefactive</b></td><td>Enzymatic digestion → fluid</td><td>Brain infarct, abscess</td></tr><tr><td><b>Caseous</b></td><td>Cheesy, granular amorphous debris within granuloma</td><td><b>Tuberculosis</b> (lung, nodes), fungi</td></tr><tr><td><b>Fat (enzymatic)</b></td><td>Lipase → saponification (chalky)</td><td>Acute pancreatitis, breast trauma</td></tr><tr><td><b>Fibrinoid</b></td><td>Immune complexes + fibrin in vessel walls</td><td>Vasculitis, malignant HTN</td></tr><tr><td><b>Gangrenous</b></td><td>Coagulative ± liquefactive (wet)</td><td>Limb ischemia</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Caseous necrosis = TB granulomas; coagulative = ischemia; liquefactive = brain and abscess.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B27S4-104</span></div>",
+   "",
+   {
+    "k": "qtcdzw"
+   }
+  ],
+  "why": "GitHub #34/#35: stem relied on a \"CPC case discussed in class\" (user: \"No context, what do you mean by CPC case\"). Rewritten as a plain self-contained case with the findings needed; CPC explained once in the rationale; progress key k kept."
  },
  "B28-62": {
   "rx": "<p class=\"rx-star\">★ <b>Blood-brain barrier disruption</b> — <b>blood-brain barrier disruption</b> raises vascular permeability, so fluid moves into the <b>extracellular</b> space.</p><ul><li><b>Vasogenic edema</b> = ↑ <b>extracellular</b> fluid from <b>disruption of the blood-brain barrier</b> and ↑ vascular permeability → fluid shifts from vessels into the interstitium. Seen with <b>tumors, abscesses, inflammation, trauma</b>, and around infarcts. Responds to corticosteroids.</li></ul><p class=\"rx-why\"><b>Why not the others: “Increased intracellular fluid”</b>: ↑ intracellular fluid = <b>cytotoxic</b> edema. <b>“Decreased vascular permeability”</b>: Permeability is INCREASED. <b>“Abnormal ionic gradient”</b>: Altered ionic gradient (Na/K-ATPase failure) = cytotoxic edema.</p><div class=\"rx-tbl\"><table><thead><tr><th>Edema</th><th>Mechanism</th><th>Causes</th></tr></thead><tbody><tr><td><b>Vasogenic</b></td><td>BBB disruption → ↑ ECF</td><td>Tumor, abscess, trauma, inflammation</td></tr><tr><td><b>Cytotoxic</b></td><td>Cell membrane injury → ↑ ICF</td><td>Hypoxia/ischemia (infarct), metabolic, toxins</td></tr><tr><td><b>Interstitial (hydrocephalic)</b></td><td>Transependymal CSF flow → periventricular white matter</td><td>Hydrocephalus</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Edematous brain: flattened gyri, narrowed sulci, compressed ventricles → herniation.</i></p>",
@@ -3340,7 +3374,24 @@
    "tuberculous",
    "underlying",
    "vasculitic"
-  ]
+  ],
+  "row": [
+   "H",
+   "A patient with pulmonary tuberculosis developed tuberculous meningoencephalitis with cerebral edema and steadily rising intracranial pressure, and died. What is the IMMEDIATE cause of death?",
+   [
+    "TB meningoencephalitis",
+    "Hypovolemic shock",
+    "Cardiopulmonary arrest",
+    "Tonsillar herniation"
+   ],
+   3,
+   "<p style=\"font-size:13px;color:var(--muted)\"><b>Where this case comes from:</b> the CNS-Infectious CPC — a clinicopathologic conference (CPC), a real case presented in class with the patient's history and autopsy findings. The question gives the findings you need, so it stands on its own.</p><p class=\"rx-star\">★ <b>Tonsillar herniation</b> — it is the final event that directly caused death: the herniated tonsils <b>compress the medulla</b>.</p><ul><li>On a death certificate, the <b>immediate cause</b> is the final disease or complication directly causing death; the <b>underlying cause</b> is the disease that started the chain.</li><li>Tuberculous meningoencephalitis causes a basal exudate, arachnoid fibrosis/<b>hydrocephalus</b>, vasculitic infarcts and cerebral edema, raising ICP.</li><li>Raised ICP pushes the cerebellar tonsils through the foramen magnum, compressing the medulla's <b>respiratory and cardiac centers</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: TB meningoencephalitis</b> is the <b>underlying</b> (or antecedent) cause, not the immediate one. <b>Hypovolemic shock</b> is not the mechanism here. <b>Cardiopulmonary arrest</b> is a mode/terminal event of every death and is never written as the cause.</p><div class=\"rx-tbl\"><table><thead><tr><th>Chain of events</th></tr></thead><tbody><tr><td>Underlying: pulmonary TB → TB meningoencephalitis</td></tr><tr><td><b>↑ ICP (edema, hydrocephalus, infarcts)</b></td></tr><tr><td><b>Medullary compression → death</b></td></tr></tbody></table></div><div class=\"rx-tbl\"><table><thead><tr><th>Herniation</th><th>Structure displaced</th><th>Consequence</th></tr></thead><tbody><tr><td><b>Subfalcine (cingulate)</b></td><td>Cingulate gyrus under falx</td><td>Compresses ACA → leg weakness</td></tr><tr><td><b>Transtentorial (uncal)</b></td><td>Medial temporal lobe (uncus) over tentorium</td><td><b>CN III</b> (blown pupil), PCA (occipital infarct), Kernohan notch, <b>Duret hemorrhages</b> (pons/midbrain)</td></tr><tr><td><b>Tonsillar</b></td><td>Cerebellar tonsils through foramen magnum</td><td><b>Compresses medulla → respiratory &amp; cardiac centers → DEATH</b> (most life-threatening)</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Immediate cause = the final lethal complication (tonsillar herniation); underlying cause = what started it (TB).</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B27S4-105</span></div>",
+   "",
+   {
+    "k": "23nrwi"
+   }
+  ],
+  "why": "GitHub #34/#35: stem relied on a \"CPC case discussed in class\" (user: \"No context, what do you mean by CPC case\"). Rewritten as a plain self-contained case with the findings needed; CPC explained once in the rationale; progress key k kept."
  },
  "B27S4-106": {
   "rx": "<p class=\"rx-star\">★ <b>Lymphocytic pleocytosis</b> — TB meningitis CSF shows <b>mononuclear (lymphocytic) pleocytosis</b>, markedly ↑ protein and moderately ↓ glucose.</p><ul><li>TB meningitis (chronic meningoencephalitis, mostly at the <b>base of the brain</b>) — CSF: <b>pleocytosis of mononuclear cells (lymphocytes)</b> (or mixed early), markedly <b>↑ protein</b>, moderately <b>↓ glucose</b>, clear to slightly opaque with a fibrin 'cobweb'/pellicle on standing. Gelatinous basal exudate; obliterative endarteritis → infarcts; arachnoid fibrosis → hydrocephalus; tuberculomas.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Increased glucose</b> is wrong: glucose is decreased. <b>Decreased protein</b> is wrong: protein is markedly increased. <b>Turbid, yellow color</b> fits acute bacterial meningitis.</p><div class=\"rx-tbl\"><table><thead><tr><th>CSF</th><th>Bacterial</th><th>Viral (aseptic)</th><th>TB</th><th>Fungal</th></tr></thead><tbody><tr><td><b>Appearance</b></td><td>Turbid/purulent</td><td><b>Clear</b></td><td><b>Opaque/clear with 'cobweb' fibrin clot (pellicle)</b></td><td>Clear/cloudy</td></tr><tr><td><b>Pressure</b></td><td>↑↑</td><td>Normal/slight ↑</td><td>↑</td><td>↑</td></tr><tr><td><b>Cells</b></td><td>↑↑ Neutrophils</td><td>↑ Lymphocytes</td><td>↑ Lymphocytes (mononuclear)</td><td>↑ Lymphocytes</td></tr><tr><td><b>Protein</b></td><td>↑↑</td><td>Normal/slight ↑</td><td>↑↑</td><td>↑</td></tr><tr><td><b>Glucose</b></td><td>↓↓</td><td><b>Normal</b></td><td>↓</td><td>↓</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>TB meningitis CSF: lymphocytes, very high protein, low glucose, cobweb clot.</i></p>",
@@ -4453,7 +4504,24 @@
    "therefore",
    "thickening",
    "transudate"
-  ]
+  ],
+  "row": [
+   "H",
+   "A patient with eosinophilic myocarditis was found at autopsy to have congested lungs. What is the evidence of chronic, long-standing congestion in the lungs?",
+   [
+    "Hemosiderin-laden macrophages",
+    "Pink proteinaceous materials inside alveoli",
+    "Congested alveolar capillaries",
+    "Alveolar septal edema"
+   ],
+   0,
+   "<p style=\"font-size:13px;color:var(--muted)\"><b>Where this case comes from:</b> the Cardio-Pulmonary CPC — a clinicopathologic conference (CPC), a real case presented in class with the patient's history and autopsy findings. The question gives the findings you need, so it stands on its own.</p><p class=\"rx-star\">★ <b>Hemosiderin-laden macrophages</b> — <b>hemosiderin-laden 'heart failure cells'</b> take time to form from repeated microhemorrhages, so they mark <b>chronic</b> congestion.</p><ul><li>Chronic pulmonary congestion (left-sided heart failure): microhemorrhages from engorged capillaries → RBCs phagocytosed by alveolar macrophages → <b>hemosiderin-laden macrophages ('heart failure cells')</b>; with septal fibrosis and thickening → <b>brown induration</b> of the lungs. These take time to form and therefore mark <b>chronicity</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: “Pink proteinaceous materials inside alveoli”</b>: Pink intra-alveolar transudate = acute <b>pulmonary edema</b>. <b>“Congested alveolar capillaries”</b>: Engorged capillaries = acute congestion. <b>“Alveolar septal edema”</b>: Septal edema = acute/early change.</p><div class=\"rx-tbl\"><table><thead><tr><th>Pulmonary congestion</th><th>Findings</th></tr></thead><tbody><tr><td><b>Acute</b></td><td>Engorged alveolar capillaries, septal &amp; intra-alveolar edema (pink fluid)</td></tr><tr><td><b>Chronic</b></td><td><b>Hemosiderin-laden macrophages (heart failure cells)</b>, septal fibrosis, <b>brown induration</b></td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Acute congestion: engorged capillaries, edema; chronic: heart failure cells, septal fibrosis, brown induration.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B27S4-111</span></div>",
+   "",
+   {
+    "k": "1uy1dyo"
+   }
+  ],
+  "why": "GitHub #34/#35: stem relied on a \"CPC case discussed in class\" (user: \"No context, what do you mean by CPC case\"). Rewritten as a plain self-contained case with the findings needed; CPC explained once in the rationale; progress key k kept."
  },
  "B27S4-112": {
   "rx": "<div class=\"rx-warn\">⚠ Key uncertain in the source: the samplex notes the handwritten mark on the original paper looks like “Malignant cells in the lungs”, but keys pulmonary emphysema as the direct effect of smoking.</div><p class=\"rx-star\">★ <b>Pulmonary emphysema</b> — <b>emphysema</b> is smoking's most direct, visible effect on the lungs (oxidant injury and protease–antiprotease imbalance).</p><ul><li>Smoking's most direct, visible effect on the lungs is <b>emphysema</b> — centriacinar (upper lobes) destruction of alveolar walls from oxidant injury and protease (elastase, MMP) &gt; antiprotease (α1-AT) imbalance. In this pancreatic carcinoma case, smoking is a <b>risk factor</b> (≥2× for pancreatic CA) but not a directly observable lesion, the DVT reflects the cancer's <b>hypercoagulable state</b> (Trousseau), and malignant cells in the lungs are <b>metastases</b> from the pancreatic primary.</li></ul><p class=\"rx-why\"><b>Why not the others: Pancreatic CA</b> — smoking increases risk, but the link is epidemiologic, not 'directly seen'. <b>DVT</b> — paraneoplastic migratory thrombophlebitis (Trousseau sign). <b>Malignant lung cells</b> — metastatic pancreatic adenocarcinoma.</p><p>⚠ The handwritten mark on the paper looks like “Malignant cells in the lungs”; the item asks for the DIRECT effect of smoking, which is <b>pulmonary emphysema</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Type</th><th>Acini involved</th><th>Location</th><th>Association</th></tr></thead><tbody><tr><td><b>Centriacinar (centrilobular) — 95%</b></td><td>Central/proximal respiratory bronchioles; distal alveoli spared</td><td><b>Upper lobes</b>, apical segments</td><td><b>Heavy cigarette smoking</b> (+ coal workers' pneumoconiosis)</td></tr><tr><td><b>Panacinar (panlobular)</b></td><td>Uniform: respiratory bronchiole → terminal alveoli</td><td><b>Lower lobes</b>, anterior margins, bases</td><td><b>α1-antitrypsin deficiency</b></td></tr><tr><td><b>Distal acinar (paraseptal)</b></td><td>Distal acinus; adjacent to pleura &amp; septa</td><td>Upper half, near fibrosis/scars</td><td>Bullae → <b>spontaneous pneumothorax</b> in young adults</td></tr><tr><td><b>Irregular</b></td><td>Irregular, any part</td><td>Near scars</td><td>Most common overall but clinically silent</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>In the GI CPC, smoking → emphysema (direct effect); pancreatic CA, DVT and lung metastases are not its direct lesions.</i></p>",
@@ -4494,7 +4562,24 @@
    "thrombophlebitis",
    "trousseau",
    "uncertain"
-  ]
+  ],
+  "row": [
+   "H",
+   "A smoker with pancreatic adenocarcinoma was found at autopsy to have deep vein thrombosis and malignant cells in the lungs. The direct effect of smoking is clearly seen as:",
+   [
+    "Development of pancreatic adenocarcinoma",
+    "Pulmonary emphysema",
+    "Deep vein thrombosis",
+    "Malignant cells in the lungs"
+   ],
+   1,
+   "<p style=\"font-size:13px;color:var(--muted)\"><b>Where this case comes from:</b> the GI CPC — a clinicopathologic conference (CPC), a real case presented in class with the patient's history and autopsy findings. The question gives the findings you need, so it stands on its own.</p><div class=\"rx-warn\">⚠ Key uncertain in the source: the samplex notes the handwritten mark on the original paper looks like “Malignant cells in the lungs”, but keys pulmonary emphysema as the direct effect of smoking.</div><p class=\"rx-star\">★ <b>Pulmonary emphysema</b> — <b>emphysema</b> is smoking's most direct, visible effect on the lungs (oxidant injury and protease–antiprotease imbalance).</p><ul><li>Smoking's most direct, visible effect on the lungs is <b>emphysema</b> — centriacinar (upper lobes) destruction of alveolar walls from oxidant injury and protease (elastase, MMP) &gt; antiprotease (α1-AT) imbalance. In this pancreatic carcinoma case, smoking is a <b>risk factor</b> (≥2× for pancreatic CA) but not a directly observable lesion, the DVT reflects the cancer's <b>hypercoagulable state</b> (Trousseau), and malignant cells in the lungs are <b>metastases</b> from the pancreatic primary.</li></ul><p class=\"rx-why\"><b>Why not the others: Pancreatic CA</b> — smoking increases risk, but the link is epidemiologic, not 'directly seen'. <b>DVT</b> — paraneoplastic migratory thrombophlebitis (Trousseau sign). <b>Malignant lung cells</b> — metastatic pancreatic adenocarcinoma.</p><div class=\"rx-tbl\"><table><thead><tr><th>Type</th><th>Acini involved</th><th>Location</th><th>Association</th></tr></thead><tbody><tr><td><b>Centriacinar (centrilobular) — 95%</b></td><td>Central/proximal respiratory bronchioles; distal alveoli spared</td><td><b>Upper lobes</b>, apical segments</td><td><b>Heavy cigarette smoking</b> (+ coal workers' pneumoconiosis)</td></tr><tr><td><b>Panacinar (panlobular)</b></td><td>Uniform: respiratory bronchiole → terminal alveoli</td><td><b>Lower lobes</b>, anterior margins, bases</td><td><b>α1-antitrypsin deficiency</b></td></tr><tr><td><b>Distal acinar (paraseptal)</b></td><td>Distal acinus; adjacent to pleura &amp; septa</td><td>Upper half, near fibrosis/scars</td><td>Bullae → <b>spontaneous pneumothorax</b> in young adults</td></tr><tr><td><b>Irregular</b></td><td>Irregular, any part</td><td>Near scars</td><td>Most common overall but clinically silent</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>In the GI CPC, smoking → emphysema (direct effect); pancreatic CA, DVT and lung metastases are not its direct lesions.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B27S4-112</span></div>",
+   "",
+   {
+    "k": "rk6oei"
+   }
+  ],
+  "why": "GitHub #34/#35: stem relied on a \"CPC case discussed in class\" (user: \"No context, what do you mean by CPC case\"). Rewritten as a plain self-contained case with the findings needed; CPC explained once in the rationale; progress key k kept."
  },
  "B26-61": {
   "rx": "<p class=\"rx-star\">★ <b>Bronchopneumonia</b> — <b>patchy consolidation</b> in a debilitated, bedridden patient (stroke with hemiplegia) is bronchopneumonia.</p><ul><li><b>Bronchopneumonia (lobular pneumonia)</b> = infection of terminal bronchioles extending into surrounding alveoli → <b>patchy consolidation</b>, often multilobar and bilateral, basal. Typical of the <b>elderly, debilitated or bedridden</b> (e.g., stroke with hemiplegia), infants, and terminal illness (heart failure, disseminated cancer) — a common post-mortem finding.</li></ul><p class=\"rx-why\"><b>Why not the others: Bronchiectasis</b> — permanent bronchial dilation. <b>Chronic bronchitis</b> — productive cough ≥3 months for 2 years. <b>Lobar pneumonia</b> — consolidation of a large portion/entire lobe (S. pneumoniae), not patchy.</p><div class=\"rx-tbl\"><table><thead><tr><th>Pattern</th><th>Morphology</th></tr></thead><tbody><tr><td><b>Bronchopneumonia</b></td><td><b>Patchy</b> foci centered on bronchioles; neutrophil-rich exudate</td></tr><tr><td><b>Lobar</b></td><td>Uniform consolidation of a lobe; 4 stages</td></tr><tr><td><b>Interstitial</b></td><td>Septal inflammation (atypical)</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Patchy, multilobar, basal consolidation = bronchopneumonia; whole-lobe consolidation = lobar pneumonia.</i></p>",
@@ -5598,7 +5683,24 @@
    "perivascular",
    "polyangiitis",
    "supportive"
-  ]
+  ],
+  "row": [
+   "H",
+   "A patient is being worked up for suspected eosinophilic myocarditis. Which of the following is most definitive in diagnosing eosinophilic myocarditis?",
+   [
+    "Presence of eosinophilic inflammatory infiltrates in the myocardium",
+    "Elevated levels of eosinophils in the differential count",
+    "Irregular rhythm in the ECG with a history of severe allergies",
+    "Elevated cardiac enzymes with cardiac MRI abnormalities"
+   ],
+   0,
+   "<p style=\"font-size:13px;color:var(--muted)\"><b>Where this case comes from:</b> the Cardio-Pulmonary CPC — a clinicopathologic conference (CPC), a real case presented in class with the patient's history and autopsy findings. The question gives the findings you need, so it stands on its own.</p><p class=\"rx-star\">★ <b>Presence of eosinophilic inflammatory infiltrates in the myocardium.</b></p><ul><li>Myocarditis is definitively diagnosed <b>histologically</b> (endomyocardial biopsy or autopsy): <b>eosinophil-rich interstitial and perivascular inflammatory infiltrates in the myocardium</b> with myocyte damage (hypersensitivity myocarditis from drugs; hypereosinophilic syndrome; parasites; eosinophilic granulomatosis with polyangiitis). Blood eosinophilia, ECG changes, troponin and MRI are <b>supportive</b> but not diagnostic.</li></ul><p class=\"rx-why\"><b>Why not the others: “Elevated levels of eosinophils in the differential count”</b>: Peripheral eosinophilia may be absent and is nonspecific. <b>Arrhythmia + allergy history</b> — supportive clinical clues only. <b>“Elevated cardiac enzymes with cardiac MRI abnormalities”</b>: Enzymes and MRI indicate myocardial injury/inflammation but not its type.</p><div class=\"rx-tbl\"><table><thead><tr><th>Myocarditis</th><th>Histology</th><th>Cause</th></tr></thead><tbody><tr><td><b>Lymphocytic</b></td><td>Lymphocytes + myocyte necrosis</td><td>Viruses (e.g. Coxsackie B virus)</td></tr><tr><td><b>Eosinophilic / hypersensitivity</b></td><td><b>Interstitial &amp; perivascular eosinophils</b></td><td>Drugs, hypereosinophilia, parasites, EGPA</td></tr><tr><td><b>Giant cell</b></td><td>Multinucleated giant cells</td><td>Idiopathic, autoimmune</td></tr><tr><td><b>Chagas</b></td><td>Amastigotes</td><td>T. cruzi</td></tr></tbody></table></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B27S4-108</span></div>",
+   "",
+   {
+    "k": "1v8iyhn"
+   }
+  ],
+  "why": "GitHub #34/#35: stem relied on a \"CPC case discussed in class\" (user: \"No context, what do you mean by CPC case\"). Rewritten as a plain self-contained case with the findings needed; CPC explained once in the rationale; progress key k kept."
  },
  "B27S4-109": {
   "rx": "<p class=\"rx-star\">★ <b>Captopril</b> — standard heart-failure therapy with an <b>ACE inhibitor</b> limits adverse remodeling alongside corticosteroids.</p><ul><li>Eosinophilic myocarditis is treated with <b>corticosteroids</b> (suppress eosinophil-mediated injury; stop the offending drug) plus standard <b>heart-failure therapy</b> to limit adverse remodeling — <b>ACE inhibitors such as captopril</b> (afterload reduction, ↓ angiotensin II–driven fibrosis), β-blockers, diuretics.</li></ul><p class=\"rx-why\"><b>Why not the others: Amlodipine</b> — dihydropyridine CCB; no mortality benefit in systolic HF. <b>Aspirin</b> — antiplatelet; no role in myocarditis. <b>Warfarin</b> — only if mural thrombus/AF (e.g., Loeffler endomyocarditis), not routine.</p><p class=\"rx-pearl\"><i>Eosinophilic myocarditis: corticosteroids + heart-failure therapy (ACE inhibitor, β-blocker, diuretic).</i></p>",
@@ -5639,7 +5741,24 @@
    "myocarditis",
    "structural",
    "troponins"
-  ]
+  ],
+  "row": [
+   "H",
+   "A patient with eosinophilic myocarditis has an elevated troponin level. What is the cause of the elevated troponin?",
+   [
+    "Cardiac arrhythmia",
+    "Cardiac cytomyolysis",
+    "Inflammation",
+    "Cardiac hypertrophy"
+   ],
+   1,
+   "<p style=\"font-size:13px;color:var(--muted)\"><b>Where this case comes from:</b> the Cardio-Pulmonary CPC — a clinicopathologic conference (CPC), a real case presented in class with the patient's history and autopsy findings. The question gives the findings you need, so it stands on its own.</p><p class=\"rx-star\">★ <b>Cardiac cytomyolysis</b> — troponins leak into the blood only when the <b>myocyte membrane is disrupted</b> by necrosis (cytomyolysis).</p><ul><li>Cardiac troponins (I, T) are structural proteins of the myocyte contractile apparatus; they leak into the blood only when the <b>myocyte membrane is disrupted — myocyte necrosis/lysis (cytomyolysis)</b>. In eosinophilic myocarditis, eosinophil granule proteins (major basic protein, eosinophil cationic protein) and inflammatory cells destroy myocytes → troponin release.</li></ul><p class=\"rx-why\"><b>Why not the others: Arrhythmia</b> — a consequence, not the source of troponin. <b>Inflammation</b> — only raises troponin through the myocyte necrosis it causes. <b>Hypertrophy</b> — does not release troponin.</p><div class=\"rx-tbl\"><table><thead><tr><th>Marker</th><th>Rises</th><th>Peaks</th><th>Returns</th></tr></thead><tbody><tr><td><b>Troponin I/T</b></td><td>2–4 h</td><td>~48 h</td><td>7–10 d</td></tr><tr><td><b>CK-MB</b></td><td>2–4 h</td><td>24–48 h</td><td>~72 h</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Troponin rises only with myocyte necrosis, whatever the cause.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B27S4-110</span></div>",
+   "",
+   {
+    "k": "ycevsb"
+   }
+  ],
+  "why": "GitHub #34/#35: stem relied on a \"CPC case discussed in class\" (user: \"No context, what do you mean by CPC case\"). Rewritten as a plain self-contained case with the findings needed; CPC explained once in the rationale; progress key k kept."
  },
  "B26-41": {
   "rx": "<p class=\"rx-star\">★ <b>Massive pulmonary embolism</b> — <b>massive pulmonary embolism</b> causes sudden RV dilation before there is time for hypertrophy.</p><ul><li><b>Cor pulmonale</b> = RV hypertrophy/dilation/failure from pulmonary hypertension caused by lung or pulmonary-vessel disease. <b>Acute cor pulmonale</b> = sudden RV <b>dilation</b> (no time for hypertrophy) after <b>massive pulmonary embolism</b> obstructing &gt;50–60% of the pulmonary vascular bed. <b>Chronic cor pulmonale</b> = RV hypertrophy from prolonged pressure overload (COPD, ILD, recurrent emboli, sleep apnea, high altitude, primary PH).</li></ul><p class=\"rx-why\"><b>Why not the others: Bronchiectasis</b>, <b>chronic altitude sickness</b>, <b>pulmonary hypertension</b> — cause <b>chronic</b> cor pulmonale.</p><div class=\"rx-tbl\"><table><thead><tr><th>Cor pulmonale</th><th>Mechanism</th><th>Heart</th></tr></thead><tbody><tr><td><b>Acute</b></td><td><b>Massive PE</b></td><td>RV <b>dilation</b>, thin wall</td></tr><tr><td><b>Chronic</b></td><td>Lung parenchymal / vascular disease, chest-wall disorders, hypoxic vasoconstriction</td><td>RV <b>hypertrophy</b> (wall &gt;0.5 cm)</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Acute cor pulmonale = massive PE; chronic cor pulmonale = COPD, ILD, high altitude.</i></p>",
