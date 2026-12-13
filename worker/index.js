@@ -14,6 +14,7 @@
  *   "snap-save" {data} once a day: a full copy of the progress (first copy of the day wins)
  *   "snap-list" → {snaps:[{day, t, size}]} (last 14 days kept)
  *   "snap-get"  {day} → {day, data}
+ *   check/claim: wrong codes are limited per network per day (CHECK_MISSES) so sync codes can't be found by guessing.
  *
  * POST /api/ask  JSON {user, ctx, msgs:[{r:"u"|"a", t}]}  → {text, model, backup}
  *   "Ask about this question": an AI tutor that already has the question, the choices,
@@ -52,17 +53,45 @@ async function ensureSchema(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS kv (u TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, d TEXT, PRIMARY KEY (u, k))"),
     db.prepare("CREATE TABLE IF NOT EXISTS snaps (u TEXT NOT NULL, day TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (u, day))"),
     db.prepare("CREATE TABLE IF NOT EXISTS ask_use (u TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (u, day))"),
+    db.prepare("CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, exam TEXT, item TEXT, hash TEXT, reason TEXT, msg TEXT, q TEXT, info TEXT, who TEXT, done INTEGER NOT NULL DEFAULT 0)"),
   ]);
   schemaDone = true;
 }
+/* simple per-day counters in ask_use (key = what is counted) */
+async function usedToday(db, key) {
+  const r = await db.prepare("SELECT n FROM ask_use WHERE u = ? AND day = ?").bind(key, manilaDay(Date.now())).first();
+  return r ? r.n : 0;
+}
+const bump = (db, key) => db.prepare("INSERT INTO ask_use (u, day, n) VALUES (?, ?, 1) ON CONFLICT (u, day) DO UPDATE SET n = n + 1").bind(key, manilaDay(Date.now())).run();
+async function overLimit(db, key, cap) {   /* counts this call; true when the cap was already reached */
+  if (await usedToday(db, key) >= cap) return true;
+  await bump(db, key);
+  return false;
+}
+const ipKeyOf = async (request, env, kind) => {
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  return ip ? kind + ":" + (await sha256hex("medrev-ask-ip:" + (env.ASK_SALT || "salt") + ":" + ip)).slice(0, 32) : "";
+};
+const CHECK_MISSES = 60;   /* wrong sync codes tried per network per day ("check" of a code nobody uses): plenty for typos, far too few to guess codes */
+const REPORT_DAILY = 30;  /* question reports per network per day */
+
 const manilaDay = (ms) => new Date(ms + 8 * 3600_000).toISOString().slice(0, 10);   // the user's calendar day (UTC+8)
 const codeInUse = async (db, user) => !!(await db.prepare("SELECT 1 AS x FROM kv WHERE u = ? LIMIT 1").bind(user).first());
 
-async function handleAction(action, body, user, dev, env) {
+async function handleAction(action, body, user, dev, env, request) {
   const db = env.DB, now = Date.now();
-  if (action === "check") return json({ exists: await codeInUse(db, user) });
+  /* check/claim are the only calls that reveal whether a code exists: misses are counted per network so codes
+     can't be found by guessing (a whole class on one campus network still has room for typos) */
+  const ck = (action === "check" || action === "claim") ? await ipKeyOf(request, env, "chk") : "";
+  if (ck && await usedToday(db, ck) >= (+env.CHECK_MISSES || CHECK_MISSES))
+    return json({ error: "Too many sync-code attempts from this network today. Try again tomorrow." }, 429);
+  if (action === "check") {
+    const exists = await codeInUse(db, user);
+    if (!exists && ck) await bump(db, ck);
+    return json({ exists });
+  }
   if (action === "claim") {
-    if (await codeInUse(db, user)) return json({ error: "This code is already in use. Try another one." }, 409);
+    if (await codeInUse(db, user)) { if (ck) await bump(db, ck); return json({ error: "This code is already in use. Try another one." }, 409); }
     await db.prepare("INSERT INTO kv (u, k, v, t, d) VALUES (?, '_claimed', NULL, ?, ?) ON CONFLICT (u, k) DO NOTHING").bind(user, now, dev).run();
     return json({ ok: true, now });
   }
@@ -113,7 +142,7 @@ async function handleSync(request, env) {
 
   if (body.action) {
     await ensureSchema(env.DB);
-    return handleAction(String(body.action), body, user, dev, env);
+    return handleAction(String(body.action), body, user, dev, env, request);
   }
 
   const push = Array.isArray(body.push) ? body.push : [];
@@ -327,6 +356,48 @@ async function handleAsk(request, env, exec) {
   return new Response(pipe.readable, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
 }
 
+/* ---------- Question reports (no GitHub account needed) ----------
+ * POST /api/report {exam, item, hash, reason, msg, q, info}        → {ok}
+ * POST /api/report {action:"list"|"done"|"reopen", user, id?}       → owner only (user = hash of the ASK_CODE sync code)
+ */
+const REASONS = ["Wrong answer key", "Typo or unclear wording", "Rationale is wrong", "Picture problem", "Other"];
+async function handleReport(request, env) {
+  if (request.method !== "POST") return json({ error: "POST only" }, 405);
+  if (!env.DB) return json({ error: "Reports database is not connected" }, 503);
+  const url = new URL(request.url), origin = request.headers.get("Origin") || "";
+  let sameSite = false; try { sameSite = !!origin && new URL(origin).host === url.host; } catch { }
+  if (!sameSite) return json({ error: "Reports only work on the Med Reviewer Hub site." }, 403);
+  const raw = await request.text();
+  if (raw.length > 20_000) return json({ error: "Report too long" }, 413);
+  let body; try { body = JSON.parse(raw); } catch { return json({ error: "Bad JSON" }, 400); }
+  const db = env.DB;
+  await ensureSchema(db);
+  const str = (v, n) => String(v == null ? "" : v).slice(0, n);
+  if (body.action) {
+    const user = String(body.user || "");
+    const owner = !!(USER_RE.test(user) && env.ASK_CODE && user === await sha256hex("medrev-sync-v1:" + String(env.ASK_CODE).trim()));
+    if (!owner) return json({ error: "Only the site owner can see reports.", owner: false }, 403);
+    if (body.action === "list") {
+      const r = await db.prepare("SELECT id, t, exam, item, hash, reason, msg, q, info, done FROM reports ORDER BY done ASC, t DESC LIMIT 300").all();
+      return json({ reports: r.results || [] });
+    }
+    if (body.action === "done" || body.action === "reopen") {
+      await db.prepare("UPDATE reports SET done = ? WHERE id = ?").bind(body.action === "done" ? 1 : 0, Math.floor(+body.id || 0)).run();
+      return json({ ok: true });
+    }
+    return json({ error: "Unknown action" }, 400);
+  }
+  const reason = REASONS.includes(body.reason) ? body.reason : "Other";
+  const msg = str(body.msg, 1000).trim();
+  const exam = str(body.exam, 100), q = str(body.q, 600);
+  if (!exam || !q) return json({ error: "Nothing to report" }, 400);
+  const k = await ipKeyOf(request, env, "rep");
+  if (k && await overLimit(db, k, +env.REPORT_DAILY || REPORT_DAILY)) return json({ error: "Too many reports from this network today. Thank you — try again tomorrow." }, 429);
+  await db.prepare("INSERT INTO reports (t, exam, item, hash, reason, msg, q, info, who) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(Date.now(), exam, str(body.item, 40), str(body.hash, 40), reason, msg, q, str(body.info, 8000), k ? k.slice(4, 16) : "").run();
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env, exec) {
     const url = new URL(request.url);
@@ -342,6 +413,10 @@ export default {
     if (url.pathname === "/api/ask") {
       try { return await handleAsk(request, env, exec); }
       catch (err) { console.error("ask failed:", String(err && err.message || err)); return json({ error: "Server error", detail: String(err && err.message || err).slice(0, 200) }, 500); }
+    }
+    if (url.pathname === "/api/report") {
+      try { return await handleReport(request, env); }
+      catch (err) { console.error("report failed:", String(err && err.message || err)); return json({ error: "Server error", detail: String(err && err.message || err).slice(0, 200) }, 500); }
     }
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
     return env.ASSETS.fetch(request);

@@ -38,7 +38,7 @@
     --rose-l:rgba(190,18,60,0.2);
     --topbar-bg:19,28,46;
     --grey:#0f1726;--grey-d:#232f48;
-    --blue-d:#7db4f5;--green:#4ade80;--red:#f87171;--amber:#fbbf24;--violet:#a78bfa;--teal:#2dd4bf;--rose:#fb7185;
+    --blue-d:#7db4f5;--btn-hover:#0b4ea6;--green:#4ade80;--red:#f87171;--amber:#fbbf24;--violet:#a78bfa;--teal:#2dd4bf;--rose:#fb7185;
     --green-b:rgba(74,222,128,.35);--red-b:rgba(248,113,113,.35);--amber-b:rgba(251,191,36,.35);
     --blue-b:rgba(125,180,245,.35);--violet-b:rgba(167,139,250,.35);--teal-b:rgba(45,212,191,.35);
     --rose-b:rgba(251,113,133,.35);--flag-b:#fcd34d;
@@ -123,9 +123,9 @@
     .scard.scard-home{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ic nm st" "ic ct st";column-gap:12px;row-gap:1px;padding:12px 14px;align-items:center}
     .scard-home .sicon{grid-area:ic;width:40px;height:40px;flex-basis:40px;font-size:20px;border-radius:11px}
     .scard-home .sname{grid-area:nm;align-self:end;font-size:15px}
-    .scard-home .scount{grid-area:ct;align-self:start;margin:0;padding:0;border:0;font-size:12px}
+    .scard-home .scount{grid-area:ct;align-self:start;margin:0;padding:0;border:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .scard-home .sstats{grid-area:st;display:flex;margin:0}
-    .scard-home .sstats .ss{padding:0 8px;text-align:center}.scard-home .sstats .ss:first-child{padding-left:0}.scard-home .sstats .ss:last-child{padding-right:0}
+    .scard-home .sstats .ss{padding:0 6px;text-align:center}.scard-home .sstats .ss:first-child{padding-left:0}.scard-home .sstats .ss:last-child{padding-right:0}
     .scard-home .sstats .ss b{font-size:14.5px}.scard-home .sstats .ss span{font-size:10.5px}
     .scard-home .skipc{grid-area:st}
   }
@@ -263,7 +263,8 @@
 
   /* chips */
   .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid transparent}
-  .chip.lot{background:var(--green-l);color:var(--green);border-color:var(--green-b)}
+  .chip.lot{background:var(--green-l);color:#0f6e35;border-color:var(--green-b)}
+  [data-theme="dark"] .chip.lot{color:#4ade80}
   .chip.hot{background:var(--amber-l);color:var(--amber);border-color:var(--amber-b)}
   .chip.wrongc{background:var(--red-l);color:var(--red);border-color:var(--red-b)}
   .chip.skipc{background:var(--grey);color:var(--muted);border-color:var(--border)}
@@ -310,7 +311,7 @@
   /* buttons */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;appearance:none;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:15px;padding:12px 22px;border-radius:12px;cursor:pointer;transition:.15s;box-shadow:0 4px 12px rgba(18,102,212,.25);font-family:inherit;text-decoration:none}
   a.btn{text-decoration:none}
-  .btn:hover{background:var(--blue-d)}
+  @media (hover:hover){.btn:hover{background:var(--btn-hover,var(--blue-d))}}
   .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
   .btn.ghost{background:var(--card);color:var(--blue-d);border:1.5px solid var(--border);box-shadow:none}
   @media (hover:hover){.btn.ghost:hover{border-color:var(--blue);background:var(--blue-l)}}
@@ -370,7 +371,8 @@
   .ringwrap{display:flex;justify-content:center}
   .rescard h2{font-size:22px;margin-top:10px}
   .rescard .msg{color:var(--muted);font-size:14.5px;margin-top:6px}
-  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:18px 0}
+  .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+  @media(max-width:600px){.statgrid{grid-template-columns:1fr 1fr}}
   .stat{border:1px solid var(--border);border-radius:12px;padding:12px}
   .stat b{display:block;font-size:22px}
   .stat span{font-size:12px;color:var(--muted)}
@@ -566,7 +568,8 @@
     .askp.on{transform:none}
     .askp-grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--border);margin:8px auto 0}
     .askp-h{padding-top:10px}
-    .ask-fab{right:14px;padding:11px 16px}
+    .ask-fab{right:12px;padding:0;width:48px;height:48px;justify-content:center;font-size:19px}.ask-l{display:none}   /* phones: round icon button, covers less of the rationale */
+    .ask-fab .ask-dot{position:absolute;top:6px;right:6px}
   }
   @media(prefers-reduced-motion:reduce){.askp{transition:none}}
   .ask-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -893,6 +896,63 @@
   .boot-ic{font-size:40px}
   .boot-bar{width:min(240px,70vw);height:6px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:6px}
   .boot-bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}
+  /* exam screen on phones: one slim top bar and one tool row, so the question starts higher up */
+  .qtools{display:flex;gap:10px;align-items:center}
+  @media(max-width:600px){
+    .topbar .theme-btn{display:none}
+    .tbwrap{padding:7px 12px}
+    .topbar .tbleft b{-webkit-line-clamp:1;font-size:14px}
+    .qhead{flex-wrap:nowrap;align-items:center;margin-top:0}
+    .qhead .chips{flex-wrap:nowrap;overflow:hidden;min-width:0}
+    .qhead .chip{padding:3px 8px;font-size:11px;white-space:nowrap}
+    .qtools{gap:6px;flex:0 0 auto}
+    .qtools .btn-flag{padding:5px 9px}
+    .bf-l,.qn-w{display:none}
+    .qhead+.qcard,.qhead~.qcard{margin-top:10px}
+    .qcard{padding:16px}
+    .qtext{margin:4px 0 16px}
+    body:has(.qhead) .crumbs{margin:0 0 8px}
+  }
+  /* question report form */
+  .rp-q{font-size:13.5px;color:var(--muted);margin:2px 0 12px;line-height:1.45}
+  .rp-reasons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .rp-r{border:1.5px solid var(--border);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+  .rp-r.on{border-color:var(--blue);background:var(--blue-l);color:var(--blue-d);font-weight:600}
+  [data-theme="dark"] .rp-r.on{color:#9cc3f5}
+  .rp-msg{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);resize:vertical}
+  .rp-msg:focus{outline:none;border-color:var(--blue)}
+  /* settings: preferences, danger zone · question reports list */
+  .prefs{display:grid;gap:10px;margin-top:8px;font-size:13.5px}
+  .pref-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .danger-zone{margin-top:22px;padding:14px 16px;border:1.5px solid var(--red-b);border-radius:12px;background:var(--red-l)}
+  .btn.ghost.danger-o{color:var(--red);border-color:var(--red-b)}
+  [data-theme="dark"] .danger-zone{border-color:rgba(210,50,45,.45)}
+  [data-theme="dark"] .btn.ghost.danger-o{color:#f87171}
+  .rep{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px}
+  .rep.done{opacity:.55}
+  .rep-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rep-h a{font-weight:600;color:var(--blue);text-decoration:none}
+  .rep-t{margin-left:auto;font-size:12px;color:var(--muted)}
+  .rep-q{margin:8px 0 4px;font-weight:600}.rep-m{margin:4px 0;color:var(--ink)}
+  .rep-i{white-space:pre-wrap;font:inherit;font-size:13px;color:var(--muted);margin:6px 0}
+  .rep details{margin:6px 0 8px;font-size:13px}.rep summary{cursor:pointer;color:var(--muted)}
+  /* text size preference (questions, choices, rationale) */
+  html[data-fs="1"] .qtext{font-size:20.5px}html[data-fs="1"] .opt{font-size:17px}html[data-fs="1"] .explain{font-size:15.5px}
+  html[data-fs="2"] .qtext{font-size:23px}html[data-fs="2"] .opt{font-size:19px}html[data-fs="2"] .explain{font-size:17px}
+  @media(max-width:600px){html[data-fs="1"] .qtext{font-size:19.5px}html[data-fs="2"] .qtext{font-size:21.5px}}
+  /* hide timer and running score in Tutor mode (preference) */
+  html.hide-tt .topbar.is-tutor #timer,html.hide-tt .topbar.is-tutor #answeredTxt .at-s{display:none}
+  /* search: highlighted words, where it matched, quiz button; phones shrink the header while you search */
+  .qs-item mark{background:rgba(250,204,21,.45);color:inherit;border-radius:3px;padding:0 1px}
+  .qs-w{font-size:12px;color:var(--muted);font-weight:500}
+  .qs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .qs-head .sect-h{margin-bottom:0}
+  .qs-quiz{padding:8px 14px;font-size:13.5px;margin:10px 0}
+  @media(max-width:600px){body.searching .sitehero>p,body.searching .sitehero .tday,body.searching .sitehero .hero-links{display:none}}
+  /* accessibility: screen-reader-only text; brighter links on dark backgrounds */
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .set-link{color:var(--blue);font-weight:600;text-decoration:none}.set-link:hover{text-decoration:underline}
+  [data-theme="dark"] .foot a,[data-theme="dark"] .afold-all,[data-theme="dark"] .set-link{color:#7fb0f0}
+  [data-theme="dark"] .card a:not(.btn):not(.scard):not(.sect-link){color:#7fb0f0}
 </style>
 <script>
 try{
@@ -950,6 +1010,21 @@ try{
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap">
       <button class="btn ghost" id="resetCancelBtn">Cancel</button>
       <button class="btn danger" id="resetYesBtn">🗑 Yes, reset everything</button>
+    </div>
+  </div>
+</div>
+
+<!-- question report: sent to the site's own server, no GitHub account needed -->
+<div class="overlay" id="reportOverlay" hidden>
+  <div class="modal" style="max-width:470px">
+    <div class="mhead"><h3>🛠 Report a problem</h3><button class="mclose" id="reportClose" aria-label="Close">✕</button></div>
+    <p class="rp-q" id="reportQ"></p>
+    <div class="rp-reasons" id="reportReasons" role="radiogroup" aria-label="What's wrong?"></div>
+    <textarea id="reportMsg" class="rp-msg" rows="3" maxlength="1000" placeholder="Details (optional): e.g. the answer should be C because…"></textarea>
+    <p id="reportErr" class="sync-err" role="alert" hidden></p>
+    <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap">
+      <button class="afold-all" id="reportGh" type="button" title="Open a pre-filled report on GitHub instead">Report on GitHub instead</button>
+      <div style="display:flex;gap:10px"><button class="btn ghost" id="reportCancel">Cancel</button><button class="btn" id="reportSend">Send report</button></div>
     </div>
   </div>
 </div>
@@ -1794,7 +1869,7 @@ async function enableSync(code,mode){   /* mode "new": first device (code must b
     if(mode==="new")await syncAction({user,dev,action:"claim"});
     else{const r=await syncAction({user,dev,action:"check"});
       if(!r.exists){err("No synced progress uses this code. Check the spelling, or tap “Create new code” if this is your first device.");return;}}
-  }catch(e){err(e.status===409?"This code is already in use. Try another one.":"Couldn't reach the sync server. Check your connection and try again.");return;}
+  }catch(e){err(e.status===409?"This code is already in use. Try another one.":e.status===429?"Too many sync-code attempts from this network today. Try again tomorrow.":"Couldn't reach the sync server. Check your connection and try again.");return;}
   saveSyncCfg({user,dev,code,since:0,initial:true});
   const d={};for(let i=0;i<_store.length;i++){const k=_store.key(i);if(isSyncKey(k))d[k]=1;}   /* upload what this device already has */
   rawSet(SYNC_DIRTY,JSON.stringify(d));
@@ -2954,7 +3029,40 @@ function copyText(t){
   fallback();return Promise.resolve();
 }
 function reportQuestion(i){const q=E.items[i];reportItem(q,E.answers[i],q.kind==="id"?idTyped(i):null,E.id);}
-function reportItem(q,a,typed,fallbackId){   /* exams and Anki: open a pre-filled GitHub issue about this question */
+const REPORT_REASONS=["Wrong answer key","Typo or unclear wording","Rationale is wrong","Picture problem","Other"];
+function reportItem(q,a,typed,fallbackId){   /* exams and Anki: a short form; the report goes to /api/report (no account needed) */
+  const ov=document.getElementById("reportOverlay");if(!ov)return reportOnGitHub(q,a,typed,fallbackId);
+  const exId=q._r?q._r[0]:fallbackId,ex=EXAMS[exId]||EXAMS[fallbackId]||{title:fallbackId};
+  let reason="";
+  document.getElementById("reportQ").innerHTML=`<b>${esc(ex.short||ex.title||"")}</b> · ${esc(String(q.q).slice(0,140))}${String(q.q).length>140?"…":""}`;
+  const rs=document.getElementById("reportReasons");
+  rs.innerHTML=REPORT_REASONS.map(r=>`<button type="button" class="rp-r" role="radio" aria-checked="false" data-r="${esc(r)}">${esc(r)}</button>`).join("");
+  rs.querySelectorAll(".rp-r").forEach(b=>b.onclick=()=>{reason=b.dataset.r;rs.querySelectorAll(".rp-r").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on);});err("");});
+  const msg=document.getElementById("reportMsg");msg.value="";
+  const errEl=document.getElementById("reportErr"),err=m=>{errEl.textContent=m;errEl.hidden=!m;};err("");
+  const send=document.getElementById("reportSend");send.disabled=false;send.textContent="Send report";
+  const close=()=>{ov.hidden=true;};
+  document.getElementById("reportClose").onclick=document.getElementById("reportCancel").onclick=close;
+  ov.onclick=e=>{if(e.target===ov)close();};
+  document.getElementById("reportGh").onclick=()=>{close();reportOnGitHub(q,a,typed,fallbackId);};
+  send.onclick=async()=>{
+    if(!reason){err("Pick what's wrong first.");return;}
+    if(reason==="Other"&&!msg.value.trim()){err("Add a few words about what's wrong.");msg.focus();return;}
+    send.disabled=true;send.textContent="Sending…";
+    const info=[...(q.kind==="id"?["Typed: "+(typed!=null?typed:"(none)")]:[]),
+      ...q.o.map((o,k)=>letter(k)+". "+plainHTML(o)+(k===q.a?"  [KEY]":"")+(k===a&&k!==q.a?"  [their answer]":""))].join("\n");
+    try{
+      const r=await fetch("/api/report",{method:"POST",headers:{"content-type":"application/json"},cache:"no-store",
+        body:JSON.stringify({exam:exId,item:q._r?String(q._r[1]+1):"",hash:q._r?String(q._r[2]):"",reason,msg:msg.value.trim(),q:String(q.q).slice(0,600),info:info.slice(0,8000)})});
+      let j=null;try{j=await r.json()}catch(e){}
+      if(!r.ok)throw new Error((j&&j.error)||("Server error ("+r.status+")"));
+      close();showToast("✅ Thanks! Your report was sent.");
+    }catch(e){send.disabled=false;send.textContent="Send report";err((e&&e.message&&!/fetch/i.test(e.message)?e.message:"Couldn't send it (are you offline?).")+" You can use “Report on GitHub instead”.");}
+  };
+  ov.hidden=false;
+  setTimeout(()=>{const f=rs.querySelector(".rp-r");if(f)f.focus();},30);
+}
+function reportOnGitHub(q,a,typed,fallbackId){   /* the old way: open a pre-filled GitHub issue about this question */
   const exId=q._r?q._r[0]:fallbackId,ex=EXAMS[exId]||EXAMS[fallbackId]||{title:fallbackId};
   const where=q._r?(exId+" #"+(q._r[1]+1)):fallbackId;
   const plain=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&amp;/g,"&");
@@ -3058,7 +3166,7 @@ function renderAskInline(el){
 function askShell(){
   if(document.getElementById("askPanel"))return;
   document.body.insertAdjacentHTML("beforeend",`
-  <button id="askFab" class="ask-fab" hidden title="Ask the AI tutor about this question"><span aria-hidden="true">💬</span> Ask<span class="ask-dot" hidden></span></button>
+  <button id="askFab" class="ask-fab" hidden title="Ask the AI tutor about this question" aria-label="Ask the AI tutor about this question"><span aria-hidden="true">💬</span><span class="ask-l"> Ask</span><span class="ask-dot" hidden></span></button>
   <div id="askScrim" class="ask-scrim" hidden></div>
   <aside id="askPanel" class="askp" role="dialog" aria-modal="false" aria-labelledby="askpTitle" hidden>
     <div class="askp-grab" aria-hidden="true"></div>
@@ -3218,25 +3326,49 @@ let QIDX=null;
 function qIndex(){
   if(QIDX)return QIDX;QIDX=[];
   for(const [id,e] of Object.entries(EXAMS)){if(isScratch(id)||e.mixed)continue;
-    e.data.forEach((q,i)=>QIDX.push({id,i,h:norm(q.q+" "+q.o.join(" ")+" "+String(q.e||"").replace(/<[^>]+>/g," "))}));}
+    e.data.forEach((q,i)=>QIDX.push({id,i,s:norm(q.q),c:norm(q.o.join(" ")),h:norm(q.q+" "+q.o.join(" ")+" "+String(q.e||"").replace(/<[^>]+>/g," "))}));}
   return QIDX;
+}
+/* wrap the search words in <mark> inside already-escaped text (only outside tags) */
+function markTerms(html,terms){
+  const ts=terms.filter(t=>t.length>=2).map(t=>esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  if(!ts.length)return html;
+  const re=new RegExp("("+ts.join("|")+")","gi");
+  return html.split(/(<[^>]*>)/).map(p=>p[0]==="<"?p:p.replace(re,"<mark>$1</mark>")).join("");
+}
+let QS_LAST={q:"",hits:[]};
+function quizSearchHits(){   /* "Quiz me on these": the matching questions as a custom block (Tutor mode) */
+  const {q,hits}=QS_LAST;if(!hits.length)return;
+  const items=shuffleArr(hits.map(r=>{const src=EXAMS[r.id].data[r.i];return Object.assign({},src,{_r:src._r||[r.id,r.i,qHash(src.q)]});}));
+  const title="Search: "+q.slice(0,40);
+  EXAMS["custom-block"]={...CUSTOM_SUB,title,short:title,icon:"🔍",data:items};
+  clearAtt("custom-block");
+  LAUNCH["custom-block"]={mode:"tutor",shuffleQ:false,shuffleO:true};
+  PA={id:"custom-block",mode:"tutor",shuffleQ:false,shuffleO:true};
+  location.hash="#/exam/custom-block";
 }
 function runQSearch(area,qstr){
   const box=area.querySelector(".qsearch");if(!box)return;
   const nq=norm(qstr);
   if(nq.length<3){box.hidden=true;box.innerHTML="";return;}
-  const sub=box.dataset.subject||"",terms=nq.split(" ").filter(Boolean),hits=[];
+  const sub=box.dataset.subject||"",terms=nq.split(" ").filter(Boolean),hits=[],CAP=200;
   for(const r of qIndex()){
     if(sub&&EXAMS[r.id].subject!==sub)continue;
-    if(terms.every(t=>r.h.indexOf(t)!==-1)){hits.push(r);if(hits.length>=60)break;}
+    if(terms.every(t=>r.h.indexOf(t)!==-1)){hits.push(r);if(hits.length>=CAP)break;}
   }
+  /* questions that match in the stem first, then in a choice, then only in the rationale */
+  const where=r=>terms.every(t=>r.s.indexOf(t)!==-1)?0:terms.every(t=>(r.s+" "+r.c).indexOf(t)!==-1)?1:2;
+  hits.forEach(r=>r.w=where(r));hits.sort((a,b)=>a.w-b.w);
+  QS_LAST={q:String(qstr).trim(),hits};
+  const WL=["","in a choice","in the rationale"];
   const card=r=>{const e=EXAMS[r.id],q=e.data[r.i];
-    return `<details class="qs-item"><summary><span class="chip ${e.cls||"sec-blue"}">${esc(e.short||e.title)}</span>${esc(q.q)}</summary>
-      <div class="qs-body">${q.o.map((o,k)=>`<div class="qs-opt ${k===q.a?"ok":""}">${letter(k)}. ${esc(o)}${k===q.a?" ✓":""}</div>`).join("")}
-      <div class="explain" style="margin-top:8px"><div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div></div></div></details>`;};
+    return `<details class="qs-item"><summary><span class="chip ${e.cls||"sec-blue"}">${esc(e.short||e.title)}</span>${markTerms(esc(q.q),terms)}${r.w?` <span class="qs-w">· matched ${WL[r.w]}</span>`:""}</summary>
+      <div class="qs-body">${q.o.map((o,k)=>`<div class="qs-opt ${k===q.a?"ok":""}">${letter(k)}. ${markTerms(esc(o),terms)}${k===q.a?" ✓":""}</div>`).join("")}
+      <div class="explain" style="margin-top:8px"><div class="ex-h">💡 Rationalization</div><div class="ex-body">${markTerms(String(q.e||""),terms)}</div></div></div></details>`;};
   box.hidden=false;
-  box.innerHTML=`<h3 class="sect-h">❓ Matching questions ${hits.length?"("+(hits.length>=60?"60+":hits.length)+")":""}</h3>`+
-    (hits.length?hits.slice(0,30).map(card).join("")+(hits.length>30?`<p class="foot">Showing the first 30 — add more words to narrow it down.</p>`:""):`<p class="muted" style="font-size:14px">No question text matched.</p>`);
+  const cnt=hits.length>=CAP?CAP+"+":hits.length;
+  box.innerHTML=`<div class="qs-head"><h3 class="sect-h">❓ Matching questions ${hits.length?"("+cnt+")":""}</h3>${hits.length>=3?`<button class="btn qs-quiz" type="button" onclick="quizSearchHits()">▶ Quiz me on these ${cnt}</button>`:""}</div>`+
+    (hits.length?hits.slice(0,30).map(card).join("")+(hits.length>30?`<p class="foot">Showing the first 30. Add more words to narrow it down, or quiz yourself on all of them.</p>`:""):`<p class="muted" style="font-size:14px">No question text matched.</p>`);
   if(hits.length){const em=area.querySelector(".search-empty");if(em)em.hidden=true;}
 }
 const setBest=(id,pct,time)=>{const b=getBest(id)||{pct:0,attempts:0};
@@ -3406,7 +3538,8 @@ function filterSearch(inp){
   if(empty)empty.hidden=!(q&&shown===0);
   const count=area.querySelector(".search-count");
   if(count)count.textContent=q?(shown+" result"+(shown===1?"":"s")+" found"):(shown+" items");
-  runQSearch(area,inp.value);
+  document.body.classList.toggle("searching",!!q);
+  clearTimeout(filterSearch.t);filterSearch.t=setTimeout(()=>runQSearch(area,inp.value),q.length<3?0:160);   /* the question search waits for a pause in typing */
 }
 function bindPageSearch(){
   app.querySelectorAll(".search-input").forEach(inp=>{
@@ -3426,6 +3559,7 @@ function updateProgress(){
 
 /* ---------- ROUTER ---------- */
 function route(){
+  document.body.classList.remove("searching");
   stopTimer();hideOverlays();app.classList.remove("wide","wide-q","wide-t");ANKI.active=false;INK.leave();
   if(E.id&&!E.done)saveAtt();
   document.getElementById("topbar").hidden=true;
@@ -3459,7 +3593,7 @@ function route(){
       }
       try{if(E.done){renderResults();}else{renderExam();if(E.items.length>0)startTimer();}}
       catch(err){console.error("Exam runner error, falling back to fresh:",err);clearAtt(id);E=fresh(id);renderExam();if(E.items.length>0)startTimer();}
-      window.scrollTo({top:0});return;
+      pageHeading();window.scrollTo({top:0});return;
     }
   }
   E.id=null;
@@ -3469,10 +3603,24 @@ function route(){
   else if(m=h.match(/^#\/anki/i)){renderAnkiHome();}
   else if(m=h.match(/^#\/progress/i)){renderProgress();}
   else if(m=h.match(/^#\/(settings|guide)/i)){renderGuide();}
+  else if(/^#\/reports/i.test(h)){renderReports();}
   else if(m=h.match(/^#\/s\/([a-z0-9-]+)\/([a-z0-9-]+)/i)){renderCategory(m[1],m[2]);}
   else if(m=h.match(/^#\/s\/([a-z0-9-]+)/i)){renderSubject(m[1]);}
   else renderHome();
+  pageHeading();
   window.scrollTo({top:0});
+}
+/* every page gets one main heading (for screen readers) and a matching tab title */
+function pageHeading(){
+  const old=document.getElementById("pageH1");if(old)old.remove();
+  let t="";
+  if(!app.querySelector("h1")){
+    const last=app.querySelector(".crumbs b:last-of-type"),tb=document.getElementById("topbar");
+    t=last?last.textContent:(!tb.hidden?document.getElementById("tbTitle").textContent:"");
+    t=t.replace(/^[^\p{L}\p{N}]+/u,"").trim();
+    if(t){const h=document.createElement("h1");h.id="pageH1";h.className="sr-only";h.textContent=t;app.before(h);}   /* outside #app, so re-renders keep it */
+  }
+  document.title=t?t+" · Med Reviewer Hub":"Med Reviewer Hub — 2nd Year Medicine";
 }
 let PREV_HASH="";   /* the page you were on before this one (used for Anki mode's Back link) */
 window.addEventListener("hashchange",e=>{try{PREV_HASH=new URL(e.oldURL).hash||"#/";}catch(_){PREV_HASH="";}route();});
@@ -4047,6 +4195,15 @@ function renderProgress(){
     return [taken.length,`<section class="psec"><h3 class="sect-h psec-h">${sj.icon} ${sj.name}<span class="psec-sum">${taken.length} of ${exs.length} taken${avg!=null?` · ${avg}% avg best`:""}</span></h3>
       ${takenHTML}${todoHTML}</section>`];
   }).filter(Boolean).map((x,i)=>[...x,i]).sort((a,b)=>(b[0]>0)-(a[0]>0)||a[2]-b[2]).map(x=>x[1]).join("");   /* subjects you've studied first */
+  const isNew=!attempts&&!tot[1]&&!real.some(([id])=>getBest(id))&&!weak.length;
+  if(isNew){   /* nothing studied yet: a short welcome instead of a page of zeros */
+    app.innerHTML=`
+    <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>📊 My Progress</b>${themeBtnHTML("","margin-left:auto")}</div>
+    <div class="card emptybox" style="margin-top:6px;padding:28px 20px"><div class="big">📈</div><b>Your progress shows up here</b>
+      <p style="font-size:14px;margin:6px auto 0;max-width:420px">Finish any exam (or rate a few Anki cards) and you'll see your best scores, accuracy, LOTS vs HOTS and the questions you keep missing, for every subject.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#/">Pick a subject</a><a class="btn ghost" href="#/anki">🧠 Anki mode</a></div></div>`;
+    syncThemeBtns();return;
+  }
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>📊 My Progress</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="pstats">
@@ -4058,9 +4215,7 @@ function renderProgress(){
   ${(()=>{const n=real.length,items=real.reduce((a,[,e])=>a+e.data.length,0),done=real.filter(([id])=>getBest(id)).length,
      m=n?Math.round(real.reduce((a,[id])=>a+((getBest(id)||{}).pct||0),0)/n):0;
    return `<div class="pstats pstats-sub">
-    <div class="pstat"><b>${n}</b><span>Exams on the site</span></div>
-    <div class="pstat"><b>${nf(items)}</b><span>Questions on the site</span></div>
-    <div class="pstat"><b>${done}</b><span>Exams finished at least once</span></div>
+    <div class="pstat"><b>${done} <span class="muted" style="font-size:13px;font-weight:600">of ${n}</span></b><span>Exams finished at least once</span></div>
     <div class="pstat"><b>${m}%</b><span>Overall mastery (best scores, untaken = 0)</span></div>
   </div>`;})()}
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
@@ -4087,18 +4242,19 @@ function renderGuide(){
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="btn" onclick="exportBackup()">📤 Export Backup (.json)</button>
         <button class="btn ghost" onclick="document.getElementById('importBackupFile').click()">📥 Import Backup</button>
-        <button class="btn ghost" onclick="openResetOverlay()">🗑 Reset All Progress</button>
         <input type="file" id="importBackupFile" accept="application/json,.json" hidden onchange="importBackup(this)">
       </div>
     </div>
+    <h3 style="font-size:15px;margin-top:18px">🎛 Preferences <span style="font-weight:500;color:var(--muted);font-size:12.5px">(this device)</span></h3>
+    ${prefsHTML()}
     <h3 style="font-size:15px;margin-top:18px">🛠 Session settings</h3>
     <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Tutor/Exam mode and the shuffle switches on each exam card are remembered. Exams you haven't set yet start with your most recent choice${LAUNCH._last?` (now: <b>${s.mode==="exam"?"📝 Exam":"📖 Tutor"}</b>${s.shuffleQ?" · shuffle questions":""}${s.shuffleO?" · shuffle choices":""})`:""}.</p>
     <h3 style="font-size:15px;margin-top:18px">⌨️ Shortcuts</h3>
     <p style="font-size:13.5px;color:var(--muted);margin-top:4px">1–4 / A–D select · ← → or N / P move · Enter / Space next · F flag · X strike-out mode · I draw on the question with a stylus, mouse or finger (🖊️ Draw) · Esc closes dialogs · on phones, swipe left/right to move between questions.</p>
     <h3 style="font-size:15px;margin-top:18px">🧠 Anki mode</h3>
-    <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Spaced repetition over every exam: answer, then rate Again / Hard / Good / Easy, and each card is scheduled to come back right before you'd forget it. Finished exams update the schedule too. <a href="#/anki">Open Anki mode →</a></p>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Spaced repetition over every exam: answer, then rate Again / Hard / Good / Easy, and each card is scheduled to come back right before you'd forget it. Finished exams update the schedule too. <a class="set-link" href="#/anki">Open Anki mode →</a></p>
     <h3 style="font-size:15px;margin-top:18px">🚩 Found a wrong question?</h3>
-    <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Tap <b>🛠 Report</b> on the question. It opens a pre-filled report on GitHub (sign in once); write what's wrong at the top and submit. Reports collect under the <i>question-report</i> label for fixing.</p>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Tap <b>🛠 Report</b> on the question, pick what's wrong, add a note if you like, and send. No account needed. <a class="set-link" href="#/reports">See reports (site owner) →</a></p>
     <details class="editor-notes" style="margin-top:18px">
       <summary style="cursor:pointer;font-weight:700;font-size:15px">📝 For editors: adding subjects & exams</summary>
       <div style="margin-top:8px">
@@ -4120,10 +4276,62 @@ function renderGuide(){
     <p style="font-size:13.5px;color:var(--muted);margin-top:12px"><b>Tips:</b> type is <b>"L"</b> (LOTS recall) or <b>"H"</b> (HOTS application/analysis); <b>correctIndex</b> is 0-based; questions and options are escaped automatically, but the rationalization is rendered as HTML (use <code>&lt;b&gt;</code> for emphasis). Choices like "All of the above" or "A and B" are never shuffled. Item counts update by themselves — do not type them into titles.</p>
       </div>
     </details>
+    <div class="danger-zone">
+      <h3 style="font-size:15px">⚠️ Danger zone</h3>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px">Erase all scores, history, weak spots and unfinished exams from this browser${syncCfg()?" and your synced devices":""}. Export a backup first if you might want them back.</p>
+      <button class="btn ghost danger-o" style="margin-top:10px" onclick="openResetOverlay()">🗑 Reset All Progress</button>
+    </div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress & best scores are saved locally in this browser.</p>`;
-  bindSyncCard();
+  <p class="foot">Built as a personal reviewer · progress & best scores are saved in this browser${syncCfg()?" and synced to your other devices":""}.</p>`;
+  bindSyncCard();bindPrefs();
   syncThemeBtns();
+}
+/* ---------- Preferences (this device only: medrevlocal-* is never synced) ---------- */
+const PREFK="medrevlocal-prefs";
+function getPrefs(){try{const v=JSON.parse(localStorage.getItem(PREFK));return(v&&typeof v==="object")?v:{}}catch(e){return {}}}
+function setPref(k,v){const p=getPrefs();p[k]=v;try{localStorage.setItem(PREFK,JSON.stringify(p))}catch(e){}applyPrefs();}
+function applyPrefs(){
+  const p=getPrefs(),r=document.documentElement;
+  r.dataset.fs=String([0,1,2].includes(p.fs)?p.fs:0);
+  r.classList.toggle("hide-tt",!!p.hideTimer);
+}
+function prefsHTML(){
+  const p=getPrefs(),fs=[0,1,2].includes(p.fs)?p.fs:0;
+  return `<div class="prefs">
+    <div class="pref-row"><span>Question text size</span><div class="seg" id="prefFs">${["Normal","Large","Larger"].map((l,i)=>`<button class="seg-b${fs===i?" on":""}" data-fs="${i}" aria-pressed="${fs===i}">${l}</button>`).join("")}</div></div>
+    <label class="sw pref-row"><input type="checkbox" id="prefHideT" ${p.hideTimer?"checked":""}> Hide the timer and running score in Tutor mode</label>
+  </div>`;
+}
+function bindPrefs(){
+  document.querySelectorAll("#prefFs [data-fs]").forEach(b=>b.onclick=()=>{setPref("fs",+b.dataset.fs);document.querySelectorAll("#prefFs [data-fs]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});});
+  const ht=document.getElementById("prefHideT");if(ht)ht.onchange=()=>setPref("hideTimer",ht.checked);
+}
+applyPrefs();
+/* ---------- Question reports list (route #/reports; the server only answers the site owner's sync code) ---------- */
+async function renderReports(){
+  app.innerHTML=`<div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <a href="#/settings">⚙️ Settings</a> <span>›</span> <b>🛠 Question reports</b>${themeBtnHTML("","margin-left:auto")}</div>
+    <div class="card" id="repBox" style="margin-top:6px"><p style="color:var(--muted)">Loading reports…</p></div>`;
+  syncThemeBtns();
+  const box=document.getElementById("repBox"),c=syncCfg();
+  const say=t=>{box.innerHTML=`<p style="color:var(--muted);font-size:14px">${t}</p>`;};
+  if(!c){say("Only the site owner can see reports. Turn on sync with the owner's code (Settings → Sync) to view them here.");return;}
+  const call=async body=>{const r=await fetch("/api/report",{method:"POST",headers:{"content-type":"application/json"},cache:"no-store",body:JSON.stringify({user:c.user,...body})});
+    let j=null;try{j=await r.json()}catch(e){}if(!r.ok){const e=new Error((j&&j.error)||("Server error ("+r.status+")"));e.status=r.status;throw e;}return j||{};};
+  let list;
+  try{list=(await call({action:"list"})).reports||[];}
+  catch(e){say(e.status===403?"Only the site owner can see reports. This device's sync code isn't the owner's code.":esc(e.message||"Couldn't load reports."));return;}
+  if(!list.length){say("No reports yet. 🎉");return;}
+  const open=list.filter(r=>!r.done).length;
+  box.innerHTML=`<p style="font-size:13.5px;color:var(--muted);margin-bottom:10px"><b>${open}</b> open · ${list.length-open} done</p>`+list.map(r=>{
+    const ex=EXAMS[r.exam];
+    return `<div class="rep${r.done?" done":""}">
+      <div class="rep-h"><span class="chip sec-blue">${esc(r.reason)}</span><a href="#/exam/${esc(r.exam)}">${esc(ex?ex.icon+" "+(ex.short||ex.title):r.exam)}${r.item?" · #"+esc(r.item):""}</a><span class="rep-t">${new Date(r.t).toLocaleString()}</span></div>
+      <p class="rep-q">${esc(r.q)}</p>
+      ${r.msg?`<p class="rep-m">“${esc(r.msg)}”</p>`:""}
+      <details><summary>Choices</summary><pre class="rep-i">${esc(r.info||"")}</pre></details>
+      <button class="btn-flag" data-rep="${r.id}" data-act="${r.done?"reopen":"done"}">${r.done?"↩ Reopen":"✓ Mark done"}</button>
+    </div>`;}).join("");
+  box.querySelectorAll("[data-rep]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await call({action:b.dataset.act,id:+b.dataset.rep});renderReports();}catch(e){b.disabled=false;showToast("Couldn't update: "+(e.message||"error"));}});
 }
 function syncCardHTML(){
   const c=syncCfg();
@@ -4152,9 +4360,15 @@ function syncCardHTML(){
           <button class="btn ghost" id="syncJoinBtn" type="button">🔗 Use my existing code</button>
         </div>
       </form>
-      <label class="sw" style="margin-top:8px;font-size:12.5px"><input type="checkbox" id="syncShow"> Show code</label>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px"><label class="sw" style="font-size:12.5px"><input type="checkbox" id="syncShow"> Show code</label>
+        <button class="afold-all" id="syncGenBtn" type="button" title="Fill in a random code that's hard to guess">🎲 Make me a strong code</button></div>
       <p style="font-size:12px;color:var(--muted);margin-top:8px">Keep the code to yourself: anyone with it could see and change your progress. It's stored only on your devices (you can view it later in this card) and only a scrambled form is sent online.</p>`}
   </div>`;
+}
+function strongSyncCode(){   /* e.g. "kite-mango-7351-river": easy to type on a phone, about 1 in 10^13 to guess */
+  const W="apple bamboo cable cedar cobalt comet coral delta ember falcon fern galaxy ginger harbor hazel island jade kite lemon lotus mango maple meadow mint nectar ocean olive orbit panda pepper pixel plum quartz raven river saffron sage salmon sierra solar spruce tango tiger topaz tulip velvet violet walnut willow zephyr".split(" ");
+  const r=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;};
+  return [W[r(W.length)],W[r(W.length)],String(1000+r(9000)),W[r(W.length)]].join("-");
 }
 function bindSyncCard(){
   const inp=document.getElementById("syncCodeIn");
@@ -4165,6 +4379,7 @@ function bindSyncCard(){
     jb.onclick=async()=>{busy(true);await enableSync(inp.value,"join");busy(false);};
     inp.addEventListener("input",()=>{const e=document.getElementById("syncErr");if(e)e.hidden=true;});
     const sh=document.getElementById("syncShow");if(sh)sh.onchange=()=>{inp.type=sh.checked?"text":"password";};
+    const gen=document.getElementById("syncGenBtn");if(gen)gen.onclick=()=>{inp.value=strongSyncCode();inp.type="text";if(sh)sh.checked=true;showToast("🎲 New code filled in. Write it down, then tap Create new code.");};
   }
   const tg=document.getElementById("codeToggle");
   if(tg)tg.onclick=()=>{const c=document.getElementById("codeShow"),on=tg.textContent==="Show";c.textContent=on?c.dataset.code:"••••••••";tg.textContent=on?"Hide":"Show";};
@@ -4557,7 +4772,14 @@ function scrollToExplain(){
   const ex=document.getElementById("explainBox");if(!ex)return;
   const tb=document.getElementById("topbar");
   const topbarH=(tb&&tb.offsetHeight)||56;
-  const targetPos=ex.getBoundingClientRect().top+window.pageYOffset-(topbarH+16);
+  /* keep the question in view under the top bar; scroll further only as far as needed for the start of the
+     rationale to show (at about 70% of the screen height); never scroll back up */
+  const exTop=ex.getBoundingClientRect().top+window.pageYOffset;
+  const qc=ex.closest(".qcard"),qTop=qc?qc.getBoundingClientRect().top+window.pageYOffset:exTop;
+  let t=qTop-(topbarH+8);
+  if(exTop-t>window.innerHeight*0.7)t=Math.min(exTop-(topbarH+16),exTop-Math.round(window.innerHeight*0.7));
+  const targetPos=Math.max(window.pageYOffset,t);
+  if(targetPos-window.pageYOffset<8)return;
   window.scrollTo({top:targetPos,behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")});
 }
 
@@ -4613,6 +4835,7 @@ function renderExam(){
   const a=E.answers.filter(x=>x!==null).length;
   const flagged=E.flags[E.cur]===true;
   document.getElementById("tbTitle").textContent=ex.icon+" "+ex.short;
+  document.getElementById("topbar").classList.toggle("is-tutor",E.mode==="tutor");document.title=(ex.short||ex.title)+" · Med Reviewer Hub";
   {const mp=document.getElementById("tbMode");if(mp){mp.textContent=E.mode==="exam"?"Exam mode":"Tutor mode";mp.title=E.shuffleO?"Choices are shuffled":"";mp.hidden=false;}}
   const media=q.kind==="id"?idPicsTop(q):(q.pics?idPicsHTML(q):"");
   setSplitPage(!!media);app.classList.toggle("wide-t",E.items.some(x=>x.tbl));
@@ -4625,11 +4848,11 @@ function renderExam(){
       ${answeredQ&&E.mode!=="tutor"?`<span class="chip sec-blue">✓ Answered</span>`:""}   <!-- tutor: the choices and the banner below already say right/wrong -->
       ${flagged?`<span class="chip flag">🚩 Flagged</span>`:""}
     </div>
-    <div style="display:flex;gap:10px;align-items:center">
+    <div class="qtools">
       ${INK.btn(q)}
-      <button class="btn-flag" id="btnReport" title="Report a problem with this question (opens GitHub)">🛠 Report</button>
-      <button class="btn-flag ${flagged?"on":""}" id="btnFlag">${flagged?"🚩 Marked":"🏳️ Mark"}</button>
-      <div class="qnum">Item ${E.cur+1} <span class="of">of ${n}</span></div>
+      <button class="btn-flag" id="btnReport" title="Report a problem with this question" aria-label="Report a problem with this question">🛠<span class="bf-l"> Report</span></button>
+      <button class="btn-flag ${flagged?"on":""}" id="btnFlag" aria-label="${flagged?"Marked for review":"Mark for review"}">${flagged?"🚩<span class=\"bf-l\"> Marked</span>":"🏳️<span class=\"bf-l\"> Mark</span>"}</button>
+      <div class="qnum"><span class="qn-w">Item </span>${E.cur+1} <span class="of">of ${n}</span></div>
     </div>
   </div>
   <div class="qcard">
@@ -4846,8 +5069,7 @@ function renderResults(){
       <div class="stat ok"><b>${r.correct}</b><span>Correct</span></div>
       <div class="stat bad"><b>${wrong}</b><span>Incorrect</span></div>
       <div class="stat skip"><b>${skipped}</b><span>Unanswered</span></div>
-      <div class="stat"><b>${fmt(r.time)}</b><span>Total Time</span></div>
-      <div class="stat"><b>${paceStr}</b><span>Avg Pace / Item</span></div>
+      <div class="stat"><b>${fmt(r.time)}</b><span>Total time${avgSecs>=1?` · ${paceStr} per item`:""}</span></div>
     </div>
     <div class="bars">
       <h3>🧠🔥 By Question Type</h3>
@@ -4893,7 +5115,7 @@ function reviewCard(i){
       return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(oi)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${oi===a&&oi!==q.a?"omx":""}">${mk}</span>`:""}</div>`;}).join("")}
     </div>`}
     <div class="explain">${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div>${q.kind==="id"?idPicsAfter(q):""}${askBoxHTML(q,a,q.kind==="id"?idTyped(i):null,true)}</div>
-    <div style="margin-top:10px;text-align:right"><button class="btn-flag" data-report="${i}" title="Report a problem with this question (opens GitHub)">🛠 Report this question</button></div>
+    <div style="margin-top:10px;text-align:right"><button class="btn-flag" data-report="${i}" title="Report a problem with this question">🛠 Report this question</button></div>
   </div>`;
 }
 function renderReview(){
@@ -5023,7 +5245,8 @@ function deckTitle(deck){
   if(deck.indexOf("f-")===0){const c=CATEGORIES[deck.slice(2)];return c?"📁 "+c.title:"Deck";}
   const e=EXAMS[deck.slice(2)];return e?e.icon+" "+(e.short||e.title):"Deck";
 }
-const srsNewLimit=()=>{const n=+srsCfg().npd;return n>0?n:0;};   /* 0 = no limit */
+const SRS_NPD_DEFAULT=20;   /* new cards a day until you pick something else (Anki's own default) */
+const srsNewLimit=()=>{const c=srsCfg();if(c.npd===undefined||c.npd===null||c.npd==="")return SRS_NPD_DEFAULT;const n=+c.npd;return n>0?n:0;};   /* 0 = no limit (chosen on purpose) */
 function srsNewLeft(now){
   const lim=srsNewLimit();if(!lim)return Infinity;
   const c=srsCfg();return Math.max(0,lim-(c.nd===srsDayStart(now)?(c.nn||0):0));
@@ -5209,7 +5432,7 @@ function renderAnkiHome(){
   </div>`:""}
   <div class="adeck-tools"><h3 class="sect-h" style="margin:0">Decks</h3><button class="afold-all" id="foldAll">${subs.every(([k])=>open.has(k))?"Collapse all":"Expand all"}</button></div>
   <div class="ptable-wrap" style="margin-top:8px"><table class="ptable adecks">
-    <thead><tr><th>Deck</th><th title="New cards">New</th><th title="Learning — seen recently, coming back within minutes">Learn</th><th title="Reviews due today">Due</th><th></th></tr></thead>
+    <thead><tr><th>Deck</th><th title="New cards">New</th><th title="Learning — seen recently, coming back within minutes">Learn</th><th title="Reviews due today">Due</th><th><span class="sr-only">Study</span></th></tr></thead>
     <tbody>${rows}</tbody></table></div>
   <div class="card" style="margin-top:14px">
     <div class="settings-row" style="border:0;margin:0;padding:0">
@@ -5546,6 +5769,7 @@ document.addEventListener("keydown",e=>{
     if(open.length){e.preventDefault();open.forEach(closeOverlay);return;}
   }
   if(e.ctrlKey||e.metaKey||e.altKey)return;                    /* leave Ctrl/Cmd+C, +F, +A, +D … to the browser */
+  if(e.key!=="Escape"&&[...document.querySelectorAll(".overlay")].some(o=>!o.hidden))return;   /* a dialog is open: 1–4 / Enter must not answer the question behind it */
   const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return;
   if(document.getElementById("topbar").hidden||!E.id||E.done)return;
   const nav=document.getElementById("navOverlay"),cnf=document.getElementById("confirmOverlay");
