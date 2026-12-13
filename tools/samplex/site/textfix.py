@@ -1,0 +1,258 @@
+"""Automatic text clean-ups for pooled-bank items, used by build_banks.py.
+
+* lock_choices(): choices that refer to other letters are reworded so the site keeps them in place
+  ("Only B and C" → "Both B and C", "All of the statements are correct" → "All of the above").
+* is_locked(): the site never shuffles True/False items or items with a LOCKED_CHOICE choice (same regex as
+  public/index.html), so their A/B/C/D letters still match the screen and are left alone.
+* rewrite_letters(): in items whose choices DO shuffle, letter references in the rationale become the choice text:
+    "B (EIEC) invades …"            → "EIEC invades …"
+    "B is wrong — …" / "D describes" → "“<choice text>” is wrong — …"
+    "B, C and D are all accurate"    → "The other three statements are all accurate"
+    "which is what makes D the answer" → "… makes “All of the above” the answer"
+  Letters that are not choice references are kept: lipid A, subunit B, Category A agent, serogroups A, B, C,
+  serovars A–C, Type A, Group A drug, a sentence starting "A 22-year-old …".
+* clean_stem(): removes "CASE 2 (for numbers 81–82):" / "Case for questions numbers 34 to 36" headers.
+* join_initials(): "<b>E</b> nterobacter, <b>S</b> erratia …" mnemonics → "<b>E</b>nterobacter, …".
+* fix_subscripts(): restores subscripts/superscripts the PDF text layer drops (H₂S, CO₂, H⁺/K⁺-ATPase …).
+* extra_flags(): things that still need a decision (matching-type stems, stems that lean on the previous
+  item, a lone "CO" or "G" that may have lost its subscript, letter references the rewrite could not place).
+"""
+import re
+
+# the site's own rule (public/index.html, LOCKED_CHOICE): these choices keep their position, so letters stay valid
+LOCKED_CHOICE = re.compile(r'\b(all|none|both|any|neither)\b.*\b(above|these)\b'
+                           r'|^\s*(both\s+)?([a-e]|i{1,3}|iv|v|\d)\s*(,|and|&|\+)\s*([a-e]|i{1,3}|iv|v|\d)\b', re.I)
+
+
+def lock_choices(choices):
+    """reword letter-combination choices into forms the site locks in place; returns (choices, changed)"""
+    out, changed = [], []
+    for c in choices:
+        n = c
+        m = re.fullmatch(r'\s*(?:only\s+)?([A-E])\s*(?:,|&|and)\s*([A-E])(?:\s+only)?\s*\.?\s*', c, re.I)
+        if m and not LOCKED_CHOICE.search(c):
+            n = f'Both {m.group(1).upper()} and {m.group(2).upper()}'
+        elif re.fullmatch(r'\s*all of the (statements|choices|options)\b.*', c, re.I):
+            n = 'All of the above'
+        elif re.fullmatch(r'\s*none of the (statements|choices|options)\b.*', c, re.I):
+            n = 'None of the above'
+        if n != c: changed.append((c, n))
+        out.append(n)
+    return out, changed
+
+
+def is_locked(choices):
+    if len(choices) == 2 and choices[0].strip().lower() == 'true' and choices[1].strip().lower() == 'false':
+        return True
+    return any(LOCKED_CHOICE.search(str(c)) for c in choices)
+
+
+def _cap(s): return s[:1].upper() + s[1:]
+
+
+def _quote(s, n=70):
+    s = re.sub(r'<[^>]+>', '', s).strip().rstrip('.')
+    if len(s) > n: s = s[:n].rsplit(' ', 1)[0] + '…'
+    return '“' + s + '”'
+
+
+_NOT_A_CHOICE = re.compile(r'(Group|Serogroup|Category|Type|type|group|toxin|lipid|subunit|Exotoxin|vitamin|'
+                           r'amphotericin|serovars?|serotype|Hepatitis|hepatitis|the|Statement|biotype|protein|'
+                           r'immunoglobulin|Ig|factor|Factor|Plan|plan|Zone|zone|class|Class)\s$')
+_VERBS = (r'(?:is|are|was|names|describes|wrongly|fails|inverts|conflates|states|would|corresponds|qualifies|'
+          r'swaps|cannot|pair|pairs|has|have|both|refers|gives|lists|confuses|mixes|matches|reverses|overstates|'
+          r'understates|misses|omits|belongs|suggests|points|applies|describe)')
+
+
+def rewrite_letters(text, choices, ans):
+    """rewrite letter references for an item whose choices shuffle; ans is the keyed letter"""
+    L = 'ABCDEFGH'[:len(choices)]
+
+    # "B, “Known as traveler's diarrhea…”" (letter + the choice quoted) → just the quote
+    def lq(m):
+        x = m.group(1)
+        if x not in L: return m.group(0)
+        q_ = re.sub(r'[^a-z0-9]', '', m.group(2).lower()); c_ = re.sub(r'[^a-z0-9]', '', re.sub(r'<[^>]+>', '', choices[L.index(x)]).lower())
+        if q_ and c_ and (q_[:25] in c_ or c_[:25] in q_): return '“' + m.group(2) + '”'
+        return m.group(0)
+    text = re.sub(r'(?<![\w.’\'°-])([A-H]),?\s+“([^”]{3,})”', lq, text)
+
+    # "B (EIEC) …" → "EIEC …" (one nesting level of parentheses inside)
+    def par(m):
+        if m.group(1) not in L: return m.group(0)
+        pre = text[:m.start()].rstrip()
+        s = m.group(2)
+        if not pre or pre.endswith((':', '.', '>', '—')): s = _cap(s)
+        return s
+    text = re.sub(r'(?<![\w.’\'°-])([A-H]) \(((?:[^()]|\([^()]*\))*)\)', par, text)
+
+    # "B, C and D are …" / "C and D both …"
+    def grp(m):
+        ls = re.findall(r'[A-H]', m.group(0))
+        if any(x not in L for x in ls): return m.group(0)
+        others = [x for x in L if x != ans]
+        if sorted(ls) == others:
+            noun = 'statements' if any(len(c) > 60 or c.rstrip().endswith('.') for c in choices) else 'options'
+            word = {2: 'two', 3: 'three', 4: 'four'}.get(len(others), '')
+            pre = text[:m.start()].rstrip()
+            lead = 'The other' if (not pre or pre.endswith((':', '.', '>'))) else 'the other'
+            return f'{lead} {word} {noun}'.replace('  ', ' ')
+        return ', '.join(_quote(choices[L.index(x)], 50) for x in ls[:-1]) + ' and ' + _quote(choices[L.index(ls[-1])], 50)
+    text = re.sub(r'(?<![\w.’\'°–-])[A-H](?:, [A-H])* and [A-H](?![\w.’\'–-])(?=\s+' + _VERBS + r'\b|\s+—)', grp, text)
+
+    # single letters used as the subject of a sentence: "B is wrong", "D describes", "D —"
+    def one(m):
+        if _NOT_A_CHOICE.search(text[max(0, m.start() - 16):m.start()]): return m.group(0)
+        x = m.group(1)
+        if x not in L: return m.group(0)
+        return _quote(choices[L.index(x)])
+    text = re.sub(r'(?<![\w.’\'°–-])([A-H])(?![\w’\'–-])(?=\s+' + _VERBS + r'\b|\s+—|\s+the answer|\s+is excluded)', one, text)
+    text = re.sub(r'\b(makes|keys?|keyed|takes|accepts|chose|choose) ([A-H])(?=\s+the answer\b|,|;|\s—|\.(?!\s*[A-Za-z]))',
+                  lambda m: m.group(1) + ' ' + _quote(choices[L.index(m.group(2))]) if m.group(2) in L else m.group(0), text)
+    text = re.sub(r'\bStatement ([A-H]) is\b', lambda m: 'This statement is' if m.group(1) == ans else
+                  (_quote(choices[L.index(m.group(1))]) + ' is' if m.group(1) in L else m.group(0)), text)
+    return text
+
+
+def leftover_letters(text, n_choices):
+    """letter references that may still point at a choice (for the FLAGS list)"""
+    L = 'ABCDEFGH'[:n_choices]
+    out = []
+    for m in re.finditer(r'(?<![\w.’\'°–-])([A-H])(?![\w.’\'–-])', text):
+        if m.group(1) not in L: continue
+        pre = text[max(0, m.start() - 16):m.start()]
+        post = text[m.end():m.end() + 14]
+        if _NOT_A_CHOICE.search(pre): continue
+        if re.match(r'\s+[\dA-Za-z]', post) and not re.match(r'\s+(is|are|and|or|was|would|—)\b', post): continue   # "A 22-year-old", "A Gram-negative rod"
+        if re.match(r'\s*[–-]\s*[A-H]\b', post) or re.search(r'[A-H]\s*[–-]\s*$', pre): continue                  # ranges A–C
+        if re.match(r',\s*[A-H],', post) or re.search(r'[A-H],\s*$', pre): continue                                # serogroups A, B, C, W-135
+        if re.match(r'^\s*(antigen|subunit|toxin|protein|drug|bioterrorism)', post): continue
+        out.append(text[max(0, m.start() - 35):m.end() + 30])
+    return out
+
+
+_CASE_HEAD = [
+    re.compile(r'^\s*CASE\s*\d+\s*\((?:for\s+)?(?:numbers?|nos?\.?|items?|questions?)\s*[\d–\-, to]+\)\s*[:.]\s*', re.I),
+    re.compile(r'^\s*Case for (?:questions?\s+)?(?:numbers?|nos?\.?|items?)\s*\d+\s*(?:to|–|-)\s*\d+\s*[:.]?\s*', re.I),
+]
+
+
+def clean_stem(q):
+    for r in _CASE_HEAD: q = r.sub('', q)
+    return q
+
+
+_SUBS = [
+    (re.compile(r'\bH S\b'), 'H₂S'),
+    (re.compile(r'(\d\s?%\s)CO(?![₂\w])'), r'\1CO₂'),
+    (re.compile(r'\b(ammonia and|urea to ammonia and) CO(?![₂\w])'), r'\1 CO₂'),
+    (re.compile(r'\bfrom CO and H(?![₂\w])'), 'from CO₂ and H₂'),
+    (re.compile(r'\bH\s*\+?\s*/\s*K\s*\+?\s*-?\s*ATPase'), 'H⁺/K⁺-ATPase'),   # also "H + /K + -ATPase" (MIC B26-18)
+    (re.compile(r'(oxidation-reduction potential \()E(\))'), r'\1Eₕ\2'),
+    (re.compile(r'\bribosylates G, locking'), 'ribosylates Gₛ, locking'),
+]
+
+
+def join_initials(h):
+    """mnemonic initials the PDF split off their words: "<b>E</b> nterobacter, <b>S</b> erratia, <b>C</b> itrobacter"
+    → "<b>E</b>nterobacter, …" (only when 3+ such initials run together, so ordinary "<b>A</b> word" is untouched)"""
+    pat = re.compile(r'<b>([A-Z])</b> ([a-z]{2,})')
+    if len(pat.findall(h)) < 3: return h
+    return pat.sub(r'<b>\1</b>\2', h)
+
+
+def fix_subscripts(s):
+    for r, new in _SUBS: s = r.sub(new, s)
+    return s
+
+
+def extra_flags(q, rat_text):
+    """stems/rationales that need a judgement call"""
+    f = []
+    if re.search(r'\bMATCHING\b|\bMatch the\b|\bmatch each\b', q, re.I):
+        f.append('matching-type stem: rewrite it as a single question ("Which … causes …?") and check the choices')
+    if re.search(r'\b(this|the given|the above|the same|previous) (case|patient|scenario)\b', q, re.I) \
+            and len(q) < 140 and not re.search(r'\d+[- ]?(year|month|day)s?[- ]old|\b\d+/[MF]\b', q):
+        f.append('stem leans on the previous item (no case details here): give it its own short case')
+    if not re.search(r'[?:.…)]\s*$|\(T/F\)\s*$', q):
+        f.append('stem does not end like a question: add "What is the most likely …?" or similar')
+    elif len(q) > 180 and '?' not in q and not q.rstrip().endswith(':') and not q.rstrip().endswith('(T/F)'):
+        f.append('long case stem with no question: the PDF row probably lost its question line — add one '
+                 '("What is the most likely organism?")')
+    for m in re.finditer(r'(?<![\w₂])CO(?=[\s,.;)])', rat_text + ' ' + q):
+        f.append('possible lost subscript: "…' + (rat_text + ' ' + q)[max(0, m.start() - 25):m.end() + 15] + '…" (CO₂ or carbon monoxide?)')
+    for m in re.finditer(r'\bG[ₒᵒ°](?=\s|\b)|ribosylates G(?=[\s,.])', rat_text):
+        f.append('check the G-protein subunit: "…' + rat_text[max(0, m.start() - 30):m.end() + 20] + '…" (Gₛ, Gᵢ or Gₒ?)')
+    return f
+
+
+# ---------- layout clean-ups of rationale blocks (full-rationale PDFs), run before the blocks become HTML
+_TAGS = re.compile(r'<[^>]+>')
+def _txt(h): return re.sub(r'\s+', ' ', _TAGS.sub('', h)).strip()
+_CHOICE_LINE = re.compile(r'^[A-E][.)]\s+[A-Z0-9“"(]')
+_ENDS = re.compile(r'[.!?:;)\]”"…]$')
+
+
+def _join_html(a, b):
+    """join two pieces of one sentence the PDF broke apart; "<i>x</i>" + "<i>y</i>" → "<i>x y</i>" """
+    if a.endswith('</i>') and b.startswith('<i>'): return a[:-4] + ' ' + b[3:]
+    return a.rstrip() + ' ' + b.lstrip()
+
+
+def tidy_spacing(h):
+    """"immunomodulatory ." → "immunomodulatory."; "radical formation , less" → "radical formation, less" """
+    return re.sub(r'(\w|\))\s+([.,;])(?=\s|<|$)', r'\1\2', h)
+
+
+def clean_blocks(blocks, choices=None):
+    """Layout repairs that need no judgement (the text itself is never changed):
+       * a bullet or paragraph broken mid-sentence is joined back ("… improved" + "microcirculation");
+       * the item's own choices pasted into the rationale as bullets ("A. Increased immune dysfunction") are dropped
+         — a single line only when it matches one of this item's choices, a run of 3+ "A./B./C." lines always;
+       * spaces before . , ; are removed."""
+    norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+    chs = [norm(_txt(str(c))) for c in (choices or [])]
+    out = []
+    for b in blocks:
+        b = dict(b)
+        if b['k'] == 'ul':
+            items = []
+            for x in b['items']:
+                t = _txt(x)
+                if items and re.match(r'^[a-z]', t) and not _ENDS.search(_txt(items[-1])) \
+                        and not re.match(r'^(e\.g\.|i\.e\.|vs\b|pH\b)', t):
+                    items[-1] = _join_html(items[-1], x)
+                else:
+                    items.append(x)
+            keep, run = [], []
+            def flush():
+                if len(run) >= 3: pass                                          # a pasted A–D choice list
+                else:
+                    for x in run:
+                        body = norm(re.sub(r'^[A-E][.)]\s+', '', _txt(x)))
+                        if not (body and any(body == c or (len(body) > 8 and (c.startswith(body) or body.startswith(c))) for c in chs if c)):
+                            keep.append(x)
+                run.clear()
+            for x in items:
+                if _CHOICE_LINE.match(_txt(x)) and len(_txt(x)) < 120: run.append(x)
+                else: flush(); keep.append(x)
+            flush()
+            b['items'] = [tidy_spacing(x) for x in keep]
+            if not b['items']: continue
+            if out and out[-1]['k'] == 'ul': out[-1]['items'] += b['items']; continue
+        elif 'h' in b:
+            b['h'] = tidy_spacing(b['h'])
+            if out and out[-1]['k'] == 'p' and b['k'] == 'p':
+                prev = _txt(out[-1]['h']); t = _txt(b['h'])
+                if (prev.count('(') > prev.count(')') or re.match(r'^[a-z]', t)) and not _ENDS.search(prev):
+                    out[-1]['h'] = _join_html(out[-1]['h'], b['h']); continue
+        out.append(b)
+    return out
+
+
+def only_repeats_answer(blocks, answer):
+    """a version whose rationale is just "★ <its answer>" adds nothing — the arrow already shows the answer"""
+    if len(blocks) != 1 or blocks[0]['k'] != 'star': return False
+    norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+    s, a = norm(_txt(blocks[0]['h']).lstrip('★ ')), norm(answer or '')
+    return bool(s) and (s == a or (a and (s in a or a in s)) or len(s) < 4)

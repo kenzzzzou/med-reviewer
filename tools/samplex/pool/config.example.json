@@ -1,0 +1,150 @@
+{
+  "_comment": "Example settings for a TGC-style compiled samplex (Medicine I, 2nd shifting, batches 2028-2024). Copy to your work folder as config.json and change what differs. Coordinates are PDF points; run probe.py on a body page to read them off.",
+  "pdf": "src/samplex.pdf",
+  "work_dir": "work",
+  "out_pdf": "out/MED I 2nd Shifting Pooled Question Bank.pdf",
+  "_sources_comment": "Optional. To read several PDFs (e.g. an existing bank's samplex plus a new one), list them here in order: [{\"pdf\": \"src/old.pdf\"}, {\"pdf\": \"src/new.pdf\", \"skip_pages\": [1], \"layout\": {...overrides}}]. The first PDF a set appears in wins; later copies only cross-check keys. Leave out to use \"pdf\".",
+  "subject": "MEDICINE I",
+  "exam": "2nd Shifting Exam",
+  "title": "Medicine I — Pooled Question Bank",
+  "subtitle": "2nd Shifting Examination · Sem 1 · compiled from the TGC samplex, batches 2028 to 2024",
+  "pill": "2ND SHIFTING · TOPICS 01–06",
+  "skip_pages": [
+    1
+  ],
+  "layout": {
+    "q_col_max_x": 190,
+    "r_col_max_x": 551,
+    "body_top": 62,
+    "body_bottom": 745,
+    "body_size": [
+      8.4,
+      8.8
+    ],
+    "item_num_max_x": 37,
+    "choice_x": [
+      37,
+      40.5
+    ],
+    "para_x": [
+      194,
+      196.5
+    ],
+    "bullet_text_x": [
+      204,
+      206.5
+    ],
+    "star_cont_x": [
+      214,
+      218
+    ],
+    "bullet_dot_x": [
+      193,
+      197
+    ],
+    "pearl_size": [
+      7.3,
+      7.5
+    ],
+    "src_size": [
+      7.5,
+      7.7
+    ],
+    "topic_marker": "TOPIC:",
+    "topic_marker_max_x": 40,
+    "set_header_max_x": 40
+  },
+  "set_header_regex": "^BATCH (20\\d\\d): 2ND SHIFTING EXAMINATION$",
+  "sets": [
+    {
+      "key": "2028",
+      "tag": "B28",
+      "label": "Batch 2028 · 2nd Shifting Exam",
+      "year": "A.Y. 2025–2026"
+    },
+    {
+      "key": "2027",
+      "tag": "B27",
+      "label": "Batch 2027 · 2nd Shifting Exam",
+      "year": "A.Y. 2024–2025"
+    },
+    {
+      "key": "2026",
+      "tag": "B26",
+      "label": "Batch 2026 · 2nd Shifting Exam",
+      "year": "A.Y. 2023–2024"
+    },
+    {
+      "key": "2025",
+      "tag": "B25",
+      "label": "Batch 2025 · 2nd Shifting Exam",
+      "year": "A.Y. 2022–2023"
+    },
+    {
+      "key": "2024",
+      "tag": "B24",
+      "label": "Batch 2024 · 2nd Shifting Exam",
+      "year": "A.Y. 2021–2022"
+    }
+  ],
+  "_sets_comment": "Newest first. Add \"new\": true to a set being added to an existing bank: it gets a ★ in the sources table and update.py looks for its items.",
+  "_topics_comment": "Keys 1, 2, 3 … order the topics. \"num\" is the user's own lecture number (07, 13a, 10.1): the PDF prints it (TOPIC 10.1, cover tiles, bookmarks) and the site takes it from the .site.json file. Ask the user for the numbers once, here; leave num out only if they say the order is the numbering.",
+  "topics": {
+    "1": {
+      "name": "Evaluation of the Musculoskeletal System",
+      "short": "Musculoskeletal System"
+    },
+    "2": {
+      "name": "Cardiovascular Physical Examination",
+      "short": "Cardiovascular PE"
+    },
+    "3": {
+      "name": "Abnormal Heart Sounds",
+      "short": "Abnormal Heart Sounds"
+    },
+    "4": {
+      "name": "Cardinal Manifestations of Cardiovascular Disorders",
+      "short": "Cardinal Manifestations"
+    },
+    "5": {
+      "name": "Cardiac Imaging: Chest Radiograph & 2D Echo",
+      "short": "Cardiac Imaging"
+    },
+    "6": {
+      "name": "Basic Life Support",
+      "short": "Basic Life Support"
+    }
+  },
+  "_topic_rules_comment": "Tried in order against '<trans source line> || <section header>'. First match wins. Items that match nothing are listed by extract.py; add a rule or an override.",
+  "topic_rules": [
+    [
+      "\\[MED Trans\\]\\s*(EVALUATION OF THE MUSCULOSKELETAL|APPROACH TO MUSCULOSKELETAL)",
+      1
+    ],
+    [
+      "\\[MED Trans\\]\\s*CARDIOVASCULAR PE",
+      2
+    ],
+    [
+      "\\[MED Trans\\]\\s*ABNORMAL HEART SOUNDS",
+      3
+    ],
+    [
+      "\\[MED Trans\\]\\s*CARDINAL MANIFESTATIONS",
+      4
+    ],
+    [
+      "\\[MED Trans\\]\\s*CARDIAC IMAGING",
+      5
+    ],
+    [
+      "\\[MED Trans\\]\\s*BASIC LIFE SUPPORT",
+      6
+    ]
+  ],
+  "topic_overrides": {},
+  "top_min": 4,
+  "hide_variant_similarity": 0.75,
+  "bullet_near_copy": 0.85,
+  "tall_row_chars": 2200
+}
