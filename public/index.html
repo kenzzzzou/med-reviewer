@@ -211,6 +211,8 @@
   .tl-prof{border-color:#8fcfc7;background:#f2faf9}[data-theme="dark"] .tl-prof{border-color:var(--teal-b);background:transparent}
   .tl-gap{border-color:#f3a3b5;background:#fff5f7}[data-theme="dark"] .tl-gap{border-color:var(--rose-b);background:transparent}
   .tl-one .tl-row{grid-template-columns:minmax(0,1fr) 300px}
+  .tl-three .tl-row{grid-template-columns:minmax(0,1fr) 172px 172px 172px}   /* topic · Exam 1 · Exam 2 · Both */
+  .tl-both{border-color:#9ec5f5;background:#f3f8ff}[data-theme="dark"] .tl-both{border-color:var(--blue);background:transparent}
   .tl-ex.tl-on{border-color:var(--blue);background:var(--blue-l)}
   .tl-s b.sc-hi{color:var(--green)}.tl-s b.sc-mid{color:#d97706}.tl-s b.sc-lo{color:var(--red)}
   .tl-k{font-size:13px;font-weight:700}.tl-s{font-size:12px;color:var(--muted)}.tl-on .tl-s{color:var(--blue-d);font-weight:600}
@@ -220,7 +222,10 @@
     .tl-row{grid-template-columns:1fr 1fr;row-gap:8px;padding:12px}
     .tl-topic{grid-column:1/-1}
     .tl-one .tl-row{grid-template-columns:1fr}
+    .tl-three .tl-row{grid-template-columns:1fr 1fr}
     .tl-ex{padding:7px 10px}
+    .tl-three .tl-bc{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px}   /* phone: Both is one slim full-width line under Exam 1 | Exam 2 */
+    .tl-three .tl-none.tl-bc{display:none}
   }
   .hycard .hy-b{padding:9px 16px;font-size:14px;margin:0;white-space:nowrap}
   @media(max-width:700px){.hycard{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}.hy-btns .hy-b{flex:1 1 0;padding:9px 6px;justify-content:center}}
@@ -4478,7 +4483,7 @@ function bindStartNew(){
 
 function folderSummary(id){ /* standard folders: "A, B, C" for up to 3 things inside, else "N topics · latest: X" */
   const subs=subCats(id).map(x=>CATEGORIES[x].title);
-  const exs=Object.entries(EXAMS).filter(([,e])=>e.category===id).map(([,e])=>e.short||e.title);
+  const exs=Object.entries(EXAMS).filter(([,e])=>e.category===id&&!e.both).map(([,e])=>e.short||e.title);
   const all=[...subs,...exs];
   if(!all.length)return "";
   if(all.length<=3)return all.join(", ");
@@ -4513,32 +4518,75 @@ function topicRows(cat){
   }
   return null;
 }
+/* ---------- "Both": Exam 1 + Exam 2 of a topic in one sitting (user, 2026-12-13) ----------
+   A built-in exam "<topic>-both" holds the same question objects as the two exams (their _r points at the
+   source exam), so weak spots, stats and Anki already count per source. It has its own attempt slot, so it
+   resumes like any exam; on finishing, each source exam also gets its own score (best + history), so the
+   Exam 1 / Exam 2 cards and the folder's "N/M completed" move too. mixed:true keeps it out of totals,
+   search, Anki decks and the Custom review picker. */
+const BOTH_SUF="-both",isBoth=id=>!!(EXAMS[id]&&EXAMS[id].both);
+function registerBothExams(){
+  for(const t of Object.keys(CATEGORIES)){
+    if(subCats(t).length||!CATEGORIES[t].parent)continue;
+    const ex=Object.keys(EXAMS).filter(id=>EXAMS[id].category===t&&!EXAMS[id].mixed);
+    for(const K of TOPIC_KINDS){
+      if(!K.b)continue;
+      const a=ex.find(id=>K.a.test(id)),b=ex.find(id=>K.b.test(id));
+      if(!a||!b||!EXAMS[a].data.length||!EXAMS[b].data.length)continue;
+      const A=EXAMS[a],B=EXAMS[b],nm=String(CATEGORIES[t].title).replace(/^(\d+(?:\.\d+)?[a-z]?) · /,"");
+      EXAMS[t+BOTH_SUF]={subject:A.subject,category:t,icon:"🔀",cls:"sec-blue",title:"Both — Exam 1 + Exam 2",
+        short:nm+" · Exam 1 + 2",desc:"Every question from this topic's Exam 1 and Exam 2 in one sitting",
+        mixed:true,both:[a,b],rev:(A.rev||B.rev)?[A.rev||"",B.rev||""].join("+"):undefined,data:[...A.data,...B.data]};
+      break;
+    }
+  }
+}
+registerBothExams();
+/* after a finished Both run: each source exam gets its own score from its own questions (skipped if none of them were answered) */
+function bothSplit(){
+  const e=EXAMS[E.id];if(!e||!e.both)return [];
+  return e.both.map(src=>{let n=0,c=0,a=0;
+    E.items.forEach((q,i)=>{if(!q._r||q._r[0]!==src)return;n++;if(E.answers[i]!==null&&E.answers[i]!==undefined){a++;if(E.answers[i]===q.a)c++;}});
+    return {id:src,n,c,a,pct:n?Math.round(c/n*100):0};});
+}
+function creditBoth(){
+  const n=E.items.length;
+  for(const s of bothSplit()){
+    if(!s.n||!s.a)continue;
+    const time=Math.round(E.elapsed*s.n/n);
+    setBest(s.id,s.pct,time);
+    const h=getHist(s.id);h.push({t:Date.now(),pct:s.pct,time,n:s.n,mode:E.mode,via:"both"});lsSet(HISTK(s.id),h.slice(-30));
+  }
+}
 function tlExamHTML(id,slot,K){
-  const lab=(slot==="one"?K.la:K.lb).replace(/^\S+/,id&&EXAMS[id].icon?EXAMS[id].icon:"$&");   /* the label shows the exam's own icon, so the table and the exam card always match */
-  const cls=slot==="one"?K.cls:"two";   /* Exam 1 carries the family tint; Exam 2 is plain */
+  const lab=slot==="both"?"🔀 Both":(slot==="one"?K.la:K.lb).replace(/^\S+/,id&&EXAMS[id].icon?EXAMS[id].icon:"$&");   /* the label shows the exam's own icon, so the table and the exam card always match */
+  const cls=slot==="one"?K.cls:slot==="both"?"both tl-bc":"two";   /* Exam 1 carries the family tint; Exam 2 is plain; Both is blue */
+  if(!id&&slot==="both")return `<span class="tl-ex tl-none tl-bc" title="This topic has only one exam">—</span>`;
   if(!id)return `<span class="tl-ex tl-none" title="${esc(lab.replace(/^\S+\s/,""))} has not been built for this topic yet">—</span>`;
   const e=EXAMS[id],att=getAtt(id),b=getBest(id),n=e.data.length;
   const inProg=attStarted(att),done=inProg?att.answers.filter(a=>a!==null).length:0;
   const st=inProg?(done?`Resume ${done}/${att.answers.length}`:`Resume Q${attAt(att)}`):b?`Best <b class="${b.pct>=80?"sc-hi":b.pct>=60?"sc-mid":"sc-lo"}">${b.pct}%</b>`:"Start";
-  const tip=`${esc(e.title)} · ${n} question${n===1?"":"s"}${!inProg&&b?" · tap to retake":""}`;
+  const tip=`${esc(e.title)} · ${n} question${n===1?"":"s"}${e.both?" · your answers also count toward Exam 1 and Exam 2":""}${!inProg&&b?" · tap to retake":""}`;
   const inner=`<span class="tl-k">${lab}</span><span class="tl-s"><span class="tl-n">${n} Q</span> · ${st}</span>`;
   return inProg?`<a class="tl-ex tl-${cls} tl-on" href="#/exam/${id}" title="${tip}">${inner}</a>`
                :`<button class="tl-ex tl-${cls}" data-new="${id}" data-keep="1" title="${tip}">${inner}</button>`;
 }
 function topicListHTML(k,cat,tr){
   const {kind:K,rows}=tr;
-  const ids=rows.flatMap(r=>[r.one,r.two].filter(Boolean));
+  const bothOf=t=>EXAMS[t+BOTH_SUF]&&EXAMS[t+BOTH_SUF].both?t+BOTH_SUF:undefined;
+  const ids=rows.flatMap(r=>[r.one,r.two,bothOf(r.t)].filter(Boolean));
   const two=rows.some(r=>r.two);   /* a column no topic has an exam in is left out, not shown as a row of dashes (user, 2026-12-13) */
+  const both=two&&rows.some(r=>bothOf(r.t));   /* third column: both exams of the topic in one sitting (user, 2026-12-13) */
   return `<div class="search-sec"><h3 class="sect-h">Topics</h3>${sessionBarHTML(ids)}
-    <div class="tlist${two?"":" tl-one"}">
-      <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span>${two?`<span>${K.hb}</span>`:""}</div>
+    <div class="tlist${two?"":" tl-one"}${both?" tl-three":""}">
+      <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span>${two?`<span>${K.hb}</span>`:""}${both?`<span>Both · Exam 1 + 2</span>`:""}</div>
       ${rows.map(({t,one,two:r2})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/),
           items=[one,r2].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[one,r2].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
         return `<div class="tl-row">
           <a class="tl-topic" href="#/s/${k}/${t}" title="Open this topic: its description, Anki mode and custom review">
             <span class="tl-num" style="background:${c.color||SUBJECTS[k].color}">${m?m[1]:c.icon}</span>
             <span class="tl-name"><b>${esc(m?m[2]:c.title)}</b><small>${nf(items)} items${due?` · <span class="tl-due">${nf(due)} due in Anki</span>`:""}</small></span></a>
-          ${tlExamHTML(one,"one",K)}${two?tlExamHTML(r2,"two",K):""}</div>`;}).join("")}
+          ${tlExamHTML(one,"one",K)}${two?tlExamHTML(r2,"two",K):""}${both?tlExamHTML(bothOf(t),"both",K):""}</div>`;}).join("")}
     </div></div>`;
 }
 function catCardHTML(k,id,c){ /* folder card · counts include the exams in its sub-folders */
@@ -4604,7 +4652,7 @@ function renderCategory(k,catKey){
   const s=SUBJECTS[k];const c=CATEGORIES[catKey];
   if(!s){renderHome();return;}
   if(!c||c.subject!==k){renderSubject(k);return;}
-  const exs=Object.entries(EXAMS).filter(([,e])=>e.subject===k&&e.category===catKey);
+  const exs=Object.entries(EXAMS).filter(([,e])=>e.subject===k&&e.category===catKey&&!e.both);
   const subs=subCats(catKey).filter(id=>CATEGORIES[id].subject===k);
   const all=catExams(catKey).filter(([,e])=>e.subject===k&&!e.mixed);   /* this folder + its sub-folders */
   const items=all.reduce((a,[,e])=>a+e.data.length,0);
@@ -4843,7 +4891,7 @@ function renderExam(){
   <div class="crumbs"><a href="${back.href}">← ${back.label}</a></div>
   <div class="qhead">
     <div class="chips">
-      ${(()=>{const src=q._r&&EXAMS[q._r[0]];return (ex.mixed||isScratch(E.id))&&src&&q._r[0]!==E.id?`<span class="chip ${src.cls||"sec-blue"}">${src.icon} ${esc(src.short||src.title)}</span>`:"";})()}
+      ${(()=>{const src=q._r&&EXAMS[q._r[0]];return (ex.mixed||isScratch(E.id))&&src&&q._r[0]!==E.id?`<span class="chip ${src.cls||"sec-blue"}">${src.icon} ${ex.both?(q._r[0]===ex.both[0]?"Exam 1":"Exam 2"):esc(src.short||src.title)}</span>`:"";})()}
       <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>
       ${answeredQ&&E.mode!=="tutor"?`<span class="chip sec-blue">✓ Answered</span>`:""}   <!-- tutor: the choices and the banner below already say right/wrong -->
       ${flagged?`<span class="chip flag">🚩 Flagged</span>`:""}
@@ -5020,6 +5068,7 @@ function doSubmit(){
   const correct=E.answers.reduce((s,a,i)=>s+(a===data[i].a?1:0),0);
   E.last={correct,pct:Math.round(correct/n*100),time:E.elapsed};
   if(!E.isMissedRun)E.best=setBest(E.id,E.last.pct,E.elapsed);   /* missed-run drills never touch master stats */
+  if(!E.isMissedRun&&isBoth(E.id))creditBoth();   /* a Both run also scores its Exam 1 and Exam 2 */
   clearAtt(E.id);E.done=true;
   recordResults();
   if(!E.isMissedRun)saveLast();   /* a missed-only drill must not replace the full exam's "Last result" */
@@ -5062,6 +5111,7 @@ function renderResults(){
     </div>
     <h2>${title}</h2><p class="msg">${msg}</p>
     ${E.best?`<div class="bestline">🏆 Personal best: <b>${E.best.pct}%</b> · ${E.best.attempts} attempt${E.best.attempts>1?"s":""} · ${EXAMS[E.id].short}${E.isMissedRun?` <span class="chip skipc">missed-run drill — not scored</span>`:""}</div>`:""}
+    ${isBoth(E.id)&&!E.isMissedRun?`<div class="trendline">🔀 ${bothSplit().map(s=>`${esc(EXAMS[s.id].icon)} ${s.id===EXAMS[E.id].both[0]?"Exam 1":"Exam 2"}: <b>${s.c}/${s.n}</b> (${s.pct}%)`).join(" · ")} · ${bothSplit().some(s=>s.a)?"counted toward each exam":"not counted, nothing answered"}</div>`:""}
     ${(!E.isMissedRun&&getHist(E.id).length>=2)?`<div class="trendline">📈 ${sparkSVG(getHist(E.id).map(h=>h.pct))} Last ${Math.min(5,getHist(E.id).length)}: ${getHist(E.id).slice(-5).map(h=>h.pct+"%").join(" → ")}</div>`:""}
     ${E.weakNote&&(E.weakNote.added||E.weakNote.cleared)?`<div class="weaknote">🎯 ${E.weakNote.added?E.weakNote.added+" question"+(E.weakNote.added===1?"":"s")+" added to your weak spots":""}${E.weakNote.added&&E.weakNote.cleared?" · ":""}${E.weakNote.cleared?E.weakNote.cleared+" mastered and removed":""} (${E.weakNote.total} total)</div>`:""}
     ${data.some(q=>q.kind==="id")?`<div class="trendline">✏️ Typed correctly without a clue: <b>${data.filter((q,i)=>E.answers[i]===q.a&&!idClue(i)).length}</b> · 💡 clues opened: <b>${data.filter((q,i)=>q.kind==="id"&&idClue(i)).length}</b></div>`:""}
