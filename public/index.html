@@ -866,6 +866,9 @@
   :root{--ik-k:#1d2733;--ik-r:#d92d20;--ik-b:#1266d4;--ik-g:#15803d;--ik-y:#ffd43b}
   [data-theme="dark"]{--ik-k:#f1f5f9;--ik-r:#f87171;--ik-b:#60a5fa;--ik-g:#4ade80;--ik-y:#facc15}
   .ink-host{position:relative}
+  /* the ink layer spans the whole screen width beside the card (placed by INK.layout), so you can write in the page margins too;
+     overflow-x:clip cuts ink at the screen edges without a sideways scroll. No z-index here: the highlighter must blend with the text. */
+  .ink-layer{position:absolute;left:0;top:0;bottom:0;width:100%;overflow-x:clip;pointer-events:none}
   .ink-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
   .ink-svg-hl{z-index:5;mix-blend-mode:multiply;opacity:.6}   /* light theme: text stays dark under the highlighter */
   [data-theme="dark"] .ink-svg-hl{mix-blend-mode:normal;opacity:.3}
@@ -873,16 +876,19 @@
   .ik-p{stroke:none}
   .ik-p.ik-k{fill:var(--ik-k)}.ik-p.ik-r{fill:var(--ik-r)}.ik-p.ik-b{fill:var(--ik-b)}.ik-p.ik-g{fill:var(--ik-g)}
   .ik-h{fill:none;stroke:var(--ik-y);stroke-linecap:round;stroke-linejoin:round}
-  .ink-wrap{display:flow-root;overflow-x:clip}
+  .ink-wrap{display:flow-root}
   .ink-locked{animation:none;transform-origin:0 0}
   .rev-mini[open]>.ink-wrap>.qcard{border:0;box-shadow:none;margin:0}
-  .ink-drawing{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-  .ink-drawing,.ink-drawing *{cursor:crosshair!important}
-  .ink-erasing,.ink-erasing *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='10' fill='white' fill-opacity='.55' stroke='%23556' stroke-width='1.5'/%3E%3C/svg%3E") 12 12,cell!important}
-  .ink-capture,.ink-capture *{touch-action:none}   /* fingers draw: no scrolling or zooming on the card */
+  .ink-drawing,html.ink-pg body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .ink-drawing,.ink-drawing *,html.ink-pg body,html.ink-pg #app,html.ink-pg #app *{cursor:crosshair!important}
+  html.ink-pg #app .qnav,html.ink-pg #app .qnav *{cursor:pointer!important}
+  .ink-erasing,.ink-erasing *,html.ink-pg-er body,html.ink-pg-er #app,html.ink-pg-er #app *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='10' fill='white' fill-opacity='.55' stroke='%23556' stroke-width='1.5'/%3E%3C/svg%3E") 12 12,cell!important}
+  /* fingers draw: one finger draws anywhere on the page, two fingers still scroll and zoom (none where pinch-zoom isn't supported) */
+  .ink-capture,.ink-capture *,html.ink-cap,html.ink-cap body,html.ink-cap #app,html.ink-cap #app *{touch-action:none;touch-action:pinch-zoom}
+  html.ink-cap #app .qnav,html.ink-cap #app .qnav *{touch-action:manipulation}
   .ink-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:3px;padding:5px 6px;
     background:var(--card);border:1px solid var(--border);border-radius:999px;box-shadow:0 6px 24px rgba(16,24,40,.18);
-    max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+    width:max-content;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;-webkit-user-select:none;user-select:none;touch-action:manipulation}
   .ink-b{flex:0 0 auto;width:38px;height:38px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;position:relative;padding:0}
   .ink-b:hover{background:var(--grey)}
   .ink-b.on{background:var(--blue-l);box-shadow:inset 0 0 0 2px var(--blue)}
@@ -1215,7 +1221,8 @@ function mount(card,q,edit){
   if(!edit&&!hasInk(key))return null;
   const m={card,q,key,edit,wrap:null};
   card.classList.add("ink-host");
-  const layer=cls=>{const v=document.createElementNS(NS,"svg");v.setAttribute("class","ink-svg "+cls);v.setAttribute("aria-hidden","true");const g=document.createElementNS(NS,"g");v.appendChild(g);card.appendChild(v);return [v,g];};
+  m.layer=document.createElement("div");m.layer.className="ink-layer";m.layer.setAttribute("aria-hidden","true");card.appendChild(m.layer);
+  const layer=cls=>{const v=document.createElementNS(NS,"svg");v.setAttribute("class","ink-svg "+cls);v.setAttribute("aria-hidden","true");const g=document.createElementNS(NS,"g");v.appendChild(g);m.layer.appendChild(v);return [v,g];};
   [m.svgHl,m.gHl]=layer("ink-svg-hl");   /* highlighter: its own layer, blended under the text */
   [m.svg,m.gPen]=layer("ink-svg-pen");
   if(window.ResizeObserver){m.ro=new ResizeObserver(()=>schedule(m));m.ro.observe(card);if(card.parentElement)m.ro.observe(card.parentElement);}
@@ -1229,7 +1236,14 @@ function mount(card,q,edit){
 }
 addEventListener("scroll",()=>{for(const m of mounts)if(m.media&&hasInk(m.key)&&getComputedStyle(m.media).position==="sticky")schedule(m);},{passive:true});
 function schedule(m){rafQ.add(m);if(!rafId)rafId=requestAnimationFrame(()=>{rafId=0;const q=[...rafQ];rafQ.clear();q.forEach(layout);});}
-function layout(m){if(!m.card.isConnected)return;lock(m);draw(m);}
+function layout(m){if(!m.card.isConnected)return;lock(m);placeLayer(m);draw(m);}
+/* the ink layer covers the full screen width at the card's height, wherever the card sits and however it is scaled */
+function placeLayer(m){
+  const card=m.card,cr=card.getBoundingClientRect(),s=card.offsetWidth?cr.width/card.offsetWidth:1,k=s>0?s:1;
+  const vw=document.documentElement.clientWidth||innerWidth;
+  m.layer.style.left=r2(-cr.left/k-card.clientLeft)+"px";m.layer.style.width=r2(vw/k)+"px";
+}
+addEventListener("resize",()=>mounts.forEach(schedule));
 
 /* Layout lock: a card with ink is laid out at the width it had when the first stroke was drawn,
    with the same one- or two-column photo layout, and scaled down (never up) to fit. */
@@ -1338,7 +1352,14 @@ function draw(m){
 /* ---------- input ---------- */
 let act=null,liveRaf=0,lastPenDown=0,noClickUntil=0,noClickCard=null,synth=false;
 const cur=()=>{prune();for(let i=mounts.length-1;i>=0;i--)if(mounts[i].edit)return mounts[i];return null;};
-const hostOf=t=>{if(!t||!t.closest)return null;for(const m of mounts)if(m.edit&&m.card.isConnected&&m.card.contains(t))return m;return null;};
+/* the drawing area: the question card, and the page around it (margins, header row, below the card), but not the
+   bottom Previous/Next bar or anything outside the page (top bar, toolbar, Ask, dialogs) */
+const inZone=t=>{
+  if(!t||!t.closest)return false;
+  if(t===document.body||t===document.documentElement)return true;
+  const app=document.getElementById("app");return !!(app&&app.contains(t)&&!t.closest(".qnav"));
+};
+const hostOf=t=>{if(!t||!t.closest)return null;for(const m of mounts)if(m.edit&&m.card.isConnected&&m.card.contains(t))return m;return inZone(t)?cur():null;};
 function local(F,e){return [(e.clientX-F.x)/F.s,(e.clientY-F.y)/F.s];}
 function onDown(e){
   const type=e.pointerType||"mouse";
@@ -1398,13 +1419,14 @@ function finish(cancel){
   try{a.m.card.releasePointerCapture(a.id);}catch(_){}
   if(cancel&&a.type==="pen"&&inputMode()==="pen"&&now()-a.t0<800){   /* the browser took the stylus for scrolling → draw with everything on this device */
     S.input="all";saveSet();refreshModes();
-    toast("This browser scrolls with the stylus, so the pen tool now draws with any touch. Use ✋ to scroll.");
+    toast("This browser scrolls with the stylus, so the pen tool now draws with any touch. Scroll with two fingers or ✋.");
   }
   noClickUntil=now()+600;noClickCard=a.m.card;
+  if(cancel&&a.type==="touch"&&a.tool!=="eraser"){if(a.el)a.el.remove();return;}   /* a second finger came down: that was a scroll or zoom, not a stroke */
   const isTap=!a.moved&&now()-a.t0<400&&!cancel;
   if(isTap){   /* a tap on a choice or button still works while drawing */
     const el=a.target&&a.target.closest&&a.target.closest(INTERACTIVE);
-    if(el&&a.m.card.contains(el)){
+    if(el&&(a.m.card.contains(el)||inZone(el))){
       if(a.el)a.el.remove();
       if(a.tool==="eraser"&&a.changed){pushUndo(a.m.key,a.before);save(a.m.key);updateBar();}
       synth=true;
@@ -1431,7 +1453,7 @@ function finish(cancel){
 document.addEventListener("click",e=>{   /* a pen stroke that ends on a button must not press it */
   if(synth||now()>noClickUntil)return;
   const t=e.target;
-  if(t&&(!t.isConnected||(noClickCard&&noClickCard.contains(t)))){e.preventDefault();e.stopImmediatePropagation();}
+  if(t&&(!t.isConnected||(noClickCard&&noClickCard.contains(t))||inZone(t))){e.preventDefault();e.stopImmediatePropagation();}
 },true);
 document.addEventListener("pointerdown",onDown,{capture:true,passive:false});
 document.addEventListener("pointermove",onMove,{capture:true,passive:false});
@@ -1440,11 +1462,15 @@ document.addEventListener("pointercancel",onUp,true);
 /* While drawing is on: stop a stylus from scrolling or selecting text, and stop a resting palm from scrolling mid-stroke.
    (Only registered while drawing is on, so normal scrolling stays smooth the rest of the time.) */
 function onTouchStart(e){
+  if(act&&act.type==="touch"&&e.touches&&e.touches.length>1){finish(true);return;}   /* two fingers: let the page scroll or zoom */
   if(S.tool==="hand")return;
   const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
   if((t.touchType==="stylus"||now()-lastPenDown<80)&&hostOf(e.target))e.preventDefault();
 }
-function onTouchMove(e){if(act&&e.cancelable)e.preventDefault();}
+function onTouchMove(e){
+  if(act&&act.type==="touch"&&e.touches&&e.touches.length>1){finish(true);return;}
+  if(act&&e.cancelable)e.preventDefault();
+}
 let touchOn=false;
 function touchListeners(on){
   if(on===touchOn)return;touchOn=on;
@@ -1521,7 +1547,7 @@ function bar(){
     else{
       const a=b.dataset.act;
       if(a==="undo")undo();else if(a==="redo")redo();else if(a==="clear")clearPage();
-      else if(a==="finger"){S.input=inputMode()==="all"?"pen":"all";toast(S.input==="all"?"👆 Fingers draw too. Use ✋ to scroll.":"👆 Only the stylus draws. Fingers scroll and tap.");}
+      else if(a==="finger"){S.input=inputMode()==="all"?"pen":"all";toast(S.input==="all"?"👆 Fingers draw too. Scroll with two fingers or ✋.":"👆 Only the stylus draws. Fingers scroll and tap.");}
       else if(a==="close"){toggle(false);return;}
     }
     saveSet();refreshModes();
@@ -1557,12 +1583,16 @@ function modeClasses(m){
   m.card.classList.toggle("ink-capture",drawing&&inputMode()==="all");   /* touch-action:none: fingers draw instead of scrolling */
   m.card.classList.toggle("ink-erasing",drawing&&S.tool==="eraser");
 }
-function refreshModes(){prune();mounts.forEach(modeClasses);updateBar();}
+function pageModes(){   /* the page around the card is part of the drawing area too */
+  const m=cur(),drawing=S.on&&!!m&&S.tool!=="hand",h=document.documentElement.classList;
+  h.toggle("ink-pg",drawing);h.toggle("ink-cap",drawing&&inputMode()==="all");h.toggle("ink-pg-er",drawing&&S.tool==="eraser");
+}
+function refreshModes(){prune();mounts.forEach(modeClasses);pageModes();updateBar();}
 function syncBtns(){document.querySelectorAll("[data-ink-toggle]").forEach(b=>{b.classList.toggle("on",S.on);b.setAttribute("aria-pressed",S.on);});}
 function showBar(){
   const m=cur(),on=S.on&&!!m;
   if(on){bar().hidden=false;placeBar();updateBar();}else if(barEl)barEl.hidden=true;
-  touchListeners(on);
+  touchListeners(on);pageModes();
 }
 function toggle(on){
   S.on=on===undefined?!S.on:!!on;
@@ -1571,7 +1601,7 @@ function toggle(on){
   refreshModes();syncBtns();showBar();
   if(S.on&&!S.intro){
     S.intro=true;saveSet();
-    toast(inputMode()==="pen"?"🖊️ Your stylus draws. Fingers still scroll and tap.":"🖊️ Draw with your mouse, finger or stylus. ✋ scrolls the page.");
+    toast(inputMode()==="pen"?"🖊️ Your stylus draws. Fingers still scroll and tap.":(touchDevice()?"🖊️ Draw anywhere on the page with your finger or stylus. Scroll with two fingers or ✋.":"🖊️ Draw anywhere on the page, margins too. The mouse wheel still scrolls."));
   }
 }
 function wire(root){(root||document).querySelectorAll("[data-ink-toggle]").forEach(b=>{b.onclick=()=>toggle();});syncBtns();}
