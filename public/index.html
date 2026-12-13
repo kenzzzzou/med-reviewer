@@ -895,7 +895,7 @@ try{
 
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261211a"></script>
-<script src="data/patho.js?v=20261213e"></script>
+<script src="data/patho.js?v=20261213f"></script>
 <script src="data/surg.js?v=20261210q"></script>
 <script src="data/pharma.js?v=20261213a"></script>
 <script src="data/para.js?v=20261207f"></script>
@@ -2005,6 +2005,10 @@ const EXAMS={
     desc:"62 items (58 multiple choice, 4 True/False) on PNS & CNS trans content that the pooled bank never asks: malformations, trauma, stroke details, infections, prions, metabolic and toxic injury, tumors, peripheral nerve and muscle.",
     tags:["lecture", "lecture exam", "gap exam", "2nd shifting", "ptl 09", "patho", "cns", "pns", "gap", "2nd shifting"],
     data:rawBank("PATHO_L09_GAP_RAW").map(toQ)},
+  "patho-l12-gap":{subject:"patho",category:"patho-l12",icon:"🎯",cls:"sec-rose",title:"Gap Exam — Trans Topics Not in the Samplex",short:"Environmental · Gap Exam",
+    desc:"55 items (53 multiple choice, 2 True/False) on Environmental trans content that the pooled bank never asks: climate change, toxicology and CYPs, alcohol and drugs, air and noise pollution, metals, industrial and agricultural exposure, thermal, electrical and radiation injury, smoking and nutrition.",
+    tags:["lecture", "lecture exam", "gap exam", "2nd shifting", "ptl 12", "patho", "environmental", "toxicology", "gap", "2nd shifting"],
+    data:rawBank("PATHO_L12_GAP_RAW").map(toQ)},
   "patho-ce6-hy":{subject:"patho",category:"patho-sx-cluster6",icon:"⭐",cls:"sec-amber",title:"CE6 · High-Yield Samplex — 50 Most-Repeated Items",short:"CE6 High-Yield Samplex",
     desc:"Cardiomyopathies · myxoma · heart failure · congenital heart disease & Eisenmenger · MI timeline & cardiac markers · rheumatic & infective endocarditis · Takayasu · air pollutants · metals & chemicals · ionizing radiation · alcohol & drugs · malnutrition · burns · noise · climate change & emerging infections",
     tags:["cluster exam 6","CE6","samplex","cardiovascular","heart","cardiomyopathy","myocardial infarction","MI","endocarditis","rheumatic","congenital heart disease","environmental","pollution","carbon monoxide","lead","mercury","cadmium","radiation","alcohol","smoking","burns"],
@@ -2606,7 +2610,7 @@ const CATEGORIES={
   "patho-lec-1stshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"1st Shifting",
     desc:"Inflammation & Repair · Diseases of the Immune System"},
   "patho-lec-2ndshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"2nd Shifting",
-    desc:"Gap exams on trans topics the 2nd Shifting samplex never asks · Topics 07, 09, 10, 11"},
+    desc:"Gap exams on trans topics the 2nd Shifting samplex never asks · Topics 07, 09, 10, 11, 12"},
   "patho-l07":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"07_Head & Neck Pathology",
     desc:"Oral cavity & teeth · odontogenic cysts & tumors · nose, sinuses & nasopharynx · larynx · ear · neck cysts & paraganglioma · salivary glands"},
   "patho-l09":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"09_PNS & CNS Pathology",
@@ -2615,6 +2619,8 @@ const CATEGORIES={
     desc:"Normal lung & congenital anomalies · atelectasis & edema · ARDS · obstructive diseases · interstitial lung disease · pulmonary embolism & hypertension · pneumonias · lung & pleural tumors"},
   "patho-l11":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"11_Cardiovascular Pathology",
     desc:"Heart failure · ischemic heart disease & MI · atherosclerosis & cardiac markers · hypertensive heart disease · valvular disease & endocarditis · cardiomyopathies & myocarditis · congenital heart disease · cardiac tumors"},
+  "patho-l12":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"12_Environmental Pathology",
+    desc:"Gap exam for the Environmental trans: topics the pooled bank never asks."},
   "patho-samplex":{subject:"patho",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past-exam samplexes · 2nd Shifting Exam · Cluster Exam 6"},
   "patho-sx-2ndshifting":{subject:"patho",parent:"patho-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
