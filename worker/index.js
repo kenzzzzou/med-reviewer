@@ -5,7 +5,8 @@
  *   dev   : random id of the sending device, so a device never re-downloads its own writes
  *   since : server time (ms) of the caller's last pull; rows changed after it are returned
  *   push  : changed localStorage entries; v === null means "deleted on that device"
- * Response {now, pull:[{k, v, t}]}
+ *   base  : server time up to which the caller has pulled; a pushed key someone else changed after it is not written
+ * Response {now, pull:[{k, v, t}], refused:[k]}   refused = keys not written because a newer copy is on the server
  *
  * Other actions (same endpoint, body.action):
  *   "claim"     first device creates a code → 409 if that code is already in use
@@ -103,6 +104,11 @@ async function handleSync(request, env) {
   const user = String(body.user || "");
   const dev = String(body.dev || "").slice(0, 40);
   const since = Number.isFinite(body.since) ? Math.max(0, body.since) : 0;
+  /* base: server time up to which the device has pulled. A pushed entry is only written if nobody else changed
+     that key after base; otherwise it is refused (listed in `refused`), the device pulls the newer copy, merges
+     it with its own and pushes again. Without this a device that hadn't pulled for a while (e.g. pushing as its
+     tab closes) overwrote newer progress from another device. Older pages send no base: written as before. */
+  const base = Number.isFinite(body.base) ? body.base : 9e15;
   if (!USER_RE.test(user)) return json({ error: "Bad sync code" }, 400);
 
   if (body.action) {
@@ -124,6 +130,7 @@ async function handleSync(request, env) {
   await ensureSchema(env.DB);
   const now = Date.now();
 
+  const refused = [];
   if (rows.length) {
     const chunks = [];   /* small statements: few rows each and limited total size */
     let cur = [], size = 0;
@@ -136,17 +143,22 @@ async function handleSync(request, env) {
     const stmts = [];
     for (const chunk of chunks) {
       const sql = "INSERT INTO kv (u, k, v, t, d) VALUES " + chunk.map(() => "(?, ?, ?, ?, ?)").join(", ") +
-        " ON CONFLICT (u, k) DO UPDATE SET v = excluded.v, t = excluded.t, d = excluded.d";
+        " ON CONFLICT (u, k) DO UPDATE SET v = excluded.v, t = excluded.t, d = excluded.d" +
+        " WHERE kv.t <= ? OR kv.d IS excluded.d OR kv.v IS excluded.v RETURNING k";
       const params = [];
       for (const [k, v] of chunk) params.push(user, k, v, now, dev);
+      params.push(base);
       stmts.push(env.DB.prepare(sql).bind(...params));
     }
-    await env.DB.batch(stmts);
+    const out = await env.DB.batch(stmts);   /* one transaction; RETURNING lists the keys actually written */
+    const wrote = new Set();
+    for (const r of out) for (const row of (r && r.results) || []) wrote.add(row.k);
+    for (const [k] of rows) if (!wrote.has(k)) refused.push(k);
   }
 
   const res = await env.DB.prepare("SELECT k, v, t, d FROM kv WHERE u = ? AND t > ?").bind(user, since).all();
   const pull = (res.results || []).filter(r => r.d !== dev).map(r => ({ k: r.k, v: r.v, t: r.t }));
-  return json({ now, pull });
+  return json({ now, pull, refused });
 }
 
 /* ---------- Ask about this question ---------- */

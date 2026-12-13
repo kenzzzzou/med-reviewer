@@ -1568,7 +1568,7 @@ const SYNC={cfg:null,busy:null,next:null,timer:null,status:"off",err:"",booted:f
 function syncCfg(){if(SYNC.cfg===null){try{SYNC.cfg=JSON.parse(rawGet(SYNC_CFG))||false}catch(e){SYNC.cfg=false}}return SYNC.cfg;}
 function saveSyncCfg(c){SYNC.cfg=c||false;if(c)rawSet(SYNC_CFG,JSON.stringify(c));else rawDel(SYNC_CFG);}
 function getDirty(){try{const d=JSON.parse(rawGet(SYNC_DIRTY));return(d&&typeof d==="object"&&!Array.isArray(d))?d:{}}catch(e){return {}}}
-function markDirty(k){if(!syncCfg())return;const d=getDirty();if(!d[k]){d[k]=1;rawSet(SYNC_DIRTY,JSON.stringify(d));}scheduleSync();}
+function markDirty(k){if(!syncCfg())return;const d=getDirty();d[k]=Date.now();rawSet(SYNC_DIRTY,JSON.stringify(d));scheduleSync();}   /* when it last changed here (used to settle unfinished-exam conflicts) */
 if(_store){   /* note every change the app makes to its own data */
   Storage.prototype.setItem=function(k,v){
     if(this!==_store||!isSyncKey(k))return _ls.set.call(this,k,v);
@@ -1613,10 +1613,23 @@ async function syncApi(body,keepalive){
   return j;
 }
 function attAnswered(str){try{const a=JSON.parse(str);return(a&&Array.isArray(a.answers))?a.answers.filter(x=>x!==null&&x!==undefined).length:0}catch(e){return 0}}
-function attConflict(k,local,remote){ /* both devices touched the same unfinished exam → which copy to keep */
+/* both devices touched the same unfinished exam → which copy to keep.
+   remoteT: server time the other device's change arrived · localT: when it changed here (dirty time).
+   An attempt's ts is when you last actually did something in it (answered, moved, flagged…), so the copy with
+   the newer real activity wins — an exam merely left open on one device can't undo a clear or a finish on the other. */
+function attConflict(k,local,remote,remoteT,localT){
   const last=rawGet("medrev-last-"+k.slice(11)),finished=s=>!!last&&attAnswered(last)>=attAnswered(s);
-  if(remote===null)return finished(local)?"remote":"local";   /* finished (or discarded) on the other device */
-  if(local===null)return finished(remote)?"local":"remote";   /* finished here; the other copy has nothing newer */
+  const P=s=>{try{const d=JSON.parse(s);return d&&typeof d==="object"?d:null}catch(e){return null}};
+  const l=P(local),r=P(remote);
+  if(remote===null){   /* finished or cleared on the other device */
+    if(finished(local))return "remote";
+    return (l&&l.ts&&remoteT&&l.ts<remoteT)?"remote":"local";   /* keep it here only if you worked on it after that */
+  }
+  if(local===null){    /* finished or cleared here */
+    if(finished(remote))return "local";
+    return (r&&r.ts&&localT>1&&r.ts<=localT)?"local":"remote";  /* the other copy wins only with newer activity */
+  }
+  if(l&&r&&l.ts&&r.ts&&l.ts!==r.ts)return r.ts>l.ts?"remote":"local";   /* both kept going: the latest work wins */
   return attAnswered(remote)>attAnswered(local)?"remote":"local";
 }
 function applyPull(items,changed,initial){
@@ -1631,7 +1644,7 @@ function applyPull(items,changed,initial){
         const m=mergeVal(k,local,remote);
         if(m!==null){if(m!==local){rawSet(k,m);changed.add(k);}if(m===remote){delete dirty[k];dch=true;}continue;}
       }
-      if(!initial&&!(k.indexOf("medrev-att-")===0&&attConflict(k,local,remote)==="remote"))continue;   /* this device's unsent change wins; it is pushed next */
+      if(!initial&&!(k.indexOf("medrev-att-")===0&&attConflict(k,local,remote,it.t,dirty[k])==="remote"))continue;   /* this device's unsent change wins; it is pushed next */
       delete dirty[k];dch=true;                   /* first sync on a device: what's already in the cloud wins */
     }
     if(remote===null)rawDel(k);else rawSet(k,remote);
@@ -1642,10 +1655,19 @@ function applyPull(items,changed,initial){
 async function pushDirty(c,keepalive){
   const keys=Object.keys(getDirty()).filter(isSyncKey);if(!keys.length)return 0;
   const sent=keys.map(k=>({k,v:rawGet(k)}));
-  for(let i=0;i<sent.length;i+=300)await syncApi({user:c.user,dev:c.dev,since:SYNC_NOPULL,push:sent.slice(i,i+300)},keepalive);
-  const d=getDirty();for(const {k,v} of sent)if(rawGet(k)===v)delete d[k];   /* keep keys that changed again meanwhile */
+  /* base: the server only writes a key if no other device changed it since our last pull; refused keys stay
+     dirty, get pulled + merged on the next sync, and are pushed again */
+  const base=c.seen?c.seen-2000:(c.since||0),refused=new Set();
+  for(let i=0;i<sent.length;i+=300){
+    const body={user:c.user,dev:c.dev,since:SYNC_NOPULL,base,push:sent.slice(i,i+300)};
+    const ka=keepalive&&JSON.stringify(body).length<60000;   /* browsers drop keepalive requests over 64 KB */
+    const r=await syncApi(body,ka);
+    for(const k of (r&&Array.isArray(r.refused))?r.refused:[])refused.add(k);
+  }
+  const d=getDirty();for(const {k,v} of sent)if(rawGet(k)===v&&!refused.has(k))delete d[k];   /* keep keys that changed again meanwhile, or that the server refused */
   for(const k of Object.keys(d))if(!isSyncKey(k))delete d[k];
   rawSet(SYNC_DIRTY,JSON.stringify(d));
+  if(refused.size)setTimeout(()=>scheduleSync(2500),0);   /* pull the newer copies, merge, push again (soon: past the 2 s margin) */
   return sent.length;
 }
 function syncNow(opts){
@@ -1663,8 +1685,13 @@ function syncNow(opts){
       setSyncStatus("syncing");
       if(!opts.pushOnly){
         const p=await syncApi({user:c.user,dev:c.dev,since:c.since||0});
-        applyPull(p.pull,changed,!!c.initial);
+        /* the 10 s overlap re-sends rows we already applied last time: skip those, or an exam you cleared
+           right after it synced would be treated as a fresh change from the other device and come back */
+        const got=(c.got&&typeof c.got==="object")?c.got:{};
+        applyPull(p.pull.filter(it=>!(it&&got[it.k]===it.t)),changed,!!c.initial);
         c.since=Math.max(0,(p.now||0)-10000);    /* small overlap so a write landing mid-sync is never missed */
+        c.seen=p.now||0;                          /* we hold every change up to here (sent as base when pushing) */
+        const ng={};for(const it of p.pull)if(it&&it.t>c.since)ng[it.k]=it.t;c.got=ng;
         saveSyncCfg(c);
       }
       await pushDirty(c,opts.keepalive);
