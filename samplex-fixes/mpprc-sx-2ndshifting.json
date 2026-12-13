@@ -1,0 +1,1187 @@
+{
+ "24D-3": {
+  "rat": [
+   [
+    "⚠ The printed key is B, but",
+    "⚠ The printed key is “not troubled by breathlessness, unless doing strenuous activity”, but"
+   ],
+   [
+    " which a student wrote on the paper and which is closest to choice A. The bank",
+    " which a student wrote on the paper and which is closest to “shortness of breath walking on level ground”. The bank"
+   ]
+  ]
+ },
+ "24B-16": {
+  "rat": [
+   [
+    "is D, a TB case in a neighbor.",
+    "is “History of tuberculosis in a neighbor”."
+   ],
+   [
+    "is not a recognized TB risk factor, so A also reads as a valid answer.",
+    "is not a recognized TB risk factor, so it also reads as a valid answer."
+   ]
+  ]
+ },
+ "24D-23": {
+  "rat": [
+   [
+    "<b>Ranke complex</b>, which is choice A.",
+    "<b>Ranke complex</b>, which is one of the choices."
+   ]
+  ]
+ },
+ "24D-33": {
+  "rat": [
+   [
+    "reads “most likely C or D”.",
+    "reads “most likely inhibition of gastric bicarbonate transporters or reduced mucin and bicarbonate secretion”."
+   ]
+  ]
+ },
+ "24B-47": {
+  "rat": [
+   [
+    "<b>superior mesenteric vein</b> (choice B),",
+    "<b>superior mesenteric vein</b> (one of the choices),"
+   ]
+  ]
+ },
+ "24D-40": {
+  "rat": [
+   [
+    "hyperbilirubinemia (choice A).",
+    "hyperbilirubinemia (“deficiency of canalicular membrane transport”)."
+   ]
+  ]
+ },
+ "24D-43": {
+  "rat": [
+   [
+    "<b>PanIN</b> (choice C),",
+    "<b>PanIN</b> (pancreatic intraepithelial neoplasia),"
+   ]
+  ]
+ },
+ "24D-44": {
+  "rat": [
+   [
+    "<b>IPMN</b> (choice A)",
+    "<b>IPMN</b> (intraductal papillary mucinous neoplasm)"
+   ]
+  ]
+ },
+ "24D-45": {
+  "rat": [
+   [
+    "<b>CK7/CK19 and CA19-9 positive</b> (choice A);",
+    "<b>CK7/CK19 and CA19-9 positive</b> (“CK19 and CA19-9”);"
+   ]
+  ]
+ },
+ "24D-52": {
+  "rat": [
+   [
+    "<b>Hypotension</b> (choice C)",
+    "<b>Hypotension</b>"
+   ]
+  ]
+ },
+ "24D-57": {
+  "rat": [
+   [
+    "<b>ability to locomote</b> (choice A),",
+    "<b>ability to locomote</b>,"
+   ]
+  ]
+ },
+ "S3P1-2": {
+  "stem": [
+   [
+    "What AIDS - defining illness is present in our patient?",
+    "In the Shift 03 Pulmo 1 samplex case, which AIDS-defining illness is present in the patient?"
+   ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>Muscle wasting</b> — <b>HIV wasting syndrome</b> (marked weight loss with muscle wasting) is an AIDS-defining condition, and it is the one this patient shows.</p><ul><li>The trans marks <b>wasting syndrome attributed to HIV</b> as present in the case (CDC list, and mentioned during the presentation).</li><li>Other CDC <b>AIDS-defining conditions</b>: multiple or recurrent bacterial infections; candidiasis; invasive cervical cancer; coccidioidomycosis; extrapulmonary cryptococcosis; chronic intestinal cryptosporidiosis or isosporiasis (&gt;1 month).</li><li>CMV disease (other than liver, spleen or nodes) with onset at age &gt;1 month; HIV-related encephalopathy; herpes simplex with chronic ulcers (&gt;1 month) or bronchitis, pneumonitis or esophagitis; disseminated or extrapulmonary histoplasmosis.</li><li><b>Kaposi sarcoma</b>; lymphoid interstitial pneumonia or pulmonary lymphoid hyperplasia complex; Burkitt or immunoblastic <b>lymphoma</b>; disseminated or extrapulmonary MAC or M. kansasii; <b>M. tuberculosis</b> of any site.</li><li><b>Pneumocystis jirovecii pneumonia</b>; recurrent pneumonia; progressive multifocal leukoencephalopathy; recurrent Salmonella septicemia; toxoplasmosis of the brain (onset at age &gt;1 month).</li></ul><p class=\"rx-why\"><b>Why not the others: TB meningitis</b> is not on the AIDS-defining list as such (extrapulmonary TB is), and the case does not describe it. <b>Lung malignancy</b> is not AIDS-defining (only invasive cervical cancer, Kaposi sarcoma and lymphomas are). <b>Pneumocystis infection</b> is AIDS-defining, but the case does not describe it.</p><p class=\"rx-pearl\"><i>HIV wasting syndrome is AIDS-defining.</i></p>",
+  "rx_src": [
+   "attributed",
+   "bacterial",
+   "bronchitis",
+   "candidiasis",
+   "coccidioidomycosis",
+   "condition",
+   "conditions",
+   "cryptococcosis",
+   "cryptosporidiosis",
+   "disseminated",
+   "encephalopathy",
+   "equivalent",
+   "esophagitis",
+   "extrapulmonary",
+   "histoplasmosis",
+   "hyperplasia",
+   "immunoblastic",
+   "infections",
+   "interstitial",
+   "intestinal",
+   "isosporiasis",
+   "jirovecii",
+   "leukoencephalopathy",
+   "lymphomas",
+   "mentioned",
+   "multifocal",
+   "mycobacterium",
+   "pneumonia",
+   "pneumonitis",
+   "presentation",
+   "progressive",
+   "pulmonary",
+   "recurrent",
+   "salmonella",
+   "septicemia",
+   "toxoplasmosis",
+   "tuberculosis"
+  ]
+ },
+ "S3P1-3": {
+  "stem": [
+   [
+    "Which clinical data is needed to be elicited that places our patient at highest risk for acquiring HIV infection",
+    "In the Shift 03 Pulmo 1 samplex case, which history detail places the patient at highest risk for acquiring HIV infection?"
+   ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>Anal receptive intercourse practices</b> — <b>Receptive anal intercourse</b> is the riskiest type of sex for acquiring HIV.</p><ul><li>Either partner in anal sex can get HIV, but it is much riskier for an HIV-negative partner to be the <b>receptive</b> partner (the bottom) than the insertive partner (the top).</li><li>You can get HIV from anal sex with someone who has HIV <b>without protection</b> (condoms or medicine to treat or prevent HIV); anal sex is the riskiest type of sex for getting or transmitting HIV (CDC, and mentioned during the presentation).</li></ul><p class=\"rx-why\"><b>Why not the others: Unprotected sex</b> is a risk factor, but less specific than receptive anal intercourse. <b>Multiple sexual partners</b> is a risk factor, but less than receptive anal sex. <b>MSM sexual practices</b> is a group, not the specific practice; receptive anal intercourse is the riskiest act.</p><p class=\"rx-pearl\"><i>Receptive anal intercourse carries the highest sexual risk of HIV.</i></p>",
+  "rx_src": [
+   "hiv-negative",
+   "inserting",
+   "mentioned",
+   "presentation",
+   "protection",
+   "receiving",
+   "transmitting"
+  ]
+ },
+ "S3P1-5": {
+  "stem": [
+   [
+    "how soon with the patient",
+    "how soon will the patient"
+   ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>2 weeks</b> — Patients starting anti-TB treatment follow up <b>2 weeks</b> after starting, then at least <b>monthly</b>.</p><ul><li>Monitoring treatment: ask the patient to follow up at the health facility <b>two weeks after initiation of treatment</b> and then <b>at least monthly</b> thereafter.</li></ul><p class=\"rx-why\"><b>Why not the others: 1 month</b> is the interval after the first follow-up (at least monthly). <b>1 week</b> is earlier than the NTP schedule. <b>2 months</b> is the end of the intensive phase, too late for the first follow-up.</p><p class=\"rx-pearl\"><i>NTP: follow up 2 weeks after starting treatment, then monthly.</i></p>",
+  "rx_src": [
+   "initiation",
+   "intensive",
+   "monitoring",
+   "thereafter"
+  ]
+ },
+ "S3C2-1": {
+  "stem": [
+   [
+    "In the past medical history of the patient, this is not included.",
+    "In the Shift 03 Cardio 2 samplex heart failure case, which of these is NOT in the patient's past medical history?"
+   ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>Cancer</b> — The patient's history lists <b>diabetes</b>, <b>hypertension</b> and <b>coronary artery disease</b> (stented), but no cancer.</p><ul><li>Past medical history: <b>DM type 2</b> on insulin; <b>HPN stage 2</b> on carvedilol 6.25 mg and losartan 50 mg BID; <b>CAD</b>, 1-vessel disease, s/p stenting of 1 vessel, maintained on aspirin 80 mg/tab OD and clopidogrel 75 mg/tab OD.</li></ul><p class=\"rx-why\"><b>Why not the others: Diabetes mellitus</b> is in his history: type 2 DM on insulin. <b>Hypertension</b> is in his history: stage 2 hypertension on carvedilol and losartan. <b>Coronary artery disease</b> is in his history: 1-vessel CAD after stenting, on aspirin and clopidogrel.</p><p class=\"rx-pearl\"><i>Past medical history: DM 2, stage 2 HPN, CAD s/p stent; no cancer.</i></p>",
+  "rx_src": [
+   "1",
+   "50",
+   "6.25",
+   "75",
+   "80",
+   "carvedilol",
+   "clopidogrel",
+   "maintained"
+  ]
+ },
+ "S3C2-3": {
+  "stem": [
+   [
+    "The immediate drug of choice to be given to our patient is",
+    "A man is admitted with decompensated heart failure: exertional dyspnea, orthopnea and bipedal edema. The immediate drug of choice to relieve his congestion is"
+   ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>Diuretics</b> — The first goal in this patient is to relieve <b>congestion</b>, and diuretics remove the excess salt and water.</p><ul><li>The <b>first goal</b> is to address the patient's congestion and relieve the symptoms.</li><li><b>Diuretics</b> (\"water pills\") help the kidneys get rid of unneeded <b>water and salt</b>, which makes it easier for the heart to pump. They are used to treat high blood pressure and to ease the swelling and water buildup of many conditions, especially <b>congestive heart failure</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Beta-blockers</b> improve survival in chronic heart failure but are not started for acute congestion and can worsen decompensation. <b>Calcium channel blockers</b> are not used for heart failure with reduced EF and do not relieve congestion. <b>Digoxin</b> controls rate and improves symptoms but does not quickly relieve congestion.</p><p class=\"rx-pearl\"><i>Acute decompensated heart failure with congestion: start with diuretics.</i></p>",
+  "rx_src": [
+   "congestive",
+   "decompensation",
+   "especially"
+  ]
+ },
+ "S3C2-4": {
+  "stem": [
+   [
+    "The aggravating factor for our patient’s condition is related to",
+    "In the Shift 03 Cardio 2 samplex heart failure case, the patient's exertional dyspnea was aggravated by"
+   ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>Climbing of stairs</b> — The case says his shortness of breath came on <b>exertion</b>, especially when <b>climbing stairs</b>.</p><ul><li>In the case, <b>3 months prior to admission</b>, the patient had intermittent shortness of breath, usually on exertion and especially when climbing up the stairs, with <b>bipedal edema</b>. No consult was done.</li></ul><p class=\"rx-why\"><b>Why not the others: Doing the laundry</b> is not mentioned in the case. <b>Lifting heavy objects</b> is not mentioned in the case. <b>Talking</b> is not mentioned in the case.</p><p class=\"rx-pearl\"><i>His exertional dyspnea was brought on by climbing stairs.</i></p>",
+  "rx_src": [
+   "3",
+   "accompanied",
+   "admission",
+   "climbingl",
+   "complained",
+   "especially",
+   "experienced",
+   "intermittent",
+   "mentioned",
+   "shortness"
+  ]
+ },
+ "S3C2-5": {
+  "stem": [
+   [
+    "One hour prior to admission, our patient complained of",
+    "In the Shift 03 Cardio 2 samplex heart failure case, one hour prior to admission the patient complained of"
+   ]
+  ],
+  "rx": "<p class=\"rx-star\">★ <b>Difficulty of breathing</b> — One hour before admission he had <b>dyspnea</b> with a drowning feeling on lying down (<b>orthopnea</b> / paroxysmal nocturnal dyspnea).</p><ul><li><b>3 months</b> prior to admission: intermittent shortness of breath on exertion, especially when climbing stairs, with bipedal edema; no consult was done.</li><li><b>12 hours</b> prior to admission: while walking, he had palpitations and chest heaviness; he sat to rest and took 1 SL <b>isosorbide dinitrate</b>, which relieved the chest pain.</li><li><b>1 hour</b> prior to admission: dyspnea and difficulty sleeping, as if he was drowning, on prolonged lying down. He was rushed to the ER.</li></ul><p class=\"rx-why\"><b>Why not the others: Coughing</b> is not part of the case's history one hour before admission. <b>Retrosternal pain</b> happened 12 hours before admission (chest heaviness relieved by isosorbide dinitrate). <b>Swelling of the legs</b> was the bipedal edema that started 3 months before admission.</p><p class=\"rx-pearl\"><i>One hour before admission: dyspnea and a drowning feeling when lying down.</i></p>",
+  "rx_src": [
+   "1",
+   "12",
+   "3",
+   "accompanied",
+   "dinitrate",
+   "especially",
+   "experienced",
+   "heaviness",
+   "intermittent",
+   "isosorbide",
+   "nocturnal",
+   "orthopnea",
+   "palpitation",
+   "paroxysmal",
+   "prolonged",
+   "shortness"
+  ]
+ },
+ "24B-11": {
+  "rx": "<p class=\"rx-star\">★ <b>Normal chest X-ray</b> — The chest x-ray is usually <b>normal</b> in asthma; only severe cases show hyperinflation.</p><ul><li>The chest x-ray can be <b>normal in up to 75%</b> of patients with asthma.</li><li>In more severe patients it may show <b>hyperinflated lungs</b>.</li><li>Normal film: the heart occupies <b>less than half</b> of the transverse chest diameter, and the diaphragm is at the <b>8th–10th posterior rib</b>.</li><li>Hyperinflated lungs, compared with normal, show <b>dark lung fields</b>, a depressed or low-set (<b>11th or 12th posterior rib</b>) and <b>flattened diaphragm</b>, and a <b>narrow, elongated heart</b> from the downward push of the lungs on the diaphragm.</li></ul><p class=\"rx-why\"><b>Why not the others: Atelectasis</b> is seen with mucus plugging or a complication, not the usual asthma film. <b>Pneumonia</b> is a complication or a different diagnosis, not the common finding. <b>Pulmonary edema</b> points to heart failure or fluid overload, not asthma.</p><p class=\"rx-pearl\"><i>The chest x-ray is normal in up to 75% of patients with asthma.</i></p>",
+  "also_rx": {
+   "24B-11": ""
+  },
+  "rx_src": [
+   "10",
+   "11",
+   "12",
+   "75",
+   "8",
+   "comparison",
+   "complication",
+   "depressed",
+   "diagnosis",
+   "diaphragm",
+   "diaphragms",
+   "different",
+   "elongated",
+   "flattened",
+   "hyperinflated",
+   "hyperinflation",
+   "posterior",
+   "transverse"
+  ]
+ },
+ "24D-11": {
+  "rx": "<p class=\"rx-star\">★ <b>Decrease Intercostal Space</b> — Hyperinflation <b>widens</b> the intercostal spaces; it does not narrow them.</p><ul><li><b>Chest radiographs</b> are routinely recommended when evaluating severe, \"difficult-to-control\" asthma or when comorbid conditions are present.</li><li>Compared with the normal lung, hyperinflated lungs show <b>dark lung fields</b>, a <b>depressed or low-set diaphragm</b> at the 11th or 12th posterior rib (normal landmark: <b>10th rib</b>), <b>horizontal ribs</b> and an <b>increasing AP diameter</b>.</li><li><b>Flattening of the diaphragm</b> is the most sensitive chest radiograph sign of hyperinflation, usually due to emphysema.</li><li>On a lateral film the dome of each hemidiaphragm should rise at least <b>1.5 cm</b> above a line from the costophrenic angle posteriorly to the sternophrenic angle anteriorly; on a frontal film, above a line from the costophrenic angle laterally to the cardiophrenic angle medially. Flattening = <b>&lt;1.5 cm</b>.</li><li>The <b>heart is narrow and elongated</b> as a result of the downward push of the lungs on the diaphragm.</li></ul><p class=\"rx-why\"><b>Why not the others: Dark lung fields</b> is a true sign: the hyperlucent, air-filled lungs look dark. <b>Depressed Diaphragm</b> is a true sign: the diaphragm sits low, at the 11th–12th posterior rib. <b>Elongated Heart</b> is a true sign: the heart looks narrow and elongated as the lungs push the diaphragm down.</p><figure class=\"rx-fig\"><img src=\"img/mpprc/mpprc-sx-2ndshifting/24D-11.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Hyperinflation: flat low diaphragm (11th–12th posterior rib), dark lung fields, wide intercostal spaces, narrow elongated heart.</i></p>",
+  "also_rx": {
+   "24D-11": ""
+  },
+  "rx_src": [
+   "1.5",
+   "10",
+   "11",
+   "12",
+   "air-filled",
+   "anteriorly",
+   "cardiophrenic",
+   "comparison",
+   "conditions",
+   "connecting",
+   "costophrenic",
+   "difficult-to-control",
+   "emphysema",
+   "evaluating",
+   "flattened",
+   "flattening",
+   "hemidiaphragm",
+   "horizontal",
+   "hyperinflated",
+   "hyperinflation",
+   "hyperlucent",
+   "increasing",
+   "laterally",
+   "posterior",
+   "posteriorly",
+   "radiograph",
+   "radiographs",
+   "recommended",
+   "routinely",
+   "sensitive",
+   "sternophrenic"
+  ]
+ },
+ "24B-3": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — Pursed-lip breathing creates back-pressure at the lips: this acts like a small <b>PEEP</b> that splints the small airways open (lower airway resistance and less dynamic airway collapse) and slows and <b>prolongs exhalation</b>, so less air is trapped. All three effects are true.</p><p class=\"rx-why\"><b>Why not the others: Decreases airway resistance</b> is true (the back-pressure splints the airways open), but it is only one of the effects. <b>Prolongs exhalation</b> is true (slower, longer exhalation lets the lungs empty), but it is only one of the effects. <b>Increases positive end-expiratory pressure</b> is true (pursed lips act like auto-PEEP), but it is only one of the effects.</p><p class=\"rx-pearl\"><i>Pursed-lip breathing gives auto-PEEP, keeps airways open and prolongs exhalation.</i></p>",
+  "rx_src": [
+   "auto-peep",
+   "back-pressure",
+   "pursed-lip"
+  ]
+ },
+ "24B-8": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — <b>Smoking</b> is the main cause of <b>centriacinar</b> emphysema, and it also speeds up and worsens the <b>panacinar</b> emphysema of <b>alpha-1 antitrypsin deficiency</b>, so <b>tobacco smoke</b> is implicated in both.</p><p class=\"rx-pearl\"><i>Smoking drives centriacinar emphysema and worsens panacinar (AAT) emphysema.</i></p>",
+  "rx_src": [
+   "1",
+   "antitrypsin",
+   "deficiency"
+  ]
+ },
+ "24D-1": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — Breathing is driven by afferent input to the <b>brainstem</b> respiratory centers from <b>central (medullary)</b> and <b>peripheral (carotid and aortic body)</b> chemoreceptors and from <b>mechanoreceptors</b> in the airways, lungs and chest wall.</p><p class=\"rx-pearl\"><i>Central and peripheral chemoreceptors and mechanoreceptors send the afferent drive to the brainstem.</i></p>",
+  "rx_src": [
+   "medullary",
+   "respiratory"
+  ]
+ },
+ "S3P2-3": {
+  "rx": "<p class=\"rx-star\">★ <b>Bronchial asthma</b> — Episodic dyspnea completely relieved by a short-acting bronchodilator (<b>salbutamol</b>) is <b>reversible airflow obstruction</b>, which is asthma.</p><ul><li>In the case, the dyspnea has lasted more than <b>3 months</b> and is <b>usually relieved by salbutamol nebulization</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Pulmonary tuberculosis</b> causes chronic cough, fever and weight loss and is not relieved by salbutamol. <b>Emphysema</b> occurs in older smokers and is only partly reversible. <b>Interstitial lung disease</b> is a restrictive disease with progressive, not episodic, dyspnea.</p><figure class=\"rx-fig\"><img src=\"img/mpprc/mpprc-sx-2ndshifting/S3P2-3.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Episodic dyspnea fully relieved by a SABA is reversible obstruction, which suggests asthma.</i></p>",
+  "rx_src": [
+   "bronchodilator",
+   "obstruction",
+   "progressive",
+   "restrictive",
+   "reversible",
+   "short-acting"
+  ]
+ },
+ "S3P2-4": {
+  "rx": "<p class=\"rx-star\">★ <b>Oropharyngeal candidiasis</b> — Oropharyngeal candidiasis from ICS is prevented by using a <b>spacer</b> and <b>rinsing the mouth</b> after each dose.</p><ul><li><b>Oropharyngeal candidiasis (thrush)</b> may be a problem in some patients, particularly <b>elderly</b> patients, patients taking concomitant <b>oral glucocorticosteroids, immunosuppressants or antibiotics</b>, and patients on inhaled glucocorticosteroids at <b>high dose</b> or more often than <b>twice daily</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Dysphonia</b> is also an ICS effect, but it is the result of the drug's effect on the laryngeal muscles and is less preventable by technique. <b>Osteoporosis</b> is a systemic effect of high-dose or long-term steroids. <b>Growth suppression</b> is a systemic effect in children.</p><p class=\"rx-pearl\"><i>Prevent ICS thrush with a spacer and a mouth rinse after use.</i></p>",
+  "rx_src": [
+   "antibiotics",
+   "concomitant",
+   "glucocorticosteroids",
+   "high-dose",
+   "immunosuppressants",
+   "laryngeal",
+   "long-term",
+   "particularly",
+   "preventable",
+   "prevented",
+   "technique"
+  ]
+ },
+ "S3P2-7": {
+  "rx": "<p class=\"rx-star\">★ <b>Stimulation of vascular receptor</b> — Vascular receptor stimulation is not a mechanism of dyspnea in airway diseases like <b>COPD</b> and <b>asthma</b>.</p><ul><li>Dyspnea can arise from <b>afferent signals</b> from the respiratory system to the CNS.</li><li><b>Peripheral chemoreceptors</b> in the carotid body and aortic arch and <b>central chemoreceptors</b> in the medulla are activated by <b>hypoxemia</b> and <b>hypercapnia</b> and might produce a sense of “air hunger”.</li><li><b>Mechanoreceptors</b> in the upper airways, lungs (<b>stretch, irritant and J receptors</b>) and chest wall (including muscle spindles and tendon organs) are activated by the increased workload of a disease that raises airway resistance.</li><li><b>Efferent signals</b> from the CNS to the respiratory muscles are also transmitted by <b>corollary discharge</b> to the sensory cortex and are believed to underlie the sensation of respiratory effort.</li><li><b>Psychological factors</b> such as fear or anxiety may heighten the sense of dyspnea.</li></ul><p class=\"rx-why\"><b>Why not the others: Corollary Discharge</b> is a true mechanism: the brain senses the mismatch between motor command and the ventilation achieved. <b>Psychological factor</b> is a true mechanism: anxiety heightens the perception of breathlessness. <b>Peripheral Receptor stimulation</b> is a true mechanism: peripheral chemoreceptors and airway or chest wall mechanoreceptors send afferent signals.</p><p class=\"rx-pearl\"><i>Dyspnea mechanisms: afferent receptor signals, corollary discharge (efferent–afferent mismatch) and psychological factors.</i></p>",
+  "rx_src": [
+   "activated",
+   "breathlessness",
+   "chemoreceptors",
+   "generation",
+   "heightens",
+   "hypercapnia",
+   "hypoxemia",
+   "including",
+   "increased",
+   "mechanism",
+   "mechanoreceptors",
+   "perception",
+   "producing",
+   "receptors",
+   "resistance",
+   "sensations",
+   "transmitted",
+   "underlying",
+   "ventilation"
+  ]
+ },
+ "S3P2-10": {
+  "rx": "<p class=\"rx-star\">★ <b>Osteoporosis</b> — Prolonged systemic <b>corticosteroids</b> cause <b>bone loss</b> (osteoporosis).</p><p class=\"rx-why\"><b>Why not the others: Alopecia</b> is not a typical steroid effect (steroids can cause hirsutism). <b>Weight loss</b> is the opposite: steroids cause weight gain and central obesity. <b>Hypotension</b> is the opposite: steroids cause hypertension through salt and water retention.</p><figure class=\"rx-fig\"><img src=\"img/mpprc/mpprc-sx-2ndshifting/S3P2-10.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Long-term systemic steroids: osteoporosis, weight gain, hypertension, hyperglycemia.</i></p>",
+  "rx_src": [
+   "2025",
+   "hirsutism",
+   "hyperglycemia",
+   "hypertension",
+   "long-term",
+   "retention"
+  ]
+ },
+ "S3P1-6": {
+  "rx": "<div class=\"rx-note\">The 2020–21 paper asks for the <b>most</b> hepatotoxic drug and keys pyrazinamide. Isoniazid, rifampicin and pyrazinamide are all hepatotoxic. Pyrazinamide is the most hepatotoxic (dose-related), and isoniazid is the one classically known for it, as keyed here.</div><p class=\"rx-star\">★ <b>Isoniazid</b> — Its main adverse effects are <b>hepatotoxicity</b> and <b>peripheral neuropathy</b>.</p><ul><li>Adverse effects of the first-line TB drugs are compared in the Batch 2025 trans (PHARMA.S3.L5, Anti-mycobacterial Drugs).</li></ul><p class=\"rx-why\"><b>Why not the others: Ethambutol</b> causes eye problems (<b>retrobulbar neuritis</b>: blurred vision, eye pain, red-green color blindness or any loss of vision), GIT symptoms and hypersensitivity. <b>Rifampicin</b> causes <b>body fluid discoloration</b> (urine and tears) and a flu-like syndrome. <b>Pyrazinamide</b> causes <b>hyperuricemia</b>, hepatotoxicity, nausea, vomiting, anorexia and flushing.</p><p class=\"rx-pearl\"><i>Hepatotoxic TB drugs: INH, rifampicin, PZA. PZA is the most hepatotoxic; ethambutol is not hepatotoxic.</i></p>",
+  "also_rx": {
+   "20-21-46": ""
+  },
+  "rx_src": [
+   "1",
+   "2020",
+   "2025",
+   "21",
+   "3",
+   "5",
+   "anti-mycobacterial",
+   "blindness",
+   "classically",
+   "discoloration",
+   "dose-related",
+   "hepatotoxic",
+   "hypersensitivity",
+   "hyperuricemia",
+   "neuropathy",
+   "peripheral",
+   "red-green",
+   "retrobulbar"
+  ]
+ },
+ "24B-21": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — <b>Non-caseating granulomas</b> are typical of <b>sarcoidosis</b>, <b>foreign-body</b> and some <b>fungal or mycobacterial</b> reactions; they do not by themselves point to an <b>immunocompromised</b> state.</p><p class=\"rx-pearl\"><i>Non-caseating granulomas suggest sarcoidosis or a foreign body; they do not require an immunodeficiency work-up.</i></p>",
+  "rx_src": [
+   "foreign-body",
+   "immunodeficiency",
+   "mycobacterial",
+   "reactions",
+   "sarcoidosis",
+   "themselves"
+  ]
+ },
+ "S3P1-1": {
+  "rx": "<p class=\"rx-star\">★ <b>Left supraclavicular lymph node enlargement</b> — Troisier's sign is an enlarged <b>left supraclavicular</b> lymph node (<b>Virchow's node</b>).</p><ul><li>Left supraclavicular lymphadenopathy suggests <b>metastatic malignancy</b> (usually abdominal, stage 4, with a bad prognosis) or <b>infection</b> of thoracic and abdominal organs.</li><li>The left side of the neck is palpated because of how the lymphatics drain to the left.</li><li>The node receives drainage from the <b>thoracic duct</b>, which carries all lymph from the lower limbs, pelvic cavity, abdominal cavity, left side of the thorax, and left side of the head, neck and arm.</li><li>Hence any malignancy arising from those areas can cause Troisier's sign.</li></ul><p class=\"rx-why\"><b>Why not the others: Bilateral cervical lymph node enlargement</b> is cervical lymphadenopathy, not Troisier's sign. <b>Obliteration of the Traube’s space</b> is a sign of splenomegaly or left pleural effusion. <b>Palpable bilateral inguinal lymph nodes</b> is inguinal lymphadenopathy.</p><p class=\"rx-pearl\"><i>Troisier's sign = Virchow's node (left supraclavicular), usually from abdominal malignancy.</i></p>",
+  "rx_src": [
+   "4",
+   "abdominal",
+   "distribution",
+   "infection",
+   "lymphadenopathy",
+   "lymphatics",
+   "malignancy",
+   "metastatic",
+   "prognosis",
+   "responsible",
+   "splenomegaly"
+  ]
+ },
+ "S3P1-4": {
+  "rx": "<p class=\"rx-star\">★ <b>Endobronchial extension of necrosis</b> — Hemoptysis with rhonchi in PTB comes from <b>endobronchial spread</b> of the caseous necrosis.</p><ul><li><b>Hemoptysis</b> is a serious complication of treated or untreated PTB. It can come from the cavity wall, <b>endobronchial TB</b>, post-TB bronchiectasis, aspergilloma or rupture of a <b>Rasmussen aneurysm</b>; a common cause is bronchial artery involvement (doi: 10.4103/0970-2113.197107).</li><li><b>Endobronchial lesions</b> can obstruct major airways or erode into pulmonary vessels and cause massive hemoptysis. <b>Lobar bronchi</b> are most often involved, with a predilection for the <b>upper lobes</b> (doi: 10.1016/j.rmcr.2020.101082).</li></ul><p class=\"rx-why\"><b>Why not the others: Bronchial wall irritation due to inflammation</b> causes cough, but not the hemoptysis with rhonchi from necrotic debris in the bronchi. <b>Caseous necrosis of hilar lymph nodes</b> is a feature of primary TB; it does not bleed into the airways. <b>Bilateral cavitation of lung apices</b> can bleed (e.g., Rasmussen aneurysm), but the rhonchi point to endobronchial spread.</p><p class=\"rx-pearl\"><i>PTB hemoptysis: cavity wall bleeding, endobronchial TB, bronchiectasis, aspergilloma, Rasmussen aneurysm.</i></p>",
+  "rx_src": [
+   "0970",
+   "10.1016",
+   "10.4103",
+   "2020.101082",
+   "2113.197107",
+   "aspergilloma",
+   "bronchiectasis",
+   "complication",
+   "frequently",
+   "involvement",
+   "predilection",
+   "rasmussen",
+   "untreated"
+  ]
+ },
+ "S3P1-7": {
+  "rx": "<p class=\"rx-star\">★ <b>Macrophages cytoplasm</b> — TB bacilli live and multiply inside the cytoplasm of <b>macrophages</b> in the granuloma.</p><ul><li>The hallmark of <b>M. tuberculosis</b> infection is an organized structure called the <b>granuloma</b>: macrophages recruited at the infectious stage and highly differentiated cells (<b>multinucleated giant cells, epithelioid cells</b> and foamy cells), surrounded by a rim of <b>lymphocytes</b>.</li><li>Source: Silva Miranda M, Breiman A, Allain S, Deknuydt F, Altare F. The tuberculous granuloma: an unsuccessful host defence mechanism providing a safety shelter for the bacteria? Clin Dev Immunol. 2012;2012:139127. doi: 10.1155/2012/139127. PMID: 22811737.</li></ul><p class=\"rx-why\"><b>Why not the others: At the center of caseous necrosis</b> has few viable bacilli; caseous necrosis is acellular debris. <b>Within CD4+ lymphocytes</b> is wrong: CD4+ T cells activate macrophages but do not harbor the bacilli. <b>In the surrounding stroma at the periphery</b> is the lymphocyte and fibroblast rim, with few bacilli.</p><p class=\"rx-pearl\"><i>In a TB granuloma, the bacilli live inside macrophages.</i></p>",
+  "rx_src": [
+   "10.1155",
+   "139127",
+   "2012",
+   "22811737",
+   "3",
+   "3395138",
+   "acellular",
+   "differentiated",
+   "epithelioid",
+   "fibroblast",
+   "formation",
+   "infectious",
+   "lymphocyte",
+   "mechanism",
+   "multinucleated",
+   "organized",
+   "providing",
+   "recruitment",
+   "structure",
+   "surrounded",
+   "tuberculosis",
+   "tuberculous",
+   "unsuccessful"
+  ]
+ },
+ "S3P1-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Laryngitis</b> — Laryngitis is self-limited, usually gone within <b>1–2 weeks</b>, so it is an unlikely cause of <b>chronic cough</b>.</p><ul><li>Laryngitis is irritation or swelling of the voice box or vocal cords; it <b>usually goes away by itself within 1 to 2 weeks</b>, and its common symptom is <b>hoarseness</b> (NHS).</li></ul><p class=\"rx-why\"><b>Why not the others: Malignancy</b> is a cause of chronic cough (red flags: hemoptysis, weight loss). <b>Asthma</b> is one of the most common causes of chronic cough. <b>Bronchitis</b> (chronic bronchitis) is a common cause of chronic cough in smokers.</p><p class=\"rx-pearl\"><i>Laryngitis resolves in 1–2 weeks and is not a cause of chronic cough.</i></p>",
+  "rx_src": [
+   "1",
+   "2",
+   "hemoptysis",
+   "hoarseness",
+   "irritated",
+   "self-limited"
+  ]
+ },
+ "S3P1-9": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — <b>Tree-in-bud</b> is a non-specific CT pattern seen in many conditions, including all three listed.</p><ul><li>On chest CT, <b>centrilobular bronchial dilatation</b> filled with mucus, pus or fluid resembles a budding tree; bronchial dilatation is usually visible when it is more than <b>2 mm</b> in diameter.</li><li>Tree-in-bud describes multiple <b>centrilobular nodules</b> with a linear branching pattern. It was first described in <b>endobronchial tuberculosis</b> but is now recognized in a <b>large number of conditions</b>.</li><li><b>Post-primary tuberculosis</b> is the most common cause; it develops when primary infection meets malnutrition and immune suppression. Caseation necrosis and granulomatous inflammation in and around the terminal and respiratory bronchioles and alveolar ducts reflect <b>endobronchial spread</b>, and the pattern suggests active, contagious disease, especially with adjacent cavities.</li><li>Two main sites of disease: the <b>distal airways</b> (more common) and the <b>distal pulmonary vasculature</b>; usually it is endobronchial spread of infection, and more rarely infiltration of the small pulmonary arteries or axial interstitium.</li><li><b>Airway-centered</b> processes: bronchioles filled with pus or exudate (pulmonary TB, aspiration bronchopneumonia); bronchiolitis with thick bronchiolar walls (CMV pneumonitis, obliterative bronchiolitis); bronchiectasis with mucus plugging (cystic fibrosis); bronchovascular interstitial infiltration (sarcoidosis, <b>lymphoma</b>, leukemia).</li><li><b>Vascular-centered</b> processes: tumor emboli to centrilobular arteries or carcinomatous endarteritis (breast, stomach cancer); granulomatous response to excipient material in IV drug users (intravenous talcosis, microcrystalline cellulose from crushed tablets).</li><li>Causes: <b>infective bronchiolitis</b> (S. aureus, H. influenzae, M. tuberculosis, M. avium complex; viral and fungal pneumonia such as aspergillus; ABPA; <b>pneumocystis pneumonia</b>); congenital (cystic fibrosis, Kartagener immotile cilia syndrome, yellow nail syndrome); connective tissue disorders (rheumatoid arthritis, Sjögren syndrome); obliterative, diffuse pan- and follicular bronchiolitis.</li><li>Neoplastic causes (carcinomatous endarteritis or bronchovascular infiltration): bronchioloalveolar cell carcinoma, metastases (breast, liver, ovary, prostate, kidney), primary pulmonary lymphoma, chronic lymphocytic leukemia; and periarterial granulomatous excipient lung disease.</li></ul><p class=\"rx-why\"><b>Why not the others: Endobronchial tuberculosis</b> is a cause of tree-in-bud (the classic one), but not the only one. <b>Pneumocystis pneumonia</b> is a cause of tree-in-bud, but not the only one. <b>Lymphoma involvement of the lung</b> is a cause of tree-in-bud (lymphatic or vascular spread), but not the only one.</p><figure class=\"rx-fig\"><img src=\"img/mpprc/mpprc-sx-2ndshifting/S3P1-9.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/mpprc/mpprc-sx-2ndshifting/S3P1-9_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Tree-in-bud = centrilobular branching nodules, classically endobronchial TB, but not specific.</i></p>",
+  "rx_src": [
+   "2",
+   "airway-centered",
+   "appearance",
+   "arterioles",
+   "arthritis",
+   "aspergillosis",
+   "aspergillus",
+   "aspiration",
+   "associated",
+   "bacterial",
+   "branching",
+   "bronchial",
+   "bronchiectasis",
+   "bronchiolar",
+   "bronchioles",
+   "bronchiolitis",
+   "bronchioloalveolar",
+   "bronchopneumonia",
+   "bronchopulmonary",
+   "bronchovascular",
+   "carcinoma",
+   "carcinomatous",
+   "caseation",
+   "cellulose",
+   "centrilobular",
+   "classically",
+   "combination",
+   "congenital",
+   "connective",
+   "constrictive",
+   "contagious",
+   "cytomegalovirus",
+   "described",
+   "describes",
+   "dilatation",
+   "disorders",
+   "endarteritis",
+   "especially",
+   "excipient",
+   "follicular",
+   "granulomatous",
+   "haemophilus",
+   "including",
+   "infection",
+   "infective",
+   "infiltration",
+   "inflammation",
+   "inflammatory",
+   "influenzae",
+   "initially",
+   "interstitial",
+   "interstitium",
+   "intravenous",
+   "kartagener",
+   "lymphatic",
+   "lymphocytic",
+   "malnutrition",
+   "metastatic",
+   "microcrystalline",
+   "morphology",
+   "mycobacterium",
+   "neoplastic",
+   "non-specific",
+   "obliterative",
+   "panbronchiolitis",
+   "pathogenesis",
+   "periarterial",
+   "pneumonitis",
+   "post-primary",
+   "processes",
+   "proximity",
+   "pulmonary",
+   "recognized",
+   "reflecting",
+   "represents",
+   "resembles",
+   "respiratory",
+   "rheumatoid",
+   "sarcoidosis",
+   "specifically",
+   "staphylococcus",
+   "suppression",
+   "surrounding",
+   "thickening",
+   "tree-in-bud",
+   "vascular-centered",
+   "vasculature"
+  ]
+ },
+ "S3P1-10": {
+  "rx": "<div class=\"rx-warn\">⚠ The samplex prints “Answer key / Proposed”. The bank keeps inspiration. The trans team proposes expiration, and its own rationale says rhonchi are heard through most of expiration and inspiration.</div><p class=\"rx-star\">★ <b>Inspiration</b> — The answer key gives inspiration; the trans team proposes <b>expiration</b> (see the note).</p><ul><li><b>Rhonchi</b> are musical, <b>low-pitched snoring</b> sounds (musical or bubbly) that tend to be heard through most of expiration and inspiration.</li><li>They are associated with rupture of fluid films and abnormal airway collapsibility, and are common with airway narrowing from mucosal thickening, edema or <b>bronchospasm</b> (bronchitis, COPD).</li><li>They <b>clear with coughing</b> (secretions may play a role). The trans annex has more.</li><li>Rhonchi are coarse, loud sounds from constricted <b>larger airways</b>. They occur during <b>expiration, or both inspiration and expiration</b>, but not in inspiration alone, and are best heard in <b>expiration</b>.</li><li><b>Stridor</b> is an abnormal, high-pitched sound from irregular airflow, most prominent during <b>inspiration</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: At rest</b> is wrong: rhonchi are heard during airflow, not at rest. <b>Expiration</b> is the trans team's proposed answer; see the ⚠ note. <b>Both inspiration and expiration</b> fits the trans rationale (\"most of expiration and inspiration\"), but the key is inspiration.</p><p class=\"rx-pearl\"><i>Rhonchi are low-pitched, continuous, mostly expiratory, and clear with coughing.</i></p>",
+  "rx_src": [
+   "appreciated",
+   "associated",
+   "breathing",
+   "bronchitis",
+   "bronchospasm",
+   "collapsibility",
+   "constricted",
+   "continuous",
+   "expiratory",
+   "high-pitched",
+   "including",
+   "information",
+   "irregular",
+   "low-pitched",
+   "narrowing",
+   "prominently",
+   "rationale",
+   "secretions",
+   "thickening",
+   "tracheobronchial",
+   "typically"
+  ]
+ },
+ "S3P2-9": {
+  "rx": "<p class=\"rx-star\">★ <b>2</b> — In the Philippines, a cough lasting <b>2 weeks</b> is used as the cut-off for chronic cough, because it is the cut-off for <b>TB work-up</b>.</p><p class=\"rx-why\"><b>Why not the others: 1 week</b> is shorter than any cut-off used. <b>3 weeks</b> is the US boundary between acute and subacute cough. <b>4 weeks</b> is not a standard cut-off.</p><figure class=\"rx-fig\"><img src=\"img/mpprc/mpprc-sx-2ndshifting/S3P2-9.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>In the Philippines, chronic cough is ≥ 2 weeks (the TB screening cut-off).</i></p>",
+  "rx_src": [
+   "screening"
+  ]
+ },
+ "24B-30": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — Gallstones can obstruct the <b>cystic duct</b> (acute cholecystitis), the <b>common bile duct</b> (choledocholithiasis and ascending cholangitis), or the <b>ampulla</b> (gallstone pancreatitis).</p><p class=\"rx-why\"><b>Why not the others: Cholecystitis</b> is a complication of gallstones, but so are the others. <b>Cholangitis</b> is a complication of gallstones, but so are the others. <b>Pancreatitis</b> is a complication of gallstones, but so are the others.</p><p class=\"rx-pearl\"><i>Gallstones cause cholecystitis, cholangitis and pancreatitis.</i></p>",
+  "rx_src": [
+   "ascending",
+   "choledocholithiasis",
+   "complication",
+   "gallstone"
+  ]
+ },
+ "24D-28": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — <b>Lower-lobe pneumonia</b> inflames the <b>diaphragmatic pleura</b>, whose lower part is supplied by the <b>lower intercostal nerves (T7–T12)</b>; the pain can be referred to the <b>upper abdomen</b> and mimic an <b>acute abdomen</b>.</p><p class=\"rx-pearl\"><i>Lower-lobe pneumonia can present as abdominal pain.</i></p>",
+  "rx_src": [
+   "12",
+   "7",
+   "diaphragmatic",
+   "intercostal",
+   "lower-lobe"
+  ]
+ },
+ "24D-38": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — <b>Courvoisier's law</b>: a palpable, <b>non-tender gallbladder</b> in a patient with <b>painless jaundice</b> is unlikely to be from stones (a chronically scarred gallbladder does not distend). It suggests malignant obstruction of the distal common bile duct, such as cancer of the <b>head of the pancreas</b>.</p><p class=\"rx-pearl\"><i>Courvoisier: palpable non-tender gallbladder with painless jaundice suggests malignancy (pancreatic head).</i></p>",
+  "also_rx": {
+   "20-21-39": ""
+  },
+  "rx_src": [
+   "chronically",
+   "malignant",
+   "non-tender",
+   "obstruction",
+   "pancreatic"
+  ]
+ },
+ "24B-39": {
+  "rx": "<p class=\"rx-star\">★ <b>Conjugated</b> — <b>Tea-colored urine</b> (bilirubinuria) and <b>acholic stools</b> (no bilirubin reaching the gut) mean conjugated bilirubin is not reaching the intestine: obstructive (post-hepatic) cholestasis with conjugated hyperbilirubinemia.</p><p class=\"rx-why\"><b>Why not the others: Unconjugated</b> elevation is hemolytic or prehepatic, with dark stools and no bilirubinuria. <b>Both conjugated and unconjugated</b> elevation is hepatocellular; the acholic stools point to obstruction. <b>None of the above</b> is wrong: the findings clearly show conjugated hyperbilirubinemia.</p><p class=\"rx-pearl\"><i>Tea-colored urine + acholic stools = conjugated (obstructive) hyperbilirubinemia.</i></p>",
+  "rx_src": [
+   "bilirubinuria",
+   "cholestasis",
+   "hemolytic",
+   "hepatocellular",
+   "hyperbilirubinemia",
+   "intestine",
+   "obstruction",
+   "obstructive",
+   "post-hepatic",
+   "prehepatic"
+  ]
+ },
+ "24B-41": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — Gallbladder <b>hypomotility</b> (stasis) promotes cholesterol stones. It occurs in <b>pregnancy</b> (progesterone relaxes smooth muscle), <b>obesity</b>, rapid weight loss and fasting, and a diseased, poorly contracting gallbladder.</p><p class=\"rx-why\"><b>Why not the others: Patient with history of cholecystitis who refused surgery</b> has a diseased, poorly contracting gallbladder, but the others are at risk too. <b>Middle-aged woman with a BMI of 32 kg/m²</b> has obesity, which raises cholesterol secretion and lowers motility, but the others are at risk too. <b>Woman who is 18 weeks pregnant</b> has progesterone-induced stasis, but the others are at risk too.</p><p class=\"rx-pearl\"><i>Cholesterol stones: obesity, pregnancy, rapid weight loss, gallbladder stasis.</i></p>",
+  "rx_src": [
+   "contracting",
+   "pregnancy",
+   "progesterone",
+   "secretion"
+  ]
+ },
+ "24B-46": {
+  "rx": "<p class=\"rx-star\">★ <b>poorly enhancing on CT</b> — Pancreatic ductal adenocarcinoma is a poorly defined, <b>hypovascular (desmoplastic)</b> mass: <b>hypoenhancing</b> (hypoattenuating) on contrast CT, <b>hypoechoic</b> on ultrasound and <b>hypointense on T1</b>-weighted MRI.</p><p class=\"rx-why\"><b>Why not the others: hyperechoic on ultrasound</b> is wrong: PDAC is hypoechoic. <b>hyperintense on T1W imaging (MRI)</b> is wrong: PDAC is hypointense on T1. <b>All of the above</b> is wrong because the ultrasound and MRI descriptions are wrong.</p><p class=\"rx-pearl\"><i>PDAC: hypoenhancing on CT, hypoechoic on US, hypointense on T1.</i></p>",
+  "rx_src": [
+   "adenocarcinoma",
+   "desmoplastic",
+   "hypoattenuating",
+   "hypoechoic",
+   "hypoenhancing",
+   "hypointense",
+   "hypovascular"
+  ]
+ },
+ "24B-50": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — Red flags in acute diarrhea call for prompt evaluation and treatment: <b>hypotension and tachycardia</b> (severe dehydration), diarrhea that <b>does not improve</b> after several days, and <b>age over 70</b> (frail elderly). Each patient listed has one.</p><p class=\"rx-why\"><b>Why not the others: The 50/F with BP 90/60 and HR 110</b> is hypotensive and tachycardic, so needs urgent care, but so do the others. <b>The 35/M with no improvement after 3 days</b> needs evaluation, but so do the others. <b>The 80/F</b> is elderly (frail) and needs evaluation, but so do the others.</p><p class=\"rx-pearl\"><i>Red flags in diarrhea: hypotension or tachycardia, no improvement, elderly, blood, high fever.</i></p>",
+  "rx_src": [
+   "70",
+   "dehydration",
+   "hypotension",
+   "hypotensive",
+   "improving",
+   "tachycardia",
+   "tachycardic",
+   "treatment"
+  ]
+ },
+ "24B-59": {
+  "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — Imaging signs of bowel inflammation are <b>wall thickening</b> (US/CT), <b>wall hyperemia</b> on Doppler, and <b>loss of peristalsis</b> in the affected segments on fluoroscopy.</p><p class=\"rx-why\"><b>Why not the others: Bowel wall thickening</b> is a sign of inflammation, but so are the others. <b>Bowel wall hyperemia</b> is a sign of inflammation, but so are the others. <b>Loss of peristaltic activity</b> is a sign of inflammation, but so are the others.</p><p class=\"rx-pearl\"><i>Bowel inflammation on imaging: wall thickening, hyperemia, lost peristalsis.</i></p>",
+  "rx_src": [
+   "peristalsis"
+  ]
+ },
+ "24D-49": {
+  "rx": "<p class=\"rx-star\">★ <b>False</b> — <b>Skin turgor</b> is unreliable in the <b>elderly</b>, because skin loses elasticity with age; <b>mucous membranes</b>, <b>axillary dryness</b>, <b>orthostatic vital signs</b> and urine output are better guides.</p><p class=\"rx-pearl\"><i>Skin turgor is unreliable in the elderly.</i></p>",
+  "rx_src": [
+   "elasticity",
+   "membranes",
+   "orthostatic",
+   "unreliable"
+  ]
+ },
+ "24D-50": {
+  "rx": "<p class=\"rx-star\">★ <b>True</b> — The <b>proximal colon</b> absorbs <b>water and electrolytes</b>; the <b>distal colon</b> (descending, sigmoid colon and rectum) <b>stores feces</b> until <b>defecation</b> is convenient.</p><p class=\"rx-pearl\"><i>The distal colon stores feces; the proximal colon absorbs water.</i></p>",
+  "rx_src": [
+   "convenient",
+   "defecation",
+   "descending",
+   "electrolytes"
+  ]
+ },
+ "24D-58": {
+  "rx": "<p class=\"rx-star\">★ <b>4</b> — A mature <b>E. histolytica</b> cyst has up to <b>4 nuclei</b> (E. coli cysts have up to 8).</p><p class=\"rx-why\"><b>Why not the others: 1 nucleus</b> is an immature cyst. <b>2 nuclei</b> is an immature cyst. <b>3 nuclei</b> is not the mature number.</p><p class=\"rx-pearl\"><i>E. histolytica cyst: up to 4 nuclei.</i></p>",
+  "rx_src": [
+   "8"
+  ]
+ },
+ "S3C1-3": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Eplerenone</b> — Eplerenone is the <b>selective</b> aldosterone (mineralocorticoid receptor) antagonist shown to reduce mortality in LV systolic dysfunction and heart failure after <b>myocardial infarction</b>.</p><ul><li><b>Eplerenone</b> is a competitive antagonist at the aldosterone receptor, <b>more selective</b> than spironolactone; it replaces the 17-alpha thioacetyl group of spironolactone.</li><li>It has <b>less affinity for gonadal steroid receptors</b>, and the molecule has negligible activity on CYP450 of endocrine organs, so there is <b>no gynecomastia</b>. Uses: hypertension and <b>heart failure</b>.</li><li><b>Spironolactone</b> (active metabolite 7-alpha-acetylthiospironolactone) is used for <b>primary aldosteronism</b> and diagnostically to detect aldosteronism in hypokalemic patients with hypertension; it is as effective as amlodipine for systolic hypertension in older patients.</li><li>Compared with spironolactone, eplerenone has no effect on P450 hydroxylase in endocrine organs, fewer adverse effects, fewer <b>progestational and anti-androgenic</b> actions, and less gynecomastia, hirsutism, mastodynia or breast pain.</li><li>Sources: Pharma trans S2 L09 Diuretics, L08 Respiratory Drugs and Corticosteroids, L10 Antihypertensive Drugs.</li></ul><p class=\"rx-why\"><b>Why not the others: Spironolactone</b> is also an aldosterone antagonist, but it is less selective and causes gynecomastia; the post-MI heart failure mortality benefit in this stem is eplerenone's (EPHESUS). <b>Furosemide</b> is a loop diuretic that relieves congestion but is not an aldosterone antagonist and has no proven mortality benefit. <b>Amiloride</b> is a potassium-sparing diuretic that blocks ENaC channels in the collecting duct, not the aldosterone receptor.</p><figure class=\"rx-fig\"><img src=\"img/mpprc/mpprc-sx-2ndshifting/S3C1-3.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Eplerenone: selective aldosterone antagonist, no gynecomastia, lowers mortality in post-MI LV dysfunction.</i></p>",
+  "rx_src": [
+   "08",
+   "09",
+   "10",
+   "17",
+   "2",
+   "450",
+   "7",
+   "aldosteronism",
+   "alpha-acetylthiospironolactone",
+   "amlodipine",
+   "anti-androgenic",
+   "antihypertensive",
+   "collecting",
+   "congestion",
+   "detection",
+   "diagnostically",
+   "diuretics",
+   "effective",
+   "endocrine",
+   "gynecomastia",
+   "hirsutism",
+   "hydroxylase",
+   "hypertension",
+   "hypertensive",
+   "hypokalemic",
+   "mastodynia",
+   "multiple-choice",
+   "negligible",
+   "potassium-sparing",
+   "progestational",
+   "respiratory-drugs-and-corticosteroids",
+   "selective",
+   "treatment"
+  ]
+ },
+ "S3C1-4": {
+  "rx": "<div class=\"rx-warn\">⚠ The Shift 03 paper printed no answer for this item. The key (hypercholesterolemia) was written for the bank from its rationale, which names age, male sex and family history as risk factors that cannot be changed and hypercholesterolemia as a major, treatable one. Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Hypercholesterolemia</b> — Hypercholesterolemia (high <b>LDL</b>) can be lowered by diet and statins, and it alone is enough to start atherosclerotic lesions.</p><ul><li><b>Genetics and family history</b> is the most important independent risk factor for atherosclerosis.</li><li><b>Age</b>: plaque formation is progressive and begins early, but it usually becomes clinically manifest only when lesions reach a critical threshold in middle age (<b>40–60</b>).</li><li><b>Gender</b>: males generally have a higher risk because they lack the atheroprotective effect of <b>estrogen</b>.</li><li><b>Hyperlipidemia</b>, specifically hypercholesterolemia, is a major risk factor; even without other risk factors it is sufficient to initiate lesions. <b>LDL</b> delivers cholesterol to the peripheral tissues, whereas <b>HDL</b> carries it back to the liver for excretion in bile, so higher HDL correlates with reduced risk.</li><li><b>Hypertension</b> damages the arteries and makes them more vulnerable; the patient's BP of 130/90 is classified under stage 2 hypertension.</li><li><b>Cigarette smoking</b> tightens blood vessels, raises cholesterol and damages the vessel wall (endothelial dysfunction). <b>Diabetes mellitus</b> induces hypercholesterolemia and also affects the vessel wall. <b>Inflammation</b> is present in all stages of atherogenesis and is linked to plaque formation and rupture.</li><li>The risk factors have a roughly <b>multiplicative</b> effect: two factors increase risk about <b>4-fold</b>, and three about <b>7-fold</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Age</b> is a risk factor that cannot be changed; plaques reach a critical size in middle age (40–60). <b>Male sex</b> is a risk factor that cannot be changed; men lack the protective effect of estrogen. <b>Family history</b> is the most important independent risk factor, but it cannot be changed.</p><p class=\"rx-pearl\"><i>Modifiable: LDL cholesterol, hypertension, smoking, diabetes; non-modifiable: age, sex, family history.</i></p>",
+  "rx_src": [
+   "03",
+   "130",
+   "2",
+   "4",
+   "40",
+   "60",
+   "90",
+   "approximately",
+   "atherogenesis",
+   "atheroprotective",
+   "atherosclerosis",
+   "atherosclerotic",
+   "cholesterol",
+   "cigarette",
+   "classified",
+   "clinically",
+   "component",
+   "correlate",
+   "development",
+   "dysfunction",
+   "endothelial",
+   "excretion",
+   "exhibited",
+   "formation",
+   "generally",
+   "hyperlipidemia",
+   "hypertension",
+   "important",
+   "increased",
+   "increases",
+   "independent",
+   "inflammation",
+   "integrity",
+   "intimately",
+   "mobilizes",
+   "multiple-choice",
+   "multiplicative",
+   "non-modifiable",
+   "peripheral",
+   "periphery",
+   "progressive",
+   "protective",
+   "rationale",
+   "resulting",
+   "specifically",
+   "sufficient",
+   "threshold",
+   "transports",
+   "treatable",
+   "typically",
+   "vulnerable"
+  ]
+ },
+ "S3C1-5": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>STEMI</b> — STEMI comes from a <b>totally occlusive thrombus</b> that causes a <b>transmural</b> infarct with ST elevation.</p><ul><li><b>STEMI</b> results from a completely occlusive thrombus: the <b>entire thickness</b> of the affected ventricular myocardium becomes ischemic.</li><li>It shows <b>ST-segment elevation</b> with hyperacute T waves, because the injury vector points toward the epicardium, toward the positive electrode of the ECG leads.</li><li><b>NSTEMI</b> results from a <b>subtotally occlusive</b> thrombus with ischemia of the <b>subendocardium</b>.</li><li>It shows <b>ST-segment depression</b>, because the vector points toward the subendocardium, away from the positive electrode.</li></ul><p class=\"rx-why\"><b>Why not the others: NSTEMI</b> comes from a subtotally occlusive thrombus with subendocardial ischemia and ST depression. <b>Unstable angina</b> has a partly occlusive thrombus with no infarction (no troponin rise). <b>Stable angina</b> comes from a fixed, stable plaque with no thrombus; it is not an ACS.</p><p class=\"rx-pearl\"><i>Total occlusion → transmural → ST elevation (STEMI); subtotal → subendocardial → ST depression (NSTEMI).</i></p>",
+  "rx_src": [
+   "associated",
+   "completely",
+   "depression",
+   "depressions",
+   "electrode",
+   "elevation",
+   "elevations",
+   "epicardium",
+   "hyperacute",
+   "infarction",
+   "multiple-choice",
+   "myocardium",
+   "occlusive",
+   "st-segment",
+   "subendocardial",
+   "subendocardium",
+   "subtotally",
+   "thickness",
+   "transmural",
+   "ventricular"
+  ]
+ },
+ "S3C1-7": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Left coronary artery</b> — The <b>left main</b> coronary artery divides into the <b>left anterior descending</b> and the <b>circumflex</b> arteries.</p><p class=\"rx-why\"><b>Why not the others: Right coronary artery</b> supplies the right heart and usually gives off the posterior descending artery and marginal branches. <b>Posterior descending artery</b> runs in the posterior interventricular groove, usually from the right coronary artery. <b>Marginal artery</b> is a branch (of the RCA or circumflex) along the heart's border, not the vessel that divides into LAD and circumflex.</p><p class=\"rx-pearl\"><i>Left main → LAD + circumflex.</i></p>",
+  "rx_src": [
+   "interventricular",
+   "multiple-choice"
+  ]
+ },
+ "S3C1-8": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Older patients, women, and patients with NSTEMI</b> — Absence of chest pain in ACS is linked to <b>older age</b>, <b>female sex</b> and <b>NSTEMI</b>.</p><ul><li>The absence of chest pain is known to be associated with <b>higher age, female sex and non-ST-segment-elevation myocardial infarction</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Young men</b> usually present with classic chest pain. <b>Patients with STEMI</b> usually have classic chest pain; painless ACS is more common in NSTEMI. <b>Smokers</b> do not have less classic pain; smoking is a risk factor for ACS, not a cause of painless presentation.</p><p class=\"rx-pearl\"><i>Painless ACS: elderly, women, NSTEMI (and diabetics).</i></p>",
+  "rx_src": [
+   "diabetics",
+   "infarction",
+   "multiple-choice",
+   "myocardial",
+   "presentation",
+   "st-segment-elevation"
+  ]
+ },
+ "S3C1-9": {
+  "rx": "<div class=\"rx-warn\">⚠ The Shift 03 paper printed no answer for this item. The key was written for the bank from its rationale: \"cardiac troponin T and I → gold standard for acute MI\". Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Cardiac troponin T and I are the gold standard markers for acute MI</b> — Cardiac <b>troponin T and I</b> are the gold standard markers of myocardial injury in acute MI.</p><ul><li>In suspected ACS, the <b>ECG</b> is done first to look for ST-segment changes; an <b>elevated ST segment</b> is highly sensitive in predicting STEMI and calls for <b>immediate reperfusion</b> therapy.</li><li>A <b>normal ECG or ST depression</b> calls for serum cardiac markers such as <b>troponin</b>, to tell NSTEMI from unstable angina.</li><li>Cardiac troponin T and I are the gold standard for acute MI; <b>natriuretic peptide</b> is the marker for CHF.</li></ul><p class=\"rx-why\"><b>Why not the others: A normal ECG rules out ACS</b> is false: NSTEMI and unstable angina can have a normal ECG, so troponins are requested. <b>ST-segment depression calls for immediate reperfusion</b> is false: ST elevation calls for immediate reperfusion; ST depression leads to cardiac markers to tell NSTEMI from unstable angina. <b>Natriuretic peptide is the marker of choice for MI</b> is false: it is the marker for heart failure (CHF), not MI.</p><figure class=\"rx-fig\"><img src=\"img/mpprc/mpprc-sx-2ndshifting/S3C1-9.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>ST elevation → reperfusion; normal ECG or ST depression → troponin (gold standard for MI).</i></p>",
+  "rx_src": [
+   "03",
+   "differentiate",
+   "elevation",
+   "multiple-choice",
+   "myocardial",
+   "predicting",
+   "rationale",
+   "requested",
+   "sensitive",
+   "suspected",
+   "troponins"
+  ]
+ },
+ "S3C1-10": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Arrhythmia</b> — About <b>90%</b> of patients with acute MI develop some arrhythmia during or right after the event.</p><ul><li><b>90%</b> of patients who have an acute myocardial infarction (AMI) develop some form of <b>cardiac arrhythmia</b> during or immediately after the event.</li></ul><p class=\"rx-why\"><b>Why not the others: Ventricular free wall rupture</b> is a rare, usually fatal complication, typically 3–5 days after MI. <b>Pericarditis</b> occurs in some patients early (or as Dressler syndrome weeks later), but far less often than arrhythmia. <b>Ventricular aneurysm</b> is a late complication of a large transmural infarct, less common than arrhythmia.</p><p class=\"rx-pearl\"><i>Most common MI complication: arrhythmia (~90%).</i></p>",
+  "rx_src": [
+   "3",
+   "5",
+   "90",
+   "immediately",
+   "multiple-choice",
+   "transmural",
+   "typically"
+  ]
+ },
+ "S3C2-6": {
+  "rx": "<div class=\"rx-note\">The Framingham table in the samplex was a picture. Major criteria: PND, neck vein distention, rales, cardiomegaly, acute pulmonary edema, S3 gallop, increased venous pressure ≥16 cm H₂O, hepatojugular reflux, weight loss ≥4.5 kg in 5 days on treatment. Minor: bilateral ankle edema, night cough, dyspnea on ordinary exertion, hepatomegaly, pleural effusion, vital capacity down by one-third, tachycardia ≥120/min.</div><p class=\"rx-star\">★ <b>Dyspnea on exertion</b> — Dyspnea on exertion is a <b>minor</b> Framingham criterion; the other three are <b>major</b> criteria.</p><p class=\"rx-why\"><b>Why not the others: Acute pulmonary edema</b> is a major Framingham criterion. <b>Hepato-jugular reflux</b> is a major Framingham criterion. <b>Neck vein distention</b> is a major Framingham criterion.</p><figure class=\"rx-fig\"><img src=\"img/mpprc/mpprc-sx-2ndshifting/S3C2-6.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Dyspnea on ordinary exertion is a minor Framingham criterion; PND is major.</i></p>",
+  "rx_src": [
+   "120",
+   "16",
+   "3",
+   "4.5",
+   "5",
+   "bilateral",
+   "cardiomegaly",
+   "congestive",
+   "criterion",
+   "framingham",
+   "hepatojugular",
+   "hepatomegaly",
+   "increased",
+   "one-third",
+   "tachycardia",
+   "treatment"
+  ]
+ },
+ "S3C2-7": {
+  "rx": "<p class=\"rx-star\">★ <b>Brain Natriuretic Peptide</b> — <b>BNP</b> and <b>NT-proBNP</b> are released from stretched ventricles and are the gold standard for diagnosing heart failure in acute dyspnea.</p><ul><li>BNP and the N-terminal prohormone of BNP (<b>NT-proBNP</b>) are currently the <b>gold standard</b> for diagnosis of HF in patients presenting with <b>acute-onset dyspnea</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Troponine</b> marks myocardial injury (MI), not the cause of dyspnea. <b>Creatine kinase</b> is a less specific marker of muscle and myocardial injury, not of heart failure. <b>None of the above</b> is wrong because BNP does point to a cardiac cause.</p><p class=\"rx-pearl\"><i>BNP / NT-proBNP: gold standard for heart failure in acute dyspnea.</i></p>",
+  "rx_src": [
+   "acute-onset",
+   "currently",
+   "diagnosing",
+   "diagnosis",
+   "myocardial",
+   "n-terminal",
+   "nt-probnp",
+   "presenting",
+   "prohormone",
+   "stretched",
+   "ventricles"
+  ]
+ },
+ "S3C2-8": {
+  "rx": "<p class=\"rx-star\">★ <b>Right atrium</b> — The internal jugular vein connects directly to the right atrium, so <b>JVP</b> reflects <b>right atrial (central venous) pressure</b>.</p><ul><li><b>Jugular venous pressure (JVP)</b>, which <b>reflects right atrial pressure</b> (central venous pressure), is estimated by examining the <b>internal jugular veins</b>.</li><li>As blood accumulates in the veins before the RA (including the IJV), JVP rises: <b>jugular venous distension</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: Right ventricle</b> pressure is not seen in the neck veins because the tricuspid valve separates them. <b>Left atrium</b> pressure is estimated by pulmonary capillary wedge pressure, not JVP. <b>Left ventricle</b> pressure is reflected by wedge pressure when the mitral valve is normal, not by JVP.</p><p class=\"rx-pearl\"><i>JVP = right atrial (central venous) pressure.</i></p>",
+  "rx_src": [
+   "accumulates",
+   "capillary",
+   "distension",
+   "estimated",
+   "examining",
+   "including",
+   "increased",
+   "pulmonary",
+   "reflected",
+   "separates",
+   "tricuspid"
+  ]
+ },
+ "S3C2-9": {
+  "rx": "<p class=\"rx-star\">★ <b>Conventional coronary angiogram</b> — A conventional coronary angiogram needs a <b>catheter</b> inserted into an artery and threaded to the coronaries.</p><ul><li>The primary difference: a standard angiogram involves <b>inserting a catheter</b> into the artery and area to be studied, whereas a CT angiogram does not.</li><li><b>CT angiography</b> is fast, <b>non-invasive</b> and may have fewer complications than conventional angiography.</li></ul><p class=\"rx-why\"><b>Why not the others: Coronary CT Angiogram</b> is fast and non-invasive; contrast is given by vein and no catheter is inserted. <b>Cardiac MRI</b> is a noninvasive technique for evaluating right and left ventricular function, cardiac masses and congenital heart disease, and for identifying suspected arrhythmogenic right ventricular dysplasia. <b>All of the above</b> is wrong because CT angiography and cardiac MRI are non-invasive.</p><p class=\"rx-pearl\"><i>Conventional angiogram = catheter = invasive; CT angiogram and cardiac MRI are not.</i></p>",
+  "rx_src": [
+   "angiography",
+   "arrhythmogenic",
+   "complications",
+   "congenital",
+   "coronaries",
+   "difference",
+   "dysplasia",
+   "evaluating",
+   "identifying",
+   "inserting",
+   "insertion",
+   "non-invasive",
+   "noninvasive",
+   "procedures",
+   "suspected",
+   "technique",
+   "ventricular"
+  ]
+ },
+ "S3G1-1": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Tumor spread in regional lymph nodes</b> — <b>Lymph node involvement</b> (stage III) is, with <b>depth of invasion</b>, one of the two most important prognostic factors after resection.</p><ul><li>Staging uses the <b>TNM</b> classification: T is the depth of tumor penetration, N the presence of lymph node involvement, and M the presence or absence of distant metastases.</li><li>The two most important prognostic factors are <b>depth of invasion and the presence of lymph node metastases</b>.</li><li><b>Stage I</b>: superficial lesions that do not involve regional nodes and do not penetrate through the submucosa (T1) or the muscularis (T2). <b>Stage II</b>: tumors that penetrate through the muscularis but have not spread to lymph nodes.</li><li><b>Stage III</b>: regional lymph node involvement. <b>Stage IV</b>: metastatic spread to sites such as liver, lung or bone.</li><li>Unless gross metastatic disease is present, stage cannot be determined accurately <b>before surgical resection</b> and pathologic analysis of the operative specimen.</li></ul><p class=\"rx-why\"><b>Why not the others: Tumor size</b> matters less than depth of invasion and node status; TNM's T is depth, not size. <b>Patient's age</b> is not one of the two main prognostic factors. <b>Tumor location in the colon</b> affects symptoms (for example anemia in right-sided tumors), but stage, not location, predicts outcome.</p><p class=\"rx-pearl\"><i>Colorectal cancer prognosis: depth of invasion (T) and lymph node metastasis (N).</i></p>",
+  "rx_src": [
+   "1",
+   "2",
+   "accurately",
+   "classification",
+   "determined",
+   "important",
+   "involvement",
+   "metastases",
+   "metastasis",
+   "metastatic",
+   "multiple-choice",
+   "muscularis",
+   "operative",
+   "pathologic",
+   "penetrate",
+   "penetration",
+   "prognosis",
+   "prognostic",
+   "represents",
+   "right-sided",
+   "specimens",
+   "submucosa",
+   "superficial"
+  ]
+ },
+ "S3G1-2": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Neoadjuvant chemotherapy + surgery</b> — Neoadjuvant chemotherapy shrinks the tumor and metastases so they can be resected, with total perioperative treatment of about <b>6 months</b>.</p><ul><li><b>Neoadjuvant therapy</b> is given before surgery; it <b>decreases tumor size</b> and makes the tumor easier to excise (for solid tumors).</li><li>Total perioperative treatment time is <b>approximately and not more than 6 months</b>.</li><li>The regimen depends on the patient's <b>chemotherapy history</b>, whether disease is <b>synchronous or metachronous</b>, and the regimens' response rates and safety/toxicity.</li><li>Chemotherapy is often a <b>combination of 2–3 drugs</b>, because different drugs kill cancer cells in different ways.</li></ul><p class=\"rx-why\"><b>Why not the others: Surgery alone</b> is not enough for stage IV disease; systemic chemotherapy is needed for the metastases. <b>Observation</b> is not appropriate for stage IV cancer, which needs active treatment. <b>Radiotherapy alone</b> has no main role in colon cancer; radiotherapy is used mainly for rectal cancer.</p><p class=\"rx-pearl\"><i>Stage IV colon cancer: neoadjuvant chemotherapy, then surgery (≤ 6 months perioperative treatment).</i></p>",
+  "rx_src": [
+   "2",
+   "3",
+   "6",
+   "administration",
+   "appropriate",
+   "approximately",
+   "combination",
+   "decreases",
+   "different",
+   "excisable",
+   "metachronous",
+   "metastases",
+   "multiple-choice",
+   "perioperative",
+   "synchronous",
+   "undergoing"
+  ]
+ },
+ "S3G1-3": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Indigestion</b> — Indigestion is not on the list of colon cancer <b>warning signs</b>; the others are.</p><ul><li>Colon cancer presents very similarly to its differential diagnoses (e.g., <b>IBS, IBD</b>).</li><li>Warning signs: <b>constipation</b>, <b>diarrhea</b>, <b>blood in stools</b>, <b>narrow stools</b>, unexplained <b>anemia</b> (depends on tumor location), tender abdomen or abdominal pain, unexplained <b>weight loss</b>, and weakness and fatigue.</li></ul><p class=\"rx-why\"><b>Why not the others: Blood in stools</b> is a warning sign of colon cancer. <b>Narrow stools</b> is a warning sign (narrow, pencil-thin stools from a narrowed lumen). <b>Unexplained weight loss</b> is a warning sign of colon cancer.</p><p class=\"rx-pearl\"><i>Colon cancer warning signs: change in bowel habit, blood or narrow stools, anemia, abdominal pain, weight loss, fatigue.</i></p>",
+  "rx_src": [
+   "abdominal",
+   "constipation",
+   "diagnoses",
+   "differential",
+   "multiple-choice",
+   "pencil-thin",
+   "similarly"
+  ]
+ },
+ "S3G1-4": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Diet</b> — Diet is believed to explain most of the large differences in colon cancer rates between regions.</p><ul><li>Colon cancer rates are high in <b>North America and northern Europe</b>, lower in southern Europe, and much lower in <b>Asia and Africa</b>; <b>environmental factors, particularly dietary patterns, account for most of this marked variation</b>.</li><li><b>Red meat</b> appears to increase risk, but other protein-rich sources probably do not and may even reduce it; dietary fat from sources other than red meat does not appear to increase risk appreciably.</li><li>High intake of <b>vegetables and fruits</b> and avoiding highly refined sugar-containing foods likely reduce risk, although the responsible constituents remain unclear.</li><li><b>Alcohol</b> may raise the risk of distal colorectal cancer (evidence not entirely consistent), especially with a diet low in <b>methionine and folate</b>, suggesting it acts through antagonism of methyl-group metabolism.</li><li>Together with modifiable non-dietary factors such as <b>cigarette smoking</b>, these suggest that the majority of colon cancers are <b>preventable</b> (Dietary factors and risk of colon cancer, PubMed).</li></ul><p class=\"rx-why\"><b>Why not the others: Air pollution</b> is not an established risk factor for colon cancer. <b>Radiation</b> is a risk factor for some cancers, but not the main environmental factor for colon cancer. <b>Occupational exposure</b> is not the main environmental factor; diet explains most of the regional variation.</p><p class=\"rx-pearl\"><i>Main environmental risk for colon cancer: diet (red meat up; vegetables and fruit down).</i></p>",
+  "rx_src": [
+   "antagonism",
+   "appreciably",
+   "avoidance",
+   "cigarette",
+   "colorectum",
+   "consistent",
+   "constituents",
+   "consumption",
+   "differences",
+   "established",
+   "incidence",
+   "influence",
+   "metabolism",
+   "methionine",
+   "methyl-group",
+   "modifiable",
+   "multiple-choice",
+   "non-dietary",
+   "occurrence",
+   "particularly",
+   "preventable",
+   "protein-rich",
+   "responsible",
+   "sugar-containing",
+   "suggesting",
+   "variation",
+   "vegetables"
+  ]
+ },
+ "S3G1-6": {
+  "rx": "<div class=\"rx-note\">The stem says 80%; the samplex rationale (Robbins, p. 299) says acquired APC mutations are found in about 70% of sporadic colon carcinomas. APC is the answer either way. Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>APC gene mutation</b> — Acquired <b>APC</b> mutations start the adenoma–carcinoma sequence in most sporadic colon cancers by letting <b>β-catenin</b> build up.</p><ul><li><b>APC</b> is a tumor suppressor gene that encodes a factor that negatively regulates the <b>WNT pathway</b> in colonic epithelium, by promoting the formation of a complex that degrades β-catenin.</li><li><b>Germline</b> loss-of-function mutations cause <b>familial adenomatous polyposis</b>, an autosomal dominant disorder with thousands of colonic polyps and early-onset colon carcinoma.</li><li>Acquired <b>somatic APC mutations</b> are found in <b>about 70% of sporadic colon carcinomas</b> (Robbins and Cotran Pathologic Basis of Disease, p. 299).</li></ul><p class=\"rx-why\"><b>Why not the others: KRAS mutation</b> occurs later in the adenoma–carcinoma sequence (adenoma growth), in fewer tumors than APC. <b>TP53 mutation</b> comes late, at the change from adenoma to carcinoma. <b>Mismatch repair gene mutation</b> causes the microsatellite instability pathway (Lynch syndrome and about 15% of sporadic cancers), not most cases.</p><p class=\"rx-pearl\"><i>APC (Wnt/β-catenin) mutation: FAP when germline, ~70–80% of sporadic colon cancers when acquired.</i></p>",
+  "rx_src": [
+   "15",
+   "299",
+   "70",
+   "adenomatous",
+   "associated",
+   "autosomal",
+   "carcinoma",
+   "carcinomas",
+   "development",
+   "early-onset",
+   "epithelium",
+   "formation",
+   "instability",
+   "loss-of-function",
+   "mechanism",
+   "microsatellite",
+   "multiple-choice",
+   "mutations",
+   "negatively",
+   "pathologic",
+   "polyposis",
+   "promoting",
+   "rationale",
+   "regulates",
+   "suppressor",
+   "thousands"
+  ]
+ },
+ "S3G1-8": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Obesity</b> — Being <b>overweight</b> is a listed risk factor for colon polyps and colon cancer.</p><ul><li>A <b>colon polyp</b> is a small clump of cells on the lining of the colon. Most are harmless, but over time some can develop into colon cancer, which may be fatal when found late. Anyone can develop colon polyps.</li><li>Risk factors: age <b>50 or older</b>, being <b>overweight</b>, <b>smoking</b>, and a <b>personal or family history</b> of colon polyps or colon cancer.</li></ul><p class=\"rx-why\"><b>Why not the others: High-fiber diet</b> lowers risk. <b>Regular physical activity</b> lowers risk. <b>Aspirin use</b> lowers risk (chemopreventive effect on polyps).</p><p class=\"rx-pearl\"><i>Colon cancer risk: age ≥ 50, obesity, smoking, personal or family history of polyps or colon cancer.</i></p>",
+  "rx_src": [
+   "50",
+   "chemopreventive",
+   "multiple-choice",
+   "overweight"
+  ]
+ },
+ "S3G1-9": {
+  "rx": "<div class=\"rx-note\">Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>Liver</b> — The liver is the most common metastatic site because the colon and rectum drain through the <b>portal vein</b>.</p><ul><li><b>The liver is the most common site of metastasis from CRC</b>, thought to be due to the venous drainage of the colon and rectum.</li><li>About <b>50%</b> of CRC patients develop liver metastasis during the disease, and in metastatic CRC the liver is the <b>only</b> organ involved in about <b>one-third</b>.</li><li>In a retrospective analysis of 780 patients with liver-only metastases (resectable and non-resectable), median overall survival was <b>22.8 months</b>; prognosis depends on the <b>resectability</b> of the metastases.</li><li>Source: Vatandoust S, Price TJ, Karapetis CS. Colorectal cancer: metastases to a single organ. World J Gastroenterol. 2015;21(41):11767-76. doi: 10.3748/wjg.v21.i41.11767. PMID: 26557001.</li></ul><p class=\"rx-why\"><b>Why not the others: Lung</b> is the second most common site; rectal cancer can reach it directly through systemic veins. <b>Bone</b> is a less common site of colorectal metastasis. <b>Brain</b> is a rare site of colorectal metastasis.</p><p class=\"rx-pearl\"><i>Colorectal cancer metastasizes first to the liver (portal drainage); ~50% develop liver metastases.</i></p>",
+  "rx_src": [
+   "10.3748",
+   "11767",
+   "2015",
+   "21",
+   "22.8",
+   "26557001",
+   "41",
+   "41.11767",
+   "4631975",
+   "50",
+   "7",
+   "76",
+   "780",
+   "approximately",
+   "depending",
+   "different",
+   "gastroenterol",
+   "including",
+   "karapetis",
+   "liver-only",
+   "metastases",
+   "metastasizes",
+   "metastatic",
+   "multiple-choice",
+   "non-resectable",
+   "one-third",
+   "prognoses",
+   "resectability",
+   "resectable",
+   "retrospective",
+   "vatandoust"
+  ]
+ },
+ "S3G1-10": {
+  "rx": "<div class=\"rx-warn\">⚠ The Shift 03 paper printed no answer for this item. The key (FIT once a year) was written for the bank from its rationale: guaiac FOBT and FIT are yearly, FIT-DNA every 3 years. Choices written for this bank: the source printed only the answer, so the other three choices were added to make this a multiple-choice question.</div><p class=\"rx-star\">★ <b>The FIT uses antibodies to detect blood in the stool and is done once a year</b> — The <b>fecal immunochemical test</b> (FIT) detects human hemoglobin with antibodies and is repeated <b>every year</b>.</p><div class=\"rx-tbl\"><table><thead><tr><th>Test</th><th>How it works</th><th>How often</th></tr></thead><tbody><tr><td><b>Guaiac FOBT</b></td><td>Chemical guaiac detects blood; stool collected at home with a stick or brush, kit returned to a lab</td><td><b>Once a year</b></td></tr><tr><td><b>FIT</b></td><td><b>Antibodies</b> detect blood; done the same way as gFOBT</td><td><b>Once a year</b></td></tr><tr><td><b>FIT-DNA</b> (stool DNA)</td><td>FIT plus a test for <b>altered DNA</b>; an entire bowel movement is sent to a lab</td><td><b>Every 3 years</b></td></tr><tr><td><b>Flexible sigmoidoscopy</b></td><td>Short, thin, flexible, lighted tube; checks the rectum and <b>lower third</b> of the colon</td><td><b>Every 5 years</b>, or every 10 years with a yearly FIT</td></tr><tr><td><b>Colonoscopy</b></td><td>Longer tube; checks the <b>entire colon</b>, removes most polyps and some cancers; follow-up for any abnormal screening test</td><td><b>Every 10 years</b> (not at increased risk)</td></tr><tr><td><b>CT colonography</b> (virtual colonoscopy)</td><td>X-rays and computers image the entire colon</td><td><b>Every 5 years</b></td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: The guaiac FOBT is done once every 10 years</b> is false: guaiac FOBT is done once a year; every 10 years is the interval for colonoscopy. <b>The FIT-DNA test is done every month</b> is false: it is done once every 3 years. <b>Stool tests require bowel preparation</b> is false: stool tests need no bowel preparation; colonoscopy does.</p><p class=\"rx-pearl\"><i>gFOBT and FIT: yearly; FIT-DNA: every 3 years; no bowel prep for stool tests.</i></p>",
+  "rx_src": [
+   "03",
+   "3",
+   "5",
+   "colonography",
+   "colonoscopy",
+   "computers",
+   "displayed",
+   "follow-up",
+   "guaiac-based",
+   "healthcare",
+   "hemoglobin",
+   "immunochemical",
+   "increased",
+   "multiple-choice",
+   "rationale",
+   "screening",
+   "sigmoidoscopy",
+   "tomography"
+  ]
+ }
+}

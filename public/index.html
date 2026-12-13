@@ -1683,6 +1683,7 @@ return {
 <script src="data/epi.js?v=20261211c"></script>
 <script src="data/micro.js?v=20261209e"></script>
 <script src="data/med1.js?v=20261209b"></script>
+<script src="data/mpprc.js?v=20261213a"></script>
 <script><!-- DATA MODULARIZED -->
 /* ================================================================
    CLOUD SYNC — progress follows you across devices (Cloudflare D1)
@@ -1950,7 +1951,8 @@ const SUBJECTS={
   epi:   {name:"Clinical Epidemiology", icon:"📊", color:"#0369a1", desc:"Biostatistics, study designs & diagnostic test appraisal"},
   ethics:{name:"Ethics",                icon:"⚖️", color:"#4d7c0f", desc:"Bioethical principles, informed consent & medico-legal issues"},
   micro: {name:"Microbiology",          icon:"🦠", color:"#be123c", desc:"Bacteriology, virology, mycology & antimicrobials"},
-  para:  {name:"Parasitology",          icon:"🪱", color:"#7e22ce", desc:"Protozoa, helminths & arthropods of medical importance"}
+  para:  {name:"Parasitology",          icon:"🪱", color:"#7e22ce", desc:"Protozoa, helminths & arthropods of medical importance"},
+  mpprc: {name:"MPPRC",                 icon:"🩺", color:"#0f766e", desc:"Integrated clinical cases · dyspnea, cough, abdominal pain, jaundice, diarrhea, chest pain, colorectal cancer"}
 };
 /* subjects are listed alphabetically everywhere (home, Anki deck list, pickers, My Progress) — user, 2026-12-08 */
 Object.keys(SUBJECTS).sort((a,b)=>SUBJECTS[a].name.localeCompare(SUBJECTS[b].name)).forEach(k=>{const v=SUBJECTS[k];delete SUBJECTS[k];SUBJECTS[k]=v;});
@@ -2682,6 +2684,10 @@ const EXAMS={
     desc:"Chest pain features (cardiac vs non-cardiac) · Heart failure signs · Paroxysmal nocturnal dyspnea · Edema · Situational syncope · Costochondritis",
     tags:["samplex", "2nd shifting exam", "asked once"],
     data:rawBank("MED1_SX14_ONCE_RAW").map(toQ)},
+  "mpprc-sx-2ndshifting-all":{subject:"mpprc",category:"mpprc-sx-2ndshifting",icon:"⭐",cls:"sec-amber",title:"2nd Shifting Exam — Pooled Samplex",short:"MPPRC 2nd Shifting Samplex",
+    desc:"Dyspnea · Cough & Tuberculosis · Abdominal Pain · Jaundice & Pancreatobiliary · Diarrhea · Chest Pain, Edema & Heart Failure · Colorectal Cancer · Set B & Set D 2024–25, AY 2020–21, batch 2025 Shift 03",
+    tags:["mpprc", "samplex", "2nd shifting exam", "pooled", "dyspnea", "copd", "asthma", "emphysema", "cough", "tuberculosis", "tb", "hiv", "abdominal pain", "peptic ulcer", "cholecystitis", "pancreatitis", "jaundice", "bilirubin", "hepatitis", "pancreatic cancer", "diarrhea", "dehydration", "amoebiasis", "chest pain", "acute coronary syndrome", "mi", "heart failure", "edema", "framingham", "bnp", "colorectal cancer", "colon cancer", "screening"],
+    data:rawBank("MPPRC_SX2_RAW").map(toQ)},
 };
 validateBank();
 EXAMS["ane-mega"]={subject:"ane",category:"ane-practice",icon:"🔥",cls:"sec-amber",title:"MEGA Exam — All ANE Topics",short:"ANE Mega",
@@ -2823,6 +2829,12 @@ const CATEGORIES={
     desc:"Lecture-based practice exams · 07 Intestinal Cestodes · 08 Intestinal Amoeba · 09 Ciliates and Flagellates · 10 Coccidian Parasites · 11 Leishmania & Trypanosoma · 12 Plasmodium"},
   "para-samplex":{subject:"para",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past exam questions by topic"},
+  "mpprc-practice":{subject:"mpprc",fixed:true,icon:"📝",color:"#0f766e",cls:"sec-rose",title:"Lecture Exams",
+    desc:"Lecture-based practice exams"},
+  "mpprc-samplex":{subject:"mpprc",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
+    desc:"Past-exam samplexes · 2nd Shifting Exam"},
+  "mpprc-sx-2ndshifting":{subject:"mpprc",parent:"mpprc-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
+    desc:"Dyspnea · Cough & Tuberculosis · Abdominal Pain · Jaundice & Pancreatobiliary · Diarrhea · Chest Pain, Edema & Heart Failure · Colorectal Cancer"},
   "para-practicals":{subject:"para",fixed:true,icon:"🔬",color:"#0f766e",cls:"sec-teal",title:"Practicals",
     desc:"Practical-exam reviewers · 2nd Practicals"},
   "patho-prac2":{subject:"patho",parent:"patho-practicals",icon:"🧫",color:"#0f766e",cls:"sec-teal",title:"Practicals 2",
