@@ -2,9 +2,11 @@
    - data/*.js (versioned with ?v=): cache-first, so bump ?v= in index.html after editing a data file.
    - img/*: served from the cache instantly, refreshed in the background (stale-while-revalidate),
      so a photo you've seen once never waits on the network again.
-   - everything else: network-first, falling back to the cache when offline. */
+   - everything else: network-first, falling back to the cache when offline or when the network
+     takes longer than NET_WAIT (so weak Wi-Fi doesn't leave the app hanging). */
 const CACHE = "medrev-shell-v1";
 const IMG = "medrev-img-v1";
+const NET_WAIT = 3000;   /* ms to wait for the network before showing the saved page */
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -42,8 +44,20 @@ self.addEventListener("fetch", e => {
     })));
     return;
   }
-  e.respondWith(fetch(req).then(res => {
+  /* network first, but don't hang on weak Wi-Fi: after NET_WAIT ms the saved copy is shown
+     (the network answer still lands in the cache for next time) */
+  const net = fetch(req).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     return res;
-  }).catch(() => caches.match(req).then(h => h || caches.match("index.html"))));
+  });
+  const saved = () => caches.match(req).then(h => h || (req.mode === "navigate" ? caches.match("index.html") : undefined));
+  e.respondWith((async () => {
+    try {
+      const res = await Promise.race([net, new Promise(r => setTimeout(r, NET_WAIT))]);
+      if (res) return res;
+    } catch (err) { /* offline or failed: use the saved copy */ }
+    const hit = await saved();
+    if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+    return net;   /* nothing saved yet: keep waiting for the network */
+  })());
 });
