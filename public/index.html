@@ -1676,7 +1676,7 @@ return {
 })();
 </script>
 <script src="data/ane.js?v=20261211a"></script>
-<script src="data/patho.js?v=20261213g"></script>
+<script src="data/patho.js?v=20261213h"></script>
 <script src="data/surg.js?v=20261210q"></script>
 <script src="data/pharma.js?v=20261213a"></script>
 <script src="data/para.js?v=20261207f"></script>
@@ -1978,6 +1978,7 @@ const toQ=r=>{
   if(tier[0]!=="L"&&tier[0]!=="H")BANK_ISSUES.push('unknown tier "'+(r&&r[0])+'" (treated as HOTS): '+String((r&&r[1])||"").slice(0,70));
   const q={t:tier[0]==="L"?"LOTS":"HOTS",q:r&&r[1],o:r&&r[2],a:r&&r[3],e:r&&r[4],img:(r&&r[5])||""};
   const x=r&&r[6];   /* optional 7th element → image-identification item (practicals): {pics, acc, rej} */
+  if(x&&typeof x.k==="string"&&x.k)q.k=x.k;   /* progress key: the hash of the wording a reworded question had, so progress, Anki and weak spots stay with it (see qKey) */
   if(x&&Array.isArray(x.pics)&&x.mc){q.pics=x.pics;q.fig=true;if(Array.isArray(x.caps))q.caps=x.caps;}   /* photo MCQ: {pics, caps, mc:true} → photo on the question, normal multiple choice */
   else if(x&&Array.isArray(x.pics)){q.kind="id";q.pics=x.pics;q.acc=Array.isArray(x.acc)?x.acc:[];q.rej=Array.isArray(x.rej)?x.rej:[];if(Array.isArray(x.caps))q.caps=x.caps;if(Array.isArray(x.parts))q.parts=x.parts;if(x.after)q.after=true;if(x.tbl)q.tbl=x.tbl;}
   return q;
@@ -3456,7 +3457,7 @@ function markTerms(html,terms){
 let QS_LAST={q:"",hits:[]};
 function quizSearchHits(){   /* "Quiz me on these": the matching questions as a custom block (Tutor mode) */
   const {q,hits}=QS_LAST;if(!hits.length)return;
-  const items=shuffleArr(hits.map(r=>{const src=EXAMS[r.id].data[r.i];return Object.assign({},src,{_r:src._r||[r.id,r.i,qHash(src.q)]});}));
+  const items=shuffleArr(hits.map(r=>{const src=EXAMS[r.id].data[r.i];return Object.assign({},src,{_r:src._r||[r.id,r.i,qKey(src)]});}));
   const title="Search: "+q.slice(0,40);
   EXAMS["custom-block"]={...CUSTOM_SUB,title,short:title,icon:"🔍",data:items};
   clearAtt("custom-block");
@@ -3510,8 +3511,9 @@ const shuffleArr=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Mat
 /* An in-progress attempt is saved as references to the question bank ([examId, index, hash] + option permutation),
    NOT as copies of every question. Resuming therefore always shows the current text/answer key from data/*.js. */
 const qHash=t=>{let h=5381;t=String(t||"");for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36);};
+const qKey=q=>(q&&q.k)||qHash(q&&q.q);   /* a question's progress key: its stored key (k) when its wording was edited later, else the hash of its wording */
 /* every bank question gets its canonical reference once, so questions reused by a MEGA exam are tracked under their SOURCE exam (no duplicate weak spots) */
-for(const [id,e] of Object.entries(EXAMS)){if(e.mixed)continue;e.data.forEach((q,i)=>{if(!q._r)q._r=[id,i,qHash(q.q)];});}
+for(const [id,e] of Object.entries(EXAMS)){if(e.mixed)continue;e.data.forEach((q,i)=>{if(!q._r)q._r=[id,i,qKey(q)];});}
 /* choices that refer to each other must keep their order when "Shuffle Choices" is on */
 const LOCKED_CHOICE=/\b(all|none|both|any|neither)\b.*\b(above|these)\b|^\s*(both\s+)?([a-e]|i{1,3}|iv|v|\d)\s*(,|and|&|\+)\s*([a-e]|i{1,3}|iv|v|\d)\b/i;
 const canShuffle=q=>!(q.o.length===2&&/^true$/i.test(String(q.o[0]).trim())&&/^false$/i.test(String(q.o[1]).trim()))&&!q.o.some(o=>LOCKED_CHOICE.test(String(o)));   /* True/False items keep True first */
@@ -3525,8 +3527,8 @@ function mkItem(src,ref,perm){ /* display item from a bank question; perm[k] = o
 function resolveRef(ref){ /* [examId, idx, hash] → bank question, tolerant of inserted/removed/edited questions */
   const ex=ref&&EXAMS[ref[0]];if(!ex)return null;
   const d=ex.data,i=ref[1];
-  if(d[i]&&qHash(d[i].q)===ref[2])return d[i];
-  const j=d.findIndex(x=>qHash(x.q)===ref[2]);
+  if(d[i]&&qKey(d[i])===ref[2])return d[i];
+  const j=d.findIndex(x=>qKey(x)===ref[2]);
   if(j>=0)return d[j];
   if(ex.rev)return null;                   /* restructured bank: positions moved, so only an exact text match counts */
   return d[i]||null;                       /* text was edited in place → trust the index */
@@ -3554,7 +3556,7 @@ function buildItems(id,opts){
   const src=EXAMS[id].data.map((q,i)=>({q,i}));
   const order=opts.shuffleQ?shuffleArr(src):src;
   return order.map(({q,i})=>{
-    const ref=q._r||[id,i,qHash(q.q)];
+    const ref=q._r||[id,i,qKey(q)];
     const perm=(opts.shuffleO&&canShuffle(q))?shuffleArr(q.o.map((_,k)=>k)):null;
     return mkItem(q,ref,perm);
   });
@@ -3568,7 +3570,7 @@ function fresh(id,opts){
     elapsed:0,tid:null,done:false,filter:"all",last:null,best:null};
 }
 function restoreSession(id, sv){
-  const fallbackData = (EXAMS[id] && Array.isArray(EXAMS[id].data)) ? EXAMS[id].data.map((q,i)=>mkItem(q,q._r||[id,i,qHash(q.q)],null)) : [];
+  const fallbackData = (EXAMS[id] && Array.isArray(EXAMS[id].data)) ? EXAMS[id].data.map((q,i)=>mkItem(q,q._r||[id,i,qKey(q)],null)) : [];
   const items = restoreItems(sv.items) || fallbackData;
   const m = sv.mode || "tutor";
   LAUNCH[id] = { mode: m, shuffleQ: !!sv.shuffleQ, shuffleO: !!sv.shuffleO };
@@ -3883,7 +3885,7 @@ function launchCustomBlock(title){ /* assemble the pool, register a scratch exam
     if(!customSel.has(id))continue;
     for(const [qi,q] of e.data.entries()){
       if(customTier!=="all"&&q.t!==(customTier==="LOTS"?"LOTS":"HOTS"))continue;
-      pool.push(Object.assign({},q,{_r:q._r||[id,qi,qHash(q.q)]}));
+      pool.push(Object.assign({},q,{_r:q._r||[id,qi,qKey(q)]}));
     }
   }
   if(!pool.length){showToast("😕 No questions match those exams + question type. Try another combo.");return;}
@@ -5345,7 +5347,7 @@ function srsFind(cards,ref){ /* → [key, card]; falls back to the same question
   return [k,null];
 }
 function srsSet(cards,ref,c){const [old]=srsFind(cards,ref),k=cardKeyOf(ref);if(old!==k&&cards[old])cards[old]={s:0,u:c.u||Date.now()};cards[k]=c;}
-const srsRefOf=(id,q,i)=>q._r||[id,i,qHash(q.q)];
+const srsRefOf=(id,q,i)=>q._r||[id,i,qKey(q)];
 function srsSchedule(c0,g,now,preview){ /* g: 1 Again · 2 Hard · 3 Good · 4 Easy → the card's next state */
   const P=SRS_P,c=(c0&&c0.s)?{...c0}:{s:0,i:0,e:P.ease0,st:0,l:0,r:(c0&&c0.r)||0};
   if(c0&&c0.x)c.x=1;delete c.b;
