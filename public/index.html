@@ -1699,19 +1699,21 @@ function syncThen(fn,minDelay){   /* used before a reload: give pending changes 
   const up=syncCfg()?Promise.race([syncNow({pushOnly:true}),new Promise(r=>setTimeout(r,3000))]):Promise.resolve();
   Promise.all([wait,up]).then(fn,fn);
 }
-function onRemoteChange(changed){
+function onRemoteChange(changed,tab){   /* tab: the change came from another tab of this browser, not another device */
   if(changed.has("medrev-launch"))loadLaunch();
   if(ANKI.active)return;                         /* Anki session reads the schedule fresh for every card */
   for(const sid of Object.keys(SCRATCH))   /* custom/weak blocks rebuild from the synced attempt */
     if(changed.has(ATT(sid))&&!(E.id===sid&&E.done))delete EXAMS[sid];
+  const where=tab?"in another tab":"on your other device";
   if(E.id&&!E.done){
     if(!changed.has(ATT(E.id)))return;           /* never disturb the exam you're answering */
     const id=E.id;E.id=null;
-    if(getAtt(id)){route();showToast("☁️ Picked up where you left off on your other device");}
-    else{const back=examBack(EXAMS[id]);location.hash=back.href;showToast("☁️ You finished this exam on another device");}
+    if(getAtt(id)){route();showToast("☁️ Picked up where you left off "+where);}
+    else{const back=examBack(EXAMS[id]);location.hash=back.href;showToast("☁️ You finished or cleared this exam "+where);}
     return;
   }
   if(E.id&&E.done)return;                        /* leave a results page alone */
+  if(tab)return;                                 /* other pages: the home list refreshes itself (see the storage listener) */
   const y=window.scrollY;route();window.scrollTo({top:y});
   showToast("☁️ Synced progress from your other device");
 }
@@ -2772,10 +2774,22 @@ const getAtt=id=>{try{const d=JSON.parse(localStorage.getItem(ATT(id)));if(d&&Ar
 /* "started" = they actually got into the exam: answered, marked something, or moved past the first question */
 const attStarted=d=>!!d&&Array.isArray(d.answers)&&(d.answers.some(a=>a!==null)||(d.cur||0)>0||(Array.isArray(d.flags)&&d.flags.some(Boolean))||!!(d.elim&&Object.keys(d.elim).length)||!!(d.typed&&Object.keys(d.typed).length)||!!(d.clue&&Object.keys(d.clue).length));
 const attAt=d=>(d&&d.cur||0)+1;   /* 1-based question they left off on */
+const parseAtt=s=>{try{const d=JSON.parse(s);return(d&&typeof d==="object")?d:null}catch(e){return null}};
+/* what you did in an attempt — everything except the clock (ts, elapsed) */
+const attSig=d=>d?JSON.stringify([d.cur||0,d.answers,d.flags,d.elim||{},d.typed||{},d.clue||{},d.mode,d.isMissedRun||false,d.items]):"";
+/* the "unfinished exams" list: every exam with a started attempt, most recently worked on first.
+   Keyed by exam id (never by folder), so moving an exam into another folder keeps its place here. */
+const unfinishedList=()=>Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>attStarted(x.att))
+  .sort((x,y)=>(y.att.ts||0)-(x.att.ts||0));
+let HOME_REST=[];   /* ids shown in the "Also unfinished" list right now (Clear all clears exactly these) */
 const scratchTtl=id=>isScratch(id)&&EXAMS[id]?{ttl:{title:EXAMS[id].title,short:EXAMS[id].short,icon:EXAMS[id].icon}}:{};   /* custom/high-yield blocks are built at runtime — remember their name so a reload keeps it */
 const saveAtt=()=>{if(!E.id)return;try{
   const rec={id:E.id,rev:curRev(E.id),ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),...scratchTtl(E.id)};
   if(!attStarted(rec)){localStorage.removeItem(ATT(E.id));return;}   /* opened and left untouched: leave no orphan record to sync */
+  /* ts = when you last actually did something (answered, moved, flagged…). An exam just sitting open in a tab
+     (timer ticks, tab hidden/closed, leaving the page) keeps its old time, so it doesn't jump to the top of the list */
+  const prev=parseAtt(localStorage.getItem(ATT(E.id)));
+  if(prev&&prev.ts&&attSig(prev)===attSig(JSON.parse(JSON.stringify(rec))))rec.ts=prev.ts;
   localStorage.setItem(ATT(E.id),JSON.stringify(rec));
 }catch(e){storageWarn();}};
 const clearAtt=id=>{try{localStorage.removeItem(ATT(id))}catch(e){}};
@@ -3769,8 +3783,7 @@ function todayHTML(prog){
 function renderHome(){
   const officialExams=Object.entries(EXAMS).filter(([id,e])=>!isScratch(id)&&!e.mixed);
   const weakCount=weakList().length;
-  const prog=Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>attStarted(x.att))
-    .sort((x,y)=>(y.att.ts||0)-(x.att.ts||0));   /* most recently touched first */
+  const prog=unfinishedList();   /* most recently worked on first */
   const hasExams=k=>Object.values(EXAMS).some(e=>e.subject===k&&!e.mixed);
   const subCard=([k,s])=>{
     const exsAll=Object.entries(EXAMS).filter(([,e])=>e.subject===k);
@@ -3804,6 +3817,7 @@ function renderHome(){
       <p class="soon-line"><span>Coming soon:</span>${soon.map(([k,s])=>`<a class="soon-link" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}">${s.name}</a>`).join("")}</p>
     </div>`:"";
   const rest=prog.slice(1);   /* the most recent one already sits in the blue "Pick up where you left off" box */
+  HOME_REST=rest.map(x=>x.id);
   app.classList.toggle("wide",rest.length>0);
   app.innerHTML=`
   <div class="home-grid ${rest.length?"has-side":""}"><div class="home-main">
@@ -3910,7 +3924,9 @@ function bindResumeClear(){
     keepForUndo("Cleared "+(ex?ex.short||ex.title:"attempt"),[ATT(b.dataset.clear)]);
     discardAttempt(b.dataset.clear);renderHome();showUndoBar();}));
   app.querySelectorAll("[data-clear-all]").forEach(all=>all.onclick=()=>armTap(all,"⚠️ Tap again",()=>{
-    const ids=Object.keys(EXAMS).filter(id=>{const a=getAtt(id);return a&&a.answers.some(x=>x!==null);});
+    /* exactly the exams in this list: not the one in the blue "Pick up where you left off" box,
+       and including attempts with nothing answered yet ("left off on Q3"), which the old check skipped */
+    const ids=HOME_REST.filter(id=>EXAMS[id]&&attStarted(getAtt(id)));
     keepForUndo("Cleared "+ids.length+" unfinished exam"+(ids.length===1?"":"s"),ids.map(ATT));
     ids.forEach(discardAttempt);renderHome();showUndoBar();}));
   app.querySelectorAll("[data-cont-more]").forEach(b=>b.onclick=()=>{CONT_ALL=!CONT_ALL;const y=window.scrollY;renderHome();window.scrollTo({top:y});});
@@ -5594,6 +5610,18 @@ try{
 }catch(e){}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&E.id&&!E.done)saveAtt();});  /* mobile may kill a hidden tab */
 window.addEventListener("pagehide",()=>{if(E.id&&!E.done)saveAtt();});
+/* Two tabs of the site open: when one tab answers, finishes or clears an exam, the other must not keep an old copy
+   in memory, or its next save (every few seconds, or when the tab is hidden/closed) writes that old copy back —
+   bringing back an exam you finished or cleared, or rolling back the one you're working on. */
+window.addEventListener("storage",e=>{
+  if(e.storageArea!==_store||!e.key||e.key.indexOf("medrev-att-")!==0)return;
+  if(attSig(parseAtt(e.oldValue))===attSig(parseAtt(e.newValue))&&(e.oldValue===null)===(e.newValue===null))return;   /* only the clock moved */
+  const id=e.key.slice(11);
+  if(E.id===id&&!E.done){onRemoteChange(new Set([e.key]),true);return;}
+  const h=location.hash||"#/";
+  if(isScratch(id)&&E.id!==id)delete EXAMS[id];   /* a custom/weak block rebuilt in the other tab: rebuild it from storage */
+  if(!E.id&&(h==="#/"||h==="#"||h==="")){const y=window.scrollY;route();window.scrollTo({top:y});}
+});
 document.querySelectorAll(".overlay .modal").forEach(m=>{
   m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
   const h=m.querySelector("h3");if(h)m.setAttribute("aria-label",h.textContent.replace(/[^\w\s&-]/g,"").trim());
