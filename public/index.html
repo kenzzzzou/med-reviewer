@@ -211,13 +211,11 @@
   .tl-prof{border-color:#8fcfc7;background:#f2faf9}[data-theme="dark"] .tl-prof{border-color:var(--teal-b);background:transparent}
   .tl-gap{border-color:#f3a3b5;background:#fff5f7}[data-theme="dark"] .tl-gap{border-color:var(--rose-b);background:transparent}
   .tl-one .tl-row{grid-template-columns:minmax(0,1fr) 300px}
-  .tl-three .tl-row{grid-template-columns:minmax(0,1fr) 196px 196px 126px}   /* topic · Exam 1 · Exam 2 · Both (a small button) */
-  .tl-bp{justify-self:center;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid #9ec5f5;background:#f3f8ff;color:var(--blue-d);font:inherit;font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;text-decoration:none;transition:.15s}
-  .tl-bp small{font-size:11.5px;font-weight:500;color:var(--muted)}.tl-bp.tl-on{border-color:var(--blue);background:var(--blue-l)}.tl-bp.tl-on small{color:var(--blue-d);font-weight:600}
+  .tl-th{display:flex;align-items:center;gap:8px;min-width:0}.tl-th .tl-topic{flex:1 1 auto}   /* topic cell: name, then the tiny Both chip at its right end */
+  .tl-bp{flex:none;display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:999px;border:1px solid #c7dcf7;background:#f3f8ff;color:var(--blue-d);font:inherit;font-size:11.5px;font-weight:650;white-space:nowrap;cursor:pointer;text-decoration:none;transition:.15s}
+  .tl-bp.tl-on{border-color:var(--blue);background:var(--blue-l)}
   @media (hover:hover){.tl-bp:hover{border-color:var(--blue);background:var(--blue-l)}}
   [data-theme="dark"] .tl-bp{border-color:var(--blue);background:transparent;color:var(--ink)}
-  .tl-bp-none{justify-self:center;color:var(--muted)}
-  .tl-th{display:contents}.tl-th .tl-bp,.tl-th .tl-bp-none{order:9}   /* desktop: topic and pill are plain grid cells; the pill goes last (4th column) */
   .tl-ex.tl-on{border-color:var(--blue);background:var(--blue-l)}
   .tl-s b.sc-hi{color:var(--green)}.tl-s b.sc-mid{color:#d97706}.tl-s b.sc-lo{color:var(--red)}
   .tl-k{font-size:13px;font-weight:700}.tl-s{font-size:12px;color:var(--muted)}.tl-on .tl-s{color:var(--blue-d);font-weight:600}
@@ -227,11 +225,9 @@
     .tl-row{grid-template-columns:1fr 1fr;row-gap:8px;padding:12px}
     .tl-topic{grid-column:1/-1}
     .tl-one .tl-row{grid-template-columns:1fr}
-    .tl-three .tl-row{grid-template-columns:1fr 1fr}
     .tl-ex{padding:7px 10px}
-    .tl-th{display:flex;align-items:center;gap:8px;grid-column:1/-1;min-width:0}.tl-th .tl-topic{flex:1 1 auto}
-    .tl-th .tl-bp{flex:none}   /* phone: Both is a small pill beside the topic name, so rows don't get taller */
-    .tl-three .tl-bp-none{display:none}
+    .tl-th{grid-column:1/-1}
+    .tl-bp{height:32px;padding:0 11px;font-size:12px}   /* phone: still easy to tap */
   }
   .hycard .hy-b{padding:9px 16px;font-size:14px;margin:0;white-space:nowrap}
   @media(max-width:700px){.hycard{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}.hy-btns .hy-b{flex:1 1 0;padding:9px 6px;justify-content:center}}
@@ -4565,11 +4561,11 @@ function creditBoth(){
   }
 }
 function tlBothHTML(id){ /* the Both column: a small pill, not a full exam card (user, 2026-12-13) */
-  if(!id)return `<span class="tl-bp-none" title="This topic has only one exam">—</span>`;
+  if(!id)return "";
   const e=EXAMS[id],att=getAtt(id),b=getBest(id),n=e.data.length,inProg=attStarted(att),done=inProg?att.answers.filter(a=>a!==null).length:0;
   const st=inProg?`Resume ${done?done+"/"+n:"Q"+attAt(att)}`:b?`${b.pct}%`:`${n} Q`;
-  const tip=`Exam 1 + Exam 2 together · ${n} questions · your answers also count toward each exam${!inProg&&b?" · best "+b.pct+"%, tap to retake":""}`;
-  const inner=inProg?`🔀 ${st}`:`🔀 Both <small>${st}</small>`;   /* in progress: "🔀 Resume 12/63" (keeps the pill small) */
+  const tip=`${inProg?"Resume ":"Start "}Exam 1 + Exam 2 together · ${n} questions${inProg?" · "+st:""} · your answers also count toward each exam${!inProg&&b?" · best "+b.pct+"%":""}`;
+  const inner=inProg?`🔀 ${done?done+"/"+n:"Resume"}`:"🔀 Both";   /* just a chip; counts and scores are in the tooltip (user: "SMALLER") */
   return inProg?`<a class="tl-bp tl-on" href="#/exam/${id}" title="${tip}">${inner}</a>`
                :`<button class="tl-bp" data-new="${id}" data-keep="1" title="${tip}" aria-label="Start both exams, ${n} questions">${inner}</button>`;
 }
@@ -4593,15 +4589,15 @@ function topicListHTML(k,cat,tr){
   const two=rows.some(r=>r.two);   /* a column no topic has an exam in is left out, not shown as a row of dashes (user, 2026-12-13) */
   const both=two&&rows.some(r=>bothOf(r.t));   /* third column: both exams of the topic in one sitting (user, 2026-12-13) */
   return `<div class="search-sec"><h3 class="sect-h">Topics</h3>${sessionBarHTML(ids)}
-    <div class="tlist${two?"":" tl-one"}${both?" tl-three":""}">
-      <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span>${two?`<span>${K.hb}</span>`:""}${both?`<span style="text-align:center">Both</span>`:""}</div>
+    <div class="tlist${two?"":" tl-one"}">
+      <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span>${two?`<span>${K.hb}</span>`:""}</div>
       ${rows.map(({t,one,two:r2})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/),
           items=[one,r2].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[one,r2].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
-        return `<div class="tl-row">${both?`<div class="tl-th">`:""}
+        return `<div class="tl-row"><div class="tl-th">
           <a class="tl-topic" href="#/s/${k}/${t}" title="Open this topic: its description, Anki mode and custom review">
             <span class="tl-num" style="background:${c.color||SUBJECTS[k].color}">${m?m[1]:c.icon}</span>
             <span class="tl-name"><b>${esc(m?m[2]:c.title)}</b><small>${nf(items)} items${due?` · <span class="tl-due">${nf(due)} due in Anki</span>`:""}</small></span></a>
-          ${both?tlExamHTML(bothOf(t),"both",K)+`</div>`:""}${tlExamHTML(one,"one",K)}${two?tlExamHTML(r2,"two",K):""}</div>`;}).join("")}
+          ${both?tlExamHTML(bothOf(t),"both",K):""}</div>${tlExamHTML(one,"one",K)}${two?tlExamHTML(r2,"two",K):""}</div>`;}).join("")}
     </div></div>`;
 }
 function catCardHTML(k,id,c){ /* folder card · counts include the exams in its sub-folders */
