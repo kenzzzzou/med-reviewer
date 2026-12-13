@@ -897,7 +897,7 @@ try{
 <script src="data/ane.js?v=20261211a"></script>
 <script src="data/patho.js?v=20261213a"></script>
 <script src="data/surg.js?v=20261210q"></script>
-<script src="data/pharma.js?v=20261031b"></script>
+<script src="data/pharma.js?v=20261213a"></script>
 <script src="data/para.js?v=20261207f"></script>
 <script src="data/epi.js?v=20261211c"></script>
 <script src="data/micro.js?v=20261209e"></script>
@@ -1992,6 +1992,78 @@ const EXAMS={
     desc:"Histamine, H1/H2 blockers, serotonin receptor modulators, eicosanoids, and NSAIDs",
     tags:["pharmacology","pharma","autacoids","histamine","serotonin","prostaglandins","nsaids","leukotrienes","ergot"],
     data:rawBank("AUTACOIDS_RAW").map(toQ)},
+  "pharma-sx09-hy":{subject:"pharma",category:"pharma-sx09",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Respiratory Drugs Samplex · Exam 1",
+    desc:"Drug interactions in asthma therapy · Biomarker-guided biologics · SABA vs LABA · Montelukast · Inhaler technique · Theophylline toxicity",
+    tags:["respiratory", "asthma", "copd", "salbutamol", "salmeterol", "formoterol", "olodaterol", "ipratropium", "tiotropium", "theophylline", "montelukast", "omalizumab", "mepolizumab", "reslizumab", "dupilumab", "inhaled corticosteroids", "codeine", "dextromethorphan", "acetylcysteine", "guaifenesin", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PHARMA_SX09_HY_RAW").map(toQ)},
+  "pharma-sx09-once":{subject:"pharma",category:"pharma-sx09",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Respiratory Drugs Samplex · Exam 2",
+    desc:"Antitussives, mucolytics & expectorants · SAMA vs LAMA · Sympathomimetic SAR · Receptor affinities · Hyperkalemia & β2 agonists · Zileuton",
+    tags:["respiratory", "asthma", "copd", "salbutamol", "salmeterol", "formoterol", "olodaterol", "ipratropium", "tiotropium", "theophylline", "montelukast", "omalizumab", "mepolizumab", "reslizumab", "dupilumab", "inhaled corticosteroids", "codeine", "dextromethorphan", "acetylcysteine", "guaifenesin", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PHARMA_SX09_ONCE_RAW").map(toQ)},
+  "pharma-sx10-1-hy":{subject:"pharma",category:"pharma-sx10-1",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Corticosteroids Samplex · Exam 1",
+    desc:"Steroid dose equivalence · Antenatal betamethasone · Fludrocortisone structure · Ketoconazole & metyrapone · Glucocorticoid mechanisms",
+    tags:["corticosteroids", "glucocorticoids", "prednisone", "methylprednisolone", "dexamethasone", "hydrocortisone", "fludrocortisone", "betamethasone", "cushing", "ketoconazole", "metyrapone", "mifepristone", "etomidate", "aminoglutethimide", "spironolactone", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PHARMA_SX10_1_HY_RAW").map(toQ)},
+  "pharma-sx10-1-once":{subject:"pharma",category:"pharma-sx10-1",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Corticosteroids Samplex · Exam 2",
+    desc:"Half-life & potency comparisons · Dexamethasone for cerebral edema · Adverse effects of chronic use · Cushing syndrome drugs · HPA suppression",
+    tags:["corticosteroids", "glucocorticoids", "prednisone", "methylprednisolone", "dexamethasone", "hydrocortisone", "fludrocortisone", "betamethasone", "cushing", "ketoconazole", "metyrapone", "mifepristone", "etomidate", "aminoglutethimide", "spironolactone", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PHARMA_SX10_1_ONCE_RAW").map(toQ)},
+  "pharma-sx10-2-hy":{subject:"pharma",category:"pharma-sx10-2",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"DMARDs Samplex · Exam 1",
+    desc:"Abatacept · Tocilizumab · Monitoring of anti-TNF biologics",
+    tags:["dmards", "rheumatoid arthritis", "methotrexate", "hydroxychloroquine", "sulfasalazine", "leflunomide", "etanercept", "infliximab", "adalimumab", "rituximab", "abatacept", "tocilizumab", "cyclosporine", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PHARMA_SX10_2_HY_RAW").map(toQ)},
+  "pharma-sx10-2-once":{subject:"pharma",category:"pharma-sx10-2",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"DMARDs Samplex · Exam 2",
+    desc:"Rituximab · Methotrexate monitoring · Hydroxychloroquine · Cyclosporine · Biologic vs traditional DMARDs",
+    tags:["dmards", "rheumatoid arthritis", "methotrexate", "hydroxychloroquine", "sulfasalazine", "leflunomide", "etanercept", "infliximab", "adalimumab", "rituximab", "abatacept", "tocilizumab", "cyclosporine", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PHARMA_SX10_2_ONCE_RAW").map(toQ)},
+  "pharma-sx10-3-hy":{subject:"pharma",category:"pharma-sx10-3",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Anti-Gout Samplex · Exam 1",
+    desc:"Allopurinol hypersensitivity · Colchicine toxicity · Pegloticase · Probenecid & uric acid stones",
+    tags:["gout", "anti-gout", "colchicine", "allopurinol", "febuxostat", "probenecid", "pegloticase", "uric acid", "hyperuricemia", "nsaids", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PHARMA_SX10_3_HY_RAW").map(toQ)},
+  "pharma-sx10-3-once":{subject:"pharma",category:"pharma-sx10-3",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Anti-Gout Samplex · Exam 2",
+    desc:"Febuxostat vs allopurinol · Acute flare management · Uricosurics in renal insufficiency · Urate-lowering flares",
+    tags:["gout", "anti-gout", "colchicine", "allopurinol", "febuxostat", "probenecid", "pegloticase", "uric acid", "hyperuricemia", "nsaids", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PHARMA_SX10_3_ONCE_RAW").map(toQ)},
+  "pharma-sx11-hy":{subject:"pharma",category:"pharma-sx11",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Diuretics Samplex · Exam 1",
+    desc:"Eplerenone & albuminuria · Thiazides in nephrogenic DI & hypercalciuria · Loop ototoxicity · Mannitol for raised ICP",
+    tags:["diuretics", "furosemide", "bumetanide", "hydrochlorothiazide", "indapamide", "metolazone", "spironolactone", "eplerenone", "amiloride", "triamterene", "acetazolamide", "mannitol", "hyperkalemia", "hypokalemia", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PHARMA_SX11_HY_RAW").map(toQ)},
+  "pharma-sx11-once":{subject:"pharma",category:"pharma-sx11",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Diuretics Samplex · Exam 2",
+    desc:"Electrolyte & metabolic effects compared · Spironolactone antiandrogen uses · K⁺-sparing combinations · Diuretic choice in CKD & AKI",
+    tags:["diuretics", "furosemide", "bumetanide", "hydrochlorothiazide", "indapamide", "metolazone", "spironolactone", "eplerenone", "amiloride", "triamterene", "acetazolamide", "mannitol", "hyperkalemia", "hypokalemia", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PHARMA_SX11_ONCE_RAW").map(toQ)},
+  "pharma-sx12-hy":{subject:"pharma",category:"pharma-sx12",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Antihypertensives Samplex · Exam 1",
+    desc:"Doxazosin · Nitroprusside toxicity · Verapamil cardiac depression · Clonidine adverse effects · ACEI in diabetes · ARB action",
+    tags:["antihypertensives", "hypertension", "amlodipine", "verapamil", "diltiazem", "metoprolol", "nebivolol", "carvedilol", "prazosin", "doxazosin", "clonidine", "methyldopa", "captopril", "enalapril", "losartan", "valsartan", "hydralazine", "nitroprusside", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PHARMA_SX12_HY_RAW").map(toQ)},
+  "pharma-sx12-once":{subject:"pharma",category:"pharma-sx12",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Antihypertensives Samplex · Exam 2",
+    desc:"β-blocker selectivity · Hypertension in pregnancy · Compelling indications · Mechanisms on CO & TPR · Angioedema & icatibant · AT2 receptor",
+    tags:["antihypertensives", "hypertension", "amlodipine", "verapamil", "diltiazem", "metoprolol", "nebivolol", "carvedilol", "prazosin", "doxazosin", "clonidine", "methyldopa", "captopril", "enalapril", "losartan", "valsartan", "hydralazine", "nitroprusside", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PHARMA_SX12_ONCE_RAW").map(toQ)},
+  "pharma-sx13-hy":{subject:"pharma",category:"pharma-sx13",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Antianginals & Antithrombotics Samplex · Exam 1",
+    desc:"Verapamil + β-blocker · GP IIb/IIIa inhibitors · Dabigatran · Nitrates & NO · Trimetazidine · Ranolazine · Ivabradine",
+    tags:["angina", "nitrates", "ranolazine", "trimetazidine", "ivabradine", "aspirin", "clopidogrel", "ticagrelor", "heparin", "warfarin", "dabigatran", "rivaroxaban", "apixaban", "streptokinase", "alteplase", "statins", "ezetimibe", "fibrates", "alirocumab", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PHARMA_SX13_HY_RAW").map(toQ)},
+  "pharma-sx13-once":{subject:"pharma",category:"pharma-sx13",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Antianginals & Antithrombotics Samplex · Exam 2",
+    desc:"Heparin, LMWH & fondaparinux · NOACs vs warfarin · Aspirin & P2Y12 inhibitors · Fibrinolytic contraindications · Statins, fibrates, ezetimibe & PCSK9",
+    tags:["angina", "nitrates", "ranolazine", "trimetazidine", "ivabradine", "aspirin", "clopidogrel", "ticagrelor", "heparin", "warfarin", "dabigatran", "rivaroxaban", "apixaban", "streptokinase", "alteplase", "statins", "ezetimibe", "fibrates", "alirocumab", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PHARMA_SX13_ONCE_RAW").map(toQ)},
+  "pharma-sx14-1-hy":{subject:"pharma",category:"pharma-sx14-1",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Heart Failure Samplex · Exam 1",
+    desc:"Dobutamine & norepinephrine receptor affinities · Bipyridines (PDE3 inhibitors) · Loop diuretic in decompensated HFrEF",
+    tags:["heart failure", "hfref", "digoxin", "dobutamine", "milrinone", "inamrinone", "furosemide", "spironolactone", "sacubitril", "valsartan", "carvedilol", "bisoprolol", "nitrates", "hydralazine", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PHARMA_SX14_1_HY_RAW").map(toQ)},
+  "pharma-sx14-1-once":{subject:"pharma",category:"pharma-sx14-1",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Heart Failure Samplex · Exam 2",
+    desc:"Digoxin action & toxicity · Dobutamine in acute HF · Mortality-reducing drugs · Vasodilators & preload · Remodeling · Cardiac resynchronization",
+    tags:["heart failure", "hfref", "digoxin", "dobutamine", "milrinone", "inamrinone", "furosemide", "spironolactone", "sacubitril", "valsartan", "carvedilol", "bisoprolol", "nitrates", "hydralazine", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PHARMA_SX14_1_ONCE_RAW").map(toQ)},
+  "pharma-sx14-2-hy":{subject:"pharma",category:"pharma-sx14-2",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:"Antiarrhythmics Samplex · Exam 1",
+    desc:"Sotalol · Flecainide binding kinetics",
+    tags:["antiarrhythmics", "arrhythmia", "quinidine", "procainamide", "lidocaine", "flecainide", "propafenone", "amiodarone", "dronedarone", "sotalol", "verapamil", "diltiazem", "adenosine", "atrial fibrillation", "samplex", "2nd shifting exam", "high-yield", "repeated"],
+    data:rawBank("PHARMA_SX14_2_HY_RAW").map(toQ)},
+  "pharma-sx14-2-once":{subject:"pharma",category:"pharma-sx14-2",icon:"📝",cls:"sec-teal",title:"Exam 2 — Asked Once",short:"Antiarrhythmics Samplex · Exam 2",
+    desc:"Amiodarone thyroid effects · Quinidine cinchonism · Lidocaine toxicity · Flecainide contraindications · Cardioversion vs defibrillation",
+    tags:["antiarrhythmics", "arrhythmia", "quinidine", "procainamide", "lidocaine", "flecainide", "propafenone", "amiodarone", "dronedarone", "sotalol", "verapamil", "diltiazem", "adenosine", "atrial fibrillation", "samplex", "2nd shifting exam", "asked once"],
+    data:rawBank("PHARMA_SX14_2_ONCE_RAW").map(toQ)},
   "surg-sysresp-exam":{subject:"surg",category:"surg-practice",icon:"⚡",cls:"sec-teal",title:"Systemic Response to Injury",short:"Sys Resp to Injury",
     desc:"Neuroendocrine axis, cytokine activation, ebb and flow phases, hypermetabolism, and acute phase response",
     tags:["surgery","surg","systemic response","injury","trauma","ebb and flow","cortisol","cytokines","SIRS","hypermetabolism"],
@@ -2458,6 +2530,26 @@ const CATEGORIES={
     desc:"Lecture-based practice exams · Antiseizures, Parkinson & Dementia · Autacoids · Psychopharmacology"},
   "pharma-samplex":{subject:"pharma",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
     desc:"Past-exam samplexes"},
+  "pharma-sx-2ndshifting":{subject:"pharma",parent:"pharma-samplex",icon:"📝",color:"#b45309",cls:"sec-amber",title:"2nd Shifting Exam",
+    desc:"Topics 09–14.2"},
+  "pharma-sx09":{subject:"pharma",parent:"pharma-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"09_Respiratory Drugs",
+    desc:"β2 agonists · Antimuscarinics · Methylxanthines · Leukotriene modifiers · Inhaled steroids · Asthma biologics · Cough preparations"},
+  "pharma-sx10-1":{subject:"pharma",parent:"pharma-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"10.1_Adrenocorticosteroids & Adrenocortical Antagonists",
+    desc:"Glucocorticoids · Mineralocorticoids · Steroid equivalence & potency · Adrenocortical antagonists"},
+  "pharma-sx10-2":{subject:"pharma",parent:"pharma-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"10.2_DMARDs",
+    desc:"Methotrexate · Hydroxychloroquine · Sulfasalazine · Leflunomide · Biologic DMARDs"},
+  "pharma-sx10-3":{subject:"pharma",parent:"pharma-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"10.3_Anti-Gout",
+    desc:"Colchicine · NSAIDs & steroids · Allopurinol & febuxostat · Uricosurics · Pegloticase"},
+  "pharma-sx11":{subject:"pharma",parent:"pharma-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"11_Diuretics",
+    desc:"Carbonic anhydrase inhibitors · Loop & thiazide diuretics · K⁺-sparing diuretics · Osmotic diuretics · ADH antagonists"},
+  "pharma-sx12":{subject:"pharma",parent:"pharma-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"12_Antihypertensives",
+    desc:"Diuretics · β & α blockers · CCBs · ACEIs & ARBs · Central sympatholytics · Vasodilators · Hypertensive emergencies"},
+  "pharma-sx13":{subject:"pharma",parent:"pharma-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"13_Antianginals, Antiplatelets, Anticoagulants, Fibrinolytics & Antihyperlipidemics",
+    desc:"Nitrates · β-blockers & CCBs · Ranolazine & trimetazidine · Antiplatelets · Anticoagulants · Fibrinolytics · Lipid-lowering drugs"},
+  "pharma-sx14-1":{subject:"pharma",parent:"pharma-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"14.1_Drugs for Heart Failure",
+    desc:"Diuretics · RAAS blockers & ARNI · β-blockers · Digoxin · Inotropes · Vasodilators"},
+  "pharma-sx14-2":{subject:"pharma",parent:"pharma-sx-2ndshifting",icon:"📝",color:"#b45309",cls:"sec-amber",title:"14.2_Antiarrhythmic Drugs",
+    desc:"Class I sodium channel blockers · Class II β-blockers · Class III K⁺ channel blockers · Class IV CCBs · Adenosine & others"},
   "surg-practice":{subject:"surg",fixed:true,icon:"📝",color:"#0d9488",cls:"sec-rose",title:"Lecture Exams",
     desc:"Lecture-based practice exams · Systemic Response to Injury · Fluids & Electrolytes"},
   "surg-samplex":{subject:"surg",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",
@@ -2637,7 +2729,7 @@ const CATEGORIES={
     desc:"Antiseizure agents, anti-Parkinson medications, and drugs for dementia"},
 };
 /* folder names are kept as the user gives them ("07_Intestinal Cestodes"); on screen the "07_" reads "07 · " */
-for(const c of Object.values(CATEGORIES))if(c&&typeof c.title==="string")c.title=c.title.replace(/^(\d+[a-z]?)_\s*/i,"$1 · ");
+for(const c of Object.values(CATEGORIES))if(c&&typeof c.title==="string")c.title=c.title.replace(/^(\d+(?:\.\d+)?[a-z]?)_\s*/i,"$1 · ");
 
 /* folders only appear once they hold 2+ exams; a one-exam folder is skipped so its exam is one tap closer */
 const catSize=c=>Object.values(EXAMS).filter(x=>x.category===c&&!x.mixed).length;
@@ -3439,7 +3531,7 @@ let RM=null;
 function openReviewChooser(kind,scope){
   const sc=scopeKey(scope);if(!sc&&kind!=="custom")return;   /* no scope (home page) = pick from every subject */
   const ov=document.getElementById("rmOverlay");if(!ov)return;
-  const name=!sc?"":CATEGORIES[sc]?String(CATEGORIES[sc].title).replace(/^(\d+[a-z]?) · /,"$1 "):SUBJECTS[sc].name;
+  const name=!sc?"":CATEGORIES[sc]?String(CATEGORIES[sc].title).replace(/^(\d+(?:\.\d+)?[a-z]?) · /,"$1 "):SUBJECTS[sc].name;
   RM={kind,sc,name};
   if(kind==="hy"){const ids=scopeHY(sc),n=ids.reduce((a,id)=>a+EXAMS[id].data.length,0);
     document.getElementById("rmTitle").textContent="⭐ High-yield review";
@@ -3472,7 +3564,7 @@ function hyCardHTML(cat){
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hy]");if(!b)return;
   const sc=scopeKey(b.dataset.cat);if(!sc)return;
-  RM={kind:"hy",sc,name:String(CATEGORIES[sc].title).replace(/^(\d+[a-z]?) · /,"$1 ")};
+  RM={kind:"hy",sc,name:String(CATEGORIES[sc].title).replace(/^(\d+(?:\.\d+)?[a-z]?) · /,"$1 ")};
   if(b.dataset.hy==="anki"&&getCustom()&&customLeft()>0&&b.dataset.armed!=="1"){   /* would replace a custom study in progress: ask with a second tap */
     armTap(b,"Tap to confirm",()=>{});showToast("This replaces your current custom study. Progress stays saved.");return;}
   reviewGo(b.dataset.hy);});
@@ -4110,7 +4202,7 @@ function topicListHTML(k,cat,tr){
   return `<div class="search-sec"><h3 class="sect-h">Topics</h3>${sessionBarHTML(ids)}
     <div class="tlist">
       <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span><span>${K.hb}</span></div>
-      ${rows.map(({t,one,two})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+[a-z]?) · (.+)$/),
+      ${rows.map(({t,one,two})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/),
           items=[one,two].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[one,two].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
         return `<div class="tl-row">
           <a class="tl-topic" href="#/s/${k}/${t}" title="Open this topic: its description, Anki mode and custom review">
@@ -4124,7 +4216,7 @@ function catCardHTML(k,id,c){ /* folder card · counts include the exams in its 
   const cex=catExams(id).filter(([,e])=>e.subject===k&&!e.mixed);
   const n=cex.length,it=cex.reduce((a,[,e])=>a+e.data.length,0),nsub=subCats(id).length;
   const hay=searchHay(s.name,c.title,c.desc,...subCats(id).map(x=>CATEGORIES[x].title+" "+CATEGORIES[x].desc),cex.map(([eid,e])=>[e.title,e.desc,(e.tags||[]).join(" "),eid]).flat().join(" "));
-  const num=String(c.title).match(/^(\d+[a-z]?) · (.+)$/);   /* numbered topic folders: the number goes in the tile, the title is just the name */
+  const num=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/);   /* numbered topic folders: the number goes in the tile, the title is just the name */
   return `<a class="scard" href="#/s/${k}/${id}" data-search="${esc(hay)}">
       <div class="sicon${num?" snum":""}" style="background:${c.color||s.color}">${num?num[1]:c.icon}</div>
       <div class="fcol"><b class="ftitle">${num?esc(num[2]):c.title}</b>
@@ -4191,7 +4283,7 @@ function renderCategory(k,catKey){
   const catMasteryPct=all.length>0?Math.round(catRecords.reduce((a,b)=>a+b.pct,0)/all.length):0;
   const chain=[];for(let p=c.parent;p&&CATEGORIES[p];p=CATEGORIES[p].parent)chain.unshift(p);
   const crumbs=chain.map(p=>`<a href="#/s/${k}/${p}">${CATEGORIES[p].title}</a> <span>›</span> `).join("");
-  const num=String(c.title).match(/^(\d+[a-z]?) · (.+)$/);   /* numbered topic folder: number in the tile, like its card */
+  const num=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/);   /* numbered topic folder: number in the tile, like its card */
   const up=c.parent&&CATEGORIES[c.parent]?{href:`#/s/${k}/${c.parent}`,label:CATEGORIES[c.parent].title}:{href:`#/s/${k}`,label:s.name};
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <a href="#/s/${k}">${s.name}</a> <span>›</span> ${crumbs}<b>${c.title}</b>${themeBtnHTML("","margin-left:auto")}</div>
@@ -4921,7 +5013,7 @@ function renderCustomBuild(pre){
   const ptree=pickTreeBuild(subs.flatMap(x=>x[2])),tree=pickTreeHTML(ptree,CB.open);
   const cur=getCustom(),curLeft=cur?customLeft(now):0;
   app.innerHTML=`
-  <div class="crumbs"><a href="${back.h}">← ${esc(String(back.t).replace(/^(\d+[a-z]?) · /,"$1 "))}</a> <span>›</span> <b>🎯 Custom study</b>${themeBtnHTML("","margin-left:auto")}</div>
+  <div class="crumbs"><a href="${back.h}">← ${esc(String(back.t).replace(/^(\d+(?:\.\d+)?[a-z]?) · /,"$1 "))}</a> <span>›</span> <b>🎯 Custom study</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="card">
     <h2 style="font-size:20px">🎯 Custom study</h2>
     <p class="muted" style="font-size:13.5px;margin-top:4px">Pick any subjects, folders or exams to study together as one temporary deck. Your ratings are saved to each card, the same as studying it in its own deck. The deck removes itself once you've studied every card in it.</p>
