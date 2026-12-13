@@ -898,7 +898,7 @@ try{
 
 <!-- QUESTION BANK DATA (modular): load before the app inline script. Bump ?v= after editing a data file so browsers fetch the new answer keys. -->
 <script src="data/ane.js?v=20261211a"></script>
-<script src="data/patho.js?v=20261213f"></script>
+<script src="data/patho.js?v=20261213g"></script>
 <script src="data/surg.js?v=20261210q"></script>
 <script src="data/pharma.js?v=20261213a"></script>
 <script src="data/para.js?v=20261207f"></script>
@@ -2012,6 +2012,10 @@ const EXAMS={
     desc:"55 items (53 multiple choice, 2 True/False) on Environmental trans content that the pooled bank never asks: climate change, toxicology and CYPs, alcohol and drugs, air and noise pollution, metals, industrial and agricultural exposure, thermal, electrical and radiation injury, smoking and nutrition.",
     tags:["lecture", "lecture exam", "gap exam", "2nd shifting", "ptl 12", "patho", "environmental", "toxicology", "gap", "2nd shifting"],
     data:rawBank("PATHO_L12_GAP_RAW").map(toQ)},
+  "patho-l08-gap":{subject:"patho",category:"patho-l08",icon:"🎯",cls:"sec-rose",title:"Gap Exam — Trans Topics Not in the Samplex",short:"Infectious Diseases · Gap Exam",
+    desc:"64 items (61 multiple choice, 3 True/False) on Infectious Diseases trans content that the pooled bank never asks: entry and transmission, host-pathogen strategies, tissue reaction patterns, viral infections, fungi, bacteria, mycobacteria, spirochetes, anaerobes and parasites.",
+    tags:["lecture", "lecture exam", "gap exam", "2nd shifting", "ptl 08", "patho", "infectious", "microbiology", "gap", "2nd shifting"],
+    data:rawBank("PATHO_L08_GAP_RAW").map(toQ)},
   "patho-ce6-hy":{subject:"patho",category:"patho-sx-cluster6",icon:"⭐",cls:"sec-amber",title:"Exam 1 — 50 Most-Repeated Questions (High-Yield)",short:"CE6 High-Yield Samplex",
     desc:"Cardiomyopathies · myxoma · heart failure · congenital heart disease & Eisenmenger · MI timeline & cardiac markers · rheumatic & infective endocarditis · Takayasu · air pollutants · metals & chemicals · ionizing radiation · alcohol & drugs · malnutrition · burns · noise · climate change & emerging infections",
     tags:["cluster exam 6","CE6","samplex","cardiovascular","heart","cardiomyopathy","myocardial infarction","MI","endocarditis","rheumatic","congenital heart disease","environmental","pollution","carbon monoxide","lead","mercury","cadmium","radiation","alcohol","smoking","burns"],
@@ -2613,9 +2617,11 @@ const CATEGORIES={
   "patho-lec-1stshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"1st Shifting",
     desc:"Inflammation & Repair · Diseases of the Immune System"},
   "patho-lec-2ndshifting":{subject:"patho",parent:"patho-practice",icon:"📝",color:"#be123c",cls:"sec-rose",title:"2nd Shifting",
-    desc:"Topics 07, 09, 10, 11, 12 · gap exams on trans topics the samplex never asks"},
+    desc:"Topics 07, 08, 09, 10, 11, 12 · gap exams on trans topics the samplex never asks"},
   "patho-l07":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"07_Head & Neck Pathology",
     desc:"Oral cavity & teeth · odontogenic cysts & tumors · nose, sinuses & nasopharynx · larynx · ear · neck cysts & paraganglioma · salivary glands"},
+  "patho-l08":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"08_Infectious Diseases",
+    desc:"Entry & transmission · host-pathogen strategies · tissue reaction patterns · viral infections · fungi · bacteria · mycobacteria · spirochetes · anaerobes · parasites"},
   "patho-l09":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"09_PNS & CNS Pathology",
     desc:"Gap exam for the PNS & CNS trans: topics the pooled bank never asks."},
   "patho-l10":{subject:"patho",parent:"patho-lec-2ndshifting",icon:"📝",color:"#be123c",cls:"sec-rose",title:"10_Pulmonary Pathology",
