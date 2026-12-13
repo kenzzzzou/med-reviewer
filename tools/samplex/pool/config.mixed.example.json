@@ -1,0 +1,532 @@
+{
+ "_comment": "Example settings for the MIXED-SOURCES route: several samplex PDFs in different table and list layouts (Surgery 1, Hemostasis/Shock/Trauma/Oncology, batches 2024-2029). Run extract_tables.py, extract_lists.py, then pool.py. Paths are relative to this file. Section column edges come from probe_table.py.",
+ "typed_three_column": false,
+ "work_dir": "work",
+ "out_pdf": "out/SURG 1 Pooled Question Bank.pdf",
+ "subject": "SURGERY 1",
+ "exam": "Hemostasis · Shock · Trauma · Oncology",
+ "title": "Surgery 1 — Pooled Question Bank",
+ "subtitle": "Hemostasis, Shock, Trauma & Surgical Oncology · long, cluster and shifting exams of batches 2024 to 2029",
+ "pill": "PS 05–08 · 25 EXAM PAPERS",
+ "_sections_comment": "One entry per run of pages with the same table layout and the same exam. cols = [name, right edge x] left to right: num (item number), q (question + choices), r (rationale), a (answer letter), at (answer text). 'set' = exam-set key; 'set_by_heading' switches set at a heading (sticky); 'relisted': the paper is printed twice in the section (by lecture and in order). 'set_runs': [set keys] instead of 'set' when one file holds several papers numbered from 1 each (a new set every time the item number drops). 'row_mode': 'rules' splits rows at horizontal rules spanning the table width — use it when a rationale cell holds its own drawn tables (the default leftmost-cell rows get split by them).",
+ "sections": [
+  {
+   "sec": "24LE3a",
+   "pdf": "src/2024_SURG_PS_CE2-4__SE1-2.pdf",
+   "pages": [
+    12,
+    20
+   ],
+   "cols": [
+    [
+     "q",
+     236
+    ],
+    [
+     "r",
+     587.5
+    ],
+    [
+     "a",
+     620
+    ]
+   ],
+   "set": "24LE3a"
+  },
+  {
+   "sec": "25LE3a",
+   "pdf": "src/2025_SURG_PS_CE2-4__SE1-2.pdf",
+   "pages": [
+    18,
+    30
+   ],
+   "cols": [
+    [
+     "num",
+     33
+    ],
+    [
+     "q",
+     259
+    ],
+    [
+     "r",
+     521
+    ],
+    [
+     "at",
+     620
+    ]
+   ],
+   "set": "25LE3a"
+  },
+  {
+   "sec": "25SE2",
+   "pdf": "src/2025_SURG_PS_CE2-4__SE1-2.pdf",
+   "pages": [
+    93,
+    118
+   ],
+   "cols": [
+    [
+     "num",
+     32
+    ],
+    [
+     "q",
+     212
+    ],
+    [
+     "r",
+     563
+    ],
+    [
+     "a",
+     620
+    ]
+   ],
+   "set": "25SE2",
+   "relisted": true
+  },
+  {
+   "sec": "26CE",
+   "pdf": "src/2026_SURG_PS_CE34.pdf",
+   "pages": [
+    1,
+    23
+   ],
+   "cols": [
+    [
+     "num",
+     45
+    ],
+    [
+     "q",
+     300
+    ],
+    [
+     "r",
+     554
+    ],
+    [
+     "a",
+     620
+    ]
+   ],
+   "set": "26CE3",
+   "set_by_heading": [
+    [
+     "^PS[56]",
+     "26CE3"
+    ],
+    [
+     "^PS[78]",
+     "26CE4"
+    ]
+   ]
+  },
+  {
+   "sec": "27CE",
+   "pdf": "src/2027_SURG_PS_CE34.pdf",
+   "pages": [
+    1,
+    28
+   ],
+   "cols": [
+    [
+     "q",
+     212
+    ],
+    [
+     "r",
+     564
+    ],
+    [
+     "a",
+     620
+    ]
+   ],
+   "set": "27CE3",
+   "set_by_heading": [
+    [
+     "^CLUSTER EXAM 4",
+     "27CE4"
+    ]
+   ]
+  },
+  {
+   "sec": "28CE3",
+   "pdf": "src/2028_SURG_PS_CE3.pdf",
+   "pages": [
+    1,
+    12
+   ],
+   "cols": [
+    [
+     "num",
+     45
+    ],
+    [
+     "q",
+     311
+    ],
+    [
+     "a",
+     349
+    ],
+    [
+     "r",
+     620
+    ]
+   ],
+   "set": "28CE3"
+  },
+  {
+   "sec": "28CE",
+   "pdf": "src/2028_X_CE1.pdf",
+   "pages": [
+    1,
+    18
+   ],
+   "cols": [
+    [
+     "num",
+     40
+    ],
+    [
+     "q",
+     329
+    ],
+    [
+     "a",
+     361
+    ],
+    [
+     "r",
+     620
+    ]
+   ],
+   "row_mode": "rules",
+   "set_runs": [
+    "28CEA",
+    "28CEB"
+   ]
+  }
+ ],
+ "list_sources": [
+  {
+   "sec": "28SE2",
+   "pdf": "src/2028_SURG_PS_SE2.pdf",
+   "set": "28SE2",
+   "kind": "questions",
+   "strip": [
+    "Surgery Finals — Extract.*?Page \\d+ of 14",
+    "Surgery Finals — Exam Questions & Choices|80 Multiple-Choice Questions Extracted from Assessment"
+   ]
+  },
+  {
+   "sec": "29CE3",
+   "pdf": "src/2029_SURG_PS_CE3.pdf",
+   "set": "29CE3",
+   "kind": "stem_answer",
+   "answer": "letter"
+  },
+  {
+   "sec": "29CE4",
+   "pdf": "src/2029_SURG_PS_CE4.pdf",
+   "set": "29CE4",
+   "kind": "stem_answer",
+   "answer": "after_question"
+  },
+  {
+   "sec": "28FI",
+   "pdf": "src/2028_X_FINALS.pdf",
+   "set": "28FI",
+   "kind": "keyed_list",
+   "skip": [
+    "UST-FMS",
+    "DEPARTMENT$",
+    "^\\s*Prepared by",
+    "Approved by",
+    "Noted by",
+    "M\\.D\\."
+   ]
+  }
+ ],
+ "_sets_comment": "Newest first. Each exam PAPER is a set (two shifts' papers of the same exam are two sets), so xN counts papers.",
+ "sets": [
+  {
+   "key": "29CE4",
+   "tag": "29C4",
+   "label": "2029 · Cluster Exam 4 (key only)",
+   "year": "2026–27"
+  },
+  {
+   "key": "29CE3",
+   "tag": "29C3",
+   "label": "2029 · Cluster Exam 3 (key only)",
+   "year": "2026–27"
+  },
+  {
+   "key": "28SE2",
+   "tag": "28S2",
+   "label": "2028 · Shifting Exam 2 (no key ⚠)",
+   "year": "2025–26"
+  },
+  {
+   "key": "28CE3",
+   "tag": "28C3",
+   "label": "2028 · Cluster Exam 3",
+   "year": "2025–26"
+  },
+  {
+   "key": "27CE4",
+   "tag": "27C4",
+   "label": "2027 · Cluster Exam 4",
+   "year": "2024–25"
+  },
+  {
+   "key": "27CE3",
+   "tag": "27C3",
+   "label": "2027 · Cluster Exam 3",
+   "year": "2024–25"
+  },
+  {
+   "key": "26CE4",
+   "tag": "26C4",
+   "label": "2026 · Cluster Exam 4",
+   "year": "2023–24"
+  },
+  {
+   "key": "26CE3",
+   "tag": "26C3",
+   "label": "2026 · Cluster Exam 3",
+   "year": "2023–24"
+  },
+  {
+   "key": "25SE2",
+   "tag": "25S2",
+   "label": "2025 · Shifting Exam 2",
+   "year": "2022–23"
+  },
+  {
+   "key": "25LE3a",
+   "tag": "25L3a",
+   "label": "2025 · Long Exam 3 B (dept key)",
+   "year": "2022–23"
+  },
+  {
+   "key": "24LE3a",
+   "tag": "24L3a",
+   "label": "2024 · Long Exam 3 A",
+   "year": "2021–22"
+  }
+ ],
+ "topics": {
+  "5": {
+   "name": "Hemostasis, Surgical Bleeding & Transfusion",
+   "short": "Hemostasis"
+  },
+  "6": {
+   "name": "Shock",
+   "short": "Shock"
+  },
+  "7": {
+   "name": "Trauma (Advanced Trauma Life Support)",
+   "short": "Trauma"
+  },
+  "8": {
+   "name": "Surgical Oncology",
+   "short": "Surgical Oncology"
+  }
+ },
+ "_topic_comment": "Topic 0 = out of scope (dropped). Rules are tried in order: section heading, topic_ranges (item-number ranges per set, for papers printed in lecture order with no headings or citations), dropped citation lines (majority), then keywords. set_topics limits a set to the lectures it covers. Review work/pool_review.txt (sorted least reliable first) and put corrections in work/topic_overrides.json.",
+ "topic_heading_rules": [
+  [
+   "HEMATOLOG|HEMOSTASIS|PS6: Hema|LECTURE 6",
+   5
+  ],
+  [
+   "^SHOCK|PS5: Shock",
+   6
+  ],
+  [
+   "TRAUMA|PS7",
+   7
+  ],
+  [
+   "ONCOLOGY|PS8",
+   8
+  ],
+  [
+   "INFECTION|WOUND|FLUID|SYSTEMIC RESPONSE|LECTURE 5",
+   0
+  ]
+ ],
+ "topic_ranges": {
+  "28FI": [
+   [
+    1,
+    10,
+    1
+   ],
+   [
+    11,
+    12,
+    3
+   ],
+   [
+    13,
+    21,
+    5
+   ]
+  ]
+ },
+ "topic_ref_rules": [
+  [
+   "Hematolog|Hemostasis|Transfusion|Surgical Bleeding",
+   5
+  ],
+  [
+   "Shock",
+   6
+  ],
+  [
+   "Trauma|Life Support|ATLS",
+   7
+  ],
+  [
+   "Oncolog",
+   8
+  ],
+  [
+   "Fluid|Electrolyte|Wound Healing|Infection|Systemic Response|Metabolic Support",
+   0
+  ]
+ ],
+ "set_topics": {
+  "26CE3": [
+   5,
+   6
+  ],
+  "27CE3": [
+   5,
+   6
+  ],
+  "28CE3": [
+   5,
+   6
+  ],
+  "29CE3": [
+   5,
+   6
+  ],
+  "26CE4": [
+   7,
+   8
+  ],
+  "27CE4": [
+   7,
+   8
+  ],
+  "29CE4": [
+   7,
+   8
+  ]
+ },
+ "choice_junk": [
+  " ESTIMATED ENERGY",
+  " SWG #",
+  "Tension pneumothorax and simple pneumothorax",
+  " TRUE about BRCA"
+ ],
+ "topic_keywords": {
+  "5": "hemosta|coagul|platelet|factor (?:[ivx]+|\\d+)|hemophili|warfarin|heparin|aspirin|clopidogrel|transfus|prbc|packed red|plasma|cryoprecip|bleeding time|\\bpt\\b|aptt|\\bptt\\b|\\binr\\b|willebrand|fibrin|thrombo|\\bdic\\b|\\bitp\\b|bernard|glanzmann|vitamin k|protamine|trali|hemoly|anticoag|antiplatelet|bleeding disorder|bleeding diathesis|hemarthrosis|crossmatch|tranexamic|desmopressin|protein [cs]\\b|antithrombin|plasmin|tenase|clotting",
+  "6": "shock|hypovolem|septic|sepsis|vasopressor|\\bcvp\\b|central venous|baroreceptor|chemoreceptor|class (?:i|ii|iii|iv)\\b|hemorrhag|lactate|lactic|hypertonic saline|cardiac output|cardiac index|vascular resistance|hypoperfusion|resuscitat|renin|antidiuretic|cortisol|autoregulat|vasodilat",
+  "7": "trauma|triage|primary survey|secondary survey|airway|pneumothorax|tamponade|\\bgcs\\b|glasgow|\\bfast\\b|focused assessment|cricothyro|intubat|\\batls\\b|flail|cervical spine|\\bample\\b|trimodal|golden hour|thoracostomy|urethra|pelvic|stab wound|gunshot|vehicular|motorcycle|chest wound|hemothorax|breath sounds|jaw.thrust|chin.lift|laparotomy",
+  "8": "cancer|tumou?r|malignan|carcinoma|sarcoma|oncogen|p53|brca|metasta|chemotherap|radiation therap|radiotherap|biopsy|staging|\\btnm\\b|angiogen|carcinogen|neoplas|polyposis|lynch|adjuvant|\\bcea\\b|ca 19|ca-125|ca 15|alpha.fetoprotein|hallmark|cell cycle|apoptosis|mutation|kaposi|asbestos|benzidine|her2|lymphoma|leukemia|melanoma|mammograph|colonoscop|screening",
+  "0": "infection|\\bssi\\b|antibiotic|antimicrob|abscess|peritonitis|wound class|clean.contaminated|wound healing|collagen|keloid|fluid deficit|electrolyte|sodium|potassium|hyperkal|hypokal|calcium|hyponatr|hypernatr|osmolal|total body water|\\btbw\\b|maintenance fluid|metabolic support|cytokine|starvation|nutrition|parenteral|harris|damp|pamp|necrotizing|cellulitis|gangren|fasting|insulin resistance|zinc|neutrophils? in wound|ehler|marfan|scar|dehiscence|prophyla"
+ },
+ "cite_patterns": [],
+ "top_min": 6,
+ "hide_variant_similarity": 0.75,
+ "bullet_near_copy": 0.85,
+ "tall_row_chars": 1400,
+ "complete_structure": true,
+ "_structure_comment": "Every row reads ★ answer → rationale → Why not the others → Takeaway. Mixed sources rarely have the last two, so build.py stops until work/structure_NN.json supplies them (structure_todo.py lists what is missing). Default true unless typed_three_column.",
+ "_groups_comment": "item_groups: items printed without choices because an instruction defines them. type tf (True/False), qc (quantitative comparison: 1>2, 1<2, 1=2), var (variation: increase/decrease/no change), match (give 'choices' = Column B). 'case': instruction text or a key of case_texts; 'table' (rows), 'table_from' (an item id whose first table is the shared one) or 'image_from' (an item whose question picture is the shared table) attach the shared table to every item in the range; 'force' replaces wrongly read choices. Each version keeps its own table, and variants with a different table show it.",
+ "case_texts": {
+  "tf": "True or false: Shade A if the statement is True and B if False.",
+  "qc": "Quantitative comparison: A if 1 > 2; B if 1 < 2; C if 1 = 2."
+ },
+ "item_groups": [
+  {
+   "set": "29SE",
+   "range": [
+    76,
+    80
+   ],
+   "type": "tf",
+   "case": "tf",
+   "table": [
+    [
+     "Agents",
+     "MAC",
+     "Blood:Gas partition coefficient"
+    ],
+    [
+     "A",
+     "1",
+     "0.8"
+    ],
+    [
+     "B",
+     "2",
+     "1.2"
+    ]
+   ]
+  },
+  {
+   "set": "29SE",
+   "range": [
+    96,
+    100
+   ],
+   "type": "qc",
+   "case": "qc"
+  },
+  {
+   "set": "27FI",
+   "range": [
+    88,
+    91
+   ],
+   "type": "match",
+   "choices": [
+    "Ibuprofen",
+    "Gabapentin",
+    "Ketamine",
+    "Amitriptyline"
+   ],
+   "case": "Matching type: match the mechanism with the analgesic (Column B)."
+  }
+ ],
+ "_cleanup_comment": "stem_strip: regexes removed from stems (instruction text or the next section's title glued on). text_fixes: [from, to] literal fixes for words broken inside narrow table cells ('coeffici ent'). block_strip: regexes removed from rationale lines (a citation glued to the end). block_cut: a rationale line matching one of these, and everything after it, is dropped (the NEXT range's instruction or Column B printed at the foot of a row).",
+ "stem_strip": [
+  "^\\s*TRUE OR FALSE\\s*:\\s*",
+  "\\s+QUESTIONS? \\(WITH CHOICES.*$"
+ ],
+ "text_fixes": [
+  [
+   "coeffici ent",
+   "coefficient"
+  ]
+ ],
+ "block_strip": [
+  "\\s*Panda Notes \\(.*$"
+ ],
+ "block_cut": [
+  "^\\s*\\d{2,3}\\s*[-–]\\s*\\d{2,3}\\.(\\s|$)",
+  "(?i)^\\s*(?:TRUE OR FALSE:?\\s*)?(?:is True and B if False|(?:Shade|Write) A if the statement)"
+ ]
+}

@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Work out where a parsed pooled bank goes on the site → plan.json (edit it before building if the user renames things).
+
+Usage: python3 -I plan.py items.json REPO plan.json [--numbers "01=07,02=08,…,07=13a"] [--subject para]
+                          [--group "Pre-Finals"] [--source-name FILE.pdf]
+
+--numbers maps the PDF's own topic numbers to the numbers the user's lectures use (the order the topics were
+taught: 07, 08 … 13a, 13b, 14). The PDF usually numbers its sections 01, 02, … and that is NOT the site's number.
+Without --numbers the PDF's numbers are used and the plan prints a warning: confirm the numbering with the user first.
+
+Decides, per topic in the PDF:
+  * subject (from --subject, else guessed from the PDF title), exam group folder under <subject>-samplex
+    (from --group, else from the PDF subtitle, e.g. "PRE-FINALS · TOPICS 07–12" → "Pre-Finals"), existing or new;
+  * topic folder: existing one with the same number in that group (update) or a new one named like the subject's
+    Lecture Exams folder with that number ("07_Intestinal Cestodes"), else "NN_<PDF topic name>";
+  * ids: folder, exams <folder>-hy / <folder>-once, bank consts <P>_SXNN_HY_RAW / _ONCE_RAW (kept if they exist);
+  * data file (the subject's existing file, else data/<subject>.js), short names, descriptions and tags
+    (kept from existing exams; new ones get the Lecture Exams short name and "TODO" text to fill in).
+Prints the plan in plain words for the confirmation message."""
+import json, re, sys, subprocess, os, collections
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+args = sys.argv[1:]
+def opt(name, default=None):
+    return args[args.index(name) + 1] if name in args else default
+items_path, repo, out = args[0], args[1], args[2]
+def site_num(x):
+    x = x.strip()
+    m = re.fullmatch(r'(\d+)((?:\.\d+)?)([A-Za-z]?)', x)
+    if not m: sys.exit(f'--numbers: {x!r} is not a topic number like 07, 13a or 10.1')
+    return m.group(1).zfill(2) + m.group(2) + m.group(3).lower()
+NUM_RX = r'\d+(?:\.\d+)?[a-z]?'          # site topic numbers: 07, 13a, 10.1 (index.html uses the same pattern)
+def id_num(nn): return nn.replace('.', '-')        # folder/exam ids: pharma-sx10-1
+def const_num(nn): return nn.replace('.', '_').upper()   # bank constants: PHARMA_SX10_1_HY_RAW
+NUMS = {}
+if opt('--numbers'):
+    for pair in re.split(r'\s*,\s*', opt('--numbers').strip()):
+        if not pair: continue
+        k, _, v = pair.partition('=')
+        if not v: sys.exit(f'--numbers: {pair!r} should look like 01=07')
+        NUMS[site_num(k)] = site_num(v)
+D = json.load(open(items_path)); meta, items = D['meta'], D['items']
+reg = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'site_registry.js'), repo]))
+S, C, E = reg['subjects'], reg['categories'], reg['exams']
+
+ALIASES = {'para': ['PARASITOLOGY', 'PARA'], 'micro': ['MICROBIOLOGY', 'MICRO', 'MIC'], 'patho': ['PATHOLOGY', 'PATHO', 'PTL'],
+           'pharma': ['PHARMACOLOGY', 'PHARMA', 'PHA'], 'surg': ['SURGERY', 'SURG', 'SUR'], 'ane': ['ANESTHESIOLOGY', 'ANESTHESIA', 'ANES', 'ANE'],
+           'epi': ['CLINICAL EPIDEMIOLOGY', 'CLIN EPI', 'EPIDEMIOLOGY', 'EPI', 'CE2'], 'ethics': ['ETHICS'], 'med1': ['MEDICINE 1', 'MEDICINE', 'MED 1', 'MED1']}
+def guess_subject():
+    t = (meta.get('title', '') + ' ' + opt('--source-name', '')).upper()
+    for sid, names in ALIASES.items():
+        if sid in S and any(re.search(r'(^|[^A-Z])' + re.escape(n) + r'([^A-Z]|$)', t) for n in names): return sid
+    for sid, s in S.items():
+        if s['name'].upper() in t: return sid
+    return None
+subj = opt('--subject') or guess_subject()
+if not subj or subj not in S: sys.exit(f'Could not tell the subject from {meta.get("title")!r}; pass --subject one of {list(S)}')
+
+def norm(s): return re.sub(r'[^a-z0-9]', '', s.lower())
+def guess_group():
+    """the exam-period part of the subtitle: "PRE-FINALS · TOPICS 07–12" or "MIC · 2ND SHIFTING EXAM" (skip the
+    subject's own name/abbreviation and the "TOPICS …" part)"""
+    sub = meta.get('subtitle', '')
+    names = {n.upper() for n in ALIASES.get(subj, [])} | {S[subj]['name'].upper()}
+    for g in (p.strip() for p in re.split(r'\s*·\s*', sub) if p.strip()):
+        if g.upper() in names or re.match(r'^(TOPICS?|POOLED|QUESTION BANK)\b', g, re.I): continue
+        return g.title() if g.isupper() else g
+    return None
+group = opt('--group') or guess_group() or 'Samplex'
+group = re.sub(r'\b(\d+)(St|Nd|Rd|Th)\b', lambda m: m.group(1) + m.group(2).lower(), group)
+group = re.sub(r'\bExamination\b', 'Exam', group, flags=re.I)        # "2nd Shifting Examination" → "2nd Shifting Exam" 
+
+samplex_id = f'{subj}-samplex'
+if samplex_id not in C: sys.exit(f'{samplex_id} folder not found on the site')
+def children(pid): return [k for k in reg['catOrder'] if C[k]['parent'] == pid]
+def descendants(pid):
+    out = []
+    for k in children(pid): out += [k] + descendants(k)
+    return out
+
+# prefix conventions from existing samplex folders / banks of this subject
+sx_ids = [k for k in descendants(samplex_id) if re.match(r'^[a-z0-9]+-sx', k)]
+prefix = (re.match(r'^([a-z0-9]+)-sx', sx_ids[0]).group(1) if sx_ids else subj)
+raws = [e['raw'] for e in E.values() if e['subject'] == subj and e['raw']]
+sx_consts = [r for r in raws if re.match(r'^[A-Z0-9]+_SX', r)]
+cprefix = re.match(r'^([A-Z0-9]+)_SX', sx_consts[0]).group(1) if sx_consts else prefix.upper()
+all_consts = {c for f in reg['dataFiles'].values() for c in f}
+# data file = the file holding most of this subject's banks
+cnt = collections.Counter(f for f, cs in reg['dataFiles'].items() for r in raws if r in cs)
+data_file = cnt.most_common(1)[0][0] if cnt else f'{subj}.js'
+
+gslug = re.sub(r'[^a-z0-9]+', '', group.lower().replace('exam', ''))[:12] or 'sx'
+grp = next((k for k in children(samplex_id) if norm(C[k]['title']) == norm(group)), None)
+group_new = grp is None
+if group_new:
+    grp = f'{prefix}-sx-{gslug}'
+    while grp in C: grp += 'x'
+
+def lecture_folder(nn):
+    for k in descendants(f'{subj}-practice'):
+        m = re.match(r'^(' + NUM_RX + r')[_ ·]', C[k]['title'], re.I)
+        if m and site_num(m.group(1)) == nn: return k
+    return None
+
+topics = []
+existing_in_group = {site_num(re.match(r'^(' + NUM_RX + r')', C[k]['title'], re.I).group(1)): k
+                     for k in children(grp) if not group_new and re.match(r'^\d', C[k]['title'])}
+unknown = [k for k in NUMS if k not in meta['expected']]
+if unknown: sys.exit(f'--numbers names PDF topics that are not in the PDF: {unknown} (PDF has {list(meta["expected"])})')
+missing = [k for k in meta['expected'] if NUMS and k not in NUMS]
+if missing: sys.exit(f'--numbers leaves out PDF topic(s) {missing}: give a number for every topic')
+if len(set(NUMS.values())) != len(NUMS): sys.exit('--numbers gives two topics the same number')
+for pn, info in meta['expected'].items():
+    nn = NUMS.get(pn, pn)
+    t = {'num': site_num(nn), 'pdf_num': pn, 'pdf_name': info['name'], 'count': info['count'],
+         'hy_count': sum(1 for i in items if i['topic'] == pn and i['n'] >= 2),
+         'once_count': sum(1 for i in items if i['topic'] == pn and i['n'] < 2)}
+    lec = lecture_folder(nn)
+    if nn in existing_in_group:
+        fid = existing_in_group[nn]
+        exs = [k for k in reg['examOrder'] if E[k]['category'] == fid]
+        hy = next((k for k in exs if k.endswith('-hy')), f'{fid}-hy'); on = next((k for k in exs if k.endswith('-once')), f'{fid}-once')
+        t.update(status='existing', folder_id=fid, title=C[fid]['title'], icon=C[fid]['icon'], folder_desc=C[fid]['desc'],
+                 exam_hy=hy, exam_once=on,
+                 const_hy=E[hy]['raw'] if hy in E else f'{cprefix}_SX{const_num(nn)}_HY_RAW',
+                 const_once=E[on]['raw'] if on in E else f'{cprefix}_SX{const_num(nn)}_ONCE_RAW',
+                 short=re.sub(r'\s*Samplex · Exam \d\s*$', '', E[hy]['short']) if hy in E else None,
+                 desc_hy=E[hy]['desc'] if hy in E else 'TODO', desc_once=E[on]['desc'] if on in E else 'TODO',
+                 tags=None, exams_exist=[k for k in (hy, on) if k in E])
+    else:
+        fid = f'{prefix}-sx{id_num(nn)}'
+        if fid in C: fid = f'{prefix}-sx{gslug}-{id_num(nn)}'
+        ch, co = f'{cprefix}_SX{const_num(nn)}_HY_RAW', f'{cprefix}_SX{const_num(nn)}_ONCE_RAW'
+        if ch in all_consts or co in all_consts:
+            ch, co = f'{cprefix}_SX{gslug.upper()}{const_num(nn)}_HY_RAW', f'{cprefix}_SX{gslug.upper()}{const_num(nn)}_ONCE_RAW'
+        short = None
+        if lec:
+            lex = [E[k] for k in reg['examOrder'] if E[k]['category'] == lec and E[k].get('short')]
+            if lex: short = re.sub(r'\s*·\s*Exam \d.*$', '', lex[0]['short'])
+        t.update(status='new', folder_id=fid, title=C[lec]['title'] if lec else f"{nn}_{info['name']}",
+                 icon=C[lec]['icon'] if lec else '📝', folder_desc='TODO',
+                 exam_hy=f'{fid}-hy', exam_once=f'{fid}-once', const_hy=ch, const_once=co,
+                 short=short or re.sub(r'\s*\(.*?\)|\s+—.*$', '', info['name']).strip(),
+                 desc_hy='TODO', desc_once='TODO', tags='TODO', exams_exist=[])
+    t['lecture_folder'] = lec
+    topics.append(t)
+
+plan = {'subject': subj, 'subject_name': S[subj]['name'], 'samplex_id': samplex_id,
+        'group': {'id': grp, 'title': group, 'status': 'new' if group_new else 'existing',
+                  'desc': C[grp]['desc'] if not group_new else None},
+        'prefix': prefix, 'const_prefix': cprefix, 'data_file': data_file,
+        'data_file_new': data_file not in reg['dataFiles'],
+        'numbering': 'given' if NUMS else 'pdf (NOT confirmed)',
+        'source_name': opt('--source-name', ''), 'pdf_title': meta.get('title'), 'pdf_subtitle': meta.get('subtitle'),
+        'topics': topics}
+json.dump(plan, open(out, 'w'), indent=1, ensure_ascii=False)
+
+def disp(t): return re.sub(r'^(' + NUM_RX + r')_\s*', r'\1 · ', t, flags=re.I)
+print(f"{S[subj]['name']} → Samplex → {group}  ({'NEW folder' if group_new else 'existing folder'}, id {grp})")
+for t in topics:
+    print(f"  {disp(t['title'])}  ({'new' if t['status'] == 'new' else 'existing'}, id {t['folder_id']}) — "
+          f"Exam 1: {t['hy_count']} · Exam 2: {t['once_count']}  [PDF: {t['pdf_num']} · {t['pdf_name']}]")
+print(f"data file: {data_file}{' (NEW)' if plan['data_file_new'] else ''}")
+if meta.get('numbers_from_bank') and not NUMS:
+    print('Topic numbers: the lecture numbers saved in the pooled bank (' + ', '.join(meta['expected']) + ').')
+elif not NUMS:
+    print('WARNING: topic numbers are the PDF\'s own (' + ', '.join(meta['expected']) + '). The site uses the lecture order.\n'
+          '         Confirm the number of every topic with the user, then re-run with --numbers "01=07,02=08,…".')
+nolec = [t['num'] for t in topics if t['status'] == 'new' and not t['lecture_folder']]
+if nolec: print('Names from the PDF headings (no Lecture Exams folder with that number):', ', '.join(nolec))
+todo = [f"{t['num']}:{k}" for t in topics for k in ('folder_desc', 'desc_hy', 'desc_once', 'tags') if t.get(k) == 'TODO']
+if todo: print('Fill in before building:', ', '.join(todo))
