@@ -3033,15 +3033,91 @@ function weakList(){ /* weak spots that still exist in the bank */
   for(const k of Object.keys(w)){const src=resolveRef(w[k].r);if(src&&Array.isArray(src.o))out.push({src,ref:w[k].r,m:w[k].m||1,t:w[k].t||0});}
   return out;
 }
-function launchWeak(size){
-  const list=weakList();if(!list.length){showToast("🎉 No weak spots yet — finish an exam and your misses collect here.");return;}
-  const items=shuffleArr(list).sort((a,b)=>b.m-a.m).slice(0,size||25).map(x=>Object.assign({},x.src,{_r:x.ref}));   /* most-missed first */
-  EXAMS["weak-drill"]={...WEAK_SUB,data:items};   /* own slot, so an unfinished Custom Review Block is never wiped */
+/* ---------- 🔥 weak-spots drill: pick which subjects / folders / topics to drill (#/weak, #/weak/<folder>) ----------
+   Each weak spot is filed under its question's home exam (q._r[0]), so a "Start all" run or a MEGA exam still
+   counts toward the topic the question comes from. The last pick, size and mode are remembered on this device. */
+const WPICK="medrevlocal-weakpick";   /* {all:true} | {ids:[examId…]}, plus n (size) and mode */
+const WK={sel:new Set(),open:new Set(),n:25,mode:"tutor"};
+function weakByExam(){const c={};for(const w of weakList()){const id=w.ref[0];if(EXAMS[id]&&!isScratch(id))c[id]=(c[id]||0)+1;}return c;}
+function weakCountIn(sc){const c=weakByExam();return scopeExamIds(sc).reduce((n,id)=>n+(c[id]||0),0);}
+function launchWeak(size,ids,mode,title){
+  const list=weakList().filter(x=>!ids||ids.has(x.ref[0]));
+  if(!list.length){showToast(ids?"🎉 No weak spots in what you picked.":"🎉 No weak spots yet — finish an exam and your misses collect here.");return;}
+  const items=shuffleArr(list).sort((a,b)=>b.m-a.m).slice(0,size||list.length).map(x=>Object.assign({},x.src,{_r:x.ref}));   /* most-missed first */
+  EXAMS["weak-drill"]={...WEAK_SUB,...(title?{title:"Weak Spots · "+title,short:"Weak Spots · "+title}:{}),data:items};   /* own slot, so an unfinished Custom Review Block is never wiped */
   clearAtt("weak-drill");
-  const st={mode:"tutor",shuffleQ:true,shuffleO:true};
+  const st={mode:mode==="exam"?"exam":"tutor",shuffleQ:true,shuffleO:true};
   LAUNCH["weak-drill"]=st;PA={id:"weak-drill",mode:st.mode,shuffleQ:true,shuffleO:true};
   if(E.id==="weak-drill")E.id=null;                /* force a fresh drill even if one was just finished */
   location.hash="#/exam/weak-drill";
+}
+const weakBtnHTML=sc=>{const n=weakCountIn(sc);return n?`<a class="btn ghost abtn" href="#/weak/${sc}" title="Drill the questions you missed or guessed in here">🔥 Drill weak spots · ${nf(n)}</a>`:"";};
+function renderWeakBuild(pre){
+  const cnt=weakByExam(),have=Object.keys(cnt);
+  const saved=lsGet(WPICK,null)||{};
+  if([10,25,50,0].includes(saved.n))WK.n=saved.n;if(saved.mode==="exam"||saved.mode==="tutor")WK.mode=saved.mode;
+  WK.sel=new Set(saved.all!==false||!Array.isArray(saved.ids)?have:saved.ids.filter(id=>cnt[id]));
+  if(!WK.sel.size)WK.sel=new Set(have);   /* nothing left of the last pick: start from all */
+  WK.open=new Set();
+  if(pre&&(SUBJECTS[pre]||CATEGORIES[pre])){
+    const ids=scopeExamIds(pre).filter(id=>cnt[id]);if(ids.length)WK.sel=new Set(ids);
+    scopeOpenKeys(pre).forEach(k=>WK.open.add(k));
+  }else{const subs=new Set(have.map(id=>EXAMS[id].subject));if(subs.size===1)WK.open.add("s:"+[...subs][0]);}
+  const back=pre&&CATEGORIES[pre]?{h:`#/s/${CATEGORIES[pre].subject}/${pre}`,t:CATEGORIES[pre].title}:pre&&SUBJECTS[pre]?{h:`#/s/${pre}`,t:SUBJECTS[pre].name}:{h:"#/",t:"All Subjects"};
+  const ptree=pickTreeBuild(have.map(id=>[id,EXAMS[id]]).filter(([,e])=>SUBJECTS[e.subject]));
+  const nodeName={},walk=(n,key,name)=>{nodeName[key]=name;n.order.forEach(c=>walk(n.kids[c],"f:"+c,(key[0]==="f"?name+" › ":"")+String(CATEGORIES[c].title).replace(/^(\d+(?:\.\d+)?[a-z]?) · /,"$1 ")));};
+  ptree.forEach(S=>walk(S,"s:"+S.k,SUBJECTS[S.k].name));
+  const total=have.reduce((n,id)=>n+cnt[id],0);
+  app.innerHTML=`
+  <div class="crumbs"><a href="${back.h}">← ${esc(String(back.t).replace(/^(\d+(?:\.\d+)?[a-z]?) · /,"$1 "))}</a> <span>›</span> <b>🔥 Drill weak spots</b>${themeBtnHTML("","margin-left:auto")}</div>
+  <div class="card">
+    <h2 style="font-size:20px">🔥 Drill weak spots</h2>
+    <p class="muted" style="font-size:13.5px;margin-top:4px">Pick which subjects, folders or topics to drill. Weak spots are questions you missed or marked 🎲 Guessed; each one leaves after you get it right twice in a row. Most-missed come first.</p>
+    <div class="settings-row" style="border:0;margin:12px 0 0;padding:0">
+      <span class="slab" style="min-width:68px">Questions</span>
+      <div class="seg" id="wkSize">${[[10,"10"],[25,"25"],[50,"50"],[0,"All"]].map(([n,l])=>`<button class="seg-b ${WK.n===n?"on":""}" data-wkn="${n}">${l}</button>`).join("")}</div>
+    </div>
+    <div class="settings-row" style="border:0;margin:10px 0 0;padding:0">
+      <span class="slab" style="min-width:68px">Mode</span>
+      <div class="seg" id="wkMode">${[["tutor","📖 Tutor"],["exam","📝 Exam"]].map(([m,l])=>`<button class="seg-b ${WK.mode===m?"on":""}" data-wkm="${m}">${l}</button>`).join("")}</div>
+    </div>
+  </div>
+  ${total?`<div class="card cs-tree" style="margin-top:12px">
+    <div class="cs-tools"><button class="afold-all" id="wkAll">All weak spots</button><button class="afold-all" id="wkNone">Clear</button></div>
+    ${pickTreeHTML(ptree,WK.open)}
+  </div>
+  <div class="cs-foot">
+    <div class="cs-foot-row"><span id="wkSum"></span><button class="btn" id="wkGo">🔥 Start drill</button></div>
+  </div>`:`<div class="emptybox" style="margin-top:12px"><div class="big">🎉</div><b>No weak spots yet</b>
+    <p style="font-size:13.5px;margin-top:4px">Finish an exam and the questions you miss or guess collect here.</p></div>`}`;
+  let resum=()=>{};
+  if(total){
+    const ids={},walk2=(n,key)=>{ids[key]=ptIds(n);n.order.forEach(c=>walk2(n.kids[c],"f:"+c));};ptree.forEach(S=>walk2(S,"s:"+S.k));
+    const sumOf=list=>list.reduce((n,id)=>n+(cnt[id]||0),0);
+    const label=()=>{ /* "2nd Shifting Exam" when the pick is exactly one subject or folder */
+      let best=null;for(const [k,l] of Object.entries(ids))if(l.length===WK.sel.size&&l.every(id=>WK.sel.has(id)))best=k;
+      return best&&WK.sel.size<have.length?nodeName[best]:"";};
+    const sum=()=>{
+      const n=sumOf([...WK.sel]),take=WK.n?Math.min(WK.n,n):n,go=document.getElementById("wkGo");
+      document.getElementById("wkSum").innerHTML=WK.sel.size?`<b>${nf(take)} question${take===1?"":"s"}</b> <span class="muted">of ${nf(n)} weak spot${n===1?"":"s"}${label()?" in "+esc(label()):` · ${WK.sel.size} exam${WK.sel.size===1?"":"s"}`}</span>`:`<span class="muted">Tick what you want to drill</span>`;
+      go.disabled=!take;
+    };
+    resum=sum;
+    const pt=wirePickTree(app.querySelector(".cs-tree"),ptree,{sel:WK.sel,open:WK.open,
+      note:id=>`${nf(cnt[id])} weak`,
+      count:(list,on)=>{const t=sumOf(list),o=sumOf(list.filter(id=>WK.sel.has(id)));return on===list.length?`${nf(t)} weak`:on?`${nf(o)} of ${nf(t)} weak`:`${nf(t)} weak`;},
+      onChange:sum});
+    document.getElementById("wkAll").onclick=()=>pt.toggleAll(true);
+    document.getElementById("wkNone").onclick=()=>pt.toggleAll(false);
+    document.getElementById("wkGo").onclick=()=>{
+      const all=have.every(id=>WK.sel.has(id));
+      lsSet(WPICK,{all,ids:all?undefined:[...WK.sel],n:WK.n,mode:WK.mode});
+      launchWeak(WK.n,new Set(WK.sel),WK.mode,all?"":label());
+    };
+  }
+  app.querySelectorAll("[data-wkn]").forEach(b=>b.onclick=()=>{WK.n=+b.dataset.wkn;app.querySelectorAll("[data-wkn]").forEach(x=>x.classList.toggle("on",x===b));resum();});
+  app.querySelectorAll("[data-wkm]").forEach(b=>b.onclick=()=>{WK.mode=b.dataset.wkm;app.querySelectorAll("[data-wkm]").forEach(x=>x.classList.toggle("on",x===b));});
+  syncThemeBtns();
 }
 /* ---------- downloads, Anki export, clipboard ---------- */
 function dlFile(name,mime,text){
@@ -3639,7 +3715,8 @@ function route(){
     }
   }
   E.id=null;
-  if(m=h.match(/^#\/anki\/build(?:-([a-z0-9_-]+))?$/i)){renderCustomBuild(scopeKey(m[1]));}
+  if(m=h.match(/^#\/weak(?:\/([a-z0-9_-]+))?\/?$/i)){renderWeakBuild(scopeKey(m[1]));}
+  else if(m=h.match(/^#\/anki\/build(?:-([a-z0-9_-]+))?$/i)){renderCustomBuild(scopeKey(m[1]));}
   else if(/^#\/anki\/hidden$/i.test(h)){renderAnkiHidden();}
   else if(m=h.match(/^#\/anki\/([a-z0-9-]+)/i)){startAnki(m[1].toLowerCase());}
   else if(m=h.match(/^#\/anki/i)){renderAnkiHome();}
@@ -4097,7 +4174,7 @@ function renderHome(){
     ${todayHTML(prog)}
     <div class="hero-links">
       <button class="btn hero-sub" onclick="openReviewChooser('custom')">🎯 Custom review</button>
-      ${weakCount?`<button class="btn hero-sub" onclick="launchWeak(25)">Drill my weak spots (${weakCount})</button>`:""}
+      ${weakCount?`<a class="btn hero-sub" href="#/weak">Drill my weak spots (${weakCount})</a>`:""}
       <a class="btn hero-sub" href="#/progress">My progress</a>
     </div>
   </div>
@@ -4266,7 +4343,7 @@ function renderProgress(){
   </div>
   <p class="muted" style="font-size:12.5px;margin-top:8px">A question joins your weak spots when you answer it wrong, and leaves after you get it right twice in a row. History and accuracy start counting from now.</p>
   ${secs||`<div class="emptybox"><div class="big">📭</div><b>Nothing here yet</b><p style="font-size:13.5px;margin-top:4px">Finish an exam and your history shows up here.</p></div>`}`;
-  document.getElementById("pgWeak").onclick=()=>launchWeak(25);
+  document.getElementById("pgWeak").onclick=()=>{location.hash="#/weak";};
   document.getElementById("pgAnki").onclick=()=>exportAnki(weak.map(w=>({q:mkItem(w.src,w.ref,null),ex:EXAMS[w.ref[0]]})).filter(x=>x.ex),"anki-weak-spots");
   syncThemeBtns();
 }
@@ -4673,7 +4750,7 @@ function renderSubject(k){
     </div>
     ${real.length?(()=>{const c=deckCounts("s-"+k);return `<div class="sh-acts">
       <a class="btn ${c.l+c.r?"":"ghost "}abtn" href="#/anki/s-${k}">🧠 Anki mode · ${nf(c.l+c.r)} due · ${c.n===Infinity?"∞":nf(c.n)} new</a>
-      <button class="btn ghost abtn" onclick="openReviewChooser('custom','${k}')" title="Mix the exams you pick, in Anki, Tutor or Exam mode">🎯 Custom review</button></div>`;})():""}
+      <button class="btn ghost abtn" onclick="openReviewChooser('custom','${k}')" title="Mix the exams you pick, in Anki, Tutor or Exam mode">🎯 Custom review</button>${weakBtnHTML(k)}</div>`;})():""}
   </div>
   <div class="search-area">
     <div class="search-sec">${cats.length?`<h3 class="sect-h">Folders</h3><div class="sgrid">${catCards}</div>`:""}</div>
@@ -4719,7 +4796,7 @@ function renderCategory(k,catKey){
       </div>`:""}
     </div>
     ${all.length?(()=>{const d=deckCounts("f-"+catKey);return `<div class="sh-acts"><a class="btn ${d.l+d.r?"":"ghost "}abtn" href="#/anki/f-${catKey}" title="Spaced-repetition review of everything in this folder">🧠 Anki mode · ${nf(d.l+d.r)} due · ${d.n===Infinity?"∞":nf(d.n)} new</a>
-      ${all.length>1?`<button class="btn ghost abtn" onclick="openReviewChooser('custom','${catKey}')" title="Mix the exams you pick, in Anki, Tutor or Exam mode">🎯 Custom review</button>`:""}</div>`;})():""}
+      ${all.length>1?`<button class="btn ghost abtn" onclick="openReviewChooser('custom','${catKey}')" title="Mix the exams you pick, in Anki, Tutor or Exam mode">🎯 Custom review</button>`:""}${weakBtnHTML(catKey)}</div>`;})():""}
   </div>
   ${hyCardHTML(catKey)}
   <div class="search-area">
@@ -5409,7 +5486,7 @@ function pickTreeHTML(tree,open){
       <div class="pt-body" data-ptb="${key}" ${o?"":"hidden"}>${n.exams.map(id=>exam(id,d+1)).join("")}${n.order.map(c=>node(n.kids[c],d+1,"f:"+c,"📁 "+esc(CATEGORIES[c].title),"pt-folder","Show or hide this folder")).join("")}</div>`;};
   return tree.map(S=>{const s=SUBJECTS[S.k];return `<div class="pt-sub">${node(S,0,"s:"+S.k,`<b>${s.icon} ${esc(s.name)}</b>`,"pt-subrow","Show or hide this subject's exams")}</div>`;}).join("");
 }
-function wirePickTree(root,tree,P){ /* P = {sel:Set of exam ids, open:Set of "s:subject"/"f:folder", note:id→text, onChange} */
+function wirePickTree(root,tree,P){ /* P = {sel:Set of exam ids, open:Set of "s:subject"/"f:folder", note:id→text, count:(ids,ticked)→folder text, onChange} */
   const ids={},walk=(n,key)=>{ids[key]=ptIds(n);n.order.forEach(c=>walk(n.kids[c],"f:"+c));};
   tree.forEach(S=>walk(S,"s:"+S.k));
   const refresh=()=>{
@@ -5417,7 +5494,7 @@ function wirePickTree(root,tree,P){ /* P = {sel:Set of exam ids, open:Set of "s:
     root.querySelectorAll("[data-ptn]").forEach(b=>{const list=ids[b.dataset.ptn]||[],on=list.filter(id=>P.sel.has(id)).length;
       b.checked=on>0&&on===list.length;b.indeterminate=on>0&&on<list.length;
       const c=root.querySelector(`[data-ptc="${b.dataset.ptn}"]`);
-      if(c)c.textContent=on?(on===list.length?`all ${list.length}`:`${on} of ${list.length}`):`${list.length} exam${list.length===1?"":"s"}`;});
+      if(c)c.textContent=P.count?P.count(list,on):on?(on===list.length?`all ${list.length}`:`${on} of ${list.length}`):`${list.length} exam${list.length===1?"":"s"}`;});
     if(P.note)root.querySelectorAll("[data-ptx]").forEach(el=>el.textContent=P.note(el.dataset.ptx));
     if(P.onChange)P.onChange();
   };
@@ -5543,7 +5620,7 @@ function renderAnkiHome(){
       <div class="seg" id="npdSeg">${[[0,"No limit"],[10,"10"],[20,"20"],[50,"50"],[100,"100"]].map(([n,l])=>`<button class="seg-b ${lim===n?"on":""}" data-npd="${n}">${l}</button>`).join("")}</div>
     </div>
     ${all.susp||all.bur?`<p style="font-size:13.5px;margin-top:12px">${all.susp?`⏸ <b>${all.susp}</b> suspended`:""}${all.susp&&all.bur?" · ":""}${all.bur?`⏭ <b>${all.bur}</b> buried until tomorrow`:""} <a class="btn ghost abtn" href="#/anki/hidden">Manage</a></p>`:""}
-    ${wk?`<p style="font-size:13.5px;margin-top:12px">🔥 <b>${wk}</b> weak spot${wk===1?"":"s"} (questions you keep missing) are part of these decks. <button class="btn ghost abtn" onclick="launchWeak(25)">Drill weak spots</button></p>`:""}
+    ${wk?`<p style="font-size:13.5px;margin-top:12px">🔥 <b>${wk}</b> weak spot${wk===1?"":"s"} (questions you keep missing) are part of these decks. <a class="btn ghost abtn" href="#/weak">Drill weak spots</a></p>`:""}
     <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;font-size:14.5px">How Anki mode works</summary>
       <ul class="ul" style="font-size:13.5px;margin-top:8px">
         <li><b>Answer first</b> (tap a choice, or type it for picture items), then rate. A wrong answer always counts as <b>Again</b>. If you got it right, pick <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Each button shows when you'll see the card next.</li>
