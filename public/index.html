@@ -349,6 +349,9 @@
   .btn-flag{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;transition:.15s;white-space:nowrap}
   .btn-flag:hover{border-color:var(--amber);color:var(--amber)}
   .btn-flag.on{background:var(--amber-l);color:var(--amber);border-color:var(--flag-b)}
+  .btn-flag.guess-tg:hover{border-color:var(--violet);color:var(--violet)}
+  .btn-flag.guess-tg.on{background:var(--violet-l);color:var(--violet);border-color:var(--violet-b)}   /* 🎲 Guessed: violet, so it never reads as the amber flag */
+  .chip.guessc{background:var(--violet-l);color:var(--violet);border-color:var(--violet-b)}
 
   /* modals */
   .overlay{position:fixed;inset:0;background:rgba(9,17,31,.55);display:grid;place-items:center;z-index:100;padding:16px}
@@ -2933,11 +2936,11 @@ const revOK=(id,d)=>{const e=EXAMS[id];return !e||!e.rev||d.rev===e.rev};   /* E
 const curRev=id=>(EXAMS[id]&&EXAMS[id].rev)||undefined;
 const getAtt=id=>{try{const d=JSON.parse(localStorage.getItem(ATT(id)));if(d&&Array.isArray(d.answers)&&revOK(id,d))return d}catch(e){}return null};
 /* "started" = they actually got into the exam: answered, marked something, or moved past the first question */
-const attStarted=d=>!!d&&Array.isArray(d.answers)&&(d.answers.some(a=>a!==null)||(d.cur||0)>0||(Array.isArray(d.flags)&&d.flags.some(Boolean))||!!(d.elim&&Object.keys(d.elim).length)||!!(d.typed&&Object.keys(d.typed).length)||!!(d.clue&&Object.keys(d.clue).length));
+const attStarted=d=>!!d&&Array.isArray(d.answers)&&(d.answers.some(a=>a!==null)||(d.cur||0)>0||(Array.isArray(d.flags)&&d.flags.some(Boolean))||(Array.isArray(d.guess)&&d.guess.some(Boolean))||!!(d.elim&&Object.keys(d.elim).length)||!!(d.typed&&Object.keys(d.typed).length)||!!(d.clue&&Object.keys(d.clue).length));
 const attAt=d=>(d&&d.cur||0)+1;   /* 1-based question they left off on */
 const parseAtt=s=>{try{const d=JSON.parse(s);return(d&&typeof d==="object")?d:null}catch(e){return null}};
 /* what you did in an attempt — everything except the clock (ts, elapsed) */
-const attSig=d=>d?JSON.stringify([d.cur||0,d.answers,d.flags,d.elim||{},d.typed||{},d.clue||{},d.mode,d.isMissedRun||false,d.items]):"";
+const attSig=d=>d?JSON.stringify([d.cur||0,d.answers,d.flags,d.guess||[],d.elim||{},d.typed||{},d.clue||{},d.mode,d.isMissedRun||false,d.items]):"";
 /* the "unfinished exams" list: every exam with a started attempt, most recently worked on first.
    Keyed by exam id (never by folder), so moving an exam into another folder keeps its place here. */
 const unfinishedList=()=>Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>attStarted(x.att))
@@ -2945,7 +2948,7 @@ const unfinishedList=()=>Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filte
 let HOME_REST=[];   /* ids shown in the "Also unfinished" list right now (Clear all clears exactly these) */
 const scratchTtl=id=>isScratch(id)&&EXAMS[id]?{ttl:{title:EXAMS[id].title,short:EXAMS[id].short,icon:EXAMS[id].icon}}:{};   /* custom/high-yield blocks are built at runtime — remember their name so a reload keeps it */
 const saveAtt=()=>{if(!E.id)return;try{
-  const rec={id:E.id,rev:curRev(E.id),ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),...scratchTtl(E.id)};
+  const rec={id:E.id,rev:curRev(E.id),ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,guess:E.guess||[],elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),...scratchTtl(E.id)};
   if(!attStarted(rec)){localStorage.removeItem(ATT(E.id));return;}   /* opened and left untouched: leave no orphan record to sync */
   /* ts = when you last actually did something (answered, moved, flagged…). An exam just sitting open in a tab
      (timer ticks, tab hidden/closed, leaving the page) keeps its old time, so it doesn't jump to the top of the list */
@@ -2957,15 +2960,17 @@ const clearAtt=id=>{try{localStorage.removeItem(ATT(id))}catch(e){}};
 /* last finished attempt, kept so a refresh / revisit can still show the results + review */
 const LASTK=id=>"medrev-last-"+id;
 const getLast=id=>{try{const d=JSON.parse(localStorage.getItem(LASTK(id)));if(d&&Array.isArray(d.answers)&&d.last&&revOK(id,d))return d}catch(e){}return null};
-function saveLast(){try{localStorage.setItem(LASTK(E.id),JSON.stringify({id:E.id,rev:curRev(E.id),answers:E.answers,flags:E.flags,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),last:E.last,best:E.best||null,date:Date.now(),...scratchTtl(E.id)}))}catch(e){storageWarn();}}
+function saveLast(){try{localStorage.setItem(LASTK(E.id),JSON.stringify({id:E.id,rev:curRev(E.id),answers:E.answers,flags:E.flags,guess:E.guess||[],mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),last:E.last,best:E.best||null,date:Date.now(),...scratchTtl(E.id)}))}catch(e){storageWarn();}}
 function restoreLast(id,sv){
   const items=restoreItems(sv.items);if(!items)throw new Error("empty");
   let answers=Array.isArray(sv.answers)?sv.answers.slice(0,items.length):[];while(answers.length<items.length)answers.push(null);
   const correct=answers.reduce((n,a,i)=>n+(a===items[i].a?1:0),0);   /* re-scored against the current answer key */
-  return {id,cur:0,answers,flags:(sv.flags&&sv.flags.length===items.length)?sv.flags:new Array(items.length).fill(false),elim:{},elimMode:false,
+  return {id,cur:0,answers,flags:(sv.flags&&sv.flags.length===items.length)?sv.flags:new Array(items.length).fill(false),guess:guessOr(sv.guess,items.length),elim:{},elimMode:false,
     mode:sv.mode||"tutor",shuffleQ:!!sv.shuffleQ,shuffleO:!!sv.shuffleO,isMissedRun:!!sv.isMissedRun,typed:objOr(sv.typed),clue:objOr(sv.clue),items,elapsed:(sv.last&&sv.last.time)||0,tid:null,done:true,filter:"all",
     last:{correct,pct:Math.round(correct/items.length*100),time:(sv.last&&sv.last.time)||0},best:sv.best||null};
 }
+const lucky=i=>!!(E.guess&&E.guess[i])&&E.answers[i]!=null&&E.answers[i]===E.items[i].a;   /* correct, but you said it was a guess */
+const guessOr=(g,n)=>(Array.isArray(g)&&g.length===n)?g.map(Boolean):new Array(n).fill(false);   /* 🎲 Guessed marks, one per item */
 const objOr=o=>(o&&typeof o==="object"&&!Array.isArray(o))?o:{};
 const setReviewURL=(id,on)=>{try{history.replaceState(null,"",(on?"#/exam/"+id+"/review":"#/exam/"+id));}catch(e){}};
 
@@ -2981,10 +2986,10 @@ function recordResults(){ /* once per finished attempt: history, cumulative accu
   const weak=getWeak(),stats=getStats();let added=0,cleared=0;
   E.items.forEach((q,i)=>{
     const a=E.answers[i];if(a===null||a===undefined||!q._r)return;
-    const r=noteAnswer(weak,stats,q,a===q.a);added+=r.added;cleared+=r.cleared;
+    const r=noteAnswer(weak,stats,q,a===q.a,!!(E.guess&&E.guess[i]));added+=r.added;cleared+=r.cleared;
   });
   lsSet(WEAKK,weak);lsSet(STATSK,stats);
-  try{srsFromExam(E.items,E.answers);}catch(err){console.warn("Anki schedule update failed:",err);}
+  try{srsFromExam(E.items,E.answers,E.guess);}catch(err){console.warn("Anki schedule update failed:",err);}
   if(!E.isMissedRun){const h=getHist(E.id);h.push({t:Date.now(),pct:E.last.pct,time:E.last.time,n:E.items.length,mode:E.mode});lsSet(HISTK(E.id),h.slice(-30));}
   E.weakNote={added,cleared,total:Object.keys(weak).length};
 }
@@ -3381,7 +3386,7 @@ const setBest=(id,pct,time)=>{const b=getBest(id)||{pct:0,attempts:0};
   const nb={pct:Math.max(pct,b.pct),last:pct,time,attempts:b.attempts+1,date:new Date().toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric"})};
   try{localStorage.setItem(BESTK(id),JSON.stringify(nb))}catch(e){storageWarn();}return nb;};
 
-let E={id:null,cur:0,answers:[],flags:[],elim:{},typed:{},clue:{},elimMode:false,mode:"tutor",shuffleQ:false,shuffleO:false,isMissedRun:false,items:[],elapsed:0,tid:null,done:false,filter:"all",last:null,best:null};
+let E={id:null,cur:0,answers:[],flags:[],guess:[],elim:{},typed:{},clue:{},elimMode:false,mode:"tutor",shuffleQ:false,shuffleO:false,isMissedRun:false,items:[],elapsed:0,tid:null,done:false,filter:"all",last:null,best:null};
 /* per-exam launch settings (Tutor/Exam, shuffles) — remembered across visits in medrev-launch.
    "_last" holds the most recently chosen settings and becomes the default for exams you haven't set yet. */
 const LAUNCH={};
@@ -3452,7 +3457,7 @@ function fresh(id,opts){
   opts=opts||{};
   if(opts.shuffleO===undefined)opts=Object.assign({},opts,{shuffleO:true});
   const items=buildItems(id,opts);
-  return {id,cur:0,answers:new Array(items.length).fill(null),flags:new Array(items.length).fill(false),
+  return {id,cur:0,answers:new Array(items.length).fill(null),flags:new Array(items.length).fill(false),guess:new Array(items.length).fill(false),
     elim:{},typed:{},clue:{},elimMode:false,mode:opts.mode||"tutor",shuffleQ:!!opts.shuffleQ,shuffleO:!!opts.shuffleO,isMissedRun:false,items,
     elapsed:0,tid:null,done:false,filter:"all",last:null,best:null};
 }
@@ -3474,6 +3479,7 @@ function restoreSession(id, sv){
     cur: (typeof sv.cur === "number" && sv.cur < items.length) ? sv.cur : 0,
     answers,
     flags: (sv.flags && sv.flags.length === items.length) ? sv.flags : new Array(items.length).fill(false),
+    guess: guessOr(sv.guess, items.length),
     elim: (sv.elim && typeof sv.elim === "object" && !Array.isArray(sv.elim)) ? sv.elim : {},
     typed: objOr(sv.typed),
     clue: objOr(sv.clue),
@@ -4256,7 +4262,7 @@ function renderGuide(){
     <h3 style="font-size:15px;margin-top:18px">🛠 Session settings</h3>
     <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Tutor/Exam mode and the shuffle switches on each exam card are remembered. Exams you haven't set yet start with your most recent choice${LAUNCH._last?` (now: <b>${s.mode==="exam"?"📝 Exam":"📖 Tutor"}</b>${s.shuffleQ?" · shuffle questions":""}${s.shuffleO?" · shuffle choices":""})`:""}.</p>
     <h3 style="font-size:15px;margin-top:18px">⌨️ Shortcuts</h3>
-    <p style="font-size:13.5px;color:var(--muted);margin-top:4px">1–4 / A–D select · ← → or N / P move · Enter / Space next · F flag · X strike-out mode · I draw on the question with a stylus, mouse or finger (🖊️ Draw) · Esc closes dialogs · on phones, swipe left/right to move between questions.</p>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:4px">1–4 / A–D select · ← → or N / P move · Enter / Space next · F flag · G guessed · X strike-out mode · I draw on the question with a stylus, mouse or finger (🖊️ Draw) · Esc closes dialogs · on phones, swipe left/right to move between questions.</p>
     <h3 style="font-size:15px;margin-top:18px">🧠 Anki mode</h3>
     <p style="font-size:13.5px;color:var(--muted);margin-top:4px">Spaced repetition over every exam: answer, then rate Again / Hard / Good / Easy, and each card is scheduled to come back right before you'd forget it. Finished exams update the schedule too. <a class="set-link" href="#/anki">Open Anki mode →</a></p>
     <h3 style="font-size:15px;margin-top:18px">🚩 Found a wrong question?</h3>
@@ -4888,7 +4894,7 @@ function renderExam(){
   const q=E.items[E.cur];
   const answeredQ=E.answers[E.cur]!==null;
   const a=E.answers.filter(x=>x!==null).length;
-  const flagged=E.flags[E.cur]===true;
+  const flagged=E.flags[E.cur]===true,guessed=!!(E.guess&&E.guess[E.cur]);
   document.getElementById("tbTitle").textContent=ex.icon+" "+ex.short;
   document.getElementById("topbar").classList.toggle("is-tutor",E.mode==="tutor");document.title=(ex.short||ex.title)+" · Med Reviewer Hub";
   {const mp=document.getElementById("tbMode");if(mp){mp.textContent=E.mode==="exam"?"Exam mode":"Tutor mode";mp.title=E.shuffleO?"Choices are shuffled":"";mp.hidden=false;}}
@@ -4900,12 +4906,13 @@ function renderExam(){
     <div class="chips">
       ${(()=>{const src=q._r&&EXAMS[q._r[0]];return (ex.mixed||isScratch(E.id))&&src&&q._r[0]!==E.id?`<span class="chip ${src.cls||"sec-blue"}">${src.icon} ${ex.both?(q._r[0]===ex.both[0]?"Exam 1":"Exam 2"):esc(src.short||src.title)}</span>`:"";})()}
       <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>
-      ${answeredQ&&E.mode!=="tutor"?`<span class="chip sec-blue">✓ Answered</span>`:""}   <!-- tutor: the choices and the banner below already say right/wrong -->
+      ${answeredQ&&E.mode!=="tutor"?`<span class="chip sec-blue" title="Answered">✓<span class="bf-l"> Answered</span></span>`:""}   <!-- tutor: the choices and the banner below already say right/wrong -->
       ${flagged?`<span class="chip flag">🚩 Flagged</span>`:""}
     </div>
     <div class="qtools">
       ${INK.btn(q)}
       <button class="btn-flag" id="btnReport" title="Report a problem with this question" aria-label="Report a problem with this question">🛠<span class="bf-l"> Report</span></button>
+      <button class="btn-flag guess-tg ${guessed?"on":""}" id="btnGuess" aria-pressed="${guessed}" title="Not sure? Mark it as a guess (G). Your score stays the same, but a correct guess still comes back in your weak spots, missed review and Anki.">🎲<span class="bf-l"> Guessed</span></button>
       <button class="btn-flag ${flagged?"on":""}" id="btnFlag" aria-label="${flagged?"Marked for review":"Mark for review"}">${flagged?"🚩<span class=\"bf-l\"> Marked</span>":"🏳️<span class=\"bf-l\"> Mark</span>"}</button>
       <div class="qnum"><span class="qn-w">Item </span>${E.cur+1} <span class="of">of ${n}</span></div>
     </div>
@@ -4923,7 +4930,7 @@ function renderExam(){
       ?`<button class="btn warn" id="btnSummary" ${E.mode==="tutor"&&!answeredQ?"disabled":""} title="${E.mode==="tutor"&&!answeredQ?"Answer this question to unlock the summary":""}">🏁 View Summary →</button>`
       :`<button class="btn" id="btnNext">Next →</button>`}
   </div>
-  ${q.kind==="id"?`<p class="kbd">Type, then <kbd>Enter</kbd> to ${E.mode==="tutor"?"check":"save"}${q.after||!(q.pics&&q.pics.length)?"":" · click a photo to enlarge"} · with the clue open, <kbd>1</kbd>–<kbd>4</kbd> pick · <kbd>←</kbd> <kbd>→</kbd> move</p>`:`<p class="kbd"><kbd>1</kbd>–<kbd>4</kbd> ${E.mode==="tutor"?"answer":"select"} · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>Enter</kbd> next · <kbd>F</kbd> flag · <kbd>X</kbd> cross-out mode · right-click crosses out a choice${E.mode==="tutor"?"":" · answers stay editable until the summary"}</p>`}`;
+  ${q.kind==="id"?`<p class="kbd">Type, then <kbd>Enter</kbd> to ${E.mode==="tutor"?"check":"save"}${q.after||!(q.pics&&q.pics.length)?"":" · click a photo to enlarge"} · with the clue open, <kbd>1</kbd>–<kbd>4</kbd> pick · <kbd>←</kbd> <kbd>→</kbd> move</p>`:`<p class="kbd"><kbd>1</kbd>–<kbd>4</kbd> ${E.mode==="tutor"?"answer":"select"} · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>Enter</kbd> next · <kbd>F</kbd> flag · <kbd>G</kbd> guessed · <kbd>X</kbd> cross-out mode · right-click crosses out a choice${E.mode==="tutor"?"":" · answers stay editable until the summary"}</p>`}`;
   if(q.kind==="id"){
     const inp=document.getElementById("idInput"),chk=document.getElementById("idCheck"),cl=document.getElementById("idClue");
     if(chk)chk.onclick=idSubmit;
@@ -4939,6 +4946,7 @@ function renderExam(){
   });
   app.querySelectorAll(".opt-strike-btn").forEach(sb=>sb.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();toggleElim(+sb.dataset.elim);}));
   document.getElementById("btnFlag").onclick=toggleFlag;
+  document.getElementById("btnGuess").onclick=toggleGuess;
   document.getElementById("btnReport").onclick=()=>reportQuestion(E.cur);
   const bp=document.getElementById("btnPrev");if(bp)bp.onclick=()=>{E.cur--;saveAtt();renderExam();window.scrollTo({top:0});};
   const bn=document.getElementById("btnNext");if(bn)bn.onclick=()=>{E.cur++;saveAtt();renderExam();window.scrollTo({top:0});};
@@ -4985,6 +4993,10 @@ function toggleElim(i){
 }
 function toggleFlag(){
   E.flags[E.cur]=!E.flags[E.cur];saveAtt();renderExam();
+}
+function toggleGuess(){ /* 🎲 "I didn't really know this one": score unchanged, but a correct guess is reviewed like a miss */
+  if(!Array.isArray(E.guess)||E.guess.length!==E.items.length)E.guess=guessOr(E.guess,E.items.length);
+  E.guess[E.cur]=!E.guess[E.cur];saveAtt();renderExam();
 }
 
 function openNav(){
@@ -5088,7 +5100,8 @@ function renderResults(){
   const data=E.items,n=data.length,r=E.last;
   const wrong=E.answers.reduce((s,a,i)=>s+((a!==null&&a!==data[i].a)?1:0),0);
   const skipped=E.answers.filter(a=>a===null).length;
-  const miss=wrong+skipped;
+  const nLucky=data.reduce((s,q,i)=>s+(lucky(i)?1:0),0);
+  const miss=wrong+skipped+nLucky;
   const pct=r.pct,C=(2*Math.PI*52).toFixed(2);
   const avgSecs=n>0?Math.round(r.time/n):0;
   const paceStr=avgSecs>=60?`${Math.floor(avgSecs/60)}m ${avgSecs%60}s`:`${avgSecs}s`;
@@ -5102,7 +5115,7 @@ function renderResults(){
   data.forEach((q,i)=>{if(q.t==="LOTS"){lt++;if(E.answers[i]===q.a)lc++;}else{ht++;if(E.answers[i]===q.a)hc++;}});
   const bar=(l,c,t,hot)=>!t?"":`<div class="brow"><span class="blabel">${l}</span><div class="btrack"><div class="bfill ${hot?"hot":""}" style="width:${Math.round(c/t*100)}%"></div></div><span class="bval">${c}/${t}</span></div>`;
   {const wrong=E.answers.some((a,i)=>a!=null&&a!==E.items[i].a),skipped=E.answers.some(a=>a==null);
-   E.filter=wrong?"wrong":skipped?"skipped":"all";}   /* open the review on what needs attention */
+   E.filter=wrong?"wrong":E.items.some((q,i)=>lucky(i))?"guessed":skipped?"skipped":"all";}   /* open the review on what needs attention */
   app.innerHTML=`
   <div class="crumbs"><a href="${examBack(EXAMS[E.id]).href}">← ${examBack(EXAMS[E.id]).label}</a>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="rescard">
@@ -5123,7 +5136,7 @@ function renderResults(){
     ${E.weakNote&&(E.weakNote.added||E.weakNote.cleared)?`<div class="weaknote">🎯 ${E.weakNote.added?E.weakNote.added+" question"+(E.weakNote.added===1?"":"s")+" added to your weak spots":""}${E.weakNote.added&&E.weakNote.cleared?" · ":""}${E.weakNote.cleared?E.weakNote.cleared+" mastered and removed":""} (${E.weakNote.total} total)</div>`:""}
     ${data.some(q=>q.kind==="id")?`<div class="trendline">✏️ Typed correctly without a clue: <b>${data.filter((q,i)=>E.answers[i]===q.a&&!idClue(i)).length}</b> · 💡 clues opened: <b>${data.filter((q,i)=>q.kind==="id"&&idClue(i)).length}</b></div>`:""}
     <div class="statgrid">
-      <div class="stat ok"><b>${r.correct}</b><span>Correct</span></div>
+      <div class="stat ok"><b>${r.correct}</b><span>Correct${nLucky?` · 🎲 ${nLucky} guessed`:""}</span></div>
       <div class="stat bad"><b>${wrong}</b><span>Incorrect</span></div>
       <div class="stat skip"><b>${skipped}</b><span>Unanswered</span></div>
       <div class="stat"><b>${fmt(r.time)}</b><span>Total time${avgSecs>=1?` · ${paceStr} per item`:""}</span></div>
@@ -5135,8 +5148,8 @@ function renderResults(){
     </div>
     <div class="resbtns">
       <button class="btn" id="btnRetake" style="font-size:16px;padding:13px 28px">↻ Retake Exam</button>
-      ${miss>0?`<button class="btn warn" id="btnRetakeMissed">↺ Retake Missed Only (${miss})</button>`:""}
-      ${miss>0?`<button class="btn ghost" id="btnAnki">🧠 Export misses to Anki</button>`:""}
+      ${miss>0?`<button class="btn warn" id="btnRetakeMissed">↺ Retake Missed${nLucky?" + Guessed":" Only"} (${miss})</button>`:""}
+      ${miss>0?`<button class="btn ghost" id="btnAnki">🧠 Export misses${nLucky?" + guesses":""} to Anki</button>`:""}
     </div>
   </div>
   <div id="reviewWrap"></div>`;
@@ -5147,14 +5160,14 @@ function renderResults(){
   };
   const bm=document.getElementById("btnRetakeMissed");
   if(bm)bm.onclick=()=>{
-    const keep=[];E.answers.forEach((a,i)=>{if(a===null||a!==E.items[i].a)keep.push(i);});
+    const keep=[];E.answers.forEach((a,i)=>{if(a===null||a!==E.items[i].a||lucky(i))keep.push(i);});
     const items=keep.map(i=>E.items[i]);
     clearAtt(E.id);setReviewURL(E.id,false);
-    E={...E,isMissedRun:true,items,cur:0,answers:new Array(items.length).fill(null),flags:new Array(items.length).fill(false),elim:{},typed:{},clue:{},elapsed:0,tid:null,done:false,filter:"all",last:null};
+    E={...E,isMissedRun:true,items,cur:0,answers:new Array(items.length).fill(null),flags:new Array(items.length).fill(false),guess:new Array(items.length).fill(false),elim:{},typed:{},clue:{},elapsed:0,tid:null,done:false,filter:"all",last:null};
     renderExam();if(E.items.length>0)startTimer();window.scrollTo({top:0});
   };
   const ba=document.getElementById("btnAnki");
-  if(ba)ba.onclick=()=>exportAnki(E.items.map((q,i)=>({q,ex:EXAMS[q._r?q._r[0]:E.id]||EXAMS[E.id],miss:E.answers[i]===null||E.answers[i]!==q.a})).filter(x=>x.miss),"anki-"+E.id+"-misses");
+  if(ba)ba.onclick=()=>exportAnki(E.items.map((q,i)=>({q,ex:EXAMS[q._r?q._r[0]:E.id]||EXAMS[E.id],miss:E.answers[i]===null||E.answers[i]!==q.a||lucky(i)})).filter(x=>x.miss),"anki-"+E.id+"-misses");
   renderReview();
   syncThemeBtns();
 }
@@ -5163,7 +5176,7 @@ function reviewCard(i){
   const st=a==null?`<span class="chip skipc">Unanswered</span>`:(a===q.a?`<span class="chip lot">Correct ✓</span>`:`<span class="chip wrongc">Incorrect ✗</span>`);
   return `<div class="qcard rev">
     <div class="chips"><span class="chip ${EXAMS[E.id].cls||"sec-blue"}">Item ${i+1} · ${EXAMS[E.id].short}</span>
-    <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>${st}${E.flags[i]?`<span class="chip flag">🚩 Flagged</span>`:""}</div>
+    <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>${st}${E.guess&&E.guess[i]?`<span class="chip guessc">🎲 Guessed</span>`:""}${E.flags[i]?`<span class="chip flag">🚩 Flagged</span>`:""}</div>
     ${q.kind==="id"?`${idPicsTop(q,true)}<p class="qtext">${esc(q.q)}</p>
     ${idAnswerLine(q,i)||`<div class="idyour muted">No answer given.</div>`}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b>${idClue(i)?` <span class="chip skipc">💡 clue used</span>`:""}</div>`:`${q.pics?idPicsHTML(q,true):""}<p class="qtext">${esc(q.q)}</p>`}
     ${q.kind==="id"&&!idClue(i)?"":`<div class="opts">${q.o.map((o,oi)=>{
@@ -5182,15 +5195,16 @@ function renderReview(){
     if(f==="wrong")return a!=null&&a!==data[i].a;
     if(f==="skipped")return a==null;
     if(f==="flagged")return E.flags[i]===true;
+    if(f==="guessed")return lucky(i);
     return true;});
-  const fcnt=E.flags.filter(Boolean).length;
+  const fcnt=E.flags.filter(Boolean).length,gcnt=data.reduce((s,q,i)=>s+(lucky(i)?1:0),0);
   wrap.innerHTML=`
   <div class="filters"><span class="ftitle">🔍 Review:</span>
-    ${[["all","All "+data.length],["wrong","Incorrect only"],["skipped","Unanswered only"],["flagged","🚩 Flagged"+(fcnt?` (${fcnt})`:"")]].map(([k,l])=>
+    ${[["all","All "+data.length],["wrong","Incorrect only"],["skipped","Unanswered only"],["flagged","🚩 Flagged"+(fcnt?` (${fcnt})`:"")],...(gcnt?[["guessed",`🎲 Correct but guessed (${gcnt})`]]:[])].map(([k,l])=>
     `<button class="fbtn ${E.filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div>
   ${idxs.length===0?`<p class="empty">🎉 Nothing here — great job!</p>`:idxs.map(i=>{
     const q=data[i],a=E.answers[i];
-    if(a==null||a!==q.a||E.filter==="flagged")return reviewCard(i);
+    if(a==null||a!==q.a||E.filter==="flagged"||lucky(i))return reviewCard(i);   /* a correct guess opens in full: it still needs reviewing */
     /* answered correctly: one line, tap to see the full question and rationalization */
     return `<details class="rev-mini"><summary><span class="rm-n">${i+1}</span><span class="rm-ok">✓</span><span class="rm-q">${esc(String(q.q).replace(/<[^>]+>/g,""))}</span></summary>${reviewCard(i)}</details>`;}).join("")}`;
   wrap.querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>{E.filter=b.dataset.f;renderReview();});
@@ -5262,13 +5276,15 @@ function ivlLabel(c,now){ /* "<1m", "10m", "1d", "3.5mo", "1.2y" */
   const ms=Math.max(0,c.d-now);
   return ms<60e3?"<1m":ms<3600e3?Math.round(ms/60e3)+"m":ms<DAYMS?(+(ms/3600e3).toFixed(1))+"h":Math.round(ms/DAYMS)+"d";
 }
-function srsFromExam(items,answers){ /* a finished exam also counts as a review */
+function srsFromExam(items,answers,guess){ /* a finished exam also counts as a review */
   const now=Date.now(),end=srsDayEnd(now),byEx={};
   items.forEach((q,i)=>{
     const a=answers[i];if(a===null||a===undefined||!q._r)return;
     const id=q._r[0];if(!EXAMS[id]||isScratch(id))return;
     const all=byEx[id]||(byEx[id]=getSrs(id)),c=srsFind(all,q._r)[1],ok=a===q.a;
     if(!ok)srsSet(all,q._r,srsSchedule(c,1,now));                                     /* missed → relearn it soon */
+    else if(guess&&guess[i]){                                                         /* 🎲 right but guessed → Hard, and never later than it was already due */
+      const h=srsSchedule(c,2,now);if(c&&c.s&&c.d>now&&c.d<h.d)h.d=c.d;srsSet(all,q._r,h);}
     else if(!c||!c.s)srsSet(all,q._r,srsSchedule(srsSchedule(c,3,now),3,now));     /* first time, right → review tomorrow */
     else if((c.s===2&&c.d<end)||(c.s!==2&&c.d<=now))srsSet(all,q._r,srsSchedule(c,3,now));   /* right and due → Good */
   });
@@ -5672,12 +5688,12 @@ function ankiCheckTyped(){
   const t=inp.value.trim();if(!t){showToast("✏️ Type an answer first — or tap 💡 Show clue.");inp.focus();return;}
   ANKI.typed=t;ANKI.ans=idGrade(q,t).ok?q.a:-1;ankiShowResult();
 }
-function noteAnswer(weak,stats,q,ok){ /* shared by exams and Anki mode: all-time accuracy + weak spots */
+function noteAnswer(weak,stats,q,ok,guessed){ /* shared by exams and Anki mode: all-time accuracy + weak spots */
   const exId=q._r[0],k=weakKey(q._r);let added=0,cleared=0;
   const st=stats[exId]||(stats[exId]=[0,0,0,0,0,0]);
   st[1]++;if(ok)st[0]++;
   if(q.t==="LOTS"){st[3]++;if(ok)st[2]++;}else{st[5]++;if(ok)st[4]++;}
-  if(!ok){if(!weak[k]){weak[k]={r:q._r,m:0,s:0};added++;}weak[k].m++;weak[k].s=0;weak[k].t=weak[k].u=Date.now();}
+  if(!ok||guessed){if(!weak[k]){weak[k]={r:q._r,m:0,s:0};added++;}weak[k].m++;weak[k].s=0;weak[k].t=weak[k].u=Date.now();}   /* 🎲 a lucky guess is still a weak spot (accuracy above still counts it right) */
   else if(weak[k]){weak[k].s++;weak[k].u=Date.now();if(weak[k].s>=2){delete weak[k];cleared++;}}   /* mastered = 2 correct in a row */
   return {added,cleared};
 }
@@ -5844,6 +5860,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="n"||e.key==="N"){goRel(1);return;}
   if(e.key==="p"||e.key==="P"){goRel(-1);return;}
   if(e.key==="f"||e.key==="F"){e.preventDefault();flagToggle();return;}
+  if(e.key==="g"||e.key==="G"){e.preventDefault();toggleGuess();return;}
   if(e.key==="x"||e.key==="X"){e.preventDefault();toggleElimMode();return;}
   if(e.key==="Escape"){if(E.elimMode){toggleElimMode();return;}}
   let i=-1;
