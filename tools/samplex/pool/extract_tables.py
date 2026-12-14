@@ -11,6 +11,8 @@ cols are (name, right edge in PDF points) from left to right: num = item number 
 q = question + choices, r = rationale, a = answer letter, at = answer text (letter derived by
 matching the text to the choices; a lone letter there is taken as the key). Read the edges off
 probe.py or `python3 probe_table.py config.json PDF PAGE`.
+"pair_rows": true reads a matching pair answered on one row ("31-32" | "A&B") as one item numbered
+by its first number, instead of as a case row heading items 31-32; split it into two items by hand.
 
 How rows are found: each table row = one cell of the table's LEFTMOST column. Item numbers are
 often vertically centred in merged cells, so the table's own row list splits items wrongly.
@@ -199,6 +201,13 @@ def parse(sec, rows):
             case = {'lo': int(m2.group(1)), 'hi': int(m2.group(2)), 'text': txt[m2.end():].strip() if txt.startswith(fl) else txt,
                     'tables': r['tables'], 'images': r['images']}
             continue
+        if m and sec.get('pair_rows') and int(m.group(2)) == int(m.group(1)) + 1 and any(k in L for k in ('a', 'at')):
+            # a matching pair "31-32" answered on one row ("A&B"): one item, numbered by its first number
+            L = dict(L); key = 'num' if 'num' in L else 'q'
+            L[key] = [dict(L[key][0], text=str(int(m.group(1))) if key == 'num' else RNG.sub('', L[key][0]['text'], 1),
+                           html=str(int(m.group(1))) if key == 'num' else RNG.sub('', L[key][0].get('html', L[key][0]['text']), 1))] + L[key][1:]
+            if key == 'q': L['num'] = [{'text': str(int(m.group(1))), 'html': str(int(m.group(1)))}]
+            r = dict(r, lines=L); m = None
         if m and int(m.group(1)) < int(m.group(2)) <= int(m.group(1)) + 30:
             txt = ' '.join(l['text'] for l in r['full'])
             case = {'lo': int(m.group(1)), 'hi': int(m.group(2)), 'text': RNG.sub('', txt, 1).strip(),
