@@ -177,7 +177,7 @@ CHOICE_LINE = re.compile(r'^\(?([A-E])\)?\s*[.):]?\s*(?:is\s+)?(?:the\s+)?(corre
                          r'(?:\s+(?:answer|match|option|choice))?\b\s*[:–—-]?\s*', re.I)
 ANSWER_LINE = re.compile(r'^(?:(?:the\s+)?(?:correct\s+)?answer\s*(?:is)?|matched with)\s*[:–-]?\s*\(?([A-E])\)?\b[.)]?\s*', re.I)
 NEGATIVE_STEM = re.compile(r'\b(?:EXCEPT|NOT|LEAST|FALSE|INCORRECT|UNTRUE)\b|\bexcept\b|\bnot true\b|\bfalse\b')
-LABEL_ONLY = re.compile(r'^(?:rationale|rationalization|explanation|high[- ]yield explanation|discussion|answer)\s*:?\s*$', re.I)
+LABEL_ONLY = re.compile(r'^(?:ratio|rationale|rationalization|explanation|high[- ]yield explanation|discussion|answer)\s*:?\s*$', re.I)
 LABEL_PREFIX = re.compile(r'^(?:rationale|rationalization|explanation|high[- ]yield explanation|discussion)\s*:\s*', re.I)
 def vis(h): return html.unescape(re.sub(r'<.*?>', '', h))
 def cut_visible(h, n):
