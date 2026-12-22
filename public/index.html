@@ -940,10 +940,11 @@
     .qtext{margin:4px 0 16px}
     body:has(.qhead) .crumbs{margin:0 0 8px}
     /* small labels under the tool icons, so a phone shows what each one does */
-    .qtools{gap:4px}
-    .qtools .btn-flag{flex-direction:column;gap:1px;padding:4px 5px;min-width:46px;min-height:44px;justify-content:center;border-radius:12px;font-size:15px;line-height:1.2}
+    .qtools{gap:3px}.qhead{gap:6px}
+    .qhead .chip.flag{display:none}   /* the button already says Marked */
+    .qtools .btn-flag{flex-direction:column;gap:1px;padding:4px 2px;min-width:44px;min-height:44px;justify-content:center;border-radius:12px;font-size:15px;line-height:1.2}
     .qtools .btn-flag .bf-l,.qtools .btn-flag .ink-tg-l{display:block;font-size:10.5px}
-    .qtools .qnum{font-size:12px}
+    .qtools .qnum{font-size:11px;margin-left:2px;white-space:nowrap}
   }
   /* question report form */
   .rp-q{font-size:13.5px;color:var(--muted);margin:2px 0 12px;line-height:1.45}
