@@ -27,12 +27,13 @@ import sys, re, html, json, collections, subprocess, io, os, glob, shutil
 from difflib import SequenceMatcher
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-from common import load_config, wpath, load_json, dump_json, plain, squash, table_text, load_structure, structure_needs, qtype, explains_choices, split_why, signs, has_fact
+from common import load_config, wpath, load_json, dump_json, plain, squash, table_text, load_structure, structure_needs, qtype, explains_choices, split_why, signs, has_fact, same_papers
 
 cfg = load_config()
 HERE = os.path.dirname(os.path.abspath(__file__))
 items = {i['id']: i for i in load_json(wpath(cfg, 'items.json'))}
 units = load_json(wpath(cfg, 'units.json'))
+N_EXAMS = len(set(same_papers(cfg, items.values())[0].values()))      # one paper in two files is one exam
 notes = load_json(wpath(cfg, 'notes.json'), {})
 LABEL, NOTE = notes.get('labels', {}), notes.get('notes', {})
 CONFLICT = set(notes.get('conflict_variants', [])); RAT = notes.get('rationales', {})
@@ -277,7 +278,7 @@ def cover(start_pages):
     elif ck_ids: what += f' {len(ck_ids)} item{"s" if len(ck_ids) > 1 else ""} ({", ".join(ck_ids[:6])}) had no printed key, so {"those keys were" if len(ck_ids) > 1 else "its key was"} written for this bank and {"are" if len(ck_ids) > 1 else "is"} marked ⚠.'
     n_kr = sum(1 for k in items if 'key_from_rationale' in items[k].get('flags', []))
     if n_kr: what += f' {n_kr} items had no key letter printed; their keys were read from their own rationale and are marked so.'
-    o.append(f'<div class="intro">Every question from <b>{len(cfg["sets"])} past exams</b> pooled into one bank: <b>{len(items)} raw questions</b> collapse into '
+    o.append(f'<div class="intro">Every question from <b>{N_EXAMS} past exams</b> pooled into one bank: <b>{len(items)} raw questions</b> collapse into '
              f'<b>{len(units)} pooled items</b> once repeats are merged. Items are grouped by lecture and sorted so the most-repeated questions come first. {what}</div>')
     o.append('<div class="tiles">' + ''.join(
         f'<a class="tile" href="#t{t:02d}"><span class="pg">p. {start_pages.get(t, "")}</span><div class="no">{tlabel(t)}</div><div class="nm">{esc(TOPICS[t]["name"])}</div>'
@@ -294,7 +295,7 @@ def cover(start_pages):
              '<li>⚠ marks a printed key that disagrees with the trans or with the other exams (the ANS column keeps the printed key), and every key written for this bank. ✎ marks a rationale written for this bank. “see ★” = answer-key-only item, choices not released.</li>'
              f'<li>Tags like {items[units[0]["uid"]]["id"]} = exam tag, item number. Tap a topic tile, or use the PDF bookmarks, to jump to a topic.</li></ul></div></div></div>')
     top = sorted([u for u in units if u['n'] >= TOP_MIN], key=lambda u: (-u['n'], u['topic']))
-    o.append(f'<h3>Most repeated questions (asked in {TOP_MIN}+ of {len(cfg["sets"])} exams)</h3><div class="top">' + ''.join(
+    o.append(f'<h3>Most repeated questions (asked in {TOP_MIN}+ of {N_EXAMS} exams)</h3><div class="top">' + ''.join(
         f'<div><span class="x">×{u["n"]}</span>{esc(LABEL[u["uid"]])} — <span class="a">{esc(items[u["uid"]]["anstext"])}</span></div>' for u in top) + '</div></div>')
     return '\n'.join(o)
 

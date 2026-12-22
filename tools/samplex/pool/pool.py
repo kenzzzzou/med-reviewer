@@ -29,7 +29,7 @@ heading, with topic and how it was decided — read it all and add overrides.
 """
 import json, re, os, collections, html
 from difflib import SequenceMatcher
-from common import load_config, wpath, load_json, dump_json
+from common import load_config, wpath, load_json, dump_json, same_question
 
 cfg = load_config()
 W = cfg['work_dir']
@@ -37,7 +37,7 @@ TAG = {s['key']: s['tag'] for s in cfg['sets']}
 def raw(sec): return load_json(wpath(cfg, f'raw_{sec}.json'), [])
 def sim(a, b): return SequenceMatcher(None, a.lower()[:150], b.lower()[:150]).ratio()
 
-pool = []
+pool, relisted = [], []
 for src in cfg.get('sections', []) + cfg.get('list_sources', []):
     d = raw(src['sec'])
     if src.get('relisted'):
@@ -47,6 +47,8 @@ for src in cfg.get('sections', []) + cfg.get('list_sources', []):
             cur.append(it)
         runs.append(cur)
         full = max(runs, key=len); other = [it for r in runs if r is not full for it in r]
+        for g in other:      # a copy the paper itself does not hold is a question of its own: never dropped silently
+            relisted.append(dict(g, set=src.get('set'), pdf=src['pdf'], fate='relisted' if any(same_question(g['stem'], it['stem']) for it in full) else 're-listed but not in the paper'))
         merged = []
         for it in full:
             it = dict(it, heading='')
@@ -299,6 +301,8 @@ for it in sorted(pool, key=lambda it: ([s['key'] for s in cfg['sets']].index(it[
                   'anstext': anstext, 'topic': it['topic'], 'blocks': blocks, 'images': it.get('images', []), 'star': anstext,
                   'why': '', 'pearl': '', 'flags': flags, **({'why_letters': why_letters} if why_letters is not None else {}), 'refs': it.get('refs', []),
                   'pdf': it.get('pdf'), 'page': (it.get('pages') or [None])[0], 'section': it.get('heading', '')})
+def line(i, fate): return {'id': f"{TAG.get(i['set'], '?')}-{i['n']}", 'pdf': os.path.basename(i.get('pdf') or 'patch_items.json'), 'page': (i.get('pages') or [None])[0], 'set': i['set'], 'n': i['n'], 'stem': i['stem'], 'fate': fate}
+dump_json([line(i, 'pooled' if i['topic'] > 0 else 'out of scope' if i['topic'] == 0 else 'no topic') for i in pool] + [line(i, i['fate']) for i in relisted], wpath(cfg, 'read_log.json'))   # for receipt.py
 ids = [i['id'] for i in items]
 dup = sorted({x for x in ids if ids.count(x) > 1})
 assert not dup, f'duplicate ids (two items with the same set and number): {dup} — split the section or patch'

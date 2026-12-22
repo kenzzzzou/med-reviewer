@@ -21,11 +21,11 @@ cross-check keys and choices ("KEY CHECK" lines).
 import sys, re, json, html, subprocess, os, collections
 import pdfplumber
 from PIL import Image
-from common import load_config, wpath, dump_json, fix_text
+from common import load_config, wpath, dump_json, fix_text, same_question
 
 cfg = load_config()
 L = cfg['layout']
-PDF = cfg['pdf']
+PDF = cfg.get('pdf')
 QMAX, RMAX = L['q_col_max_x'], L['r_col_max_x']
 TOP, BOT = L['body_top'], L['body_bottom']
 BS = L['body_size']
@@ -218,8 +218,9 @@ def extract_pdf(src):
             ws_ = Ln['ws']; w0 = ws_[0]; txt = plain_ws(ws_)
             colr = w0.get('non_stroking_color')
             white = isinstance(colr, (tuple, list)) and len(colr) >= 3 and min(colr[:3]) > 0.95
-            m = set_re.match(txt)
-            if m and w0['x0'] < L['set_header_max_x']:
+            # a long heading runs on into the next column: match the whole printed row, not only this column's part
+            m = w0['x0'] < L['set_header_max_x'] and set_re.match(plain_ws(sorted((w for w in ws if abs(w['top'] - Ln['top']) < 2.6), key=lambda w: w['x0'])))
+            if m:
                 batch = m.group(1); assert batch in cfg['_tag'], f'set {batch} is not in config "sets"'; continue
             if Ln['c'] == 'T':
                 section = re.sub('^' + re.escape(L['topic_marker']) + r'\s*', '', txt).strip(); continue
@@ -345,6 +346,13 @@ for it in items:
     it['id'] = f"{it['tag']}-{it['n']}"
     it['stem'] = fix_text(j(it['stem'])); it['ch'] = [fix_text(j([c])) for c in it['ch']]
     for rx in cfg.get('stem_cut', {}).get(it['id'], []): it['stem'] = re.sub(rx, '', it['stem']).strip()   # junk the samplex itself pasted into a stem
+    if not it['ch']:      # choices printed inside the question's own lines (grouped rows, "T. True F. False")
+        m = re.match(r'(.+?)\s+A\.\s+(.+?)\s+B\.\s+(.+?)\s+C\.\s+(.+?)(?:\s+D\.\s+(.+?))?(?:\s+E\.\s+(.+?))?$', it['stem'])
+        tf = re.match(r'(.+?)\s+T\.\s*True\s+F\.\s*False$', it['stem'], re.I)
+        if m: it['stem'], it['ch'] = m.group(1), [x for x in m.groups()[1:] if x]
+        elif tf:
+            it['stem'], it['ch'] = tf.group(1), ['True', 'False']
+            if not it['ans'] and it.get('ans_extra') in (['T'], ['F']): it['ans'] = 'AB'['TF'.index(it.pop('ans_extra')[0])]
     for b in it['blocks']:
         if 't' in b: b['t'] = fix_text(j(b['t']))
         if 'rows' in b: b['rows'] = [[fix_text(c) for c in r] for r in b['rows']]
@@ -378,6 +386,9 @@ for k in key_checks:
     same_ch = [re.sub(r'\W', '', x).lower()[:20] for x in a['ch']] == [re.sub(r'\W', '', re.sub(r'\s+', ' ', x)).lower()[:20] for x in k['ch']]
     if a['ans'] != k['ans'] or not same_ch:
         problems.append(f"KEY CHECK {a['id']}: {a['pdf']} has {a['ans']}, {k['pdf']} has {k['ans']}" + ('' if same_ch else ' (choices differ)'))
+    if not same_question(a['stem'], re.sub(r'\s+', ' ', ' '.join(k['stem']))):   # renumbered or another paper: dropping it would lose a question
+        k['fate'] = 'same exam and number as another question'
+        problems.append(f"DIFFERENT QUESTION, SAME NUMBER {a['id']}: {a['pdf']} {a['stem'][:70]!r} / {k['pdf']} {' '.join(k['stem'])[:70]!r}: give the second PDF's paper its own set")
 if key_checks: print(f'{len(key_checks)} items appear in more than one PDF; their keys were cross-checked')
 # ---- two items printed in one row with one shared rationale: the second gets the second key and a copy of the rationale
 idx = {i['id']: i for i in items}
@@ -390,6 +401,9 @@ for a, b in cfg.get('shared_rows', []):
     B['anstext'] = B['ch']['ABCDE'.index(B['ans'])] if B['ans'] in list('ABCDE') and len(B['ch']) > 'ABCDE'.index(B['ans']) else (B['ans'] or '')
     problems[:] = [p for p in problems if not (p.split(' ')[-1].rstrip(':') in (a, b) or f' {a}:' in p or f' {b}:' in p or p.endswith(' ' + b))]
     print(f'shared row {a} + {b}: keys {A["ans"]} / {B["ans"]}')
+dump_json([{'id': f"{i['tag']}-{i['n']}", 'pdf': i['pdf'], 'page': i['page'], 'set': i['set'], 'n': i['n'], 'stem': i['stem'] if isinstance(i['stem'], str) else ' '.join(i['stem']),
+            'fate': i.get('fate') or ('copy' if c else 'no topic' if i['topic'] is None else 'pooled' if i['topic'] else 'out of scope')} for c, l in ((0, items), (1, key_checks)) for i in l], wpath(cfg, 'read_log.json'))   # for receipt.py
+items = [i for i in items if i['topic'] != 0]      # topic 0 = out of scope: listed by receipt.py
 dump_json(items, wpath(cfg, 'items.json'))
 nb = collections.Counter(b['k'] for it in items for b in it['blocks'])
 print(f"{len(items)} items · {nb['bul']} bullets · {nb['table']} tables · {nb['diag']} diagrams · {sum(len(i['images']) for i in items)} question images")

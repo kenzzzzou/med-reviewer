@@ -31,6 +31,37 @@ def load_json(path, default=None):
 def dump_json(obj, path):
     json.dump(obj, open(path, 'w'), indent=1, ensure_ascii=False)
 
+def same_question(a, b):
+    """Two printings of one stem? Typing differences pass; another question does not."""
+    a, b = squash(a), squash(b)
+    return a == b or (min(len(a), len(b)) > 20 and (a in b or b in a)) or SequenceMatcher(None, a, b, autojunk=False).ratio() > 0.8
+
+def same_papers(cfg, items):
+    """({tag: tag it counts as}, problems, copies [(id, id)]). One exam paper in two files would make every question of it look
+    repeated. Different exams overlap by up to 40 %, copies by nearly all of the smaller one.
+    config "same_paper": [["B28", "S28"]] counts them once; "different_papers": [[…]] settles a pair as two exams."""
+    # shortcut: compares wording, so two students' differently worded recalls of one exam are not caught; compare topics and keys too if that turns up
+    import itertools
+    words, by = {}, {}
+    for i in items:
+        words[i['id']] = set(re.findall(r'[a-z0-9]+', (i['stem'] + ' ' + ' '.join(i['ch'])).lower())); by.setdefault(i['tag'], []).append(i['id'])
+    paper = {t: t for t in by}; bad, copies = [], []
+    settled = {frozenset(p) for k in ('same_paper', 'different_papers') for g in cfg.get(k, []) for p in itertools.combinations(g, 2)}
+    for t in {t for p in settled for t in p} - set(cfg['_tag'].values()): bad.append(f'same_paper / different_papers: unknown set tag {t}')
+    for g in cfg.get('same_paper', []):
+        first = min((paper.get(t, t) for t in g), key=list(cfg['_tag'].values()).index)
+        old = {paper.get(t, t) for t in g}; paper = {t: first if p in old else p for t, p in paper.items()}
+    for a, b in itertools.combinations(by, 2):
+        x, y = sorted((by[a], by[b]), key=len); m = []
+        for i in x:
+            j = max(y, key=lambda k: len(words[i] & words[k]) / (len(words[i] | words[k]) or 1))
+            if len(words[i] & words[j]) >= .8 * len(words[i] | words[j]): m.append((i, j))
+        if paper[a] == paper[b]: copies += m
+        elif len(m) >= 5 and len(m) >= .5 * len(x) and frozenset((a, b)) not in settled:
+            bad.append(f'{a} and {b} look like the SAME EXAM PAPER: {len(m)} of the {len(x)} questions of the smaller one are in both ({", ".join("=".join(p) for p in m[:3])} …). '
+                       f'Compare them in the PDFs, ask the user if unsure, then add ["{a}", "{b}"] to "same_paper" or "different_papers" in config.json')
+    return paper, bad, copies
+
 HY = re.compile(r'(?<=[A-Za-z])- (?=(?:<b>)?[a-z])')   # "non- inflammatory" -> "non-inflammatory"
 
 def fix_text(s):

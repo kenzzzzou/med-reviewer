@@ -56,18 +56,21 @@ for line, rx in lines_all:
         rec[cur] = {'ans': None, 'ch': [], 'k': 0}
     if not cur: continue
     rec[cur]['k'] += 1
-    m = re.search(r'\s{3,}([A-E]|TRUE|FALSE)\s*$', line)
+    m = re.search(r'\s{3,}([A-E]|T|F|TRUE|FALSE)\s*$', line)
     if m and rec[cur]['ans'] is None and rec[cur]['k'] <= 4: rec[cur]['ans'] = m.group(1)
     m = re.match(r'^\s{1,4}([A-E])\.\s(.+?)(\s{2,}|$)', line)
     if m and len(rec[cur]['ch']) < 5: rec[cur]['ch'].append(m.group(2).strip())
 p1 = 0
 # ---- grouped rows (one row, several numbered items, combined "★ 7 – X · 8 – Y" line, stacked keys): checked from
 #      pdftotext independently: the ★ answer text must be the keyed choice, and the stacked ANS letters must be the keys in order.
-gtxt = [l for l, _ in lines_all if l != '#SOURCE']
+gtxt, grx = [], []       # each line with its own PDF's set heading pattern
+for l, rx in lines_all:
+    if l == '#SOURCE': set_re = re.compile(rx)
+    else: gtxt.append(l); grx.append(set_re)
 gchk = {}
 batch = None
 for li, line in enumerate(gtxt):
-    m = set_re.match(line.strip()) if set_re else None
+    set_re = grx[li]; m = set_re.match(line.strip())
     if m: batch = m.group(1); continue
     m = re.search(r'★\s*(\d+)\s*–\s*(.*)$', line)
     if not (m and batch): continue
@@ -109,10 +112,16 @@ for k, i in (items.items() if TYPED else []):
     if i.get('group_ids'): continue
     r = rec.get(k)
     if not r: p1 += 1; print('  pass1 MISSING in pdftotext', k); continue
+    if i['ch'] == ['True', 'False'] and r['ans'] in ('T', 'F'): r['ans'] = 'AB'['TF'.index(r['ans'])]
     if r['ans'] != i['ans']: p1 += 1; print('  pass1 KEY', k, 'pdftotext', r['ans'], 'items', i['ans'])
     for n, (a, b) in enumerate(zip(r['ch'], i['ch'])):
         a2 = re.sub(r'\W', '', a)[:14].lower(); b2 = re.sub(r'\W', '', b)[:14].lower()
         if not b2.startswith(a2[:min(len(a2), len(b2))]): p1 += 1; print('  pass1 CHOICE', k, 'ABCDE'[n], '|', a, '|', b)
+read_ids = {r['id'] for r in load_json(wpath(cfg, 'read_log.json'), [])} or set(items)
+if TYPED:       # and the other way round: a question pdftotext sees that extract.py never read
+    for k in rec:
+        t, n = k.rsplit('-', 1)      # a wrapped line can start with a number ("… age 50. He"): only numbers the paper can have
+        if k not in read_ids and rec[k]['k'] > 1 and int(n) <= 1 + max([int(x.rsplit('-', 1)[1]) for x in read_ids if x.rsplit('-', 1)[0] == t] or [0]): p1 += 1; print('  pass1 NOT READ by extract.py:', k)
 print(f'1. second extraction: {len(items) - ng - p1}/{len(items) - ng} single items agree on key and choices' if TYPED else '1. second extraction: skipped (not a typed three-column samplex) — compare keys by hand against the source')
 check(p1 == 0, f'{p1} second-extraction disagreements')
 
@@ -120,6 +129,7 @@ check(p1 == 0, f'{p1} second-extraction disagreements')
 flags = []
 for i in items.values():
     if not i['star'] or i['ans'] not in list('ABCDE'): continue
+    if 'ABCDE'.index(i['ans']) >= len(i['ch']): check(False, f"{i['id']}: key {i['ans']} has no choice"); continue
     st = plain(i['star'])
     sc = sorted([(SequenceMatcher(None, plain(c), st[:len(plain(c)) + 15]).ratio(), 'ABCDE'[n]) for n, c in enumerate(i['ch'])], reverse=True)
     key = [s for s, l in sc if l == i['ans']][0]
