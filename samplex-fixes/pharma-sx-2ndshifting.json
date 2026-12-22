@@ -4,6 +4,10 @@
    [
     " Each letter is used only once.",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match each asthma therapy with the patient scenario, biomarker, or mechanism that best explains its therapeutic effect. A monoclonal antibody targeting IL-5 given to a patient with severe eosinophilic asthma.",
+    "Which asthma therapy is a monoclonal antibody targeting IL-5 that is given to a patient with severe eosinophilic asthma?"
    ]
   ],
   "rx": "<div class=\"rx-warn\">⚠ \"IL3\" in the stem is a typo for IL-13.</div><p class=\"rx-star\">★ <b>Reslizumab</b> — <b>Reslizumab</b> (humanized IgG4) binds <b>IL-5</b>, the key cytokine for eosinophil maturation and survival → ↓ eosinophils, ↓ exacerbations, ↓ oral steroid need.</p><ul><li>Same target: <b>mepolizumab</b> (only one available in the PH); <b>benralizumab</b> targets the IL-5 receptor.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Omalizumab</b> matches “For moderate to severe allergic asthma with elevated IgE levels and sensitivity to perennial allergens”. <b>Inhaled steroids</b> matches “Indicated for a patient with uncontrolled asthma with an exhaled nitric oxide level of 100 ppb”. <b>Dupilumab</b> matches “A steroid-dependent asthmatic with Type 2 inflammation driven by IL4 &amp; IL3 signaling”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-7.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Biologic</th><th>Target</th><th>Best patient / biomarker</th></tr></thead><tbody><tr><td><b>Omalizumab</b></td><td>IgE (blocks IgE binding to FcεRI)</td><td>Allergic asthma, ↑ total IgE (&gt;30 IU), + skin test/specific IgE to perennial allergens; dose by IgE level</td></tr><tr><td><b>Mepolizumab / Reslizumab</b></td><td>IL-5</td><td>Severe <b>eosinophilic</b> asthma (blood eos ≥300/µL, sputum eos &gt;3%)</td></tr><tr><td><b>Benralizumab</b></td><td>IL-5 receptor α</td><td>Severe eosinophilic asthma</td></tr><tr><td><b>Dupilumab</b></td><td>IL-4 receptor α (blocks IL-4 &amp; IL-13)</td><td>Type 2 asthma, steroid-dependent; ↑ FeNO / eos</td></tr><tr><td><b>Inhaled corticosteroids</b></td><td>Broad anti-inflammatory</td><td><b>FeNO &gt;50 ppb (adults) / &gt;35 ppb (children)</b> = Th2-high → predicts steroid response</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Reslizumab: 0.3% risk of anaphylaxis. Mepolizumab: hypersensitivity, herpes zoster reactivation. ★ Periostin → anti-IL-13/IL-4 therapy · blood eos ≥300/µL or sputum eos &gt;3% → anti-IL-5 · total IgE &gt;30 IU + allergen sensitization → omalizumab · Th2-low → tiotropium, macrolides. ★ Dupilumab may cause transient blood eosinophilia; also used for atopic dermatitis and nasal polyps. ★ Anaphylaxis risk ~0.1–0.2% → observe after injection.</i></p>",
@@ -50,6 +54,10 @@
    [
     " Each letter is used only once.",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match each asthma therapy with the patient scenario, biomarker, or mechanism that best explains its therapeutic effect. Indicated for a patient with uncontrolled asthma with an exhaled nitric oxide level of 100 ppb.",
+    "Which asthma therapy is indicated for a patient with uncontrolled asthma and an exhaled nitric oxide level of 100 ppb?"
    ]
   ],
   "rx": "<div class=\"rx-warn\">⚠ \"IL3\" in the stem is a typo for IL-13.</div><p class=\"rx-star\">★ <b>Inhaled steroids</b> — <b>Elevated FeNO (&gt;50 ppb in adults, &gt;35 ppb in children)</b> marks <b>Th2-high (eosinophilic) airway inflammation</b> and predicts a good response to <b>inhaled corticosteroids</b>.</p><ul><li>100 ppb = markedly high → optimize ICS first (controllers are the foundation of asthma therapy).</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Omalizumab</b> matches “For moderate to severe allergic asthma with elevated IgE levels and sensitivity to perennial allergens”. <b>Dupilumab</b> matches “A steroid-dependent asthmatic with Type 2 inflammation driven by IL4 &amp; IL3 signaling”. <b>Reslizumab</b> matches “A monoclonal antibody targeting IL-5 given to a patient with severe eosinophilic asthma”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-7.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Biologic</th><th>Target</th><th>Best patient / biomarker</th></tr></thead><tbody><tr><td><b>Omalizumab</b></td><td>IgE (blocks IgE binding to FcεRI)</td><td>Allergic asthma, ↑ total IgE (&gt;30 IU), + skin test/specific IgE to perennial allergens; dose by IgE level</td></tr><tr><td><b>Mepolizumab / Reslizumab</b></td><td>IL-5</td><td>Severe <b>eosinophilic</b> asthma (blood eos ≥300/µL, sputum eos &gt;3%)</td></tr><tr><td><b>Benralizumab</b></td><td>IL-5 receptor α</td><td>Severe eosinophilic asthma</td></tr><tr><td><b>Dupilumab</b></td><td>IL-4 receptor α (blocks IL-4 &amp; IL-13)</td><td>Type 2 asthma, steroid-dependent; ↑ FeNO / eos</td></tr><tr><td><b>Inhaled corticosteroids</b></td><td>Broad anti-inflammatory</td><td><b>FeNO &gt;50 ppb (adults) / &gt;35 ppb (children)</b> = Th2-high → predicts steroid response</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Reslizumab: 0.3% risk of anaphylaxis. Mepolizumab: hypersensitivity, herpes zoster reactivation. ★ Periostin → anti-IL-13/IL-4 therapy · blood eos ≥300/µL or sputum eos &gt;3% → anti-IL-5 · total IgE &gt;30 IU + allergen sensitization → omalizumab · Th2-low → tiotropium, macrolides. ★ Dupilumab may cause transient blood eosinophilia; also used for atopic dermatitis and nasal polyps. ★ Anaphylaxis risk ~0.1–0.2% → observe after injection.</i></p>",
@@ -95,6 +103,10 @@
    [
     " Each letter is used only once.",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match each asthma therapy with the patient scenario, biomarker, or mechanism that best explains its therapeutic effect. A steroid-dependent asthmatic with Type 2 inflammation driven by IL4 & IL3 signaling.",
+    "Which asthma therapy best suits a steroid-dependent asthmatic with Type 2 inflammation driven by IL4 & IL3 signaling?"
    ]
   ],
   "rx": "<div class=\"rx-warn\">⚠ \"IL3\" in the stem is a typo for IL-13.</div><p class=\"rx-star\">★ <b>Dupilumab</b> — <b>Dupilumab</b> binds the <b>IL-4 receptor α</b> subunit shared by IL-4 and <b>IL-13</b> receptors → blocks both cytokines driving type 2 inflammation (IgE class switching, mucus, airway hyperresponsiveness).</p><ul><li>It lets <b>oral-steroid-dependent</b> patients reduce steroid dose.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Omalizumab</b> matches “For moderate to severe allergic asthma with elevated IgE levels and sensitivity to perennial allergens”. <b>Inhaled steroids</b> matches “Indicated for a patient with uncontrolled asthma with an exhaled nitric oxide level of 100 ppb”. <b>Reslizumab</b> matches “A monoclonal antibody targeting IL-5 given to a patient with severe eosinophilic asthma”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-7.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Biologic</th><th>Target</th><th>Best patient / biomarker</th></tr></thead><tbody><tr><td><b>Omalizumab</b></td><td>IgE (blocks IgE binding to FcεRI)</td><td>Allergic asthma, ↑ total IgE (&gt;30 IU), + skin test/specific IgE to perennial allergens; dose by IgE level</td></tr><tr><td><b>Mepolizumab / Reslizumab</b></td><td>IL-5</td><td>Severe <b>eosinophilic</b> asthma (blood eos ≥300/µL, sputum eos &gt;3%)</td></tr><tr><td><b>Benralizumab</b></td><td>IL-5 receptor α</td><td>Severe eosinophilic asthma</td></tr><tr><td><b>Dupilumab</b></td><td>IL-4 receptor α (blocks IL-4 &amp; IL-13)</td><td>Type 2 asthma, steroid-dependent; ↑ FeNO / eos</td></tr><tr><td><b>Inhaled corticosteroids</b></td><td>Broad anti-inflammatory</td><td><b>FeNO &gt;50 ppb (adults) / &gt;35 ppb (children)</b> = Th2-high → predicts steroid response</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Reslizumab: 0.3% risk of anaphylaxis. Mepolizumab: hypersensitivity, herpes zoster reactivation. ★ Periostin → anti-IL-13/IL-4 therapy · blood eos ≥300/µL or sputum eos &gt;3% → anti-IL-5 · total IgE &gt;30 IU + allergen sensitization → omalizumab · Th2-low → tiotropium, macrolides. ★ Dupilumab may cause transient blood eosinophilia; also used for atopic dermatitis and nasal polyps. ★ Anaphylaxis risk ~0.1–0.2% → observe after injection.</i></p>",
@@ -138,6 +150,10 @@
    [
     " Each letter is used only once.",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match each asthma therapy with the patient scenario, biomarker, or mechanism that best explains its therapeutic effect. For moderate to severe allergic asthma with elevated IgE levels and sensitivity to perennial allergens.",
+    "Which asthma therapy is indicated for moderate to severe allergic asthma with elevated IgE levels and sensitivity to perennial allergens?"
    ]
   ],
   "rx": "<div class=\"rx-warn\">⚠ \"IL3\" in the stem is a typo for IL-13.</div><p class=\"rx-star\">★ <b>Omalizumab</b> — <b>Omalizumab</b> (humanized IgG1 anti-IgE) binds free IgE at the site that attaches to FcεRI → IgE cannot arm mast cells/basophils; it does <b>not</b> activate IgE already bound.</p><ul><li>Indicated as add-on for <b>allergic asthma</b> with ↑ total IgE and a positive skin test/specific IgE to a <b>perennial aeroallergen</b>. Dose is based on <b>IgE level and weight</b>, SC every 2–4 weeks.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Inhaled steroids</b> matches “Indicated for a patient with uncontrolled asthma with an exhaled nitric oxide level of 100 ppb”. <b>Dupilumab</b> matches “A steroid-dependent asthmatic with Type 2 inflammation driven by IL4 &amp; IL3 signaling”. <b>Reslizumab</b> matches “A monoclonal antibody targeting IL-5 given to a patient with severe eosinophilic asthma”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-7.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Biologic</th><th>Target</th><th>Best patient / biomarker</th></tr></thead><tbody><tr><td><b>Omalizumab</b></td><td>IgE (blocks IgE binding to FcεRI)</td><td>Allergic asthma, ↑ total IgE (&gt;30 IU), + skin test/specific IgE to perennial allergens; dose by IgE level</td></tr><tr><td><b>Mepolizumab / Reslizumab</b></td><td>IL-5</td><td>Severe <b>eosinophilic</b> asthma (blood eos ≥300/µL, sputum eos &gt;3%)</td></tr><tr><td><b>Benralizumab</b></td><td>IL-5 receptor α</td><td>Severe eosinophilic asthma</td></tr><tr><td><b>Dupilumab</b></td><td>IL-4 receptor α (blocks IL-4 &amp; IL-13)</td><td>Type 2 asthma, steroid-dependent; ↑ FeNO / eos</td></tr><tr><td><b>Inhaled corticosteroids</b></td><td>Broad anti-inflammatory</td><td><b>FeNO &gt;50 ppb (adults) / &gt;35 ppb (children)</b> = Th2-high → predicts steroid response</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Reslizumab: 0.3% risk of anaphylaxis. Mepolizumab: hypersensitivity, herpes zoster reactivation. ★ Periostin → anti-IL-13/IL-4 therapy · blood eos ≥300/µL or sputum eos &gt;3% → anti-IL-5 · total IgE &gt;30 IU + allergen sensitization → omalizumab · Th2-low → tiotropium, macrolides. ★ Dupilumab may cause transient blood eosinophilia; also used for atopic dermatitis and nasal polyps. ★ Anaphylaxis risk ~0.1–0.2% → observe after injection.</i></p>",
@@ -183,6 +199,10 @@
    [
     " (letters may be repeated)",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match the patient with the appropriate anti-lipid of choice. 45-year-old diabetic with triglyceride of 400 mg/dL (NV 150 mg/dL)",
+    "A 45-year-old diabetic has a triglyceride level of 400 mg/dL (NV 150 mg/dL). Which is the appropriate anti-lipid drug of choice?"
    ]
   ],
   "rx": "<p class=\"rx-star\">★ <b>Fenofibrate</b> — <b>Fenofibrate</b> (PPAR-α agonist) → ↑ LPL, ↓ VLDL → ↓ TG 40–60%.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Alirocumab</b> matches “68-year-old male, post-MI, on maximum dose of ezetimibe and rosuvastatin; LDL persistently &gt;300 mg/dL (target &lt;55 mg/dL)”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>MOA</th><th>Key effect / toxicity</th></tr></thead><tbody><tr><td><b>Statins</b></td><td>HMG-CoA reductase inhibition → ↑ LDL receptors</td><td>↓↓ LDL; myopathy, ↑ LFT; CYP3A4: lova-, simva-, <b>atorva</b> statin</td></tr><tr><td><b>Fibrates (gemfibrozil, fenofibrate)</b></td><td><b>PPAR-α agonists</b> → ↑ LPL</td><td>↓↓ TG; myopathy esp. gemfibrozil + statin</td></tr><tr><td><b>Niacin</b></td><td>↓ VLDL secretion (DGAT2 inhibition), ↓ lipolysis</td><td>↑↑ HDL; flushing, hyperuricemia, hyperglycemia</td></tr><tr><td><b>Bile acid resins (cholestyramine)</b></td><td>Bind bile acids → hepatic bile-acid depletion → ↑ LDL receptors</td><td>↑ TG; GI, binds drugs</td></tr><tr><td><b>Ezetimibe</b></td><td>Blocks <b>NPC1L1</b> intestinal sterol transporter</td><td>Add-on to statin (IMPROVE-IT)</td></tr><tr><td><b>PCSK9 inhibitors (evolocumab, alirocumab)</b></td><td>Antibody binds PCSK9 → LDL-R recycled</td><td>↓ LDL 50–60%</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B26-123.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -219,6 +239,10 @@
    [
     " (letters may be repeated)",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match the patient with the appropriate anti-lipid of choice. 68-year-old male, post-MI, on maximum dose of ezetimibe and rosuvastatin; LDL persistently >300 mg/dL (target <55 mg/dL)",
+    "A 68-year-old post-MI male is on the maximum dose of ezetimibe and rosuvastatin, but his LDL is persistently >300 mg/dL (target <55 mg/dL). Which is the appropriate anti-lipid drug of choice?"
    ]
   ],
   "rx": "<p class=\"rx-star\">★ <b>Alirocumab</b> — Add a <b>PCSK9 inhibitor (alirocumab, evolocumab)</b>: ↑ LDL-receptor recycling → LDL ↓ 50–60% on top of statin + ezetimibe.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Fenofibrate</b> matches “45-year-old diabetic with triglyceride of 400 mg/dL (NV 150 mg/dL)”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>MOA</th><th>Key effect / toxicity</th></tr></thead><tbody><tr><td><b>Statins</b></td><td>HMG-CoA reductase inhibition → ↑ LDL receptors</td><td>↓↓ LDL; myopathy, ↑ LFT; CYP3A4: lova-, simva-, <b>atorva</b> statin</td></tr><tr><td><b>Fibrates (gemfibrozil, fenofibrate)</b></td><td><b>PPAR-α agonists</b> → ↑ LPL</td><td>↓↓ TG; myopathy esp. gemfibrozil + statin</td></tr><tr><td><b>Niacin</b></td><td>↓ VLDL secretion (DGAT2 inhibition), ↓ lipolysis</td><td>↑↑ HDL; flushing, hyperuricemia, hyperglycemia</td></tr><tr><td><b>Bile acid resins (cholestyramine)</b></td><td>Bind bile acids → hepatic bile-acid depletion → ↑ LDL receptors</td><td>↑ TG; GI, binds drugs</td></tr><tr><td><b>Ezetimibe</b></td><td>Blocks <b>NPC1L1</b> intestinal sterol transporter</td><td>Add-on to statin (IMPROVE-IT)</td></tr><tr><td><b>PCSK9 inhibitors (evolocumab, alirocumab)</b></td><td>Antibody binds PCSK9 → LDL-R recycled</td><td>↓ LDL 50–60%</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B26-123.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -256,6 +280,10 @@
    [
     " Each letter is used only once.",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match each antiarrhythmic drug with the description that best reflects its mechanism. Has beta blocking and K channel blocking effects, prolonging the action potential.",
+    "Which antiarrhythmic drug has beta blocking and K channel blocking effects, prolonging the action potential?"
    ]
   ],
   "rx": "<div class=\"rx-warn\">⚠ Reverse use-dependence is classic for sotalol and dofetilide; amiodarone prolongs APD more uniformly across rates. Since sotalol is the unique answer to #54 and each letter is used once, amiodarone (the other class III agent) is the answer here.</div><div class=\"rx-note\">The B26 version is a matching item whose other options are class I drugs, so sotalol is paired with K⁺ channel blockade (its class III action); it is also a β-blocker.</div><p class=\"rx-star\">★ <b>Sotalol</b> — <b>Sotalol</b> = racemic mixture: <b>l-isomer = β-blocker (class II)</b>, both isomers = <b>IKr block (class III)</b> → APD and QT prolongation.</p><ul><li>Used for life-threatening ventricular arrhythmias and maintaining sinus rhythm in AF.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Verapamil</b> matches “Increases SA and AV nodal conduction time and prolongs the effective refractory period”. <b>Amiodarone</b> matches “Action potential prolongation is least marked at fast rates and most at slow rates”. <b>Lidocaine</b> matches “Sodium channel blocker acting as a membrane stabilizer”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-152.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Drugs</th><th>Mechanism</th><th>Hallmark toxicity</th></tr></thead><tbody><tr><td><b>IA</b></td><td>Quinidine, procainamide, disopyramide</td><td>⁺ Na block (intermediate) + ⁺ K block → ↑ APD</td><td>Quinidine: <b>cinchonism</b> (tinnitus, headache, dizziness); procainamide: lupus</td></tr><tr><td><b>IB</b></td><td>Lidocaine, mexiletine</td><td>⁺ Na block (fast), ↓ APD; ischemic tissue</td><td><b>CNS: paresthesia, tremor, slurred speech, seizures</b></td></tr><tr><td><b>IC</b></td><td>Flecainide, propafenone</td><td>⁺ Na block (slow)</td><td>Proarrhythmia post-MI (CAST)</td></tr><tr><td><b>II</b></td><td>β-blockers (esmolol, metoprolol)</td><td>↓ phase 4, AV conduction</td><td>Bradycardia, bronchospasm</td></tr><tr><td><b>III</b></td><td>Amiodarone, sotalol, dofetilide, ibutilide</td><td>⁺ K block → ↑ APD &amp; ERP</td><td>⁺ Sotalol: β-block + K block, torsades · Amiodarone: thyroid, lung, liver</td></tr><tr><td><b>IV</b></td><td>Verapamil, diltiazem</td><td>⁺ L-type Ca² block → ↑ AV nodal conduction time &amp; ERP</td><td>AV block, hypotension; avoid in VT</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Sotalol AEs: torsades de pointes (dose-related, ↑ with hypokalemia, renal failure), bradycardia, bronchospasm. ★ Avoid IV verapamil in VT (can cause hemodynamic collapse) and in WPW with AF.</i></p>",
@@ -299,6 +327,10 @@
    [
     " Each letter is used only once.",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match each antiarrhythmic drug with the description that best reflects its mechanism. Action potential prolongation is least marked at fast rates and most at slow rates.",
+    "With which antiarrhythmic drug is action potential prolongation least marked at fast rates and most marked at slow rates?"
    ]
   ],
   "rx": "<div class=\"rx-warn\">⚠ Reverse use-dependence is classic for sotalol and dofetilide; amiodarone prolongs APD more uniformly across rates. Since sotalol is the unique answer to #54 and each letter is used once, amiodarone (the other class III agent) is the answer here.</div><p class=\"rx-star\">★ <b>Amiodarone</b> — This describes <b>reverse use-dependence</b> of class III K ⁺ -channel blockers: APD prolongation is greatest at slow heart rates (↑ torsades risk during bradycardia).</p><ul><li>The key pairs it with <b>amiodarone</b>, leaving sotalol for item 54.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Sotalol</b> matches “Has beta blocking and K channel blocking effects, prolonging the action potential”. <b>Verapamil</b> matches “Increases SA and AV nodal conduction time and prolongs the effective refractory period”. <b>Lidocaine</b> matches “Sodium channel blocker acting as a membrane stabilizer”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-152.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Drugs</th><th>Mechanism</th><th>Hallmark toxicity</th></tr></thead><tbody><tr><td><b>IA</b></td><td>Quinidine, procainamide, disopyramide</td><td>⁺ Na block (intermediate) + ⁺ K block → ↑ APD</td><td>Quinidine: <b>cinchonism</b> (tinnitus, headache, dizziness); procainamide: lupus</td></tr><tr><td><b>IB</b></td><td>Lidocaine, mexiletine</td><td>⁺ Na block (fast), ↓ APD; ischemic tissue</td><td><b>CNS: paresthesia, tremor, slurred speech, seizures</b></td></tr><tr><td><b>IC</b></td><td>Flecainide, propafenone</td><td>⁺ Na block (slow)</td><td>Proarrhythmia post-MI (CAST)</td></tr><tr><td><b>II</b></td><td>β-blockers (esmolol, metoprolol)</td><td>↓ phase 4, AV conduction</td><td>Bradycardia, bronchospasm</td></tr><tr><td><b>III</b></td><td>Amiodarone, sotalol, dofetilide, ibutilide</td><td>⁺ K block → ↑ APD &amp; ERP</td><td>⁺ Sotalol: β-block + K block, torsades · Amiodarone: thyroid, lung, liver</td></tr><tr><td><b>IV</b></td><td>Verapamil, diltiazem</td><td>⁺ L-type Ca² block → ↑ AV nodal conduction time &amp; ERP</td><td>AV block, hypotension; avoid in VT</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Sotalol AEs: torsades de pointes (dose-related, ↑ with hypokalemia, renal failure), bradycardia, bronchospasm. ★ Avoid IV verapamil in VT (can cause hemodynamic collapse) and in WPW with AF.</i></p>",
@@ -337,6 +369,10 @@
    [
     " Each letter is used only once.",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match each antiarrhythmic drug with the description that best reflects its mechanism. Sodium channel blocker acting as a membrane stabilizer.",
+    "Which antiarrhythmic drug is a sodium channel blocker acting as a membrane stabilizer?"
    ]
   ],
   "rx": "<div class=\"rx-warn\">⚠ Reverse use-dependence is classic for sotalol and dofetilide; amiodarone prolongs APD more uniformly across rates. Since sotalol is the unique answer to #54 and each letter is used once, amiodarone (the other class III agent) is the answer here.</div><p class=\"rx-star\">★ <b>Lidocaine</b> — <b>Lidocaine</b> is a <b>class IB</b> Na ⁺ -channel blocker (local anesthetic, \"membrane stabilizer\") with fast binding kinetics → blocks activated and inactivated channels, selectively in depolarized ischemic tissue; shortens APD in normal tissue.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Sotalol</b> matches “Has beta blocking and K channel blocking effects, prolonging the action potential”. <b>Verapamil</b> matches “Increases SA and AV nodal conduction time and prolongs the effective refractory period”. <b>Amiodarone</b> matches “Action potential prolongation is least marked at fast rates and most at slow rates”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-152.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Drugs</th><th>Mechanism</th><th>Hallmark toxicity</th></tr></thead><tbody><tr><td><b>IA</b></td><td>Quinidine, procainamide, disopyramide</td><td>⁺ Na block (intermediate) + ⁺ K block → ↑ APD</td><td>Quinidine: <b>cinchonism</b> (tinnitus, headache, dizziness); procainamide: lupus</td></tr><tr><td><b>IB</b></td><td>Lidocaine, mexiletine</td><td>⁺ Na block (fast), ↓ APD; ischemic tissue</td><td><b>CNS: paresthesia, tremor, slurred speech, seizures</b></td></tr><tr><td><b>IC</b></td><td>Flecainide, propafenone</td><td>⁺ Na block (slow)</td><td>Proarrhythmia post-MI (CAST)</td></tr><tr><td><b>II</b></td><td>β-blockers (esmolol, metoprolol)</td><td>↓ phase 4, AV conduction</td><td>Bradycardia, bronchospasm</td></tr><tr><td><b>III</b></td><td>Amiodarone, sotalol, dofetilide, ibutilide</td><td>⁺ K block → ↑ APD &amp; ERP</td><td>⁺ Sotalol: β-block + K block, torsades · Amiodarone: thyroid, lung, liver</td></tr><tr><td><b>IV</b></td><td>Verapamil, diltiazem</td><td>⁺ L-type Ca² block → ↑ AV nodal conduction time &amp; ERP</td><td>AV block, hypotension; avoid in VT</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Sotalol AEs: torsades de pointes (dose-related, ↑ with hypokalemia, renal failure), bradycardia, bronchospasm. ★ Avoid IV verapamil in VT (can cause hemodynamic collapse) and in WPW with AF.</i></p>",
@@ -379,6 +415,10 @@
    [
     " Each letter is used only once.",
     ""
+   ],
+   [
+    "MATCHING TYPE: Match each antiarrhythmic drug with the description that best reflects its mechanism. Increases SA and AV nodal conduction time and prolongs the effective refractory period.",
+    "Which antiarrhythmic drug increases SA and AV nodal conduction time and prolongs the effective refractory period?"
    ]
   ],
   "rx": "<div class=\"rx-warn\">⚠ Reverse use-dependence is classic for sotalol and dofetilide; amiodarone prolongs APD more uniformly across rates. Since sotalol is the unique answer to #54 and each letter is used once, amiodarone (the other class III agent) is the answer here.</div><p class=\"rx-star\">★ <b>Verapamil</b> — <b>Verapamil</b> (class IV) blocks L-type Ca² ⁺ channels in Ca² ⁺ -dependent SA and AV nodal tissue → slows SA rate, <b>↑ AV conduction time and ERP</b> (↑ PR).</p><ul><li>Used for SVT (reentry through AV node) and rate control in AF/flutter.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Sotalol</b> matches “Has beta blocking and K channel blocking effects, prolonging the action potential”. <b>Amiodarone</b> matches “Action potential prolongation is least marked at fast rates and most at slow rates”. <b>Lidocaine</b> matches “Sodium channel blocker acting as a membrane stabilizer”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-152.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Drugs</th><th>Mechanism</th><th>Hallmark toxicity</th></tr></thead><tbody><tr><td><b>IA</b></td><td>Quinidine, procainamide, disopyramide</td><td>⁺ Na block (intermediate) + ⁺ K block → ↑ APD</td><td>Quinidine: <b>cinchonism</b> (tinnitus, headache, dizziness); procainamide: lupus</td></tr><tr><td><b>IB</b></td><td>Lidocaine, mexiletine</td><td>⁺ Na block (fast), ↓ APD; ischemic tissue</td><td><b>CNS: paresthesia, tremor, slurred speech, seizures</b></td></tr><tr><td><b>IC</b></td><td>Flecainide, propafenone</td><td>⁺ Na block (slow)</td><td>Proarrhythmia post-MI (CAST)</td></tr><tr><td><b>II</b></td><td>β-blockers (esmolol, metoprolol)</td><td>↓ phase 4, AV conduction</td><td>Bradycardia, bronchospasm</td></tr><tr><td><b>III</b></td><td>Amiodarone, sotalol, dofetilide, ibutilide</td><td>⁺ K block → ↑ APD &amp; ERP</td><td>⁺ Sotalol: β-block + K block, torsades · Amiodarone: thyroid, lung, liver</td></tr><tr><td><b>IV</b></td><td>Verapamil, diltiazem</td><td>⁺ L-type Ca² block → ↑ AV nodal conduction time &amp; ERP</td><td>AV block, hypotension; avoid in VT</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Sotalol AEs: torsades de pointes (dose-related, ↑ with hypokalemia, renal failure), bradycardia, bronchospasm. ★ Avoid IV verapamil in VT (can cause hemodynamic collapse) and in WPW with AF.</i></p>",
@@ -679,6 +719,10 @@
    [
     "with the resulting curve in a patient",
     "with the resulting curve in the figure, in a patient"
+   ],
+   [
+    "Match the drug/drug combination with the resulting curve in the figure, in a patient with orthopnea, PND and EF 30%. IV furosemide",
+    "In a patient with orthopnea, PND and EF 30%, which letter in the figure marks the curve resulting from IV furosemide?"
    ]
   ],
   "rx": "<p class=\"rx-star\">★ <b>A</b> — ↓ preload/filling pressure; leftward move on the same curve.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>B</b> matches “Captopril and isosorbide mononitrate”. <b>C</b> matches “Digoxin, furosemide, spironolactone and enalapril”. <b>D</b> matches “IV drip of dobutamine”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B25-129.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Diuretics ↓ filling pressure, inotropes ↑ stroke work, vasodilators do both partially; the combination gives the best shift.</i></p>",
@@ -694,6 +738,10 @@
    [
     "with the resulting curve in a patient",
     "with the resulting curve in the figure, in a patient"
+   ],
+   [
+    "Match the drug/drug combination with the resulting curve in the figure, in a patient with orthopnea, PND and EF 30%. IV drip of dobutamine",
+    "In a patient with orthopnea, PND and EF 30%, which letter in the figure marks the curve resulting from an IV drip of dobutamine?"
    ]
   ],
   "rx": "<p class=\"rx-star\">★ <b>D</b> — ↑ contractility → upward move.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>A</b> matches “IV furosemide”. <b>B</b> matches “Captopril and isosorbide mononitrate”. <b>C</b> matches “Digoxin, furosemide, spironolactone and enalapril”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B25-129.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Diuretics ↓ filling pressure, inotropes ↑ stroke work, vasodilators do both partially; the combination gives the best shift.</i></p>",
@@ -710,6 +758,10 @@
    [
     "with the resulting curve in a patient",
     "with the resulting curve in the figure, in a patient"
+   ],
+   [
+    "Match the drug/drug combination with the resulting curve in the figure, in a patient with orthopnea, PND and EF 30%. Captopril and isosorbide mononitrate",
+    "In a patient with orthopnea, PND and EF 30%, which letter in the figure marks the curve resulting from captopril and isosorbide mononitrate?"
    ]
   ],
   "rx": "<p class=\"rx-star\">★ <b>B</b> — Vasodilators → up and to the left.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>A</b> matches “IV furosemide”. <b>C</b> matches “Digoxin, furosemide, spironolactone and enalapril”. <b>D</b> matches “IV drip of dobutamine”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B25-129.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Diuretics ↓ filling pressure, inotropes ↑ stroke work, vasodilators do both partially; the combination gives the best shift.</i></p>",
@@ -725,6 +777,10 @@
    [
     "with the resulting curve in a patient",
     "with the resulting curve in the figure, in a patient"
+   ],
+   [
+    "Match the drug/drug combination with the resulting curve in the figure, in a patient with orthopnea, PND and EF 30%. Digoxin, furosemide, spironolactone and enalapril",
+    "In a patient with orthopnea, PND and EF 30%, which letter in the figure marks the curve resulting from digoxin, furosemide, spironolactone and enalapril?"
    ]
   ],
   "rx": "<p class=\"rx-star\">★ <b>C</b> — Inotrope + diuretic + vasodilator → most up-and-left (ideal).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>A</b> matches “IV furosemide”. <b>B</b> matches “Captopril and isosorbide mononitrate”. <b>D</b> matches “IV drip of dobutamine”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B25-129.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Diuretics ↓ filling pressure, inotropes ↑ stroke work, vasodilators do both partially; the combination gives the best shift.</i></p>",
@@ -891,6 +947,12 @@
    "smooth-muscle",
    "sulfamethoxazole",
    "trimethoprim"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Below are drug combinations. Match each with the correct type of drug interaction. Salbutamol and Ipratropium",
+    "What type of drug interaction occurs when salbutamol and ipratropium are combined?"
+   ]
   ]
  },
  "B28-13": {
@@ -987,6 +1049,12 @@
    "tolerance",
    "transcription",
    "translocation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug combination with the type of drug interaction. Steroid and salbutamol",
+    "What type of drug interaction occurs when a steroid and salbutamol are combined?"
+   ]
   ]
  },
  "B26-10": {
@@ -1340,6 +1408,12 @@
    "structural",
    "substituent",
    "terbutaline"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. Levorotatory substitution on beta carbon",
+    "In the structure-activity relationship of sympathomimetic amines, what is the effect of levorotatory substitution on the beta carbon?"
+   ]
   ]
  },
  "B27-19": {
@@ -1607,6 +1681,12 @@
    "theophylline",
    "umeclidinium",
    "zafirlukast"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match each drug with anticholinergic action to its corresponding clinical indication. 65yo with shortness of breath and dyspnea due to COPD.",
+    "A 65-year-old has shortness of breath and dyspnea due to COPD. Which drug is indicated?"
+   ]
   ]
  },
  "B28-5": {
@@ -2034,6 +2114,12 @@
    "tiotropium",
    "umeclidinium",
    "zafirlukast"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match each antimuscarinic drug with the patient who will benefit most. An 18 year old female with bronchospasm",
+    "Which antimuscarinic drug will most benefit an 18-year-old female with bronchospasm?"
+   ]
   ]
  },
  "B27-4": {
@@ -2047,6 +2133,12 @@
    "negligible",
    "selective",
    "sympathetic"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its relative receptor affinities. α2 > α1 >>>>>> β",
+    "Which drug has the relative receptor affinity α2 > α1 >>>>>> β?"
+   ]
   ]
  },
  "B27-6": {
@@ -2059,6 +2151,12 @@
    "receptors",
    "stimulates",
    "sympathetic"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its relative receptor affinities. α1 = α2; β1 = β2",
+    "Which drug has the relative receptor affinity α1 = α2; β1 = β2?"
+   ]
   ]
  },
  "B27-12": {
@@ -2133,6 +2231,12 @@
    "structural",
    "substituent",
    "terbutaline"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. OH substitution at the 3,5 positions with a large amino group",
+    "In the structure-activity relationship of sympathomimetic amines, what is the effect of OH substitution at the 3,5 positions with a large amino group?"
+   ]
   ]
  },
  "B27-15": {
@@ -2157,6 +2261,12 @@
    "structural",
    "substituent",
    "terbutaline"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. Alkyl substitution in the aromatic nucleus",
+    "In the structure-activity relationship of sympathomimetic amines, what is the effect of alkyl substitution in the aromatic nucleus?"
+   ]
   ]
  },
  "B27-16": {
@@ -2182,6 +2292,12 @@
    "substituent",
    "substitution",
    "terbutaline"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. OH group not acted on by COMT",
+    "In the structure-activity relationship of sympathomimetic amines, what is the effect of having an OH group that is not acted on by COMT?"
+   ]
   ]
  },
  "B27-20": {
@@ -2271,6 +2387,12 @@
    "levodropropizine",
    "n-acetylcysteine",
    "retention"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the side effect with the cough preparation. Fatigue",
+    "Which type of cough preparation has fatigue as a side effect?"
+   ]
   ]
  },
  "B27-26": {
@@ -2295,6 +2417,12 @@
    "mucolytics",
    "n-acetylcysteine",
    "retention"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the side effect with the cough preparation. Wheezing",
+    "Which type of cough preparation has wheezing as a side effect?"
+   ]
   ]
  },
  "B27-27": {
@@ -2319,6 +2447,12 @@
    "levodropropizine",
    "n-acetylcysteine",
    "retention"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the side effect with the cough preparation. Seizures",
+    "Which type of cough preparation has seizures as a side effect?"
+   ]
   ]
  },
  "B27-28": {
@@ -2345,6 +2479,12 @@
    "mydriasis",
    "n-acetylcysteine",
    "retention"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the side effect with the cough preparation. Blurring of vision",
+    "Which type of cough preparation has blurring of vision as a side effect?"
+   ]
   ]
  },
  "B27-29": {
@@ -2370,6 +2510,12 @@
    "phenobarbital",
    "phenytoin",
    "propranolol"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Erythromycin",
+    "What is the effect of erythromycin on the half-life of theophylline?"
+   ]
   ]
  },
  "B27-30": {
@@ -2392,6 +2538,12 @@
    "phenobarbital",
    "phenytoin",
    "propranolol"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Cimetidine",
+    "What is the effect of cimetidine on the half-life of theophylline?"
+   ]
   ]
  },
  "B27-31": {
@@ -2416,6 +2568,12 @@
    "phenobarbital",
    "phenytoin",
    "propranolol"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Oral contraceptives",
+    "What is the effect of oral contraceptives on the half-life of theophylline?"
+   ]
   ]
  },
  "B27-32": {
@@ -2439,6 +2597,12 @@
    "phenobarbital",
    "phenytoin",
    "propranolol"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Carbamazepine",
+    "What is the effect of carbamazepine on the half-life of theophylline?"
+   ]
   ]
  },
  "B27-33": {
@@ -2487,6 +2651,12 @@
    "levodropropizine",
    "n-acetylcysteine",
    "retention"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Side effects of cough preparations. Drowsiness",
+    "Which type of cough preparation has drowsiness as a side effect?"
+   ]
   ]
  },
  "B26-3": {
@@ -2509,6 +2679,12 @@
    "levodropropizine",
    "n-acetylcysteine",
    "retention"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Side effects of cough preparations. Constipation",
+    "Which type of cough preparation has constipation as a side effect?"
+   ]
   ]
  },
  "B26-4": {
@@ -2534,6 +2710,12 @@
    "retention",
    "rhinorrhea",
    "stomatitis"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Side effects of cough preparations. Runny nose",
+    "Which type of cough preparation has runny nose as a side effect?"
+   ]
   ]
  },
  "B26-5": {
@@ -2559,6 +2741,12 @@
    "n-acetylcysteine",
    "retention",
    "stomatitis"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Side effects of cough preparations. Mouth sore",
+    "Which type of cough preparation has mouth sores as a side effect?"
+   ]
   ]
  },
  "B26-6": {
@@ -2583,6 +2771,12 @@
    "levodropropizine",
    "n-acetylcysteine",
    "retention"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Side effects of cough preparations. Depression",
+    "Which type of cough preparation has depression as a side effect?"
+   ]
   ]
  },
  "B26-7": {
@@ -3165,6 +3359,12 @@
    "mineralocorticoid",
    "salt-retaining",
    "triamcinolone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Steroid equivalence. 4.5 mg of dexamethasone",
+    "Which steroid dose is equivalent to 4.5 mg of dexamethasone?"
+   ]
   ]
  },
  "B27-38": {
@@ -3252,6 +3452,12 @@
    "progesterone-receptor",
    "resistant",
    "spironolactone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the related drug class. Mifepristone",
+    "Which drug class does mifepristone belong to?"
+   ]
   ]
  },
  "B27-50": {
@@ -3274,6 +3480,12 @@
    "progesterone",
    "receptors",
    "resistant"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the related drug class. Spironolactone",
+    "Which drug class does spironolactone belong to?"
+   ]
   ]
  },
  "B27-53": {
@@ -3431,6 +3643,12 @@
    "prednisolone",
    "prednisone",
    "salt-retaining"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Intermediate-acting steroid",
+    "Which of the following is an intermediate-acting steroid?"
+   ]
   ]
  },
  "B25-42": {
@@ -3469,6 +3687,12 @@
    "prednisone",
    "salt-retaining",
    "triamcinolone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Dexamethasone",
+    "How is dexamethasone classified by its duration of action?"
+   ]
   ]
  },
  "B28-33": {
@@ -3728,6 +3952,12 @@
    "mineralocorticoid",
    "salt-retaining",
    "triamcinolone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Steroid equivalence. 16 mg of methylprednisolone",
+    "Which steroid dose is equivalent to 16 mg of methylprednisolone?"
+   ]
   ]
  },
  "B27-36": {
@@ -3761,6 +3991,12 @@
    "mineralocorticoid",
    "salt-retaining",
    "triamcinolone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Steroid equivalence. 200 mg of hydrocortisone",
+    "Which steroid dose is equivalent to 200 mg of hydrocortisone?"
+   ]
   ]
  },
  "B27-39": {
@@ -3858,6 +4094,12 @@
    "propionate",
    "super-high",
    "triamcinolone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the topical steroid with its potency. Desonide",
+    "What is the potency of the topical steroid desonide?"
+   ]
   ]
  },
  "B27-45": {
@@ -3881,6 +4123,12 @@
    "propionate",
    "super-high",
    "triamcinolone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the topical steroid with its potency. Clobetasol",
+    "What is the potency of the topical steroid clobetasol?"
+   ]
   ]
  },
  "B27-46": {
@@ -3904,6 +4152,12 @@
    "propionate",
    "super-high",
    "triamcinolone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the topical steroid with its potency. Hydrocortisone",
+    "What is the potency of the topical steroid hydrocortisone?"
+   ]
   ]
  },
  "B27-47": {
@@ -3925,6 +4179,12 @@
    "resistant",
    "selective",
    "spironolactone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the related drug class. Eplerenone",
+    "Which drug class does eplerenone belong to?"
+   ]
   ]
  },
  "B27-51": {
@@ -4015,6 +4275,12 @@
    "mineralocorticoid",
    "prednisolone",
    "prednisone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Has potent salt-retaining property",
+    "Which steroid has a potent salt-retaining property?"
+   ]
   ]
  },
  "B26-28": {
@@ -4367,6 +4633,12 @@
    "prednisone",
    "salt-retaining",
    "triamcinolone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Cortisone",
+    "How is cortisone classified by its duration of action?"
+   ]
   ]
  },
  "B25-43": {
@@ -4402,6 +4674,12 @@
    "prednisolone",
    "salt-retaining",
    "triamcinolone"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Prednisone",
+    "How is prednisone classified by its duration of action?"
+   ]
   ]
  },
  "B25-45": {
@@ -4436,6 +4714,12 @@
    "receptors",
    "stabilizes",
    "synthesis"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Androgen antagonist",
+    "Which of the following drugs is an androgen antagonist?"
+   ]
   ]
  },
  "B25-46": {
@@ -4469,6 +4753,12 @@
    "receptors",
    "stabilizes",
    "synthesis"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Blocks conversion of cholesterol to pregnenolone",
+    "Which drug blocks the conversion of cholesterol to pregnenolone?"
+   ]
   ]
  },
  "B24-28": {
@@ -4880,6 +5170,12 @@
    "tocilizumab",
    "tofacitinib",
    "worsening"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: A patient with rheumatoid arthritis is on different DMARDs. To prevent drug toxicity appropriate monitoring is required. Match each DMARD with the most important monitoring test. Anti-TNF biologics",
+    "A patient with rheumatoid arthritis is on different DMARDs and needs appropriate monitoring to prevent drug toxicity. For which DMARD is TB screening before therapy the most important monitoring test?"
+   ]
   ]
  },
  "B28-41": {
@@ -5135,6 +5431,12 @@
    "tocilizumab",
    "tofacitinib",
    "worsening"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: A patient with rheumatoid arthritis is on different DMARDs. To prevent drug toxicity appropriate monitoring is required. Match each DMARD with the most important monitoring test. Eye Examination",
+    "A patient with rheumatoid arthritis is on different DMARDs and needs appropriate monitoring to prevent drug toxicity. For which DMARD is eye examination the most important monitoring test?"
+   ]
   ]
  },
  "B28-47": {
@@ -5199,6 +5501,12 @@
    "tocilizumab",
    "tofacitinib",
    "worsening"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: A patient with rheumatoid arthritis is on different DMARDs. To prevent drug toxicity appropriate monitoring is required. Match each DMARD with the most important monitoring test. CBC Monitoring",
+    "A patient with rheumatoid arthritis is on different DMARDs and needs appropriate monitoring to prevent drug toxicity. For which DMARD is CBC monitoring the most important monitoring test?"
+   ]
   ]
  },
  "B27-55": {
@@ -5495,6 +5803,12 @@
    "reactions",
    "reactivation",
    "sarilumab"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the biologic DMARD with its mechanism. Blocks TNF-α",
+    "Which biologic DMARD blocks TNF-α?"
+   ]
   ]
  },
  "B24-46": {
@@ -5752,6 +6066,12 @@
    "refractory",
    "selective",
    "uricosuric"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug most likely responsible for the adverse drug reaction. Patient with an acute gout attack complained of nausea, vomiting, and diarrhea",
+    "A patient with an acute gout attack complained of nausea, vomiting, and diarrhea. Which drug is most likely responsible for this adverse drug reaction?"
+   ]
   ]
  },
  "B28-50": {
@@ -5866,6 +6186,12 @@
    "selective",
    "uricosuric",
    "urolithiasis"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug most likely responsible for the adverse drug reaction. Patient with hyperuricemia developed uric acid stones",
+    "A patient with hyperuricemia developed uric acid stones. Which drug is most likely responsible for this adverse drug reaction?"
+   ]
   ]
  },
  "B28-49": {
@@ -8807,6 +9133,12 @@
    "submaximally",
    "surmountable",
    "vasodilation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug– receptor pair with the type of action. Valsartan – AT1 receptor",
+    "What type of action does valsartan have at the AT1 receptor?"
+   ]
   ]
  },
  "B27-108": {
@@ -8848,6 +9180,12 @@
    "venodilation",
    "verapamil",
    "withdrawal"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: The following hypertensive patients return to your clinic with complaints. Which drug could they have been given? Match the case with the drug. 70 year old male with edema",
+    "A 70-year-old hypertensive male returns to your clinic with edema. Which drug could he have been given?"
+   ]
   ]
  },
  "B28-82": {
@@ -8942,6 +9280,12 @@
    "selectivity",
    "sympathomimetic",
    "vasodilation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its receptor affinity. Atenolol",
+    "What is the receptor affinity of atenolol?"
+   ]
   ]
  },
  "B27-113": {
@@ -8969,6 +9313,12 @@
    "titratable",
    "vasodilation",
    "venodilator"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 60-year-old male, BP 220/100, with left cerebral infarction, MAP goal of 15% reduction",
+    "A 60-year-old male with a hypertensive urgency/emergency has a BP of 220/100 and a left cerebral infarction, with a MAP goal of 15% reduction. Which drug should be given?"
+   ]
   ]
  },
  "B27-114": {
@@ -9009,6 +9359,12 @@
    "renoprotective",
    "succinate",
    "thiazide-like"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its compelling indication. Indapamide",
+    "Which of the following is a compelling indication for indapamide?"
+   ]
   ]
  },
  "B27-118": {
@@ -9035,6 +9391,12 @@
    "renoprotective",
    "succinate",
    "thiazide-like"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its compelling indication. Candesartan",
+    "Which of the following is a compelling indication for candesartan?"
+   ]
   ]
  },
  "B26-80": {
@@ -9099,6 +9461,12 @@
    "vasodilating",
    "vasodilation",
    "verapamil"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Metoprolol",
+    "What is the mechanism of antihypertensive action of metoprolol?"
+   ]
   ]
  },
  "B26-87": {
@@ -9121,6 +9489,12 @@
    "vasodilating",
    "vasodilation",
    "verapamil"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Amlodipine",
+    "What is the mechanism of antihypertensive action of amlodipine?"
+   ]
   ]
  },
  "B28-70": {
@@ -9440,6 +9814,12 @@
    "osteoarthritis",
    "renoprotection",
    "urticaria"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its clinical indication. 45 y/o M with diabetes mellitus and hypertension",
+    "Which drug is indicated for a 45-year-old male with diabetes mellitus and hypertension?"
+   ]
   ]
  },
  "B27-96": {
@@ -9513,6 +9893,12 @@
    "selectivity",
    "sympathomimetic",
    "vasodilation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its receptor affinity. Phenoxybenzamine",
+    "What is the receptor affinity of phenoxybenzamine?"
+   ]
   ]
  },
  "B27-100": {
@@ -9531,6 +9917,12 @@
    "selectivity",
    "sympathomimetic",
    "vasodilation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its receptor affinity. Propranolol",
+    "What is the receptor affinity of propranolol?"
+   ]
   ]
  },
  "B27-104": {
@@ -9655,6 +10047,12 @@
    "thiosulfate",
    "verapamil",
    "withdrawal"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: The following hypertensive patients return to your clinic with complaints. Which drug could they have been given? Match the case with the drug. 55 year old clerk complains of fatigue after 2 blocks of walk",
+    "A 55-year-old hypertensive clerk returns to your clinic complaining of fatigue after walking 2 blocks. Which drug could the patient have been given?"
+   ]
   ]
  },
  "B27-109": {
@@ -9695,6 +10093,12 @@
    "thiosulfate",
    "verapamil",
    "withdrawal"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: The following hypertensive patients return to your clinic with complaints. Which drug could they have been given? Match the case with the drug. 48 year old female complains of weakness and thirst",
+    "A 48-year-old hypertensive female returns to your clinic complaining of weakness and thirst. Which drug could she have been given?"
+   ]
   ]
  },
  "B27-110": {
@@ -9722,6 +10126,12 @@
    "titratable",
    "vasodilation",
    "venodilator"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 30-year-old, pregnant with BP of 220/100, PR 80/min",
+    "A 30-year-old pregnant patient with a hypertensive urgency/emergency has a BP of 220/100 and PR of 80/min. Which drug should be given?"
+   ]
   ]
  },
  "B27-111": {
@@ -9752,6 +10162,12 @@
    "ultrashort-acting",
    "vasodilation",
    "venodilator"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 50-year-old male, BP of 180/110, intraoperatively, PR 102/min",
+    "A 50-year-old male with a hypertensive urgency/emergency has a BP of 180/110 and PR of 102/min intraoperatively. Which drug should be given?"
+   ]
   ]
  },
  "B27-112": {
@@ -9781,6 +10197,12 @@
    "vasodilation",
    "venodilation",
    "venodilator"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 60-year-old male, BP 150/100, 78/min, with substernal chest pain, NSTEMI ECG",
+    "A 60-year-old male with a hypertensive urgency/emergency has a BP of 150/100, a rate of 78/min, substernal chest pain, and an NSTEMI ECG. Which drug should be given?"
+   ]
   ]
  },
  "B27-116": {
@@ -9804,6 +10226,12 @@
    "renoprotective",
    "succinate",
    "thiazide-like"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its compelling indication. Nifedipine",
+    "Which of the following is a compelling indication for nifedipine?"
+   ]
   ]
  },
  "B27-119": {
@@ -9949,6 +10377,12 @@
    "therefore",
    "throughout",
    "valproate"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the teratogenic drug with its associated trimester of highest risk for major malformations. ACE inhibitors",
+    "In which trimester(s) do ACE inhibitors carry the highest risk for major malformations?"
+   ]
   ]
  },
  "B27-126": {
@@ -9969,6 +10403,12 @@
    "tetracycline",
    "tetracyclines",
    "trimesters"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its potential neonatal effect. ACE inhibitors (especially second and third trimester)",
+    "Which potential neonatal effect is associated with ACE inhibitors (especially in the second and third trimester)?"
+   ]
   ]
  },
  "B26-78": {
@@ -10045,6 +10485,12 @@
    "vasodilating",
    "vasodilation",
    "verapamil"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Hydrochlorothiazide",
+    "What is the mechanism of antihypertensive action of hydrochlorothiazide?"
+   ]
   ]
  },
  "B26-89": {
@@ -10067,6 +10513,12 @@
    "vasodilating",
    "vasodilation",
    "verapamil"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Captopril",
+    "What is the mechanism of antihypertensive action of captopril?"
+   ]
   ]
  },
  "B26-90": {
@@ -10253,6 +10705,12 @@
    "indapamide",
    "perindopril",
    "prevention"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its compelling indication. Ramipril",
+    "Which of the following is a compelling indication for ramipril?"
+   ]
   ]
  },
  "B26-110": {
@@ -10265,6 +10723,12 @@
    "indapamide",
    "perindopril",
    "prevention"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its compelling indication. Carvedilol",
+    "Which of the following is a compelling indication for carvedilol?"
+   ]
   ]
  },
  "B26-112": {
@@ -10358,6 +10822,12 @@
    "vasodilating",
    "vasodilation",
    "verapamil"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Mechanism of antihypertensive action. Indapamide",
+    "What is the mechanism of antihypertensive action of indapamide?"
+   ]
   ]
  },
  "B25-83": {
@@ -10381,6 +10851,12 @@
    "vasodilating",
    "vasodilation",
    "verapamil"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Mechanism of antihypertensive action. Diltiazem",
+    "What is the mechanism of antihypertensive action of diltiazem?"
+   ]
   ]
  },
  "B25-84": {
@@ -10405,6 +10881,12 @@
    "vasodilating",
    "vasodilation",
    "verapamil"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Mechanism of antihypertensive action. Losartan",
+    "What is the mechanism of antihypertensive action of losartan?"
+   ]
   ]
  },
  "B25-85": {
@@ -11213,6 +11695,12 @@
    "protamine",
    "rivaroxaban",
    "unfractionated"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Warfarin",
+    "Which antidote will you give if a patient develops bleeding while on warfarin?"
+   ]
   ]
  },
  "B27-136": {
@@ -12141,6 +12629,12 @@
    "ticagrelor",
    "ticlopidine",
    "tirofiban"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its clinical indication. 50 yo M with chest pain due to stable angina, to prevent thrombus formation",
+    "Which drug is indicated for a 50-year-old male with chest pain due to stable angina, to prevent thrombus formation?"
+   ]
   ]
  },
  "B27-131": {
@@ -12193,6 +12687,12 @@
    "protamine",
    "rivaroxaban",
    "unfractionated"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Dabigatran",
+    "Which antidote will you give if a patient develops bleeding while on dabigatran?"
+   ]
   ]
  },
  "B27-134": {
@@ -12210,6 +12710,12 @@
    "protamine",
    "rivaroxaban",
    "unfractionated"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Enoxaparin",
+    "Which antidote will you give if a patient develops bleeding while on enoxaparin?"
+   ]
   ]
  },
  "B27-135": {
@@ -12228,6 +12734,12 @@
    "protamine",
    "recombinant",
    "unfractionated"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Rivaroxaban",
+    "Which antidote will you give if a patient develops bleeding while on rivaroxaban?"
+   ]
   ]
  },
  "B27-137": {
@@ -12503,6 +13015,12 @@
    "stiffness",
    "trimetazidine",
    "venodilation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the mechanism of anginal relief. Bisoprolol",
+    "What is the mechanism of anginal relief of bisoprolol?"
+   ]
   ]
  },
  "B26-130": {
@@ -12522,6 +13040,12 @@
    "stiffness",
    "trimetazidine",
    "venodilation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the mechanism of anginal relief. Isosorbide mononitrate",
+    "What is the mechanism of anginal relief of isosorbide mononitrate?"
+   ]
   ]
  },
  "B26-132": {
@@ -12541,6 +13065,12 @@
    "trimetazidine",
    "vasodilation",
    "venodilation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the mechanism of anginal relief. Diltiazem",
+    "What is the mechanism of anginal relief of diltiazem?"
+   ]
   ]
  },
  "B26-136": {
@@ -12565,6 +13095,12 @@
    "ticagrelor",
    "ticlopidine",
    "tirofiban"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the mechanism of platelet inhibition. Clopidogrel",
+    "What is the mechanism of platelet inhibition of clopidogrel?"
+   ]
   ]
  },
  "B26-138": {
@@ -12588,6 +13124,12 @@
    "prasugrel",
    "ticlopidine",
    "tirofiban"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the mechanism of platelet inhibition. Ticagrelor",
+    "What is the mechanism of platelet inhibition of ticagrelor?"
+   ]
   ]
  },
  "B26-139": {
@@ -12613,6 +13155,12 @@
    "ticlopidine",
    "tirofiban",
    "vasodilator"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with the mechanism of platelet inhibition. Cilostazol",
+    "What is the mechanism of platelet inhibition of cilostazol?"
+   ]
   ]
  },
  "B25-102": {
@@ -12717,6 +13265,12 @@
    "tachycardia",
    "trimetazidine",
    "venodilation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Relieve ischemia through blockade of L-type calcium channels",
+    "Which drug class relieves ischemia through blockade of L-type calcium channels?"
+   ]
   ]
  },
  "B25-109": {
@@ -12740,6 +13294,12 @@
    "tachycardia",
    "trimetazidine",
    "venodilation"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Anginal relief is through adrenergic blockade",
+    "Which drug class provides anginal relief through adrenergic blockade?"
+   ]
   ]
  },
  "B25-110": {
@@ -12831,6 +13391,12 @@
    "unopposed",
    "vasoconstriction",
    "vasospasm"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Choose the most appropriate drug for a patient with vasospastic CAD. 50-year-old with atrial fibrillation, ventricular response 100/min, BP 140/90",
+    "Which drug is most appropriate for a 50-year-old patient with vasospastic CAD who has atrial fibrillation, a ventricular response of 100/min and BP 140/90?"
+   ]
   ]
  },
  "B25-119": {
@@ -12840,6 +13406,12 @@
    "unopposed",
    "vasoconstriction",
    "vasospasm"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Choose the most appropriate drug for a patient with vasospastic CAD. 60-year-old with BP 150– 160/100, PR 65/min",
+    "Which drug is most appropriate for a 60-year-old patient with vasospastic CAD who has BP 150–160/100 and PR 65/min?"
+   ]
   ]
  },
  "B25-120": {
@@ -12850,6 +13422,12 @@
    "vasoconstriction",
    "vasodilation",
    "vasospasm"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Choose the most appropriate drug for a patient with vasospastic CAD. 55-year-old non-hypertensive, BP 120/80, PR 70/min",
+    "Which drug is most appropriate for a 55-year-old non-hypertensive patient with vasospastic CAD who has BP 120/80 and PR 70/min?"
+   ]
   ]
  },
  "B24-100": {
@@ -13015,6 +13593,12 @@
    "vasoconstrictor",
    "vasodilation",
    "vasodilatory"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its relative receptor affinities. β1 > β2 >>>> α",
+    "Which drug has the relative receptor affinities β1 > β2 >>>> α?"
+   ]
   ]
  },
  "B28-144": {
@@ -13033,6 +13617,12 @@
    "vasoconstrictor",
    "vasodilation",
    "vasodilatory"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its relative receptor affinities. α1 = α2; β1 >> β2",
+    "Which drug has the relative receptor affinities α1 = α2; β1 >> β2?"
+   ]
   ]
  },
  "B28-134": {
@@ -13271,6 +13861,12 @@
    "vasoconstrictor",
    "vasodilation",
    "vasodilatory"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its relative receptor affinities. α1 > α2 >>>>> β",
+    "Which drug has the relative receptor affinities α1 > α2 >>>>> β?"
+   ]
   ]
  },
  "B28-146": {
@@ -13287,6 +13883,12 @@
    "vasoconstrictor",
    "vasodilation",
    "vasodilatory"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its relative receptor affinities. β1 = β2 >>>> α",
+    "Which drug has the relative receptor affinities β1 = β2 >>>> α?"
+   ]
   ]
  },
  "B27-146": {
@@ -13316,6 +13918,10 @@
    [
     "using the LV pressure curve.",
     "using the LV pressure curve in the figure."
+   ],
+   [
+    "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve in the figure. Diuretic only",
+    "Which letter in the LV pressure curve figure shows the hemodynamic effect of a diuretic only?"
    ]
   ]
  },
@@ -13329,6 +13935,10 @@
    [
     "using the LV pressure curve.",
     "using the LV pressure curve in the figure."
+   ],
+   [
+    "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve in the figure. Inotropic agent only",
+    "Which letter in the LV pressure curve figure shows the hemodynamic effect of an inotropic agent only?"
    ]
   ]
  },
@@ -13342,6 +13952,10 @@
    [
     "using the LV pressure curve.",
     "using the LV pressure curve in the figure."
+   ],
+   [
+    "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve in the figure. Inotropic agent + vasodilators",
+    "Which letter in the LV pressure curve figure shows the hemodynamic effect of an inotropic agent plus vasodilators?"
    ]
   ]
  },
@@ -13355,6 +13969,10 @@
    [
     "using the LV pressure curve.",
     "using the LV pressure curve in the figure."
+   ],
+   [
+    "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve in the figure. Vasodilators",
+    "Which letter in the LV pressure curve figure shows the hemodynamic effect of vasodilators?"
    ]
   ]
  },
@@ -13812,6 +14430,12 @@
    "propafenone",
    "quinidine",
    "shortened"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its property. Flecainide",
+    "Which property describes flecainide?"
+   ]
   ]
  },
  "B28-147": {
@@ -14224,6 +14848,12 @@
    "propafenone",
    "quinidine",
    "shortened"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the drug with its property. Disopyramide",
+    "Which property describes disopyramide?"
+   ]
   ]
  },
  "B26-158": {
@@ -14315,6 +14945,12 @@
    "synchronized",
    "tachyarrhythmia",
    "unsynchronized"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the patient with the most appropriate therapy. Cold clammy sweats, palpitations; BP 80/60, PR 160/min; monitor: SVT",
+    "What is the most appropriate therapy for a patient with cold clammy sweats, palpitations, BP 80/60 and PR 160/min whose monitor shows SVT?"
+   ]
   ]
  },
  "B25-139": {
@@ -14331,6 +14967,12 @@
    "synchronized",
    "tachyarrhythmia",
    "unsynchronized"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the patient with the most appropriate therapy. First episode of palpitations; BP 140/80, PR 160/min",
+    "What is the most appropriate therapy for a patient with a first episode of palpitations, BP 140/80 and PR 160/min?"
+   ]
   ]
  },
  "B25-140": {
@@ -14347,6 +14989,12 @@
    "synchronized",
    "tachyarrhythmia",
    "unsynchronized"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the patient with the most appropriate therapy. Chest pain; BP 120/80, PR 70/min; sinus rhythm with frequent PVCs",
+    "What is the most appropriate therapy for a patient with chest pain, BP 120/80, PR 70/min and sinus rhythm with frequent PVCs?"
+   ]
   ]
  },
  "B25-141": {
@@ -14364,6 +15012,12 @@
    "synchronized",
    "tachyarrhythmia",
    "unsynchronized"
+  ],
+  "stem": [
+   [
+    "MATCHING TYPE: Match the patient with the most appropriate therapy. Loss of consciousness; BP 0, PR 0, RR 0; monitor: VF",
+    "What is the most appropriate therapy for a patient with loss of consciousness, BP 0, PR 0 and RR 0 whose monitor shows VF?"
+   ]
   ]
  }
 }

@@ -603,6 +603,18 @@
   .ask-foot{font-size:11.5px;color:var(--muted);margin-top:8px}
   .ask-off{font-size:13px;margin-bottom:8px}
   .aflags{display:flex;gap:6px;flex-wrap:wrap}
+  /* exam plan · doubtful answers */
+  .pl-h{display:flex;align-items:flex-start;gap:12px}.pl-h h3{font-size:18px}.pl-h .pl-d{margin-left:auto;text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}.pl-d b{display:block;font-size:20px;color:var(--ink)}
+  .pl-bar{height:8px;border-radius:99px;background:var(--grey-d);overflow:hidden;margin:12px 0 8px}.pl-bar i{display:block;height:100%;background:var(--green)}
+  .pl-l{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.6}
+  .pl-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .pl-f{display:grid;grid-template-columns:1fr 190px;gap:12px}.pl-f label{font-size:13px;font-weight:600;color:var(--muted);display:grid;gap:5px}
+  .pl-f input{width:100%;min-width:0;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+  @media(max-width:600px){.pl-f{grid-template-columns:1fr}}
+  .db-f{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .db-f select{border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);max-width:100%}
+  .db-q{font-size:15px;font-weight:600;margin:8px 0 4px;line-height:1.45}.db-w{border-left:3px solid var(--amber);background:var(--amber-l);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.5}
+  .db-ok{opacity:.65}.db-c details{margin:8px 0}.db-c summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--blue-d)}
   .hid-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.hid-h h3{font-size:16px}
   .hid-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)}.hid-h+.hid-row{margin-top:8px}
   .hid-main{flex:1;min-width:0}.hid-q{font-size:14px;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -927,6 +939,11 @@
     .qcard{padding:16px}
     .qtext{margin:4px 0 16px}
     body:has(.qhead) .crumbs{margin:0 0 8px}
+    /* small labels under the tool icons, so a phone shows what each one does */
+    .qtools{gap:4px}
+    .qtools .btn-flag{flex-direction:column;gap:1px;padding:4px 5px;min-width:46px;min-height:44px;justify-content:center;border-radius:12px;font-size:15px;line-height:1.2}
+    .qtools .btn-flag .bf-l,.qtools .btn-flag .ink-tg-l{display:block;font-size:10.5px}
+    .qtools .qnum{font-size:12px}
   }
   /* question report form */
   .rp-q{font-size:13.5px;color:var(--muted);margin:2px 0 12px;line-height:1.45}
@@ -1678,10 +1695,10 @@ return {
 <script src="data/ane.js?v=20261211a"></script>
 <script src="data/patho.js?v=20261213m"></script>
 <script src="data/surg.js?v=20261210q"></script>
-<script src="data/pharma.js?v=20261213a"></script>
-<script src="data/para.js?v=20261207f"></script>
-<script src="data/epi.js?v=20261211c"></script>
-<script src="data/micro.js?v=20261222a"></script>
+<script src="data/pharma.js?v=20261222b"></script>
+<script src="data/para.js?v=20261222b"></script>
+<script src="data/epi.js?v=20261222b"></script>
+<script src="data/micro.js?v=20261222b"></script>
 <script src="data/med1.js?v=20261209b"></script>
 <script src="data/mpprc.js?v=20261213a"></script>
 <script><!-- DATA MODULARIZED -->
@@ -1734,6 +1751,8 @@ function mergeVal(k,localStr,otherStr){
       m[q]=Object.values(by).sort((x,y)=>x.t-y.t);}
     return S(m);}
   if(k.indexOf("medrev-srs-")===0&&typeof a==="object"&&typeof b==="object"){   /* Anki cards: newest change per card wins */
+    const m={...b,...a};for(const c in b)if(a[c]&&((b[c]&&b[c].u)||0)>((a[c]&&a[c].u)||0))m[c]=b[c];return S(m);}
+  if((k===PLANK||k===CHECKK)&&typeof a==="object"&&typeof b==="object"){   /* exam plans, checked doubtful answers: newest change per entry wins */
     const m={...b,...a};for(const c in b)if(a[c]&&((b[c]&&b[c].u)||0)>((a[c]&&a[c].u)||0))m[c]=b[c];return S(m);}
   if(k==="medrev-stats"&&typeof a==="object"&&typeof b==="object"){
     const m={...b,...a};for(const e in b)if(a[e])m[e]=(b[e][1]||0)>(a[e][1]||0)?b[e]:a[e];return S(m);}
@@ -3737,6 +3756,8 @@ function route(){
   else if(m=h.match(/^#\/progress/i)){renderProgress();}
   else if(m=h.match(/^#\/(settings|guide)/i)){renderGuide();}
   else if(/^#\/reports/i.test(h)){renderReports();}
+  else if(m=h.match(/^#\/plan(?:\/([a-z0-9]+))?$/i)){m[1]?renderPlanEdit(m[1]):renderPlans();}
+  else if(m=h.match(/^#\/doubtful(?:\/([a-z0-9-]+))?$/i)){renderDoubtful(m[1]);}
   else if(m=h.match(/^#\/s\/([a-z0-9-]+)\/([a-z0-9-]+)/i)){renderCategory(m[1],m[2]);}
   else if(m=h.match(/^#\/s\/([a-z0-9-]+)/i)){renderSubject(m[1]);}
   else renderHome();
@@ -4128,9 +4149,11 @@ function weakestExam(){
 }
 function todayHTML(prog){
   const now=Date.now(),all=deckCounts("all",now),due=all.l+all.r,newN=all.n===Infinity?"":all.n;
-  const tiles=[];
+  const tiles=[],pl=livePlans(now)[0];
   const tile=(label,title,sub,btn,href,extra)=>`<div class="tday"><span class="tl">${label}</span><b class="tt">${title}</b><span class="ts">${sub}</span>
     <div class="tbtns"><a class="btn ${tiles.length?"hero-sub":"hero-cta"}" href="${href}">${btn}</a>${extra||""}</div></div>`;   /* only the first tile's button is the solid one */
+  if(pl){const c=deckCounts("p-"+pl.id,now),st=planStats(pl,now),d=c.l+c.r,left=c.n+d;
+    tiles.push(tile(planWhen(st.days),"🗓️ "+esc(pl.n),left?`Today: ${nf(c.n)} new${d?` + ${nf(d)} to review`:""}`:"Today's set is done 🎉",left?"Study today's set":"Open plan",left?"#/anki/p-"+pl.id:"#/plan",left?`<a class="tlink" href="#/plan">Exam plan</a>`:""));}
   tiles.push(due
     ?tile("Anki",`${nf(due)} card${due===1?"":"s"} due`,"Ready for review now","Study now","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`)
     :tile("Anki","Nothing due",newN?`${nf(newN)} new cards when you want them`:"You're all caught up","Learn new cards","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`));
@@ -4189,6 +4212,8 @@ function renderHome(){
     <div class="hero-links">
       <button class="btn hero-sub" onclick="openReviewChooser('custom')">🎯 Custom review</button>
       ${weakCount?`<a class="btn hero-sub" href="#/weak">Drill my weak spots (${weakCount})</a>`:""}
+      ${livePlans(Date.now()).length?"":`<a class="btn hero-sub" href="#/plan">🗓️ Set exam date</a>`}
+      <a class="btn hero-sub" href="#/doubtful">⚠️ Doubtful answers</a>
       <a class="btn hero-sub" href="#/progress">My progress</a>
     </div>
   </div>
@@ -4205,7 +4230,7 @@ function renderHome(){
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 13, 2026</p>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 22, 2026</p>
   </div>${rest.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(rest,"side")}</aside>`:""}</div>`;
   bindPageSearch();
   bindResumeClear();
@@ -5428,6 +5453,7 @@ function deckExams(deck){
   if(deck==="all")return real;
   if(deck.indexOf("s-")===0)return real.filter(([,e])=>e.subject===deck.slice(2));
   if(deck.indexOf("e-")===0)return real.filter(([id])=>id===deck.slice(2));
+  if(isPlan(deck)){const pl=getPlan(deck);return pl?real.filter(([id])=>pl.ex.includes(id)):[];}
   if(deck==="c"){const cu=getCustom();return cu?real.filter(([id])=>cu.ex[id]):[];}
   if(deck.indexOf("f-")===0){const t=CATEGORIES[deck.slice(2)]?catTree(deck.slice(2)):[];return real.filter(([,e])=>t.includes(e.category));}   /* a folder and its sub-folders */
   return [];
@@ -5435,6 +5461,7 @@ function deckExams(deck){
 function deckTitle(deck){
   if(deck==="all")return "All decks";
   if(deck==="c")return "🎯 Custom study";
+  if(isPlan(deck)){const pl=getPlan(deck);return pl?"🗓️ "+esc(pl.n):"Exam plan";}
   if(deck.indexOf("s-")===0){const s=SUBJECTS[deck.slice(2)];return s?s.icon+" "+s.name:"Deck";}
   if(deck.indexOf("f-")===0){const c=CATEGORIES[deck.slice(2)];return c?"📁 "+c.title:"Deck";}
   const e=EXAMS[deck.slice(2)];return e?e.icon+" "+(e.short||e.title):"Deck";
@@ -5472,7 +5499,7 @@ function deckScan(deck,now){
 }
 function deckCounts(deck,now){
   now=now||Date.now();const sc=deckScan(deck,now);
-  return {n:deck==="c"?sc.nw.length:Math.min(sc.nw.length,srsNewLeft(now)),l:sc.lrn.length,r:sc.rev.length,total:sc.total,seen:sc.seen,leech:sc.leech,next:sc.next,susp:sc.susp,bur:sc.bur};
+  return {n:deck==="c"?sc.nw.length:Math.min(sc.nw.length,newLeft(deck,sc.nw,now)),l:sc.lrn.length,r:sc.rev.length,total:sc.total,seen:sc.seen,leech:sc.leech,next:sc.next,susp:sc.susp,bur:sc.bur};
 }
 const cntHTML=(c,cur)=>`<span class="acnt"><span class="an${cur==="n"?" on":""}" title="New">${c.n===Infinity?"∞":nf(c.n)}</span><span class="al${cur==="l"?" on":""}" title="Learning">${nf(c.l)}</span><span class="ar${cur==="r"?" on":""}" title="To review">${nf(c.r)}</span></span>`;
 const srsDueTotal=deck=>{const c=deckCounts(deck);return c.l+c.r;};
@@ -5585,6 +5612,159 @@ function renderCustomBuild(pre){
   syncThemeBtns();
 }
 
+/* ---------- exam plan: a date + the exams it covers → how many new cards to do each day ----------
+   Exam 1 (repeated) and lecture exams are the must-do part; Exam 2 (asked once) starts only when those are done,
+   or when you tap "keep going". Deck name: "p-<plan id>". Saved as {id:{id,n,d:"YYYY-MM-DD",ex:[exam ids],u, nd,nn,g,more}}:
+   nd = the study day the counters belong to · nn = new cards done · g = that day's goal · more = extra asked for. */
+const PLANK="medrev-plan",CHECKK="medrev-checked";
+const lsMap=k=>{const v=lsGet(k,{});return(v&&typeof v==="object"&&!Array.isArray(v))?v:{}};
+const isPlan=deck=>/^p-/.test(String(deck||""));
+const getPlan=deck=>{const p=lsMap(PLANK)[String(deck).replace(/^p-/,"")];return p&&!p.del&&Array.isArray(p.ex)?p:null;};
+function savePlan(p){const all=lsMap(PLANK);all[p.id]={...p,u:Date.now()};return lsSet(PLANK,all);}
+const planDays=(p,now)=>{const d=new Date(p.d+"T04:00:00").getTime();return Math.round((d-srsDayStart(now))/DAYMS);};   /* study days left, today included, exam day not */
+const planWhen=n=>n>1?`Exam in ${n} days`:n===1?"Exam tomorrow":n===0?"Exam today, good luck!":"Exam finished";
+const livePlans=now=>Object.values(lsMap(PLANK)).filter(p=>p&&!p.del&&Array.isArray(p.ex)&&planDays(p,now)>=0).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+const examRank=id=>/-hy$/.test(id)?0:/-once$/.test(id)?2:1;   /* Exam 1 · lecture exams · Exam 2 */
+const askedN=q=>{if(q._n===undefined){const m=/Asked in (\d+) sets?/.exec(q.e||"");q._n=m?+m[1]:0;}return q._n;};
+function planToday(p,nw,now){   /* → {goal,done,more,left} for new cards */
+  const same=p.nd===srsDayStart(now),done=same?(p.nn||0):0,more=same?(p.more||0):0;
+  const must=nw.filter(x=>examRank(x.ref[0])<2).length,days=planDays(p,now);
+  const goal=same&&p.g!==undefined?p.g:days<1?0:Math.ceil(((must||nw.length)+done)/days);
+  return {goal,done,more,left:Math.max(0,goal+more-done)};
+}
+const newLeft=(deck,nw,now)=>{const p=isPlan(deck)?getPlan(deck):null;return p?planToday(p,nw,now).left:srsNewLeft(now);};
+function firstNew(nw,deck,now){   /* the next new card: upcoming exam first, then Exam 1 before Exam 2, most repeated first */
+  if(deck.indexOf("e-")===0)return nw[0];
+  const at={};if(!isPlan(deck))livePlans(now).forEach((p,i)=>p.ex.forEach(id=>{if(at[id]===undefined)at[id]=i;}));
+  const v=x=>[at[x.ref[0]]===undefined?999:at[x.ref[0]],examRank(x.ref[0]),-askedN(x.q)];
+  let best=nw[0],b=v(best);
+  for(const x of nw){const c=v(x);for(let i=0;i<3;i++){if(c[i]<b[i]){best=x;b=c;break;}if(c[i]>b[i])break;}}
+  return best;
+}
+function planCount(deck,now){
+  const p=getPlan(deck);if(!p)return;
+  const t=planToday(p,deckScan(deck,now).nw,now);savePlan({...p,nd:srsDayStart(now),nn:t.done+1,g:t.goal,more:t.more});
+}
+function planMore(deck,now){
+  const p=getPlan(deck);if(!p)return;
+  const t=planToday(p,deckScan(deck,now).nw,now);savePlan({...p,nd:srsDayStart(now),nn:t.done,g:t.goal,more:Math.max(0,t.done-t.goal)+10});
+}
+function planStats(p,now){
+  const sc=deckScan("p-"+p.id,now),n=[0,0,0];sc.nw.forEach(x=>n[examRank(x.ref[0])]++);
+  return {days:planDays(p,now),sc,left:n,today:planToday(p,sc.nw,now),doubt:doubtfulIn("p-"+p.id).filter(x=>x.kind!=="note").length};
+}
+function planDoneHTML(deck,now){
+  const p=getPlan(deck);if(!p)return "";const st=planStats(p,now),l=st.left,n=st.sc.nw.length;
+  if(!n)return `<p style="font-size:13.5px;margin-top:6px">Every question for ${esc(p.n)} has been started. Come back for the reviews.</p>`;
+  return `<p style="font-size:13.5px;margin-top:6px">🗓️ Today's new questions for ${esc(p.n)} are done. ${l[0]+l[1]?`${nf(l[0]+l[1])} left before Exam 2 starts.`:`Exam 1 is finished. ${nf(l[2])} left in Exam 2.`}</p>
+    <p style="margin-top:10px"><button class="btn" id="plMore">Have time? ${Math.min(10,n)} more</button></p>`;
+}
+function renderPlans(){
+  const now=Date.now(),all=Object.values(lsMap(PLANK)).filter(p=>p&&!p.del&&Array.isArray(p.ex)).sort((a,b)=>a.d<b.d?-1:1);
+  const live=all.filter(p=>planDays(p,now)>=0),past=all.filter(p=>planDays(p,now)<0);
+  const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-PH",{weekday:"short",month:"short",day:"numeric"});
+  const card=p=>{const st=planStats(p,now),l=st.left,c=deckCounts("p-"+p.id,now),due=c.l+c.r,must=l[0]+l[1],pct=st.sc.total?Math.round(st.sc.seen/st.sc.total*100):0;
+    const row=(t,n,done)=>`<li><b>${t}:</b> ${n?`${nf(n)} not started`:done}</li>`,has=[0,1,2].map(k=>p.ex.some(id=>EXAMS[id]&&examRank(id)===k));
+    return `<div class="card" style="margin-top:14px"><div class="pl-h"><div><h3>🗓️ ${esc(p.n)}</h3><p class="muted" style="font-size:13.5px">${p.ex.length} exam${p.ex.length===1?"":"s"} · ${nf(st.sc.total)} questions</p></div>
+        <div class="pl-d"><b>${planWhen(st.days).replace("Exam in ","")}</b>${fmt(p.d)}</div></div>
+      <div class="pl-bar" role="img" aria-label="${pct}% of questions started"><i style="width:${pct}%"></i></div>
+      <p style="font-size:14px"><b>Today:</b> ${nf(c.n)} new${st.today.done?` (${st.today.done} done)`:""} · ${nf(due)} to review</p>
+      <ul class="pl-l">${has[0]?row("Exam 1 (repeated)",l[0],"all started ✓"):""}${has[1]?row("Lecture exams",l[1],"all started ✓"):""}${has[2]?row("Exam 2 (asked once)",l[2],"all started ✓"):""}</ul>
+      ${must&&l[2]?`<p class="muted" style="font-size:13px;margin-top:8px">Exam 2 starts once the ones above it are done. You can also add more on any day you have time.</p>`:""}
+      ${st.doubt?`<p style="font-size:13.5px;margin-top:10px"><a href="#/doubtful/p-${p.id}" style="color:var(--blue-d);font-weight:600">⚠️ ${st.doubt} doubtful answer${st.doubt===1?"":"s"} to check in these exams</a></p>`:""}
+      <div class="pl-b"><a class="btn" href="#/anki/p-${p.id}">${c.n+due?"Study today's set":"Open deck"}</a><a class="btn ghost" href="#/plan/${p.id}">Edit</a><button class="btn ghost" data-pldel="${p.id}">Delete</button></div></div>`;};
+  app.innerHTML=`<div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>🗓️ Exam plan</b>${themeBtnHTML("","margin-left:auto")}</div>
+    <div class="card"><h2 style="font-size:20px">🗓️ Exam plan</h2>
+      <p class="muted" style="font-size:14px;margin-top:4px">Set your exam date and topics. The site spreads the questions over the days you have left: Exam 1 first, most repeated on top, then Exam 2 if time allows.</p>
+      <div class="pl-b"><a class="btn${live.length?" ghost":""}" href="#/plan/new">+ Add an exam</a></div></div>
+    ${live.map(card).join("")}
+    ${past.length?`<div class="card" style="margin-top:14px"><h3 style="font-size:16px">Finished</h3>${past.map(p=>`<div class="hid-row"><div class="hid-main"><b>${esc(p.n)}</b> <span class="muted">${fmt(p.d)}</span></div><a class="btn ghost abtn" href="#/plan/${p.id}">New date</a><button class="btn ghost abtn" data-pldel="${p.id}">Delete</button></div>`).join("")}</div>`:""}`;
+  app.querySelectorAll("[data-pldel]").forEach(b=>b.onclick=()=>armTap(b,"Tap again to delete",()=>{const p=getPlan(b.dataset.pldel);if(p)savePlan({id:p.id,del:1});showToast("Plan deleted. Your study progress is kept.");renderPlans();}));
+  syncThemeBtns();
+}
+function renderPlanEdit(id){
+  const p=id==="new"?null:getPlan(id);if(id!=="new"&&!p){location.hash="#/plan";return;}
+  const sel=new Set(p?p.ex:[]),open=new Set();
+  const exams=deckExams("all"),tree=pickTreeBuild(exams);
+  sel.forEach(x=>{const e=EXAMS[x];if(e)scopeOpenKeys(catOf(e)||e.subject).forEach(k=>open.add(k));});
+  const n=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  app.innerHTML=`<div class="crumbs"><a href="#/plan">← Exam plan</a> <span>›</span> <b>🗓️ ${p?"Edit exam":"Add an exam"}</b>${themeBtnHTML("","margin-left:auto")}</div>
+    <div class="card"><div class="pl-f"><label>Exam name<input id="plN" type="text" maxlength="60" placeholder="e.g. Microbiology 2nd Shifting" value="${p?esc(p.n).replace(/"/g,"&quot;"):""}"></label>
+      <label>Exam date<input id="plD" type="date" min="${iso(n)}" value="${p?p.d:""}"></label></div></div>
+    <h3 class="sect-h" style="margin-top:16px">Topics in this exam</h3>
+    <div class="card cs-tree">${pickTreeHTML(tree,open)}</div>
+    <div class="cs-foot"><div class="cs-foot-row"><span id="plS" aria-live="polite"></span><button class="btn" id="plGo">Save plan</button></div></div>`;
+  const N=document.getElementById("plN"),D=document.getElementById("plD"),cnt={};exams.forEach(([k,e])=>cnt[k]=e.data.length);
+  const sum=()=>{let a=0,b=0;sel.forEach(k=>{if(!cnt[k])return;if(examRank(k)<2)a+=cnt[k];else b+=cnt[k];});
+    const days=D.value?planDays({d:D.value},Date.now()):0,must=a||b;
+    document.getElementById("plS").innerHTML=!sel.size?`<span class="muted">Tick the topics in this exam</span>`:`<b>${nf(a+b)} questions</b>${days>0?` <span class="muted">· about ${nf(Math.ceil(must/days))} new a day${a&&b?` for Exam 1${[...sel].some(k=>examRank(k)===1)?" and lecture exams":""}; Exam 2 (${nf(b)}) after`:""}</span>`:""}`;};
+  wirePickTree(app.querySelector(".cs-tree"),tree,{sel,open,note:k=>`${cnt[k]} Q`,onChange:sum});
+  D.oninput=sum;sum();
+  document.getElementById("plGo").onclick=()=>{
+    const name=N.value.trim();
+    if(!name){showToast("Give the exam a name.");N.focus();return;}
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(D.value)||planDays({d:D.value},Date.now())<0){showToast("Pick the exam date (today or later).");D.focus();return;}
+    if(!sel.size){showToast("Tick at least one topic.");return;}
+    const same=p&&p.nd===srsDayStart(Date.now());   /* today's count stays; the goal is worked out again */
+    if(savePlan({id:p?p.id:Date.now().toString(36),n:name,d:D.value,ex:[...sel],...(same?{nd:p.nd,nn:p.nn||0}:{})})){showToast("Plan saved.");location.hash="#/plan";}
+  };
+  syncThemeBtns();
+}
+
+/* ---------- doubtful answers: every question whose explanation carries a ⚠ ---------- */
+const DOUBT_KIND={disputed:"Check the answer",written:"Answer written for this bank",note:"Other notes"};
+const DB={kind:"disputed",hide:true,max:25};
+let _doubt=null;
+function doubtfulAll(){
+  if(_doubt)return _doubt;_doubt=[];
+  const div=document.createElement("template");
+  for(const [id,e] of deckExams("all"))e.data.forEach((q,i)=>{
+    if(String(q.e).indexOf("⚠")<0)return;
+    div.innerHTML=String(q.e).replace(/<(\/?(p|div|li|tr|br|table|ul)\b[^>]*)>/gi,"\n<$1>");
+    const txt=div.content.textContent;
+    let notes=txt.split("⚠").slice(1).map(t=>t.replace(/^\uFE0F/,"").split(/\n|★|Also asked as|Asked in \d/)[0].replace(/\s+/g," ").trim()).filter(Boolean);
+    if(!notes.length)notes=txt.split("\n").filter(l=>l.includes("⚠")).map(l=>"Another version of this question is flagged: "+l.replace(/⚠\uFE0F?/g,"").replace(/\s+/g," ").trim());   /* a bare ⚠ on an "Also asked as" line */
+    if(notes.length)_doubt.push({id,e,q,i,notes,key:qKey(q),kind:doubtKind(notes.join(" "))});
+  });
+  return _doubt;
+}
+const doubtfulIn=deck=>{const ids=new Set(deckExams(deck).map(([id])=>id));return doubtfulAll().filter(x=>ids.has(x.id));};
+function doubtKind(t){   /* from the wording the samplex tools and hand edits use; when unsure → disputed */
+  if(/keys differ|version of this question is flagged/i.test(t))return "disputed";
+  if(/key[^.]{0,80} (was|were) written|key written for|no answer key|without an answer key|printed no answer|no circled choice/i.test(t))return "written";
+  if(/\bkey(s|ed)?\b|conflict|disagree|doubtful|contradict|against (your|the) trans|by the trans|trans (says|puts|gives|lists)|should be|paper[^.]{0,40}(mark|read|correct)|each letter is used once|usual (adhesion|imaging)/i.test(t))return "disputed";
+  return "note";
+}
+function renderDoubtful(deck){
+  deck=deck&&deckExams(deck).length?deck:"all";
+  const chk=lsMap(CHECKK),inDeck=doubtfulIn(deck),n=k=>inDeck.filter(x=>x.kind===k&&!(chk[x.key]&&chk[x.key].v)).length;
+  const list=inDeck.filter(x=>x.kind===DB.kind&&!(DB.hide&&chk[x.key]&&chk[x.key].v)),show=list.slice(0,DB.max);
+  const subs=Object.entries(SUBJECTS).filter(([k])=>doubtfulIn("s-"+k).length);
+  const opts=[["all","All subjects"],...livePlans(Date.now()).map(p=>["p-"+p.id,"🗓️ "+esc(p.n)]),...subs.map(([k,s])=>["s-"+k,`${s.icon} ${esc(s.name)}`])];
+  if(!opts.some(o=>o[0]===deck))opts.push([deck,deckTitle(deck)]);
+  const card=x=>{const ok=!!(chk[x.key]&&chk[x.key].v);return `<div class="card db-c${ok?" db-ok":""}" style="margin-top:12px">
+      <span class="chip ${x.e.cls||"sec-blue"}">${x.e.icon} ${esc(x.e.short||x.e.title)} · #${x.i+1}</span>
+      <p class="db-q">${esc(x.q.q)}</p><p style="font-size:14px">Site's answer: <b>${esc(x.q.o[x.q.a])}</b></p>
+      ${x.notes.map(t=>`<div class="db-w">⚠️ ${esc(t)}</div>`).join("")}
+      <details><summary>Choices and full explanation</summary><ul class="pl-l">${x.q.o.map((o,i)=>`<li>${i===x.q.a?`<b>${esc(o)}</b> ✓`:esc(o)}</li>`).join("")}</ul><div class="explain"><div class="ex-body">${x.q.e}</div></div></details>
+      <button class="btn ghost abtn" data-dbok="${x.key}" aria-pressed="${ok}">${ok?"↩ Not checked yet":"✓ I checked this"}</button></div>`;};
+  app.innerHTML=`<div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>⚠️ Doubtful answers</b>${themeBtnHTML("","margin-left:auto")}</div>
+    <div class="card"><h2 style="font-size:20px">⚠️ Doubtful answers</h2>
+      <p class="muted" style="font-size:14px;margin-top:4px">Questions with a ⚠ in their explanation. Check them against your trans before the exam, then mark them as checked. If an answer is wrong, tap 🛠 Report when you meet the question in an exam or in Anki.</p>
+      <div class="db-f"><select id="dbDeck" aria-label="Subject or exam">${opts.map(([k,t])=>`<option value="${k}"${k===deck?" selected":""}>${t}</option>`).join("")}</select>
+        <label style="font-size:13.5px"><input type="checkbox" id="dbHide" ${DB.hide?"checked":""}> Hide checked</label></div>
+      <div class="db-f">${Object.entries(DOUBT_KIND).map(([k,t])=>`<button class="btn abtn ${DB.kind===k?"":"ghost"}" data-dbk="${k}" aria-pressed="${DB.kind===k}">${t} (${n(k)})</button>`).join("")}</div></div>
+    ${show.map(card).join("")||`<div class="emptybox"><b>Nothing left to check here. 🎉</b></div>`}
+    ${list.length>show.length?`<p style="text-align:center;margin-top:14px"><button class="btn ghost" id="dbMore">Show more (${list.length-show.length} left)</button></p>`:""}`;
+  const again=()=>{const y=scrollY;renderDoubtful(deck);pageHeading();window.scrollTo({top:y});};
+  document.getElementById("dbDeck").onchange=e=>{DB.max=25;location.hash="#/doubtful"+(e.target.value==="all"?"":"/"+e.target.value);};
+  document.getElementById("dbHide").onchange=e=>{DB.hide=e.target.checked;again();};
+  app.querySelectorAll("[data-dbk]").forEach(b=>b.onclick=()=>{DB.kind=b.dataset.dbk;DB.max=25;again();});
+  app.querySelectorAll("[data-dbok]").forEach(b=>b.onclick=()=>{const m=lsMap(CHECKK),k=b.dataset.dbok;m[k]={v:m[k]&&m[k].v?0:1,u:Date.now()};lsSet(CHECKK,m);again();});
+  const mo=document.getElementById("dbMore");if(mo)mo.onclick=()=>{DB.max+=25;again();};
+  syncThemeBtns();
+}
+
 /* ---------- Anki home: deck list ---------- */
 const ANKI_OPEN_K="medrevlocal-ankiopen";   /* which subjects show their topics (this device only) */
 function ankiOpenSubs(){try{const a=JSON.parse(localStorage.getItem(ANKI_OPEN_K));return new Set(Array.isArray(a)?a:[])}catch(e){return new Set()}}
@@ -5669,6 +5849,7 @@ function renderAnkiHome(){
 const ANKI={from:"",active:false,deck:"all",cur:null,ans:null,typed:null,clue:false,elim:[],done:0,right:0,t0:0,seed:0,undo:null};
 /* where Anki mode's Back goes: the page you opened the deck from, or the deck's own page after a refresh */
 function deckHome(deck){
+  if(isPlan(deck))return "#/plan";
   if(deck.indexOf("e-")===0)return examBack(EXAMS[deck.slice(2)]).href;
   if(deck.indexOf("s-")===0)return "#/s/"+deck.slice(2);
   if(deck.indexOf("f-")===0){const c=CATEGORIES[deck.slice(2)];return c?`#/s/${c.subject}/${deck.slice(2)}`:"#/anki";}
@@ -5679,6 +5860,8 @@ function pageLabel(h){
   if(!h||h==="#/"||h==="#")return "Home";
   if(/^#\/anki/i.test(h))return "Anki Mode";
   if(/^#\/progress/i.test(h))return "My Progress";
+  if(/^#\/plan/i.test(h))return "Exam plan";
+  if(/^#\/doubtful/i.test(h))return "Doubtful answers";
   if(/^#\/(settings|guide)/i.test(h))return "Settings";
   if(m=h.match(/^#\/s\/([a-z0-9-]+)\/([a-z0-9-]+)/i))return CATEGORIES[m[2]]?CATEGORIES[m[2]].title:(SUBJECTS[m[1]]?SUBJECTS[m[1]].name:"Back");
   if(m=h.match(/^#\/s\/([a-z0-9-]+)/i))return SUBJECTS[m[1]]?SUBJECTS[m[1]].name:"Back";
@@ -5707,7 +5890,7 @@ function ankiPick(now){
   }
   if(sc.nw.length&&ANKI.deck==="c"){   /* custom study: new cards from every picked exam, mixed */
     const h=x=>qHash(cardKeyOf(x.ref)+ANKI.seed);sc.nw.sort((a,b)=>h(a)<h(b)?-1:1);return {...sc.nw[0],kind:"n"};}
-  if(sc.nw.length&&srsNewLeft(now)>0)return {...sc.nw[0],kind:"n"};
+  if(sc.nw.length&&newLeft(ANKI.deck,sc.nw,now)>0)return {...firstNew(sc.nw,ANKI.deck,now),kind:"n"};
   const ah=sc.lrn.filter(x=>x.c.d<=now+SRS_P.ahead).sort(byDue);if(ah.length)return {...ah[0],kind:"l"};
   return null;
 }
@@ -5782,6 +5965,7 @@ function renderAnkiCard(){
     b.addEventListener("contextmenu",ev=>{ev.preventDefault();const i=+b.dataset.ai,k=ANKI.elim.indexOf(i);if(k>=0)ANKI.elim.splice(k,1);else ANKI.elim.push(i);renderAnkiCard();});
   });
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>ankiRate(+b.dataset.g));
+  const mo=document.getElementById("plMore");if(mo)mo.onclick=()=>{planMore(ANKI.deck,Date.now());ankiNext();};
   const u=document.getElementById("aUndo");if(u)u.onclick=ankiUndo;
   document.getElementById("aBury").onclick=()=>ankiHide("bury");
   document.getElementById("aReport").onclick=()=>reportItem(ANKI.cur.item,ANKI.ans,ANKI.cur.item.kind==="id"?ANKI.typed:null,ANKI.cur.ref[0]);
@@ -5825,7 +6009,8 @@ function ankiRate(g){
   const cards=getSrs(id),weak=getWeak(),stats=getStats(),cfg=srsCfg();
   const [oldK,oldC]=srsFind(cards,cur.ref);
   ANKI.undo={cur,ans:ANKI.ans,typed:ANKI.typed,clue:ANKI.clue,card:oldC||null,oldK,weak:weak[wk]?JSON.parse(JSON.stringify(weak[wk])):null,
-    stat:stats[id]?stats[id].slice():null,cfg:{nd:cfg.nd,nn:cfg.nn},done:ANKI.done,right:ANKI.right,cust:ANKI.deck==="c"?getCustom():null};
+    stat:stats[id]?stats[id].slice():null,cfg:{nd:cfg.nd,nn:cfg.nn},done:ANKI.done,right:ANKI.right,cust:ANKI.deck==="c"?getCustom():null,plan:isPlan(ANKI.deck)?getPlan(ANKI.deck):null};
+  if(isPlan(ANKI.deck)&&(!cur.c||!cur.c.s))planCount(ANKI.deck,now);   /* before the card is saved: today's goal is fixed at the first new card */
   srsSet(cards,cur.ref,srsSchedule(cur.c,g,now));lsSet(SRSK(id),cards);
   noteAnswer(weak,stats,q,ok);lsSet(WEAKK,weak);lsSet(STATSK,stats);
   if(!cur.c||!cur.c.s){const day=srsDayStart(now);cfg.nn=(cfg.nd===day?(cfg.nn||0):0)+1;cfg.nd=day;lsSet(SRSCFGK,cfg);}
@@ -5884,6 +6069,7 @@ function ankiUndo(){
     const stats=getStats();if(u.stat)stats[id]=u.stat;else delete stats[id];lsSet(STATSK,stats);
     const cfg=srsCfg();cfg.nd=u.cfg.nd;cfg.nn=u.cfg.nn;lsSet(SRSCFGK,cfg);
   }
+  if(u.plan)savePlan({...u.plan});
   if(u.cust)lsSet(CUSTOMK,u.cust);   /* brings the card (or the whole finished deck) back into custom study */
   ANKI.done=u.done;ANKI.right=u.right;ANKI.undo=null;
   ANKI.cur={...u.cur,c:u.card};ANKI.ans=u.ans;ANKI.typed=u.typed;ANKI.clue=u.clue;
@@ -5902,7 +6088,8 @@ function renderAnkiDone(){
     ${nextLearn?`<p style="font-size:13.5px;margin-top:6px">⏳ ${c.l} learning card${c.l===1?"":"s"} come${c.l===1?"s":""} back in about ${Math.max(1,Math.round((nextLearn-now)/60e3))} min.</p>`:""}
     ${c.bur||c.susp?`<p style="font-size:13.5px;margin-top:6px;color:var(--muted)">${c.bur?`⏭ ${c.bur} buried until tomorrow`:""}${c.bur&&c.susp?" · ":""}${c.susp?`⏸ ${c.susp} suspended`:""} · <a href="#/anki/hidden">Manage</a></p>`:""}
     ${ANKI.deck==="c"&&c.l?`<p style="font-size:13.5px;margin-top:6px">🎯 This custom deck stays until those are done, then removes itself.</p>`:""}
-    ${ANKI.deck!=="c"&&!c.n&&srsNewLeft(now)===0?`<p style="font-size:13.5px;margin-top:6px">🆕 You've reached today's new-card limit (${srsNewLimit()}). Change it on the Anki Mode page.</p>`:""}
+    ${isPlan(ANKI.deck)?planDoneHTML(ANKI.deck,now):""}
+    ${ANKI.deck!=="c"&&!isPlan(ANKI.deck)&&!c.n&&srsNewLeft(now)===0?`<p style="font-size:13.5px;margin-top:6px">🆕 You've reached today's new-card limit (${srsNewLimit()}). Change it on the Anki Mode page.</p>`:""}
     ${ANKI.deck==="c"?"":`<p style="font-size:13.5px;margin-top:6px;color:var(--muted)">Tomorrow: about ${tom.r} review${tom.r===1?"":"s"} due.</p>`}
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
       ${ANKI.undo?`<button class="btn ghost" id="aUndo">↶ Undo last</button>`:""}
@@ -5911,6 +6098,7 @@ function renderAnkiDone(){
       ${/^#\/anki/i.test(ANKI.from||deckHome(ANKI.deck))?"":`<a class="btn ghost" href="#/anki">🧠 All Anki decks</a>`}
     </div>
   </div>`;
+  const mo=document.getElementById("plMore");if(mo)mo.onclick=()=>{planMore(ANKI.deck,Date.now());ankiNext();};
   const u=document.getElementById("aUndo");if(u)u.onclick=ankiUndo;
   const a=document.getElementById("aAgain");if(a)a.onclick=ankiNext;
   syncThemeBtns();
@@ -5930,6 +6118,7 @@ function renderCustomDone(){ /* every card in the custom deck is done → the de
       <a class="btn ghost" href="#/anki/build">🎯 New custom study</a>
     </div>
   </div>`;
+  const mo=document.getElementById("plMore");if(mo)mo.onclick=()=>{planMore(ANKI.deck,Date.now());ankiNext();};
   const u=document.getElementById("aUndo");if(u)u.onclick=ankiUndo;
   syncThemeBtns();
 }

@@ -455,6 +455,7 @@ for t in plan['topics']:
                     if nq(orow[1]) == nq(r[1]) and okind == kind:
                         rep['answer updated'] += 1; detail['updated'].append(r[1][:90])
                         r[1] = orow[1]          # keep the exact old wording → progress kept
+                        if len(orow) > 6: r = r[:5] + [r[5] if len(r) > 5 else '', orow[6]]      # a reworded question's progress key
                     else:
                         rep['reworded/replaced (progress resets)'] += 1; detail['replaced'].append(r[1][:90])
                     final[kind].append(r)

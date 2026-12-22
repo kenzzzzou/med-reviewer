@@ -29,6 +29,12 @@
     "— both sit under choice B.",
     "— both are in the “Cysticercus cellulosae/bovis” choice."
    ]
+  ],
+  "stem": [
+   [
+    "Matching (disease): T. saginata.",
+    "Which of the following conditions is associated with T. saginata?"
+   ]
   ]
  },
  "PF16-60": {
@@ -36,6 +42,12 @@
    [
     " (choice B).",
     "."
+   ]
+  ],
+  "stem": [
+   [
+    "Matching (disease): T. solium.",
+    "Which of the following conditions is associated with T. solium?"
    ]
   ]
  },
@@ -72,6 +84,12 @@
    [
     "reads A (cyst)",
     "reads cyst"
+   ]
+  ],
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Bloody stool.",
+    "Which stage of E. histolytica causes bloody stool?"
    ]
   ]
  },
@@ -112,6 +130,12 @@
    [
     "read A (pathogenic)",
     "read pathogenic"
+   ]
+  ],
+  "stem": [
+   [
+    "Matching: Trichomonas hominis.",
+    "Is Trichomonas hominis pathogenic or non-pathogenic?"
    ]
   ]
  },
@@ -251,6 +275,972 @@
    2,
    "<div style=\"margin-top:0px\">By the trans (PAR 11), the diagnostic stage of T. cruzi is the <b>trypomastigote</b> seen in the patient's blood (acute phase). The amastigote is the intracellular tissue form in heart muscle and chagomas; the amastigote is the diagnostic stage of <b>Leishmania</b> spp. <b>Note:</b> the original key took amastigote, so that choice was replaced here (the epimastigote is the stage in the triatomine bug).</div><div style=\"margin-top:6px\"><b>Also asked as:</b><ul style=\"margin:4px 0 0 18px;padding:0\"><li><span style=\"font-size:12px;color:var(--muted)\">L26-18</span> Diagnostic stage: Trypanosoma spp. → <b>Amastigote</b></li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 2 sets: S26-80 · L26-18</span></div>"
   ],
-  "why": "GitHub issue #1 (2026-12-07): key changed to Trypomastigote per the PAR 11 trans; Amastigote choice replaced by Epimastigote. Keep this row on future updates."
+  "why": "GitHub issue #1 (2026-12-07): key changed to Trypomastigote per the PAR 11 trans; Amastigote choice replaced by Epimastigote. Keep this row on future updates.",
+  "stem": [
+   [
+    "MATCHING (Parasite → diagnostic stage): Trypanosoma cruzi",
+    "What is the diagnostic stage of Trypanosoma cruzi?"
+   ]
+  ]
+ },
+ "PF27-84": {
+  "stem": [
+   [
+    "Matching — intermediate host: Hymenolepis diminuta.",
+    "What is the intermediate host of Hymenolepis diminuta?"
+   ]
+  ]
+ },
+ "PF19-53": {
+  "stem": [
+   [
+    "Matching (disease): Fish tapeworm infection.",
+    "Which tapeworm causes fish tapeworm infection?"
+   ]
+  ]
+ },
+ "PF18-63": {
+  "stem": [
+   [
+    "Matching (definitive host): Dipylidium caninum.",
+    "What is the definitive host of Dipylidium caninum?"
+   ]
+  ]
+ },
+ "PS27-88": {
+  "stem": [
+   [
+    "MATCHING (Rostellum): Hymenolepis nana",
+    "Which term describes the rostellum of Hymenolepis nana?"
+   ]
+  ]
+ },
+ "PS27-89": {
+  "stem": [
+   [
+    "MATCHING (Rostellum): Hymenolepis diminuta",
+    "Which term describes the rostellum of Hymenolepis diminuta?"
+   ]
+  ]
+ },
+ "PS27-90": {
+  "stem": [
+   [
+    "MATCHING (Rostellum): Diphyllobothrium latum",
+    "Which term describes the rostellum of Diphyllobothrium latum?"
+   ]
+  ]
+ },
+ "PS27-91": {
+  "stem": [
+   [
+    "MATCHING (Rostellum): Echinococcus granulosus",
+    "Which term describes the rostellum of Echinococcus granulosus?"
+   ]
+  ]
+ },
+ "PF27-80": {
+  "stem": [
+   [
+    "Matching — definitive host: Hymenolepis nana.",
+    "What is the definitive host of Hymenolepis nana?"
+   ]
+  ]
+ },
+ "PF27-82": {
+  "stem": [
+   [
+    "Matching — intermediate host: Diphyllobothrium latum.",
+    "Which of the following is an intermediate host of Diphyllobothrium latum?"
+   ]
+  ]
+ },
+ "LAB27-113": {
+  "stem": [
+   [
+    "Matching (diagnostic modality): Taenia solium.",
+    "Which diagnostic modality is used to diagnose Taenia solium infection?"
+   ]
+  ]
+ },
+ "PF19-48": {
+  "stem": [
+   [
+    "Matching (common pathology): Enteritis.",
+    "Which tapeworm has enteritis as its common pathology?"
+   ]
+  ]
+ },
+ "PF19-52": {
+  "stem": [
+   [
+    "Matching (disease): Pork tapeworm infection.",
+    "Which tapeworm causes pork tapeworm infection?"
+   ]
+  ]
+ },
+ "PF19-54": {
+  "stem": [
+   [
+    "Matching (disease): Beef tapeworm infection.",
+    "Which tapeworm causes beef tapeworm infection?"
+   ]
+  ]
+ },
+ "PF19-56": {
+  "stem": [
+   [
+    "Matching (mode of transmission): Diphyllobothriasis.",
+    "What is the mode of transmission of diphyllobothriasis?"
+   ]
+  ]
+ },
+ "PF18-60": {
+  "stem": [
+   [
+    "Matching (manifestation): Taeniasis.",
+    "Which of the following best describes the manifestation of taeniasis?"
+   ]
+  ]
+ },
+ "PF16-59": {
+  "stem": [
+   [
+    "Matching (disease): Dipylidium caninum.",
+    "Which of the following conditions is associated with Dipylidium caninum?"
+   ]
+  ]
+ },
+ "LAB27-117": {
+  "stem": [
+   [
+    "Matching (morphology): Splinter-shaped chromatoidal body.",
+    "Which organism has a splinter-shaped chromatoidal body?"
+   ]
+  ]
+ },
+ "PF27-87": {
+  "stem": [
+   [
+    "Matching (amoebae): Double-walled wrinkled cyst form.",
+    "Which amoeba has a double-walled wrinkled cyst form?"
+   ]
+  ]
+ },
+ "PF27-93": {
+  "stem": [
+   [
+    "Matching (specimen): Trophozoite and cyst in brain tissue.",
+    "Which amoeba can be found as both trophozoite and cyst in brain tissue?"
+   ]
+  ]
+ },
+ "PF18-80": {
+  "stem": [
+   [
+    "Matching (risk factor): Swimming as a risk factor.",
+    "Swimming is a risk factor for infection with which amoeba?"
+   ]
+  ]
+ },
+ "SE15-34": {
+  "stem": [
+   [
+    "Matching (diagnostic stage): E. coli.",
+    "What is the diagnostic stage of the amoeba E. coli?"
+   ]
+  ]
+ },
+ "PF27-86": {
+  "stem": [
+   [
+    "Matching (amoebae): Cyst, amoeboid trophozoite and flagellated forms.",
+    "Which amoeba has cyst, amoeboid trophozoite and flagellated forms?"
+   ]
+  ]
+ },
+ "PF27-90": {
+  "stem": [
+   [
+    "Matching (specimen): Liver aspirate.",
+    "Liver aspirate is a specimen used to diagnose infection with which amoeba?"
+   ]
+  ]
+ },
+ "PF27-94": {
+  "stem": [
+   [
+    "Matching (specimen): Sigmoidoscopic examination.",
+    "Sigmoidoscopic examination is used to obtain a specimen for diagnosing infection with which amoeba?"
+   ]
+  ]
+ },
+ "S26-93": {
+  "stem": [
+   [
+    "MATCHING (Amoeba → characteristic): Naegleria fowleri",
+    "Which of the following best describes Naegleria fowleri?"
+   ]
+  ]
+ },
+ "PF19-67": {
+  "stem": [
+   [
+    "Matching (pathogenicity): Pseudopolyp.",
+    "Which amoeba causes pseudopolyp formation?"
+   ]
+  ]
+ },
+ "PF19-68": {
+  "stem": [
+   [
+    "Matching (pathogenicity): Granulomatous inflammation.",
+    "Which amoeba causes granulomatous inflammation?"
+   ]
+  ]
+ },
+ "PF19-69": {
+  "stem": [
+   [
+    "Matching (pathogenicity): Extracolonic extension of infection.",
+    "Which amoeba causes extracolonic extension of infection?"
+   ]
+  ]
+ },
+ "PF19-70": {
+  "stem": [
+   [
+    "Matching (pathogenicity): Commensal only.",
+    "Which amoeba is a commensal only?"
+   ]
+  ]
+ },
+ "PF18-76": {
+  "stem": [
+   [
+    "Matching (etiology): Osteomyelitis.",
+    "Which amoeba causes osteomyelitis?"
+   ]
+  ]
+ },
+ "PF18-78": {
+  "stem": [
+   [
+    "Matching (etiology): Meningoencephalitis.",
+    "Which amoeba causes meningoencephalitis?"
+   ]
+  ]
+ },
+ "PF18-79": {
+  "stem": [
+   [
+    "Matching (etiology): Granulomatous skin infection.",
+    "Which amoeba causes granulomatous skin infection?"
+   ]
+  ]
+ },
+ "PF18-81": {
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Amoeboma.",
+    "Which stage of E. histolytica causes amoeboma?"
+   ]
+  ]
+ },
+ "PF18-82": {
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Pseudopolyp.",
+    "Which stage of E. histolytica causes pseudopolyp formation?"
+   ]
+  ]
+ },
+ "PF18-83": {
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Colonic ulcers.",
+    "Which stage of E. histolytica causes colonic ulcers?"
+   ]
+  ]
+ },
+ "PF18-84": {
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Colonic abscesses.",
+    "Which stage of E. histolytica causes colonic abscesses?"
+   ]
+  ]
+ },
+ "PF18-86": {
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Mucoid stool.",
+    "Which stage of E. histolytica causes mucoid stool?"
+   ]
+  ]
+ },
+ "PF18-87": {
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Erythrophagocytosis.",
+    "Which stage of E. histolytica is responsible for erythrophagocytosis?"
+   ]
+  ]
+ },
+ "PF18-88": {
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Granuloma.",
+    "Which stage of E. histolytica causes granuloma formation?"
+   ]
+  ]
+ },
+ "PF18-89": {
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Liver abscess.",
+    "Which stage of E. histolytica causes liver abscess?"
+   ]
+  ]
+ },
+ "PF18-90": {
+  "stem": [
+   [
+    "Matching (causative stage of E. histolytica): Brain abscess.",
+    "Which stage of E. histolytica causes brain abscess?"
+   ]
+  ]
+ },
+ "PF18-91": {
+  "stem": [
+   [
+    "Matching (type of dysentery): Gradual onset.",
+    "Which type of dysentery has a gradual onset?"
+   ]
+  ]
+ },
+ "PF18-92": {
+  "stem": [
+   [
+    "Matching (type of dysentery): Often watery rather than mucoid.",
+    "In which type of dysentery is the stool often watery rather than mucoid?"
+   ]
+  ]
+ },
+ "PF18-93": {
+  "stem": [
+   [
+    "Matching (type of dysentery): Neutrophils in the stool.",
+    "In which type of dysentery are neutrophils found in the stool?"
+   ]
+  ]
+ },
+ "PF18-94": {
+  "stem": [
+   [
+    "Matching (type of dysentery): Red blood cells in the stool.",
+    "In which type of dysentery are red blood cells found in the stool?"
+   ]
+  ]
+ },
+ "PF18-95": {
+  "stem": [
+   [
+    "Matching (type of dysentery): Offensive odor.",
+    "In which type of dysentery does the stool have an offensive odor?"
+   ]
+  ]
+ },
+ "PF18-96": {
+  "stem": [
+   [
+    "Matching (infective to man?): Salad with E. histolytica trophozoites.",
+    "Is salad contaminated with E. histolytica trophozoites infective to man?"
+   ]
+  ]
+ },
+ "PF18-97": {
+  "stem": [
+   [
+    "Matching (infective to man?): Salad with E. histolytica cysts.",
+    "Is salad contaminated with E. histolytica cysts infective to man?"
+   ]
+  ]
+ },
+ "PF18-98": {
+  "stem": [
+   [
+    "Matching (infective to man?): Drinking water with E. histolytica trophozoites.",
+    "Is drinking water contaminated with E. histolytica trophozoites infective to man?"
+   ]
+  ]
+ },
+ "PF18-99": {
+  "stem": [
+   [
+    "Matching (infective to man?): Drinking water with E. histolytica cysts.",
+    "Is drinking water contaminated with E. histolytica cysts infective to man?"
+   ]
+  ]
+ },
+ "PF18-100": {
+  "stem": [
+   [
+    "Matching (infective to man?): Stool specimen with E. histolytica trophozoites.",
+    "Is a stool specimen containing E. histolytica trophozoites infective to man?"
+   ]
+  ]
+ },
+ "SE15-37": {
+  "stem": [
+   [
+    "Matching (diagnostic stage): E. histolytica.",
+    "What is the diagnostic stage of E. histolytica?"
+   ]
+  ]
+ },
+ "PF12-76": {
+  "stem": [
+   [
+    "Matching (mode of diagnosis): Amoebic liver abscess suspect.",
+    "Which mode of diagnosis is used for a patient with suspected amoebic liver abscess?"
+   ]
+  ]
+ },
+ "PF28-100": {
+  "stem": [
+   [
+    "Matching: Transmitted via Enterobius (pinworm) ova",
+    "Which protozoan is transmitted via Enterobius (pinworm) ova?"
+   ]
+  ]
+ },
+ "PF27-95": {
+  "stem": [
+   [
+    "Matching (Balantidium nuclei): Has more amount of DNA.",
+    "Which Balantidium nucleus has the greater amount of DNA?"
+   ]
+  ]
+ },
+ "PF27-100": {
+  "stem": [
+   [
+    "Matching: Causes abnormal discharge.",
+    "Which condition causes abnormal discharge?"
+   ]
+  ]
+ },
+ "SE15-32": {
+  "stem": [
+   [
+    "Matching (diagnostic stage): Balantidium coli.",
+    "What is the diagnostic stage of Balantidium coli?"
+   ]
+  ]
+ },
+ "SE15-35": {
+  "stem": [
+   [
+    "Matching (diagnostic stage): Trichomonas vaginalis.",
+    "What is the diagnostic stage of Trichomonas vaginalis?"
+   ]
+  ]
+ },
+ "PS27-97": {
+  "stem": [
+   [
+    "MATCHING (Trichomoniasis vs Bacterial vaginosis): Shift in vaginal flora",
+    "Which condition is characterized by a shift in vaginal flora?"
+   ]
+  ]
+ },
+ "PF27-98": {
+  "stem": [
+   [
+    "Matching: No treatment of sexual partners.",
+    "In which of these vaginal conditions is treatment of sexual partners not needed?"
+   ]
+  ]
+ },
+ "LAB27-116": {
+  "stem": [
+   [
+    "Matching (diagnostic modality): Trichomonas vaginalis.",
+    "Which diagnostic modality is used for Trichomonas vaginalis?"
+   ]
+  ]
+ },
+ "LAB27-119": {
+  "stem": [
+   [
+    "Matching (morphology): Flagella.",
+    "Which of these organisms has flagella?"
+   ]
+  ]
+ },
+ "S26-70": {
+  "stem": [
+   [
+    "MATCHING (Trichomoniasis vs Bacterial vaginosis): Bacteria coated epithelial cells",
+    "In which of these vaginal conditions are bacteria-coated epithelial cells seen?"
+   ]
+  ]
+ },
+ "PF18-39": {
+  "stem": [
+   [
+    "Matching: Trichomonas tenax.",
+    "Is Trichomonas tenax pathogenic or non-pathogenic?"
+   ]
+  ]
+ },
+ "PF18-40": {
+  "stem": [
+   [
+    "Matching: Balantidium coli.",
+    "Is Balantidium coli pathogenic or non-pathogenic?"
+   ]
+  ]
+ },
+ "PF18-42": {
+  "stem": [
+   [
+    "Matching: Chilomastix mesnili.",
+    "Is Chilomastix mesnili pathogenic or non-pathogenic?"
+   ]
+  ]
+ },
+ "PF18-43": {
+  "stem": [
+   [
+    "Matching: Trichomonas vaginalis.",
+    "Is Trichomonas vaginalis pathogenic or non-pathogenic?"
+   ]
+  ]
+ },
+ "SE15-48": {
+  "stem": [
+   [
+    "Matching (habitat): Giardia lamblia.",
+    "What is the habitat of Giardia lamblia in the human body?"
+   ]
+  ]
+ },
+ "SE15-52": {
+  "stem": [
+   [
+    "Matching (habitat): Trichomonas hominis.",
+    "What is the habitat of Trichomonas hominis in the human body?"
+   ]
+  ]
+ },
+ "PF12-75": {
+  "stem": [
+   [
+    "Matching (mode of diagnosis): Bloody stools in a patient with alternating diarrhea and constipation.",
+    "Which mode of diagnosis is appropriate for bloody stools in a patient with alternating diarrhea and constipation?"
+   ]
+  ]
+ },
+ "SE15-33": {
+  "stem": [
+   [
+    "Matching (diagnostic stage): Isospora belli.",
+    "What is the diagnostic stage of Isospora belli?"
+   ]
+  ]
+ },
+ "S26-90": {
+  "stem": [
+   [
+    "MATCHING (Parasite → clinical disease/ presentation): Toxoplasma gondii",
+    "Which clinical disease or presentation is associated with Toxoplasma gondii?"
+   ]
+  ]
+ },
+ "S26-86": {
+  "stem": [
+   [
+    "MATCHING (Parasite → insect vector): Toxoplasma gondii",
+    "What is the insect vector of Toxoplasma gondii?"
+   ]
+  ]
+ },
+ "PF18-65": {
+  "stem": [
+   [
+    "Matching (infective stage): Toxoplasma gondii.",
+    "What is the infective stage of Toxoplasma gondii?"
+   ]
+  ]
+ },
+ "PF18-66": {
+  "stem": [
+   [
+    "Matching (infective stage): Isospora belli.",
+    "What is the infective stage of Isospora belli?"
+   ]
+  ]
+ },
+ "PF18-72": {
+  "stem": [
+   [
+    "Matching (definitive host): Cryptosporidium.",
+    "Which of these serves as the definitive host of Cryptosporidium?"
+   ]
+  ]
+ },
+ "PF16-52": {
+  "stem": [
+   [
+    "Matching (diagnostic test): Isospora belli in stool.",
+    "Which diagnostic test is used to detect Isospora belli in stool?"
+   ]
+  ]
+ },
+ "PF16-53": {
+  "stem": [
+   [
+    "Matching (diagnostic test): Tachyzoites in peritoneal fluid.",
+    "Which diagnostic test is used to detect tachyzoites in peritoneal fluid?"
+   ]
+  ]
+ },
+ "SE15-36": {
+  "stem": [
+   [
+    "Matching (diagnostic stage): Cyclospora cayetanensis.",
+    "What is the diagnostic stage of Cyclospora cayetanensis?"
+   ]
+  ]
+ },
+ "SE15-45": {
+  "stem": [
+   [
+    "Matching (mode of transmission): Cryptosporidium spp.",
+    "What is the mode of transmission of Cryptosporidium spp.?"
+   ]
+  ]
+ },
+ "SE15-47": {
+  "stem": [
+   [
+    "Matching (mode of transmission): Toxoplasma gondii.",
+    "What is the mode of transmission of Toxoplasma gondii?"
+   ]
+  ]
+ },
+ "PF10-61": {
+  "stem": [
+   [
+    "Matching: Chorioretinitis.",
+    "Which of these parasites causes chorioretinitis?"
+   ]
+  ]
+ },
+ "PF10-63": {
+  "stem": [
+   [
+    "Matching: Malabsorption syndrome.",
+    "Which of these parasites causes malabsorption syndrome?"
+   ]
+  ]
+ },
+ "PF28-94": {
+  "stem": [
+   [
+    "Matching: Presence of unilateral edema of the upper and lower eyelids, accompanied by conjunctivitis.",
+    "What do you call the presence of unilateral edema of the upper and lower eyelids, accompanied by conjunctivitis?"
+   ]
+  ]
+ },
+ "PF12-51": {
+  "stem": [
+   [
+    "Matching: Kala-azar.",
+    "Which of these parasites causes kala-azar?"
+   ]
+  ]
+ },
+ "S22-86": {
+  "stem": [
+   [
+    "Matching — characteristic smear findings: Trypanosoma brucei gambiense",
+    "What is the characteristic smear finding for Trypanosoma brucei gambiense?"
+   ]
+  ]
+ },
+ "PF12-48": {
+  "stem": [
+   [
+    "Matching: West African sleeping sickness.",
+    "Which of these parasites causes West African sleeping sickness?"
+   ]
+  ]
+ },
+ "PF12-50": {
+  "stem": [
+   [
+    "Matching: East African sleeping sickness.",
+    "Which of these parasites causes East African sleeping sickness?"
+   ]
+  ]
+ },
+ "LAB27-114": {
+  "stem": [
+   [
+    "Matching (diagnostic modality): Trypanosoma cruzi.",
+    "Which diagnostic modality is used for Trypanosoma cruzi?"
+   ]
+  ]
+ },
+ "PF18-75": {
+  "stem": [
+   [
+    "Matching (definitive host): Leishmania donovani.",
+    "Which of these serves as the definitive host of Leishmania donovani?"
+   ]
+  ]
+ },
+ "PF16-51": {
+  "stem": [
+   [
+    "Matching (diagnostic test): Trypanosoma cruzi in blood smear.",
+    "Which diagnostic test is used to detect Trypanosoma cruzi in a blood smear?"
+   ]
+  ]
+ },
+ "PF16-55": {
+  "stem": [
+   [
+    "Matching (diagnostic test): Leishmania in bone marrow aspirate.",
+    "Which diagnostic test is used to detect Leishmania in a bone marrow aspirate?"
+   ]
+  ]
+ },
+ "SE15-40": {
+  "stem": [
+   [
+    "Matching (sign): Cutaneous leishmaniasis.",
+    "Which sign is seen in cutaneous leishmaniasis?"
+   ]
+  ]
+ },
+ "SE15-41": {
+  "stem": [
+   [
+    "Matching (sign): Mucocutaneous leishmaniasis.",
+    "Which sign is seen in mucocutaneous leishmaniasis?"
+   ]
+  ]
+ },
+ "SE15-42": {
+  "stem": [
+   [
+    "Matching (sign): Visceral leishmaniasis.",
+    "Which sign is seen in visceral leishmaniasis?"
+   ]
+  ]
+ },
+ "PF12-49": {
+  "stem": [
+   [
+    "Matching: South American trypanosomiasis.",
+    "Which of these parasites causes South American trypanosomiasis?"
+   ]
+  ]
+ },
+ "PF10-53": {
+  "stem": [
+   [
+    "Matching: Occupational risk.",
+    "For which of these trypanosomes is infection an occupational risk?"
+   ]
+  ]
+ },
+ "PF18-54": {
+  "stem": [
+   [
+    "Matching: Causes malignant tertian malaria.",
+    "Which of these Plasmodium species causes malignant tertian malaria?"
+   ]
+  ]
+ },
+ "PF18-48": {
+  "stem": [
+   [
+    "Matching: Causes severe malaria.",
+    "Which of these Plasmodium species causes severe malaria?"
+   ]
+  ]
+ },
+ "PF19-71": {
+  "stem": [
+   [
+    "Matching: Relapse can occur.",
+    "In which of these Plasmodium species can relapse occur?"
+   ]
+  ]
+ },
+ "PF19-80": {
+  "stem": [
+   [
+    "Matching: With Schüffner's dots in the cytoplasm of infected RBC.",
+    "Which of these Plasmodium species shows Schüffner's dots in the cytoplasm of infected RBCs?"
+   ]
+  ]
+ },
+ "PF19-78": {
+  "stem": [
+   [
+    "Matching: Mature schizont with merozoites in rosette pattern.",
+    "In which of these Plasmodium species does the mature schizont have merozoites in a rosette pattern?"
+   ]
+  ]
+ },
+ "PF10-57": {
+  "stem": [
+   [
+    "Matching: Usually chloroquine-sensitive.",
+    "Which of these Plasmodium species is usually chloroquine-sensitive?"
+   ]
+  ]
+ },
+ "PF18-57": {
+  "stem": [
+   [
+    "Matching: Chloroquine resistance present.",
+    "In which of these Plasmodium species is chloroquine resistance present?"
+   ]
+  ]
+ },
+ "PF12-56": {
+  "stem": [
+   [
+    "Matching: Produces tertian malaria.",
+    "Which of these Plasmodium species produces tertian malaria?"
+   ]
+  ]
+ },
+ "PF19-76": {
+  "stem": [
+   [
+    "Matching: Marginal (appliqué) forms.",
+    "Which of these Plasmodium species shows marginal (appliqué) forms?"
+   ]
+  ]
+ },
+ "PF18-58": {
+  "stem": [
+   [
+    "Matching: Causes algid malaria.",
+    "Which of these Plasmodium species causes algid malaria?"
+   ]
+  ]
+ },
+ "PF12-65": {
+  "stem": [
+   [
+    "Matching: With rounded gametocyte.",
+    "Which of these Plasmodium species has a rounded gametocyte?"
+   ]
+  ]
+ },
+ "SC26-7": {
+  "stem": [
+   [
+    "Match the listed characteristics with the specific parasite: Transmitted through bite of Anopheles mosquito",
+    "Which of these Plasmodium species is transmitted through the bite of the Anopheles mosquito?"
+   ]
+  ]
+ },
+ "SC26-8": {
+  "stem": [
+   [
+    "Match the listed characteristics with the specific parasite: 2nd most common Plasmodium species causing malaria in the Philippines",
+    "Which is the 2nd most common Plasmodium species causing malaria in the Philippines?"
+   ]
+  ]
+ },
+ "S22-83": {
+  "stem": [
+   [
+    "Matching — infective stage: Plasmodium vivax",
+    "What is the infective stage of Plasmodium vivax?"
+   ]
+  ]
+ },
+ "PF18-53": {
+  "stem": [
+   [
+    "Matching: Ring forms and schizonts not normally seen in peripheral smear.",
+    "In which of these Plasmodium species are ring forms and schizonts not normally seen in the peripheral smear?"
+   ]
+  ]
+ },
+ "PF16-62": {
+  "stem": [
+   [
+    "Matching (sequestration present/absent): P. ovale.",
+    "Is sequestration present or absent in P. ovale infection?"
+   ]
+  ]
+ },
+ "PF16-63": {
+  "stem": [
+   [
+    "Matching (sequestration present/absent): P. vivax.",
+    "Is sequestration present or absent in P. vivax infection?"
+   ]
+  ]
+ },
+ "PF16-64": {
+  "stem": [
+   [
+    "Matching (sequestration present/absent): P. malariae.",
+    "Is sequestration present or absent in P. malariae infection?"
+   ]
+  ]
+ },
+ "PF16-65": {
+  "stem": [
+   [
+    "Matching (sequestration present/absent): P. knowlesi.",
+    "Is sequestration present or absent in P. knowlesi infection?"
+   ]
+  ]
+ },
+ "PF12-59": {
+  "stem": [
+   [
+    "Matching: With cryptozoites in liver cells.",
+    "Which of these types of malaria has cryptozoites in liver cells?"
+   ]
+  ]
+ },
+ "PF12-62": {
+  "stem": [
+   [
+    "Matching: Transmitted by Culex sp.",
+    "Which of these types of malaria is transmitted by Culex sp.?"
+   ]
+  ]
+ },
+ "PF12-72": {
+  "stem": [
+   [
+    "Matching: With relapse.",
+    "Infection with which of these Plasmodium species is associated with relapse?"
+   ]
+  ]
+ },
+ "PF10-56": {
+  "stem": [
+   [
+    "Matching: Acute renal failure as prominent symptom.",
+    "Which of these Plasmodium species causes acute renal failure as a prominent symptom?"
+   ]
+  ]
  }
 }
