@@ -111,7 +111,7 @@ missing = [k for k in meta['expected'] if NUMS and k not in NUMS]
 if missing: sys.exit(f'--numbers leaves out PDF topic(s) {missing}: give a number for every topic')
 if len(set(NUMS.values())) != len(NUMS): sys.exit('--numbers gives two topics the same number')
 for pn, info in meta['expected'].items():
-    nn = NUMS.get(pn, pn)
+    nn = NUMS.get(pn) or site_num(pn)          # "7" in the bank is folder 07
     t = {'num': site_num(nn), 'pdf_num': pn, 'pdf_name': info['name'], 'count': info['count'],
          'hy_count': sum(1 for i in items if i['topic'] == pn and i['n'] >= 2),
          'once_count': sum(1 for i in items if i['topic'] == pn and i['n'] < 2)}
@@ -122,9 +122,9 @@ for pn, info in meta['expected'].items():
         hy = next((k for k in exs if k.endswith('-hy')), f'{fid}-hy'); on = next((k for k in exs if k.endswith('-once')), f'{fid}-once')
         t.update(status='existing', folder_id=fid, title=C[fid]['title'], icon=C[fid]['icon'], folder_desc=C[fid]['desc'],
                  exam_hy=hy, exam_once=on,
-                 const_hy=E[hy]['raw'] if hy in E else f'{cprefix}_SX{const_num(nn)}_HY_RAW',
-                 const_once=E[on]['raw'] if on in E else f'{cprefix}_SX{const_num(nn)}_ONCE_RAW',
-                 short=re.sub(r'\s*Samplex · Exam \d\s*$', '', E[hy]['short']) if hy in E else None,
+                 const_hy=E[hy]['raw'] if hy in E else E[on]['raw'].replace('_ONCE_RAW', '_HY_RAW') if on in E else f'{cprefix}_SX{const_num(nn)}_HY_RAW',
+                 const_once=E[on]['raw'] if on in E else E[hy]['raw'].replace('_HY_RAW', '_ONCE_RAW') if hy in E else f'{cprefix}_SX{const_num(nn)}_ONCE_RAW',
+                 short=next((re.sub(r'\s*Samplex · Exam \d\s*$', '', E[k]['short']) for k in (hy, on) if k in E), None),
                  desc_hy=E[hy]['desc'] if hy in E else 'TODO', desc_once=E[on]['desc'] if on in E else 'TODO',
                  tags=None, exams_exist=[k for k in (hy, on) if k in E])
     else:

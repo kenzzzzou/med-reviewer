@@ -19,7 +19,7 @@ rule in build.py (key_facts / variant_extras) and rebuild.
 import re, html, json, subprocess, random, collections
 from difflib import SequenceMatcher
 import pypdf
-from common import load_config, wpath, load_json, plain, squash, table_text, load_structure, structure_needs
+from common import load_config, wpath, load_json, plain, squash, table_text, load_structure, structure_needs, signs, has_fact
 
 cfg = load_config()
 items = {i['id']: i for i in load_json(wpath(cfg, 'items.json'))}
@@ -157,9 +157,9 @@ for (cls, q, r, a), u in zip(rows, order):
             if dropped_ids[(m, t)]:
                 d = next(d for d in rep['dropped_bullets'] if d['item'] == m and plain(d['text']) == t)
                 if d['reason'] != 'near-copy':
-                    for f in d['facts']: check(f in rowtext, f'{m}: dropped bullet fact not in row: {f}')
+                    for f in d['facts']: check(has_fact(f, rowtext), f'{m}: dropped bullet fact not in row: {f}')
                 else:
-                    check(max([SequenceMatcher(None, t, s).ratio() for s in shown] + [0]) > cfg.get('bullet_near_copy', 0.85), f'{m}: near-copy drop has no close shown bullet')
+                    check(max([SequenceMatcher(None, t, s).ratio() for s in shown if signs(s) == signs(t)] + [0]) > cfg.get('bullet_near_copy', 0.85), f'{m}: near-copy drop has no close shown bullet')
             else: fails.append(f'{m}: bullet neither shown nor recorded as dropped: {t[:60]}')
 bank_tables = {squash(t) for t in re.findall(r'<table class="rt">(.*?)</table>', H, re.S)}
 src_tables = [(i['id'], squash(table_text(b))) for i in items.values() for b in i['blocks'] if b['k'] == 'table']
@@ -198,5 +198,18 @@ print('\nSAMPLE OF DROPPED BULLETS — read them:')
 random.seed(1)
 for d in random.sample(rep['dropped_bullets'], min(20, len(rep['dropped_bullets']))):
     print(f"  [{d['unit']} <- {d['item']}] ({d['reason']}{'; missing words ' + str(d.get('missing_words')) if d.get('missing_words') else ''}) {plain(d['text'])[:220]}")
+maybe = sorted((d for d in rep['not_shown'] if len(d['new_words']) >= 4), key=lambda d: -len(d['new_words']))
+print(f"\nREPEAT VERSIONS' OWN TEXT NOT PRINTED: {len(rep['not_shown'])} pieces; {len(maybe)} hold 4+ long words or numbers their row does not have. "
+      'Read these; if one teaches something new, add it to the unit\'s note in notes.json. Tell the user the count:')
+for d in maybe[:25]: print(f"  [{d['unit']} <- {d['item']}] {d['kind']}: {plain(d['text'])[:260]}")
+if len(maybe) > 25: print(f'  … {len(maybe) - 25} more in build_report.json "not_shown"')
+site = load_json(re.sub(r'\.pdf$', '', cfg['out_pdf']) + '.site.json')
+SU = {u['uid']: u for u in (site or {}).get('units', [])}
+check(len(SU) == len(units), f'site data file holds {len(SU)} units, the bank {len(units)}')
+for u in units:
+    c, s = items[u['uid']], SU.get(u['uid'])
+    if s: check((s['stem'], s['choices'], s['anstext'], s['n'], sorted(s['tags'])) == (c['stem'], c['ch'], c['anstext'], u['n'], sorted(u['members'])), f"{u['uid']}: site data file differs from the bank")
+print(f'site data file: {len(SU)} units compared with the bank')
 print('\nRESULT:', 'ALL CHECKS PASSED' if not fails else f'{len(fails)} PROBLEMS')
 for f in fails[:40]: print('  ✗', f)
+raise SystemExit(1 if fails else 0)

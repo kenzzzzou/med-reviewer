@@ -18,6 +18,7 @@ a = sys.argv[1:]
 plan = json.load(open(a[0])); built = json.load(open(a[1])); repo = a[2]
 today = datetime.date.fromisoformat(a[a.index('--date') + 1]) if '--date' in a else datetime.date.today()
 banks = built['banks']
+if built.get('blocked'): sys.exit('banks.json has BLOCKING problems (see build_banks.py) — nothing written:\n  ' + '\n  '.join(built['blocked']))
 for t in plan['topics']:
     for k in ('folder_desc', 'desc_hy', 'desc_once', 'tags', 'short', 'title'):
         if t.get(k) == 'TODO' or (k != 'tags' and not t.get(k) and t['status'] == 'new'):
@@ -34,6 +35,7 @@ appended = []
 for t in plan['topics']:
     for kind, const in (('hy', t['const_hy']), ('once', t['const_once'])):
         rows = banks[const]
+        if not rows and t['exam_' + kind] not in t.get('exams_exist', []): continue      # nothing asked in 2+ sets (or once): no empty exam
         m = re.search(r'^const ' + re.escape(const) + r'\s*=\s*\[\n', src, re.M)
         if m:
             end = src.index('\n];', m.end() - 1)
@@ -79,11 +81,11 @@ def find_entry(name, key):
 cat_lines = []
 g = plan['group']
 nums_all = sorted({t['num'] for t in plan['topics']})
-if g['status'] == 'new':
+if g['status'] == 'new' and not find_entry('CATEGORIES', g['id']):
     cat_lines.append(f'  "{g["id"]}":{{subject:"{subj}",parent:"{plan["samplex_id"]}",icon:"📝",color:"#b45309",cls:"sec-amber",title:{J(g["title"])},\n'
                      f'    desc:{J("Topics " + (nums_all[0] + "–" + nums_all[-1] if len(nums_all) > 1 else nums_all[0]))}}},')
 for t in plan['topics']:
-    if t['status'] == 'new':
+    if t['status'] == 'new' and not find_entry('CATEGORIES', t['folder_id']):      # already there: emit was run before with this plan
         cat_lines.append(f'  "{t["folder_id"]}":{{subject:"{subj}",parent:"{g["id"]}",icon:"{t["icon"]}",color:"#b45309",cls:"sec-amber",title:{J(t["title"])},\n'
                          f'    desc:{J(t["folder_desc"])}}},')
 if cat_lines:
@@ -113,10 +115,10 @@ if st is not None:
 # exams
 ex_lines = []
 for t in plan['topics']:
-    tags = t['tags'] if isinstance(t['tags'], list) else []
+    tags = t['tags'] if isinstance(t['tags'], list) else [x.strip() for x in re.split(r'[,·]', t['tags'] or '') if x.strip()]
     for kind in ('hy', 'once'):
         eid = t['exam_' + kind]
-        if eid in t.get('exams_exist', []): continue
+        if eid in t.get('exams_exist', []) or find_entry('EXAMS', eid) or not banks[t['const_' + kind]]: continue
         if kind == 'hy':
             ex_lines.append(f'  "{eid}":{{subject:"{subj}",category:"{t["folder_id"]}",icon:"⭐",cls:"sec-amber",title:"Exam 1 — Repeated Questions (High-Yield)",short:{J(t["short"] + " Samplex · Exam 1")},\n'
                             f'    desc:{J(t["desc_hy"])},\n    tags:{J(tags + ["samplex", plan["group"]["title"].lower(), "high-yield", "repeated"])},\n'

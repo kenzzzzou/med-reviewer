@@ -14,6 +14,9 @@ from playwright.sync_api import sync_playwright
 plan = json.load(open(sys.argv[1])); repo = sys.argv[2]; outdir = sys.argv[3]
 os.makedirs(outdir, exist_ok=True)
 built = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else None
+def kinds(t):
+    """the topic's exams; one with no questions is not on the site (emit.py leaves it out)"""
+    return [k for k in ('hy', 'once') if not built or built['banks'][t['const_' + k]] or t['exam_' + k] in t.get('exams_exist', [])]
 s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'],
                        cwd=os.path.join(repo, 'public'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -23,7 +26,8 @@ fails = []
 def check(ok, msg):
     print(('PASS ' if ok else 'FAIL ') + msg)
     if not ok: fails.append(msg)
-CHROME = next((p for p in ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'] if os.path.exists(p)), None)
+CHROME = next((p for p in [os.environ.get('CHROME', ''), '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+                           '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'] if os.path.exists(p)), None)
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox']) if CHROME else p.chromium.launch()
@@ -40,7 +44,7 @@ try:
                 check(not st['issues'], f"no question-bank issues {st['issues'][:5]}")
                 check(not st['missing'], f"no missing banks {st['missing']}")
                 for t in plan['topics']:
-                    for kind in ('hy', 'once'):
+                    for kind in kinds(t):
                         eid = t['exam_' + kind]
                         n = pg.evaluate(f'EXAMS[{json.dumps(eid)}]?EXAMS[{json.dumps(eid)}].data.length:-1')
                         want = len(built['banks'][t['const_' + kind]]) if built else None
@@ -64,7 +68,7 @@ try:
             pg.goto(base + f"#/s/{plan['subject']}/{t0['folder_id']}"); pg.wait_for_timeout(700)
             pg.screenshot(path=os.path.join(outdir, f'topic_{tag}.png'), full_page=True)
             for t in plan['topics']:
-                for kind in ('hy', 'once'):
+                for kind in kinds(t):
                     pg.goto(base + f"#/exam/{t['exam_' + kind]}"); pg.wait_for_timeout(500)
                     try:
                         pg.keyboard.press('1'); pg.wait_for_timeout(300)

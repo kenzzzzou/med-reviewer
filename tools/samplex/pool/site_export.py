@@ -74,7 +74,7 @@ class Exporter:
             return {'k': 'why', 'raw': raw, 'items': None, 'written_items': written}
         self.stats['why_split'] += 1
         for p in parts: p['written'] = False
-        return {'k': 'why', 'raw': raw, 'items': sorted(parts + written, key=lambda p: p['letters'][0])}
+        return {'k': 'why', 'raw': raw, 'items': sorted(parts + written, key=lambda p: p['letters'][0]) if written else parts}
 
     def add_unit(self, u, c, tags, also):
         uid = u['uid']; NOTE = self.notes.get('notes', {})

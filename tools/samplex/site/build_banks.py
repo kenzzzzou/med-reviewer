@@ -31,6 +31,13 @@ fixes.json: {"<first source tag>": {"stem": [[old,new]], "rat": [[old,new]], "ch
              "row" when a reported error is fixed on the site, so a later update of the samplex does not undo it.
              "rx" (main rationale HTML) and "also_rx" ({version tag: additions HTML, "" = none}) hold the house-style
              polish (polish_apply.py writes them); "rx" replaces the PDF's layout, so "rat" pairs are not applied then.
+             "skip": true leaves an item out (for an answer-only item with no choices; or give it "choices" and "ans").
+             --fixes entries go on top of the stored ones field by field; a field set to null is removed.
+             An entry is found by ANY of the item's source tags (the first tag changes when a newer exam repeats the
+             item) and is then stored under the item's current first tag. "ans_text" / "choices_src" are added by this
+             script: they pin an answer or choice fix to the choice's text, because the letters can change order.
+BLOCKING problems (an answer, choice or row fix that could not be applied safely; an item with no usable choices)
+are listed at the end, the script exits 1 and emit.py refuses the banks until they are settled.
 
 Update mode (topic folder already on the site): old rows are matched to new items by wording, else by shared source
 tags. Items whose keyed answer is unchanged keep the OLD row (earlier hand fixes, later site edits and study progress stay;
@@ -51,10 +58,99 @@ items = json.load(open(a[0]))['items']; plan = json.load(open(a[1])); repo = a[2
 # fixes: the ones stored with the site for this exam group (earlier loads), then --fixes on top
 stored = os.path.join(repo, 'samplex-fixes', plan['group']['id'] + '.json')
 fixes = json.load(open(stored)) if os.path.exists(stored) else {}
-if '--fixes' in a:
-    for k, v in json.load(open(a[a.index('--fixes') + 1])).items(): fixes[k] = v
+NEW = json.load(open(a[a.index('--fixes') + 1])) if '--fixes' in a else {}      # laid over the stored ones per item: resolve_fix
+STORED = {k for k, v in fixes.items() if 'ans' in v and 'ans_text' not in v}
 print(f'fixes: {len(fixes)} entries' + (f' (incl. stored {os.path.relpath(stored, repo)})' if os.path.exists(stored) else ''))
 used_fix = collections.Counter()
+BLOCK = []                        # problems that must be settled before the banks may be written to the site
+used_new, old_letter = set(), set()      # --fixes tags found; items whose stored answer is only a letter
+DECIDES = ('ans', 'choices', 'row')      # fix fields that change what is asked or keyed
+n_ = lambda s: re.sub(r'[^a-z0-9<>=≤≥+\-]', '', html.unescape(re.sub(r'<[^>]+>', '', str(s))).lower())
+
+PAIRED = {'ans': 'ans_text', 'choices': 'choices_src', 'rx': 'rx_src'}      # a field and the one that says what it was written for
+
+def lay_over(fx, new):
+    """fx with the fields of `new` on top; null removes a field, also_rx goes version by version"""
+    fx = dict(fx)
+    for x, y in new.items():
+        if x in PAIRED and PAIRED[x] not in new: fx.pop(PAIRED[x], None)
+        if x == 'also_rx' and y is not None: y = {**fx.get(x, {}), **y}
+        if y is None: fx.pop(x, None)
+        else: fx[x] = y
+    return fx
+
+def resolve_fix(it):
+    """the item's fix, found by any of its source tags and moved to its current first tag: the stored entries first,
+    then the new --fixes entries on top. Stored entries that disagree are reported, never dropped silently."""
+    keys, mine = [t for t in it['src'] if t in fixes], [t for t in it['src'] if t in NEW]
+    old = old_tags(live_row(it) or [''] * 5) if len(keys) > 1 else []
+    if old and old[0] in keys: keys = [k for k in keys if k == old[0] or k not in old]    # pooled on the site before: settled then, the site's own entry counts
+    if not keys and not mine: return {}
+    first, fx, new = it['src'][0], {}, {}
+    for k in reversed(mine): new.update(NEW[k])
+    for k in keys:
+        e = fixes[k]
+        for x, y in e.items():
+            if x in PAIRED.values(): continue
+            if x == 'also_rx': fx[x] = {**y, **fx.get(x, {})}; continue
+            if x not in fx:
+                fx[x] = y
+                if x in PAIRED and PAIRED[x] in e: fx[PAIRED[x]] = e[PAIRED[x]]
+            elif x not in new:
+                p, q = (fx.get('ans_text'), e.get('ans_text')) if x == 'ans' else (None, None)
+                if (n_(p) == n_(q)) if p and q else (x != 'ans' and fx[x] == y): continue
+                if x in DECIDES: BLOCK.append(f'{first}: the stored fixes of {" and ".join(keys)} disagree on "{x}" ({p or fx[x]!r} / {q or y!r}) — these items are now pooled: store the right one')
+                else: FIX_MISSES.append(f'{first}: now pools {" and ".join(keys)}, which both have a stored "{x}"; only the first is used. The one left out ({k}): {json.dumps(y, ensure_ascii=False)}')
+    for k in keys: del fixes[k]
+    for k in mine: used_new.add(k)
+    if set(keys) & STORED and 'ans' not in new: old_letter.add(first)
+    fixes[first] = fx = lay_over(fx, new); used_fix[first] += 1
+    return fx
+
+def live_row(it):
+    """the site's current row of this item: the one sharing the most source tags"""
+    best = max((len(set(it['src']) & set(old_tags(r))), -i) for i, r in enumerate(LIVE)) if LIVE else (0, 0)
+    return LIVE[-best[1]] if best[0] else None
+
+def pinned_choices(it, fx, tag):
+    """[(letter, text)] with the choice fixes applied to the choices they were written for"""
+    cf, chs = fx.get('choices', {}), it['choices']
+    if not cf: return chs
+    if not chs: return [[k, cf[k]] for k in sorted(cf)]                        # answer-only item: the choices are written here
+    src = fx.get('choices_src')
+    if src:
+        at = {n_(v): k for k, v in chs}
+        lost = [k for k in cf if k in src and n_(src[k]) not in at]
+        if lost: BLOCK.append(f'{tag}: the choice fix for {lost} was written for choices this version does not have — rewrite it'); return chs
+        cf = {at[n_(src[k])] if k in src else k: v for k, v in cf.items()}
+    elif set(cf) != {k for k, _ in chs} and not any('choices' in NEW.get(t, {}) for t in it['src']):                                       # older fix, letters only: is the order still the same?
+        old = live_row(it)
+        if old and (len(old[2]) != len(chs) or any(k not in cf and n_(old[2][i]) != n_(TF.lock_choices([v])[0][0]) for i, (k, v) in enumerate(chs))):
+            BLOCK.append(f'{tag}: the choices are not in the order this choice fix was written for — check it and store it again'); return chs
+    fx['choices_src'] = {k: v for k, v in chs if k in cf}; fx['choices'] = cf
+    return [[k, cf.get(k, v)] for k, v in chs]
+
+def pinned_answer(it, fx, ch, letters, tag):
+    """index of a corrected answer, by its text (a letter alone points elsewhere once the choices change order)"""
+    want = fx.get('ans_text')
+    if want is None:
+        # an older stored fix has only the letter: the site's row shows which choice it meant
+        old = live_row(it) if tag in old_letter else None
+        if old: want = old[2][old[3]]
+    if want is not None:
+        hit = [i for i, c in enumerate(ch) if n_(c) == n_(want)]
+        if len(hit) != 1: BLOCK.append(f'{tag}: the corrected answer “{want}” is not among the choices {ch} — set "ans" again'); return None
+        i = hit[0]
+    else:
+        x = fx['ans'].strip().upper()
+        if x not in letters: BLOCK.append(f'{tag}: the corrected answer {x} has no choice'); return None
+        i = letters.index(x)
+    if TF.is_locked([ch[i]]) and re.search(r'\b[A-H]\b', ch[i]) and not any('ans' in NEW.get(t, {}) for t in it['src']):      # "Both B and C": right only in the order it was written for
+        old = live_row(it)
+        if not old or list(map(n_, old[2])) != list(map(n_, ch)):
+            BLOCK.append(f'{tag}: the corrected answer “{ch[i]}” names letters and the choices changed — set "ans" again'); return None
+    fx['ans'], fx['ans_text'] = letters[i], ch[i]
+    return i
 
 def dh(s): return re.sub(r'(\w)- (?!(?:or|to|and|nor)\b)(\w)', r'\1-\2', s)
 def esc(s): return html.escape(dh(s), quote=False)
@@ -72,16 +168,18 @@ def apply_pairs(text, pairs, tag, what):
 
 SPELL = {'AOTA': 'All of the above', 'NOTA': 'None of the above'}
 
+def foot_html(it):
+    n = it['n']
+    return '<div style="margin-top:6px"><span style="font-size:12px;color:var(--muted)">Asked in %d set%s: %s</span></div>' % (
+        n, '' if n == 1 else 's', ' · '.join(esc(t) for t in it['src']))
+
 def footer_html(it):
     out = ''
     if it['also']:
         lis = ''.join('<li><span style="font-size:12px;color:var(--muted)">%s</span> %s%s</li>' % (
             esc(v['tag']), esc(v['q']), (' → <b>%s</b>' % esc(v['a'])) if v['a'] else '') for v in it['also'])
         out += '<div style="margin-top:6px"><b>Also asked as:</b><ul style="margin:4px 0 0 18px;padding:0">' + lis + '</ul></div>'
-    n = it['n']
-    out += '<div style="margin-top:6px"><span style="font-size:12px;color:var(--muted)">Asked in %d set%s: %s</span></div>' % (
-        n, '' if n == 1 else 's', ' · '.join(esc(t) for t in it['src']))
-    return out
+    return out + foot_html(it)
 
 def tidy(txt, ctx):
     """letters → choice text (shuffling items only), lost subscripts back"""
@@ -155,6 +253,7 @@ def blocks_html(blocks, ctx, tag, for_version=False):
 def also_html_v2(it, fx=None):
     lis = []
     arx = (fx or {}).get('also_rx', {})
+    FLAG = {'claude_key': 'key written for this bank', 'key_from_rationale': 'no key printed; read from its rationale'}
     for v in it['also']:
         tag = f'<span class="rx-tag">{esc(v["tag"])}</span>'
         vb = TF.clean_blocks(v['blocks'])
@@ -165,7 +264,9 @@ def also_html_v2(it, fx=None):
             lis.append(f'<li>{tag} same question — its rationale adds:{extra}</li>')
         else:
             a = re.sub(r'^[A-H]\.\s+', '', v['a']).strip()
-            lis.append(f'<li>{tag} {esc(v["q"])}' + (f' → <b>{esc(a)}</b>' if a else '') + f'{extra}</li>')
+            mark = ''.join(f' ({"⚠ " if x == "claude_key" else ""}{FLAG[x]})' for x in v.get('flags', []) if x in FLAG)
+            pics = ''.join(f'<figure class="rx-fig"><img src="{img_src(p, v["tag"] + "-q")}" alt="Question picture" loading="lazy"></figure>' for p in v.get('qimgs', []))
+            lis.append(f'<li>{tag} {"⚠ " if v.get("warn") else ""}{esc(v["q"])}' + (f' → <b>{esc(a)}</b>' if a else '') + f'{mark}{pics}{extra}</li>')
     return ('<div class="rx-also"><b>Also asked as:</b><ul>' + ''.join(lis) + '</ul></div>') if lis else ''
 
 def rat_html_v2(it, fx, ctx):
@@ -180,17 +281,17 @@ def rat_html_v2(it, fx, ctx):
         h = TF.fix_subscripts(fx['rx']); used_fix[tag] += 1
     elif fx.get('rat'): h = apply_pairs(h, fx['rat'], tag, 'rat')
     if fx.get('note'): h += '<div class="rx-note">%s</div>' % esc(fx['note']); used_fix[tag] += 1
-    n = it['n']
-    foot = '<div style="margin-top:6px"><span style="font-size:12px;color:var(--muted)">Asked in %d set%s: %s</span></div>' % (
-        n, '' if n == 1 else 's', ' · '.join(esc(t) for t in it['src']))
-    return h + also_html_v2(it, fx) + foot
+    return h + also_html_v2(it, fx) + foot_html(it)
 
 def to_row(it):
     tag = it['src'][0] if it['src'] else '?'
-    fx = fixes.get(tag, {})
+    fx = resolve_fix(it)
+    if fx.get('skip'): return None
     if fx.get('row'):                        # a question corrected on the site later (e.g. a GitHub report): that row wins
-        used_fix[tag] += 1
         r = json.loads(json.dumps(fx['row']))
+        if old_tags(r) != it['src']:         # asked again since: its "Also asked as" and "Asked in" follow the bank
+            r[4] = FOOT_RE.sub('', ALSO_RE.sub('', r[4])) + (also_html_v2(it, fx) + foot_html(it) if it.get('fmt') == 'v2' else footer_html(it))
+            fx['row'] = json.loads(json.dumps(r))
         it['_ctx'] = {'choices': r[2], 'ans': 'ABCDEFGH'[r[3]], 'locked': True, 'renamed': []}
         return r
     q = it['q']
@@ -199,19 +300,28 @@ def to_row(it):
     q = apply_pairs(q, fx.get('stem', []), tag, 'stem')
     q = TF.fix_subscripts(TF.clean_stem(q))
     ans = (fx.get('ans') or it['ans']).strip().upper()
-    if fx.get('ans'): used_fix[tag] += 1
     renamed = []
     if ans in ('TRUE', 'FALSE', 'T', 'F') and not it['choices']:
         q = re.sub(r'\s*(True or False|T or F|TRUE OR FALSE)\s*[:.?]?\s*$', '', q).strip()
         q = re.sub(r'^\s*(True or False|T or F)\s*[:.-]\s*', '', q).strip() + ' (T/F)'
         ch, idx = ['True', 'False'], 0 if ans in ('TRUE', 'T') else 1
     else:
-        cf = fx.get('choices', {})
-        if cf: used_fix[tag] += 1
-        ch = [cf.get(k, SPELL.get(v.strip(), v)) for k, v in it['choices']]
-        ch, renamed = TF.lock_choices(ch)
+        new = any('choices' in NEW.get(t, {}) for t in it['src'])
+        blind = live_row(it) if fx.get('choices') and not fx.get('choices_src') and not new else None
+        pairs = pinned_choices(it, fx, tag)
+        letters = [k for k, _ in pairs]
+        ch, renamed = TF.lock_choices([SPELL.get(v.strip(), v) for _, v in pairs])
         ch = [TF.fix_subscripts(c) for c in ch]
-        idx = [k for k, _ in it['choices']].index(ans)
+        if len(ch) < 2:
+            BLOCK.append(f'{tag}: no choices to pick from ({q[:70]!r}, answer {it.get("anstext") or ans!r}) — ask the user: give it "choices" and "ans" in fixes.json, or "skip": true')
+            return None
+        if fx.get('ans'): idx = pinned_answer(it, fx, ch, letters, tag)
+        elif ans in letters: idx = letters.index(ans)
+        else: BLOCK.append(f'{tag}: the key {ans!r} is not one of the choices {letters}'); idx = None
+        if idx is None: return None
+        if blind and n_(ch[idx]) != n_(blind[2][blind[3]]):
+            BLOCK.append(f'{tag}: its choice fix has no record of the choices it was written for, and the answer would change from “{blind[2][blind[3]]}” to “{ch[idx]}” — check it and store "choices" and "ans" again')
+            return None
     ctx = {'q': q, 'choices': [dh(c) for c in ch], 'ans': 'ABCDEFGH'[idx], 'locked': TF.is_locked(ch), 'renamed': renamed}
     it['_ctx'] = ctx
     rat = rat_html_v2(it, fx, ctx) if it.get('fmt') == 'v2' else rat_html(it, fx, ctx)
@@ -283,9 +393,12 @@ def refresh_footer(old_row, it, new_row=None):
     h = ALSO_RE.sub('', r[4]); h = FOOT_RE.sub('', h)
     r[4] = h + footer_html(it); return r
 
+def registry(*x): return json.loads(subprocess.check_output(['node', os.path.join(HERE, 'site_registry.js'), repo, *x]))
+R0 = registry()
+in_group = [e['raw'] for e in R0['exams'].values() if e['raw'] and plan['group']['id'] in (e['category'], R0['categories'].get(e['category'], {}).get('parent'))]
 existing_consts = [c for t in plan['topics'] for c in (t['const_hy'], t['const_once']) if t['status'] == 'existing']
-reg = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'site_registry.js'), repo, '--banks', ','.join(existing_consts) or 'NONE']))
-OLD = reg['banks']
+OLD = registry('--banks', ','.join(dict.fromkeys(existing_consts + in_group)) or 'NONE')['banks']
+LIVE = [r for b in OLD.values() for r in b]
 
 result = {'banks': {}, 'report': {}, 'flags': [], 'variant_checks': [], 'fixes': fixes}
 for t in plan['topics']:
@@ -296,9 +409,11 @@ for t in plan['topics']:
     for kind, lst in (('hy', new_hy), ('once', new_once)):
         rows[kind] = []
         for it in lst:
-            r = to_row(it); rows[kind].append((r, it))
+            r = to_row(it)
+            if r is None: continue               # left out on purpose, or listed under BLOCKING
+            rows[kind].append((r, it))
             result['flags'] += flags_for(it, r)
-        for it in lst: result['variant_checks'] += answer_vs_variants(it)
+        for _, it in rows[kind]: result['variant_checks'] += answer_vs_variants(it)
     rep = collections.Counter(); detail = collections.defaultdict(list)
     if t['status'] == 'existing':
         old = [('hy', r) for r in OLD.get(t['const_hy'], [])] + [('once', r) for r in OLD.get(t['const_once'], [])]
@@ -354,7 +469,14 @@ for t in plan['topics']:
     result['banks'][t['const_hy']] = final['hy']; result['banks'][t['const_once']] = final['once']
     result['report'][nn] = {'hy': len(final['hy']), 'once': len(final['once']), 'changes': dict(rep), 'detail': dict(detail)}
 
+for k in NEW:                    # for an item that is not in this bank: kept with the stored ones, as before
+    if k not in used_new: fixes[k] = lay_over(fixes.get(k, {}), NEW[k])
 unused = [k for k in fixes if k not in used_fix]
+# fine when the site keeps that row (it is not in this bank, or belongs to another topic); otherwise the correction would be lost
+final_tags = {t for c, b in {**OLD, **result['banks']}.items() for r in b for t in old_tags(r)}
+BLOCK += [f'{k}: a stored correction ({", ".join(x for x in DECIDES if x in fixes[k])}) matches no question in the new bank — give it the question\'s new source tag'
+          for k in unused if any(x in fixes[k] for x in DECIDES) and k not in final_tags]
+result['blocked'] = BLOCK
 result['flags'] += FIX_MISSES
 result['images'] = {k: os.path.abspath(v) for k, v in IMAGES.items()}
 json.dump(result, open(out, 'w'), ensure_ascii=False)
@@ -369,3 +491,8 @@ for f in result['flags']: print('  ', f)
 print(f'VARIANT CHECK ({len(result["variant_checks"])}) — usually a different angle or a ⚠ key conflict; read each:')
 for f in result['variant_checks']: print('  ', f)
 if unused: print('fixes.json entries never applied (tag not found):', unused)
+if BLOCK:
+    print(f'BLOCKING ({len(BLOCK)}) — settle each in fixes.json and build again; emit.py will not write these banks:')
+    for x in BLOCK: print('  ', x)
+    print('BUILD NEEDS ATTENTION'); sys.exit(1)
+print('BUILD OK')
