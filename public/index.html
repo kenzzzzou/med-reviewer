@@ -371,7 +371,9 @@
   .rev-mini>summary::-webkit-details-marker{display:none}
   .rev-mini .rm-n{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;min-width:26px}
   .rev-mini .rm-ok{color:var(--green);font-weight:800}
-  .rev-mini .rm-q{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rev-mini .rm-no{color:var(--red);font-weight:800}.rm-all{text-align:right;margin:0 0 8px}
+  .rev-mini .rm-q{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rev-mini>summary::after{content:"▾";color:var(--muted);font-size:20px;line-height:1}.rev-mini[open]>summary::after{content:"▴"}
   .rev-mini[open]>summary{border-bottom:1px solid var(--border)}
   .rev-mini[open]>.qcard{border:0;box-shadow:none;margin:0}
   .settings-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);width:100%}
@@ -726,7 +728,7 @@
   .explain .ex-h:first-child{margin-top:0;padding-top:0;border-top:0}
   .explain .ex-body{font-size:15.5px}
   html[data-fs="1"] .explain .ex-body{font-size:17px}html[data-fs="2"] .explain .ex-body{font-size:19px}
-  .explain .ex-body>:is(p,ul,ol),.explain .rx-also ul{max-width:76ch}
+  .explain .ex-body>:is(p,ul,ol,.why),.explain .rx-also ul{max-width:76ch}
   html[data-fs="1"] .explain .rx-tbl table{font-size:14.5px}html[data-fs="2"] .explain .rx-tbl table{font-size:16px}
   html .ink-f1 .explain .ex-body{font-size:14.5px!important}.ink-f1 .explain .ex-body>:is(p,ul,ol),.ink-f1 .explain .rx-also ul{max-width:none}
   .explain ul,.explain ol{margin:4px 0 10px;padding-left:1.5em}
@@ -745,6 +747,9 @@
   .explain .rx-note,.explain .rx-warn{padding:7px 11px;border-radius:8px;margin:0 0 10px;border-left:3px solid var(--green);background:var(--green-l)}
   .explain .rx-warn{border-left-color:var(--amber);background:var(--amber-l)}
   .explain .rx-pearl{color:var(--muted)}
+  .explain .why{color:var(--ink);margin:14px 0 10px}.explain .why ul{margin:0}.explain .why li{margin:5px 0}
+  .explain .why>.ex-lab,.explain .take::before{display:block;margin:0 0 3px;font-size:.87em;font-weight:700;font-style:normal;color:var(--blue-d)}
+  .explain .ex-body>.take{color:var(--ink);margin:14px 0 10px}.explain .take::before{content:"Takeaway"}
   .explain .rx-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border-radius:8px;transition:box-shadow .15s}
   /* a soft edge shadow only on the side(s) where a wide table continues off-screen (set by rxTblEdges) */
   .explain .rx-tbl.can-r{box-shadow:inset -14px 0 12px -12px rgba(0,0,0,.3)}
@@ -990,6 +995,11 @@
     .qtools .btn-flag .bf-l,.qtools .btn-flag .ink-tg-l{display:block;font-size:10.5px}
     .qtools .qnum{font-size:11px;margin-left:2px;white-space:nowrap}
   }
+  /* phones: the chat button sits in the bottom bar and under the explanation, never on top of it */
+  .ask-nav .ask-dot,.ask-ph .ask-dot{margin-left:3px}
+  @media(min-width:701px){.ask-nav,.ask-ph{display:none!important}}
+  @media(max-width:700px){#askFab{display:none}.qnav{gap:8px}.qnav .btn{padding-left:4px;padding-right:4px}.qnav .ask-nav{flex:0 0 48px;font-size:18px}}
+  @media(max-width:360px){.qnav:has(.ask-nav) .pv-l{display:none}.qnav:has(.ask-nav) #btnPrev{flex:0 0 48px}}
   /* question report form */
   .rp-q{font-size:13.5px;color:var(--muted);margin:2px 0 12px;line-height:1.45}
   .rp-reasons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -1508,7 +1518,7 @@ function finish(cancel){
   let rec=INKS.get(key);
   if(!rec||!rec.s.length){
     const sp=a.m.card.querySelector(".qsplit");
-    rec={v:1,f:2,w:Math.round(a.m.card.offsetWidth),sp:sp&&getComputedStyle(sp).display==="grid"?1:0,s:[]};
+    rec={v:1,f:3,w:Math.round(a.m.card.offsetWidth),sp:sp&&getComputedStyle(sp).display==="grid"?1:0,s:[]};
     INKS.set(key,rec);
   }
   rec.s.push(st);rec.t=Date.now();
@@ -1726,6 +1736,7 @@ return {
   },
   toggle,
   old:q=>{const r=INKS.get(keyOf(q));return !!(r&&r.s.length&&!r.f);},   /* drawn before the versions were folded */
+  flat:q=>{const r=INKS.get(keyOf(q));return !!(r&&r.s.length&&!(r.f>2));},   /* drawn before "Why not the others" became a list */
   isOn:()=>S.on
 };
 })();
@@ -3358,8 +3369,8 @@ function notesHTML(k){
 function renderAskInline(el){
   const id=el.dataset.ask,c=ASKCTX[id];if(!c)return;
   const k=askKey(c);
-  el.innerHTML=notesHTML(k)+`<div class="note-acts"><button class="btn-flag note-add" title="Write your own note or mnemonic for this question">✏️ Add note</button>${el.hasAttribute("data-main")?"":`<button class="btn-flag ask-open" title="Ask the AI tutor about this question">💬 Ask about this question</button>`}</div>`;
-  const ob=el.querySelector(".ask-open");if(ob)ob.onclick=()=>openAsk(id,false);
+  el.innerHTML=notesHTML(k)+`<div class="note-acts"><button class="btn-flag note-add" title="Write your own note or mnemonic for this question">✏️ Add note</button><button class="btn-flag ask-open${el.hasAttribute("data-main")?" ask-ph":""}" title="Ask the AI tutor about this question">💬 Ask about this question<span class="ask-dot" hidden></span></button></div>`;
+  const ob=el.querySelector(".ask-open");if(ob)ob.onclick=()=>openAsk(id,el.hasAttribute("data-main"));
   el.querySelector(".note-add").onclick=()=>{
     const acts=el.querySelector(".note-acts");
     acts.outerHTML=`<div class="note-edit"><textarea rows="3" placeholder="Your note, mnemonic or reminder for this question…" aria-label="Your note"></textarea><div class="note-edit-b"><button class="btn ghost abtn" data-nc>Cancel</button><button class="btn abtn" data-ns>Save note</button></div></div>`;
@@ -3407,12 +3418,12 @@ function closeAsk(){
   document.getElementById("askScrim").hidden=true;
   const done=()=>{if(!ASKP.open)p.hidden=true;};
   if(calm())done();else setTimeout(done,220);
-  updateAskFab();const f=document.getElementById("askFab");if(f&&!f.hidden)try{f.focus({preventScroll:true})}catch(e){}
+  updateAskFab();const f=[document.getElementById("askFab"),document.getElementById("askNav"),document.querySelector(".ask-ph")].find(x=>x&&x.getClientRects().length);if(f)try{f.focus({preventScroll:true})}catch(e){}
 }
 function updateAskFab(){
   askShell();const f=document.getElementById("askFab"),c=ASKCTX[ASKP.main];
   f.hidden=ASKP.open||!c;
-  const th=c&&ASKT[askKey(c)];f.querySelector(".ask-dot").hidden=!(th&&th.unread);
+  const th=c&&ASKT[askKey(c)];document.querySelectorAll("#askFab .ask-dot,#askNav .ask-dot,.ask-ph .ask-dot").forEach(d=>d.hidden=!(th&&th.unread));
 }
 function renderAskPanel(){
   if(!ASKP.open)return;
@@ -5130,9 +5141,32 @@ function optHTML(q,idx){
     return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(i)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${i===a&&i!==q.a?"omx":""}">${mk}</span>`:""}</div>`;
   }).join("");
 }
+const whyWords=x=>String(x).replace(/<[^>]+>|&\w+;/g," ").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").match(/[a-z0-9]+/g)||[];
+function whyList(p,q){   /* "Why not the others": its own heading, and one line per wrong choice where a sentence starts with that choice in bold */
+  const b=p.firstElementChild,m=b&&b===p.firstChild&&b.firstChild&&b.firstChild.nodeType===3&&b.firstChild.data.match(/^\s*(why not[^:]{1,30}?)\s*:\s*/i);if(!m)return;
+  const d=document.createElement("div"),lab=document.createElement("b");d.className=p.className+" why";lab.className="ex-lab";lab.textContent=m[1];
+  b.firstChild.data=b.firstChild.data.slice(m[0].length);
+  if(!b.textContent.trim())b.remove();else if(p.childNodes.length===1)b.replaceWith(...b.childNodes);   /* a whole sentence in bold reads better plain */
+  const ch=(q.o||[]).map(whyWords),share=(w,c)=>w.filter(x=>c.includes(x)).length/(w.length||1);
+  const wrongAt=t=>{const w=whyWords(t),sc=ch.map(c=>Math.max(share(w,c),c.length>1||w.length===1?share(c,w):0)),best=Math.max(0,...sc.filter((_,i)=>i!==q.a));return best>=.5&&best>=(sc[q.a]||0)?sc.findIndex((x,i)=>i!==q.a&&x===best):-1;};
+  const lead=[],items=[];let cur=lead,before="",last=-1;
+  for(const n of [...p.childNodes]){
+    if(n.nodeName==="B"&&/(^|[.;!?)\]”"])\s*$/.test(before)){const k=wrongAt(n.textContent);if(k>=0&&!(k===last&&/;\s*$/.test(before)&&/^\s*[a-z]/.test(n.textContent))){items.push(cur=[]);last=k;}}
+    cur.push(n);before+=n.textContent;
+  }
+  d.append(lab);
+  if(items.length>1){const ul=document.createElement("ul");for(const it of items){const li=document.createElement("li");li.append(...it);ul.append(li);}if(lead.some(n=>n.textContent.trim())){const x=document.createElement("div");x.append(...lead);d.append(x);}d.append(ul);}
+  else d.append(...p.childNodes);
+  p.replaceWith(d);
+}
 function exHTML(q){ /* explanation, with the "Also asked as" versions folded away (open when it has drawings from before the fold, so they stay in place) */
-  const e=String(q.e||"");if(e.indexOf("rx-also")<0)return e;
+  const e=String(q.e||"");if(!/class="rx-(also|why|pearl)/.test(e))return e;
   const t=document.createElement("template");t.innerHTML=e;
+  if(!INK.flat(q))[...t.content.children].forEach(p=>{   /* drawings made on the plain layout keep it, so they stay in place */
+    if(!p.matches("p.rx-why,p.rx-pearl"))return;
+    if(/^\s*why not/i.test(p.textContent))whyList(p,q);
+    else if(p.children.length===1&&p.firstChild.nodeName==="I"&&p.lastChild===p.firstChild)p.classList.add("take");
+  });
   t.content.querySelectorAll(".rx-also").forEach(d=>{
     const n=d.querySelectorAll(":scope>ul>li").length,b=d.querySelector(":scope>b"),x=document.createElement("details"),s=document.createElement("summary");
     if(!n||!b)return;
@@ -5209,8 +5243,9 @@ function renderExam(){
     ((E.mode==="tutor"&&answeredQ)?explainHTML(q):""))}
   </div>
   <div class="qnav">
-    <button class="btn ghost" id="btnPrev" ${E.cur===0?"disabled":""}>← Previous</button>
+    <button class="btn ghost" id="btnPrev" aria-label="Previous" ${E.cur===0?"disabled":""}>←<span class="pv-l"> Previous</span></button>
     <button class="btn ghost" id="btnNav">☰ Navigator <span class="mini">(${a}/${n})</span></button>
+    ${E.mode==="tutor"&&answeredQ&&q._r?`<button class="btn ghost ask-nav" id="askNav" title="Ask the AI tutor about this question" aria-label="Ask the AI tutor about this question">💬<span class="ask-dot" hidden></span></button>`:""}
     ${E.cur===n-1
       ?`<button class="btn warn" id="btnSummary" ${E.mode==="tutor"&&!answeredQ?"disabled":""} title="${E.mode==="tutor"&&!answeredQ?"Answer this question to unlock the summary":""}">🏁 View Summary →</button>`
       :`<button class="btn" id="btnNext">Next →</button>`}
@@ -5231,6 +5266,7 @@ function renderExam(){
   });
   app.querySelectorAll(".opt-strike-btn").forEach(sb=>sb.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();toggleElim(+sb.dataset.elim);}));
   document.getElementById("btnFlag").onclick=toggleFlag;
+  const an=document.getElementById("askNav");if(an)an.onclick=()=>openAsk(ASKP.main,true);
   document.getElementById("btnGuess").onclick=toggleGuess;
   document.getElementById("btnReport").onclick=()=>reportQuestion(E.cur);
   const bp=document.getElementById("btnPrev");if(bp)bp.onclick=()=>{E.cur--;saveAtt();renderExam();window.scrollTo({top:0});};
@@ -5438,8 +5474,8 @@ function renderResults(){
       ${bar("🔥 HOTS (application)",hc,ht,true)}
     </div>
     <div class="resbtns">
-      <button class="btn" id="btnRetake" style="font-size:16px;padding:13px 28px">↻ Retake Exam</button>
-      ${miss>0?`<button class="btn warn" id="btnRetakeMissed">↺ Retake Missed${nLucky?" + Guessed":" Only"} (${miss})</button>`:""}
+      ${miss>0?`<button class="btn" id="btnRetakeMissed" style="font-size:16px;padding:13px 28px">↺ Retake Missed${nLucky?" + Guessed":" Only"} (${miss})</button>`:""}
+      <button class="btn${miss>0?" ghost":""}" id="btnRetake"${miss>0?"":` style="font-size:16px;padding:13px 28px"`}>↻ Retake Exam</button>
       ${miss>0?`<button class="btn ghost" id="btnAnki">🧠 Export misses${nLucky?" + guesses":""} to Anki</button>`:""}
     </div>
   </div>
@@ -5493,12 +5529,14 @@ function renderReview(){
   <div class="filters"><span class="ftitle">🔍 Review:</span>
     ${[["all","All "+data.length],["wrong","Incorrect only"],["skipped","Unanswered only"],["flagged","🚩 Flagged"+(fcnt?` (${fcnt})`:"")],...(gcnt?[["guessed",`🎲 Correct but guessed (${gcnt})`]]:[])].map(([k,l])=>
     `<button class="fbtn ${E.filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div>
+  ${idxs.length>1?`<p class="rm-all"><button class="btn-flag" id="revAll">Open all ${idxs.length}</button></p>`:""}
   ${idxs.length===0?`<p class="empty">🎉 Nothing here — great job!</p>`:idxs.map(i=>{
     const q=data[i],a=E.answers[i];
-    if(a==null||a!==q.a||E.filter==="flagged"||lucky(i))return reviewCard(i);   /* a correct guess opens in full: it still needs reviewing */
-    /* answered correctly: one line, tap to see the full question and rationalization */
-    return `<details class="rev-mini"><summary><span class="rm-n">${i+1}</span><span class="rm-ok">✓</span><span class="rm-q">${esc(String(q.q).replace(/<[^>]+>/g,""))}</span></summary>${reviewCard(i)}</details>`;}).join("")}`;
+    /* one line each: try to recall the answer, then tap for the full question and rationalization */
+    const mk=a==null?["","–","Unanswered"]:a!==q.a?["rm-no","✗","Incorrect"]:lucky(i)?["rm-gs","🎲","Correct, but guessed"]:["rm-ok","✓","Correct"];
+    return `<details class="rev-mini"><summary><span class="rm-n">${i+1}</span><span class="${mk[0]}" role="img" aria-label="${mk[2]}">${mk[1]}</span><span class="rm-q">${esc(String(q.q).replace(/<[^>]+>/g,""))}</span></summary>${reviewCard(i)}</details>`;}).join("")}`;
   wrap.querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>{E.filter=b.dataset.f;renderReview();});
+  const ra=document.getElementById("revAll");if(ra)ra.onclick=()=>{const all=[...wrap.querySelectorAll(".rev-mini")],o=all.some(d=>!d.open);all.forEach(d=>d.open=o);ra.textContent=o?"Close all":`Open all ${idxs.length}`;};
   wrap.querySelectorAll("[data-report]").forEach(b=>b.onclick=()=>reportQuestion(+b.dataset.report));
   INK.mountReview(wrap);
 }
