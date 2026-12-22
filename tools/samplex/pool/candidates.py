@@ -10,7 +10,7 @@ Writes, in <work>:
   candidates2.txt   second pass: same-topic pairs from different sets that are still in
                     different units (cosine > 0.33, stem + choices). Catches misses.
   concepts.txt      exact repeats are grouped for you first (different sets, no figure,
-                    same choices, same key, stems differing only in names/numbers/filler),
+                    same choices, same key, stems differing only in names/ages/filler),
                     marked "# auto". Lines already in concepts.txt are kept; an exact repeat
                     of an item already on a line is appended to that line ("# +auto").
 Then finish <work>/concepts.txt by hand: one cluster per line, canonical item first,
