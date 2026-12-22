@@ -17,7 +17,7 @@
 * extra_flags(): things that still need a decision (matching-type stems, stems that lean on the previous
   item, a lone "CO" or "G" that may have lost its subscript, letter references the rewrite could not place).
 """
-import re
+import difflib, re
 
 # the site's own rule (public/index.html, LOCKED_CHOICE): these choices keep their position, so letters stay valid
 LOCKED_CHOICE = re.compile(r'\b(all|none|both|any|neither)\b.*\b(above|these)\b'
@@ -64,8 +64,19 @@ _VERBS = (r'(?:is|are|was|names|describes|wrongly|fails|inverts|conflates|states
           r'understates|misses|omits|belongs|suggests|points|applies|describe)')
 
 
+_LIST = re.compile(r'(?<![\w-])[A-H](?: \((?:[^()]|\([^()]*\))*\))?\s*(?:,\s*(?:and|or)?|and|or|&|&amp;)$')
+_LEADS = re.compile(r'(?:^|[.:;!?)”"—–>]|,|\b(?:and|or|nor|but|so|while|whereas|because|although|though|since|that|why|makes|only|both|choices?|options?|answers?|letters?))$', re.I)
+def _leads(pre):
+    """True when a letter after `pre` opens a sentence, clause or list of choices. Anywhere else it belongs to the
+    word before it: "toxin A (enterotoxin)", "Influenza A has", "vitamin D is", "hepatitis A and B are"."""
+    p = re.sub(r'</?[a-z][^>]*>', '', pre).rstrip()
+    while m := _LIST.search(p): p = p[:m.start()].rstrip()
+    return bool(_LEADS.search(p))
+
+
 def rewrite_letters(text, choices, ans):
-    """rewrite letter references for an item whose choices shuffle; ans is the keyed letter"""
+    """rewrite letter references for an item whose choices shuffle; ans is the keyed letter. Only a letter that opens
+    a sentence, clause or list is rewritten (_leads); the rest is left for the FLAGS list."""
     L = 'ABCDEFGH'[:len(choices)]
 
     # "B, “Known as traveler's diarrhea…”" (letter + the choice quoted) → just the quote
@@ -80,6 +91,8 @@ def rewrite_letters(text, choices, ans):
     # "B (EIEC) …" → "EIEC …" (one nesting level of parentheses inside)
     def par(m):
         if m.group(1) not in L: return m.group(0)
+        a, b = (re.sub(r'[^a-z0-9]', '', re.sub(r'<[^>]+>', '', x).lower()) for x in (m.group(2), choices[L.index(m.group(1))]))
+        if not _leads(text[:m.start()]) and difflib.SequenceMatcher(None, a, b).ratio() < .6: return m.group(0)   # "toxin A (enterotoxin)"
         pre = text[:m.start()].rstrip()
         s = m.group(2)
         if not pre or pre.endswith((':', '.', '>', '—')): s = _cap(s)
@@ -89,7 +102,7 @@ def rewrite_letters(text, choices, ans):
     # "B, C and D are …" / "C and D both …"
     def grp(m):
         ls = re.findall(r'[A-H]', m.group(0))
-        if any(x not in L for x in ls): return m.group(0)
+        if any(x not in L for x in ls) or not _leads(text[:m.start()]): return m.group(0)
         others = [x for x in L if x != ans]
         if sorted(ls) == others:
             noun = 'statements' if any(len(c) > 60 or c.rstrip().endswith('.') for c in choices) else 'options'
@@ -102,7 +115,7 @@ def rewrite_letters(text, choices, ans):
 
     # single letters used as the subject of a sentence: "B is wrong", "D describes", "D —"
     def one(m):
-        if _NOT_A_CHOICE.search(text[max(0, m.start() - 16):m.start()]): return m.group(0)
+        if not _leads(text[:m.start()]): return m.group(0)
         x = m.group(1)
         if x not in L: return m.group(0)
         return _quote(choices[L.index(x)])
@@ -123,7 +136,7 @@ def leftover_letters(text, n_choices):
         pre = text[max(0, m.start() - 16):m.start()]
         post = text[m.end():m.end() + 14]
         if _NOT_A_CHOICE.search(pre): continue
-        if re.match(r'\s+[\dA-Za-z]', post) and not re.match(r'\s+(is|are|and|or|was|would|—)\b', post): continue   # "A 22-year-old", "A Gram-negative rod"
+        if re.match(r'\s+[\dA-Za-z]', post) and not re.match(r'\s+(and|or|—|' + _VERBS + r')\b', post): continue   # "A 22-year-old", "A Gram-negative rod"
         if re.match(r'\s*[–-]\s*[A-H]\b', post) or re.search(r'[A-H]\s*[–-]\s*$', pre): continue                  # ranges A–C
         if re.match(r',\s*[A-H],', post) or re.search(r'[A-H],\s*$', pre): continue                                # serogroups A, B, C, W-135
         if re.match(r'^\s*(antigen|subunit|toxin|protein|drug|bioterrorism)', post): continue

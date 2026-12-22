@@ -23,11 +23,11 @@ Writes <work>/bank.html, the PDF at config "out_pdf", and <work>/build_report.js
 (page count, page fill, variant additions, every repeat-version bullet that was dropped
 as redundant and why).
 """
-import sys, re, html, json, collections, subprocess, io, os, glob
+import sys, re, html, json, collections, subprocess, io, os, glob, shutil
 from difflib import SequenceMatcher
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-from common import load_config, wpath, load_json, dump_json, plain, squash, table_text, load_structure, structure_needs, qtype, explains_choices, split_why
+from common import load_config, wpath, load_json, dump_json, plain, squash, table_text, load_structure, structure_needs, qtype, explains_choices, split_why, signs, has_fact
 
 cfg = load_config()
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -82,7 +82,7 @@ def table_html(b):
     return '<table class="rt">' + ''.join(rows) + '</table>'
 
 SEEN = {}                                   # (topic, squashed content) -> tag of the row that printed it
-REPORT = {'dropped_bullets': [], 'variant_added': collections.Counter(), 'same_as_refs': 0}
+REPORT = {'dropped_bullets': [], 'not_shown': [], 'variant_added': collections.Counter(), 'same_as_refs': 0}
 
 def render_blocks(c, u):
     out, ul = [], []
@@ -146,7 +146,7 @@ def variant_extras(v, c, u, row):
     for b in v['blocks']:
         if b['k'] != 'bul': continue
         t = plain(b['t'])
-        near = max([SequenceMatcher(None, t, s).ratio() for s in row['buls']] + [0])
+        near = max([SequenceMatcher(None, t, s).ratio() for s in row['buls'] if signs(s) == signs(t)] + [0])   # other numbers or a "not": not a copy
         facts = key_facts(b['t'])
         cw = content_words(t)
         # Redundant only if (a) it is a near-copy of a shown bullet, or it has >= 2 real key facts that are
@@ -154,12 +154,20 @@ def variant_extras(v, c, u, row):
         # row, none of them long (9+ letters). (b) stops a near-copy that names a different lesion being dropped.
         missing = [w for w in cw if w not in row['text']]
         guard = len(missing) <= 2 and not any(len(w) >= 9 for w in missing)   # a long missing word is usually a real term
-        covered = len(facts) >= 2 and all(f in row['text'] for f in facts)
+        covered = len(facts) >= 2 and all(has_fact(f, row['text']) for f in facts) and not signs(t)[1]
         if guard and (near > cfg.get('bullet_near_copy', 0.85) or covered):
             REPORT['dropped_bullets'].append({'unit': u['uid'], 'item': v['id'], 'reason': 'near-copy' if near > cfg.get('bullet_near_copy', 0.85) else 'facts already in row',
                                               'facts': facts, 'missing_words': [w for w in cw if w not in row['text']], 'text': b['t']})
             continue
         row['buls'].append(t); row['text'] += ' ' + t; buls.append((b['t'], b.get('lvl', 0))); sv['bullets'].append({'html': b['t'], 'lvl': b.get('lvl', 0)})
+    for b in v['blocks']:         # a repeat's own why-not and paragraphs are not printed: count them; ⚠ paragraphs always show
+        if b['k'] == 'para' and (b.get('warn') or plain(b['t']).startswith('⚠')):
+            out += f'<p class="warn">{b["t"]}</p>'; sv['bullets'].append({'html': b['t'], 'lvl': 0}); row['text'] += ' ' + plain(b['t'])
+        elif b['k'] in ('why', 'para'):
+            new = sorted(w for w in set(re.findall(r'[a-z][a-z-]{8,}|\d+(?:\.\d+)?', plain(b['t']))) if w not in row['text'])
+            REPORT['not_shown'].append({'unit': u['uid'], 'item': v['id'], 'kind': b['k'], 'new_words': new, 'text': b['t']})
+    if v.get('pearl') and plain(v['pearl']) not in row['text']:
+        REPORT['not_shown'].append({'unit': u['uid'], 'item': v['id'], 'kind': 'takeaway', 'new_words': [], 'text': v['pearl']})
     if buls: out += '<ul>' + ''.join(f'<li class="l{lv}">{x}</li>' for x, lv in buls) + '</ul>'; REPORT['variant_added']['bullets'] += len(buls)
     for b in v['blocks']:
         if b['k'] == 'table':
@@ -257,7 +265,8 @@ def cover(start_pages):
         what = 'Rationalizations are written for this bank: why the answer is right and why the distractors are wrong.'
     else:
         what = ('Rationalizations are the samplexes’ own, as printed: explanation, bullets, “why not the others”, tables and pictures; only the trans and textbook page references are left out. '
-                'A table or picture repeated within a topic is shown once; a repeat version’s bullet is left out only when it is a near-copy, or when every bold term and number in it is already in that row.')
+                'A table or picture repeated within a topic is shown once; a repeat version’s bullet is left out only when it is a near-copy, or when every bold term and number in it is already in that row. '
+                'A repeat version’s own “why not the others” and takeaway line are not printed.')
         if n_mine: what += f' Where no samplex rationalized an item ({n_mine} items), a short rationale was written for this bank and is marked ✎.'
         n_s = sum(1 for u in units if u['uid'] in STAR); n_w = sum(1 for u in units if u['uid'] in WHY); n_t = sum(1 for u in units if u['uid'] in TAKE)
         if n_s or n_w or n_t: what += (f' Where a samplex gave no reason for the ★ answer ({n_s}), did not explain the wrong choices ({n_w}) or gave no takeaway ({n_t}), '
@@ -295,8 +304,10 @@ def write_html(start_pages):
             + cover(start_pages) + BODY + '</body></html>')
     open(wpath(cfg, 'bank.html'), 'w').write(page)
 
+CHROME = os.environ.get('CHROME') or next((p for p in map(shutil.which, ('google-chrome', 'chromium', 'chromium-browser')) if p),
+                                          '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 def chrome(out):
-    subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--no-pdf-header-footer', f'--print-to-pdf={out}',
+    subprocess.run([CHROME, '--headless=new', '--no-sandbox', '--no-pdf-header-footer', f'--print-to-pdf={out}',
                     'file://' + os.path.abspath(wpath(cfg, 'bank.html'))], check=True, capture_output=True)
 
 import pypdf
@@ -339,7 +350,7 @@ for i, p in enumerate(r.pages):
     cv.drawString(31, 20, f'{cfg["subject"]} · Pooled Question Bank · {cfg["exam"]} · {name}')
     cv.drawRightString(A4[0] - 31, 20, f'{i + 1} / {N}')
     cv.setStrokeColorRGB(.12, .37, .23); cv.setLineWidth(.5); cv.line(31, 28, A4[0] - 31, 28); cv.save(); buf.seek(0)
-    p.merge_page(pypdf.PdfReader(buf).pages[0]); w.add_page(p)
+    w.add_page(p).merge_page(pypdf.PdfReader(buf).pages[0])      # add first: pypdf 7 only merges into a writer's page
 # cover tile links: Chrome writes named destinations (#tNN), which the merge drops — point them at pages directly
 from pypdf.generic import ArrayObject, NameObject
 for a in w.pages[0].get('/Annots', []):
@@ -376,4 +387,6 @@ print('site data file:', site_path, f'({SX.summary()})')
 print(f"{N} pages · mean fill {fill.mean():.0%} · {int((fill < .6).sum())} pages under 60% · {REPORT['tall_rows']} tall rows allowed to split")
 print(f"topic start pages {starts}")
 print(f"repeat versions added {REPORT['variant_added']} · {len(REPORT['dropped_bullets'])} repeat-version bullets dropped as redundant · {REPORT['same_as_refs']} same-as references")
+ns = collections.Counter(d['kind'] for d in REPORT['not_shown'])
+print(f"repeat versions' own text not printed: {ns['why']} why-nots, {ns['takeaway']} takeaways, {ns['para']} paragraphs (build_report.json \"not_shown\") — verify.py lists the ones that may hold something new")
 print('PDF:', cfg['out_pdf'])

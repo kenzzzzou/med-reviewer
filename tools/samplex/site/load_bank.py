@@ -82,6 +82,15 @@ def why_html(u, b, locked):
     for p in b['items']:
         lab = choice_label(u, p['letters']) if not locked else ', '.join(f'<b>{x}</b>' for x in p['letters'])
         t = p['html'].strip()
+        if p.get('paren'):       # "A (M. kansasii) is …": the samplex's own words for the choice, which can say more than the choice
+            own = re.match(r'\(((?:[^()]|\([^()]*\))*)\)\s*', t)
+            names = [own.group(1)] if own else [re.sub(r'^\((.*)\)$', r'\1', n.strip()) for n in p['echo'].split(' · ')]
+            if own: t = t[own.end():]
+            if locked and len(names) == len(p['letters']): names = [f'{x} ({n})' for x, n in zip(p['letters'], names)]
+            elif locked: names = [f'{" and ".join(p["letters"])} ({names[0]})']
+            lab = ' and '.join(f'<b>{n[:1].upper() + n[1:]}</b>' for n in names)
+        if p.get('paren') or p.get('written') and re.match(r'[a-z]', t):          # reads on from the choice: "<b>Choice</b> is …"
+            segs.append(f'{lab} {t}' + ('' if re.search(r'[.!?)”"]$', vis(t)) else '.')); continue
         t = t[0].upper() + t[1:] if t and t[0].islower() and not re.match(r'(e\.g\.|i\.e\.|vs\b|pH|mg|mL)', t) else t
         if t and not re.search(r'[.!?)”"]$', vis(t)): t += '.'
         segs.append(f'{lab}: {t}')
@@ -143,7 +152,8 @@ for u in D['units']:
         if v['nochoices'] or v['ans'] in ('TRUE', 'FALSE'): a = v['anstext']
         else: a = f'{v["ans"]}. {v["anstext"]}'
         vq = (vis(v['case']) + ' ' if v['case'] else '') + v['stem']
-        also.append({'tag': v['tag'], 'q': vq, 'a': a, 'same': v['same'], 'warn': v['warn'], 'blocks': vb})
+        also.append({'tag': v['tag'], 'q': vq, 'a': a, 'same': v['same'], 'warn': v['warn'], 'blocks': vb,
+                     'flags': v['flags'], 'qimgs': [IMG[i] for i in v.get('qimgs', [])]})
     t = TOPIC[u['topic']]
     items.append({'fmt': 'v2', 'topic': t['num'], 'topic_name': t['name'], 'page': 0, 'n': u['n'], 'badge': u['n'],
                   'qimgs': [IMG[i] for i in u['qimgs']], 'case': vis(u['case']), 'q': u['stem'],
@@ -165,4 +175,14 @@ print(f"{len(items)} items in {len(D['topics'])} topics ({', '.join(t['num'] for
       f"{'' if meta['numbers_from_bank'] else ' — NOT confirmed lecture numbers: ask the user, then use --numbers'}) · "
       f"why-nots named by choice text {stats['why_named']}, left for the letter rewrite {stats['why_raw']} · "
       f"★ reasons moved from the first bullet {stats['star_reason_moved']}, written {stats['star_reason_written']} · {len(IMG)} images")
-print('LOAD OK')
+bad = [f"topic {t['num']}: the file says {t['count']} items, it holds {sum(u['topic'] == t['key'] for u in D['units'])}"
+       for t in D['topics'] if t['count'] != sum(u['topic'] == t['key'] for u in D['units'])]
+for u in D['units']:
+    if not u['stem'].strip(): bad.append(f"{u['uid']}: no question text")
+    if u['ans'] in ('TRUE', 'FALSE') or not u['choices']: continue           # items with no choices: build_banks.py asks about them
+    i = L.find(u['ans']) if len(u['ans'] or '') == 1 else -1
+    if not 0 <= i < len(u['choices']): bad.append(f"{u['uid']}: key {u['ans']!r} has no choice")
+    elif vis(u['choices'][i]) != vis(u['anstext']): bad.append(f"{u['uid']}: key {u['ans']} is “{u['choices'][i]}” but the answer text says “{u['anstext']}”")
+for x in bad: print('  ✗', x)
+print('LOAD NEEDS ATTENTION — fix the bank and build it again' if bad else 'LOAD OK')
+sys.exit(1 if bad else 0)

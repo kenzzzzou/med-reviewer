@@ -44,6 +44,16 @@ def squash(s):
     """Text with all markup, punctuation and whitespace removed — for exact-copy comparisons."""
     return re.sub(r'\W+', '', html.unescape(re.sub('<.*?>', ' ', s))).lower()
 
+# ---- is a repeat version's bullet really already in the row? (build.py decides, verify.py checks)
+_NUMS = re.compile(r'\d+(?:[.,]\d+)*')
+_SENSE = re.compile(r"\b(?:not|no|non|nor|never|cannot|without|except|high|higher|low|lower|increase[sd]?|decrease[sd]?|positive|negative|more|less|most|least|before|after)\b|n['’]t\b")
+def signs(t):
+    """the numbers and the words that turn a statement around: near-copies that differ in these say different things"""
+    return sorted(_NUMS.findall(t)), sorted(_SENSE.findall(t))
+def has_fact(f, text):
+    """f stands in text as a whole term: "5 min" is not in "15 min", nor "contraindicated" in "not contraindicated" """
+    return re.search(r'(?<![\w.])(?<!\bnot )(?<!\bnon-)' + re.escape(f) + r'(?![\w]|[.,]\d)', text) is not None
+
 def table_text(b):
     return ' '.join(' '.join(r) for r in b['rows'])
 
@@ -137,7 +147,7 @@ def structure_needs(cfg, it, star, why, take):
 # ---- "Why not the others" per choice (for the site data file; the PDF keeps printing the samplex's paragraph)
 _WHY_HEAD = re.compile(r'^\s*(<b>)?\s*Why not the others\s*:?\s*(</b>)?\s*:?\s*', re.I)
 _GRP = r'[A-E](?:\s*(?:</b>)?\s*(?:,|and|&|/|or)\s*(?:<b>)?\s*[A-E])*'
-_LET = re.compile(r'(?:(?<=^)|(?<=[.;)!?]\s)|(?<=[.;)!?]</b>\s)|(?<=\.\s\s)|(?<=\band\s)|(?<=\bor\s)|(?<=,\s)|(?<=&amp;\s)|(?<=\(=\s))(<b>)?\s*(' + _GRP + r')\s*(</b>)?(?:\s*[.:)]|\s*(?=[–—-]\s))\s*(</b>)?\s*')
+_LET = re.compile(r'(?:(?<=^)|(?<=[.;)!?]\s)|(?<=[.;)!?]</b>\s)|(?<=\.\s\s)|(?<=\band\s)|(?<=\bor\s)|(?<=,\s)|(?<=&amp;\s)|(?<=\(=\s))(<b>)?\s*(' + _GRP + r')\s*(</b>)?(?:\s*[.:)]|\s*(?=[–—-]\s)|\s+(?=\())\s*(</b>)?\s*')
 
 def vis(s):
     """Visible text of an HTML fragment, case kept."""
@@ -161,7 +171,8 @@ def _same_text(a, b):
 
 def split_why(h, choices, ans=None):
     """Split a samplex "Why not the others" paragraph into its per-choice parts.
-    Returns [{"letters": ["C", "D"], "html": "reason", "echo": "choice text the samplex repeated, or ''"}]
+    Returns [{"letters": ["C", "D"], "html": "reason", "echo": "choice text the samplex repeated, or ''",
+    "paren": True when written "A (choice) reason"}]
     or None when the paragraph cannot be split safely (the site then gets the paragraph as it is).
     Handles "A: reason. C, D: reason.", "A. Choice — reason.", "A (choice) reason" and named choices
     ("Spironolactone: reason."). An echo is only removed when it is the choice's own text; a different
@@ -188,13 +199,13 @@ def split_why(h, choices, ans=None):
         picked.append(c); used |= set(c[2])
     if not picked or vis(body[:picked[0][0]]).strip(): return _split_by_name(body, choices, ans)
     raw = [(ls, balance_b(body[e: picked[k + 1][0] if k + 1 < len(picked) else len(body)])) for k, (s, e, ls) in enumerate(picked)]
-    out, pend_l, pend_e = [], [], []
+    out, pend_l, pend_e, pend_p = [], [], [], False
     for ls, seg in raw:
         t = vis(seg)
         if not t: return None
         m_and = re.match(r'^(.*?)\s*(?:,|\band\b|\bor\b|&amp;|&)\s*$', seg, re.S)
         if m_and and len(ls) == 1 and len(vis(m_and.group(1))) <= 80:   # "B. Chloroform and C. carbon tetrachloride — shared reason"
-            pend_l += ls; pend_e.append(vis(m_and.group(1))); continue
+            pend_l += ls; pend_e.append(vis(m_and.group(1))); pend_p |= t.startswith('('); continue
         for mm in re.finditer(r'(?:^|\s)([' + allowed + r'])\.\s+(\S+)', t):       # a letter it could not place
             first = re.sub(r'\W', '', vis(choices['ABCDE'.index(mm.group(1))]).split(' ')[0].lower())
             if first and re.sub(r'\W', '', mm.group(2).lower()).startswith(first[:5]): return None
@@ -207,14 +218,19 @@ def split_why(h, choices, ans=None):
             echo, seg = mh.group(1), mh.group(2)
         elif len(ls) == 1 and pend_l and mh:                               # last of an "X and Y —" group: its echo is the head
             echo, seg = mh.group(1), mh.group(2)
+        paren = bool(mp) if not pend_l else pend_p
+        if pend_p and not (mp and echo == mp.group(1)): return None            # "A (…) and B (…) are": only when both name their choice
         echos = pend_e + [vis(echo)]
         letters = pend_l + ls
         if pend_l and not all(_same_text(e, vis(choices['ABCDE'.index(L)])) for e, L in zip(echos, letters)):
             # the samplex named the group its own way ("Ozone and SO2"): keep its words, drop nothing
+            if pend_p: return None
             seg = ' and '.join(echos[:-1]) + (' and ' if len(echos) > 1 else '') + echos[-1] + ' — ' + seg; echos = []
-        out.append({'letters': letters, 'html': balance_b(re.sub(r'^\s*[–—-]\s+', '', seg)), 'echo': ' · '.join(x for x in echos if x)})
-        pend_l, pend_e = [], []
+        out.append({'letters': letters, 'html': balance_b(re.sub(r'^\s*[–—-]\s+', '', seg)), 'echo': ' · '.join(x for x in echos if x), 'was_paren': paren})
+        pend_l, pend_e, pend_p = [], [], False
     if pend_l: return None
+    for o in out:                # "A (choice) is …": the reason reads straight on from the choice
+        o['paren'] = o.pop('was_paren')
     if ans and any(ans in o['letters'] for o in out): return None              # the key "explained" as wrong: not a why-not list
     return out
 
