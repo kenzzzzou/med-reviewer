@@ -59,23 +59,28 @@ def table_text(b):
 
 STOP = {'what','which','following','among','these','those','this','that','with','from','most','likely','does','will','have','there','their','your','about','into','were','been'}
 def norm(s): return re.sub(r'\W+', ' ', s.lower()).strip()
+SMALL = set('a an the of in is to for her his he she him was are be and or on at by it its as has had who you i so do did'.split())
 def diff_words(a, b):
     """Content words in one stem but not the other, ignoring a patient's name at the start of a vignette
-    ("Rosa, an 85-year-old…"), numbers and filler. Eponyms later in the stem (Tinel, Phalen) still count."""
+    ("Rosa, an 85-year-old…"), numbers and filler. Eponyms later in the stem (Tinel, Phalen) still count, and so do
+    short terms (IgM / IgA, HSV / VZV, hepatitis A / B)."""
     def toks(s):
-        out = set()
+        out, vignette = set(), _AGE.search(s.lower())
         for n, w in enumerate(re.findall(r"[A-Za-z][A-Za-z'-]*", s)):
-            if n < 2 and w[0].isupper() and not w.isupper(): continue
+            if vignette and n < 2 and w[0].isupper() and not w.isupper(): continue
             w = w.lower()
-            if len(w) >= 4 and w not in STOP: out.add(w)
+            if w not in STOP and w not in SMALL: out.add(w)
         return out
     return toks(a) ^ toks(b)
+_AGE = re.compile(r'\b\d+\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|days?|y)[\s/-]*(?:old|o)\b|\b\d+\s*/?\s*[fm]\b')
 def exact_repeat(A, B):
     """Safe to group without reading: different sets, no figures, the same choices, the same key, and stems
-    that differ only in names, numbers or filler words. Everything else is left for a human-quality read."""
+    that differ only in names, ages or filler words (never in a "not" or another number). Everything else is left for a human-quality read."""
     if A['set'] == B['set'] or A.get('images') or B.get('images'): return False
     if sorted(map(norm, A['ch'])) != sorted(map(norm, B['ch'])) or norm(A['anstext']) != norm(B['anstext']): return False
+    if [c.lower() for c in A['ch']] == ['true', 'false'] and norm(A['stem']) != norm(B['stem']): return False      # every statement has these choices
     if SequenceMatcher(None, norm(A['stem']), norm(B['stem'])).ratio() < 0.88: return False
+    if signs(_AGE.sub('', A['stem'].lower())) != signs(_AGE.sub('', B['stem'].lower())): return False
     return not diff_words(A['stem'], B['stem'])
 
 # ---- rationale structure (★ → rationale → why not the others → takeaway)

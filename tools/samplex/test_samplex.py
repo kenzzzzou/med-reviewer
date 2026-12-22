@@ -6,8 +6,8 @@ import json, os, re, shutil, subprocess, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); S = os.path.join(HERE, 'site')
 sys.dont_write_bytecode = True
 sys.path[:0] = [S, os.path.join(HERE, 'pool')]
-import textfix as TF
-from common import split_why, signs, has_fact
+import textfix as TF, house_style as HS
+from common import split_why, signs, has_fact, exact_repeat
 
 C = ['Alpha worm', 'Beta worm', 'Gamma worm', 'Delta worm']
 def unit(tags, stem, ch=C, ans='A', **k):
@@ -43,6 +43,28 @@ class Repeats(unittest.TestCase):
         p = split_why('<b>Why not the others: B (Beta worm)</b> causes itch. <b>C (Gamma worm)</b> makes toxin A (x). <b>D (Delta worm)</b> is rare.', C, 'A')
         self.assertEqual([x['letters'] for x in p], [['B'], ['C'], ['D']])
         self.assertEqual(p[0]['html'], 'causes itch.'); self.assertIn('toxin A (x)', p[1]['html'])
+
+
+class Reading(unittest.TestCase):
+    """table papers typed in unusual ways (MPPRC)"""
+    src = open(os.path.join(HERE, 'pool', 'extract_tables.py')).read(); ns = {'re': re}
+    exec(src[src.index('CH = re.compile'):src.index('def blocks_of')], ns)      # the script runs on import, so only its functions
+    def q(self, *lines): return [{'text': re.sub('<.*?>', '', x), 'html': x} for x in lines]
+    def test_choice_without_its_period(self):
+        self.assertEqual(self.ns['split_q'](self.q('Common x-ray finding?', 'A. Normal', 'B Atelectasis', 'C. Pneumonia'), {})[1], ['Normal', 'Atelectasis', 'Pneumonia'])
+        self.assertEqual(self.ns['split_q'](self.q('Which?', 'A. Lymphoma of', 'B cells', 'B. Leukemia', 'C. None'), {})[1], ['Lymphoma of B cells', 'Leukemia', 'None'])
+    def test_answer_typed_under_a_bold_question(self):
+        lines, ans = self.ns['answer_below'](self.q('<b>Which organ is the most</b>', '<b>frequent site?</b>', 'Liver'))
+        self.assertEqual((len(lines), ans), (2, 'Liver')); self.assertEqual(self.ns['answer_below'](self.q('Plain question?'))[1], '')
+    def test_not_is_never_grouped_automatically(self):
+        it = lambda s, q: {'set': s, 'ch': C, 'anstext': C[0], 'stem': 'Which statement about the treatment of tuberculosis in adults is ' + q}
+        self.assertTrue(exact_repeat(it('1', 'true'), it('2', 'true'))); self.assertFalse(exact_repeat(it('1', 'true'), it('2', 'not true')))
+    def test_another_drug_or_virus_is_never_grouped_automatically(self):
+        for a, b in (('IgM', 'IgA'), ('Hepatitis A', 'Hepatitis B'), ('Aspirin', 'Ibuprofen'), ('HSV', 'VZV')):
+            x, y = ({'set': s, 'ch': C, 'anstext': C[0], 'stem': w + ' is the main topic discussed in the lecture on adult patients'} for s, w in (('1', a), ('2', b)))
+            self.assertFalse(exact_repeat(x, y), (a, b))
+        x, y = ({'set': s, 'ch': C, 'anstext': C[0], 'stem': w + '-year-old, consulted for fever and cough of two weeks'} for s, w in (('1', 'Rosa, a 45'), ('2', 'Maria, a 60')))
+        self.assertTrue(exact_repeat(x, y))
 
 
 class Site(unittest.TestCase):
@@ -152,6 +174,17 @@ class Site(unittest.TestCase):
     def test_topic_7_is_07(self):
         self.load([unit(['B27-1'], 'Which worm?')], num='07'); self.emit(); self.load([unit(['B27-1'], 'Which worm?')], num='7')
         self.assertEqual(self.plan['topics'][0]['status'], 'existing')
+    def test_text_written_by_claude_is_marked(self):
+        w = lambda x, y, own: {'letters': [x], 'html': y, 'echo': '', 'written': own}
+        def why(b): u = unit(['B27-1'], 'Which worm?'); u['body'].append({'k': 'why', **b}); return re.sub('<.*?>', '', self.load([u])[0][4])
+        self.assertIn('says so. ✎ Claude', why({'raw': '', 'items': [w('B', 'is itchy.', True), w('C', 'is rare.', True)]}))
+        w3 = [w('B', 'is itchy.', True), w('C', 'is rare.', True), w('D', 'is big.', True)]
+        u = unit(['B27-1'], 'Which worm?', takeaway={'html': 'One <b>worm</b> <b>rule</b>.', 'written': True}); u['body'].append({'k': 'why', 'raw': '', 'items': w3})
+        r = self.load([u])[0]; self.assertEqual((r[4].count('✎ Claude'), HS.check(r)), (3, []))
+        plain = re.sub(r' <span[^>]*>✎ Claude</span>', '', HS.split(r[4])[0])                  # polished before the marks existed: not "older than the PDF"
+        self.load([u], {'B27-1': {'rx': plain, 'rx_src': HS.tokens(plain)}}); self.assertNotIn('polished rationale is older', self.out)
+        self.assertIn('Beta worm: Itchy. Gamma worm is rare. ✎ Claude', why({'raw': '', 'items': [w('B', 'itchy.', False), w('C', 'is rare.', True)]}))
+        self.assertIn('Not itchy. Gamma worm is rare. ✎ Claude', why({'raw': '<b>Why not the others:</b> Not itchy.', 'items': None, 'written_items': [w('C', 'is rare.', True)]}))
     def test_bad_bank_is_refused(self): self.load([unit(['B27-1'], 'Which worm?')], count=5)
     def test_doubtful_versions_keep_their_marks(self):
         v = {'tag': 'B27-2', 'stem': 'Other?', 'case': '', 'ans': 'B', 'anstext': 'Beta worm', 'same': False, 'warn': True, 'flags': ['claude_key'],

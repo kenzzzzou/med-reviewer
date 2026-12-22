@@ -8,7 +8,8 @@ tables or letters to rewrite in why-nots.
 What it does on top of copying the fields:
   * topics carry the user's lecture numbers from the bank (config "num"), so plan.py needs no --numbers;
   * "Why not the others" is rebuilt from its per-choice parts with each wrong choice named by its TEXT in bold
-    (choices shuffle on the site), joined in one rx-why paragraph; ✎ parts written for the bank are included;
+    (choices shuffle on the site), joined in one rx-why paragraph;
+  * text written for the bank (✎ in the PDF) is marked "✎ Claude", so nobody takes it for the samplex's;
   * ⚠ notes are their own rx-warn boxes, never table rows;
   * the ★ line gets its reason: a written ★ reason, else the first sentence of the first bullet (moved, not reworded);
   * images are written to OUT/imgs/ as JPEG.
@@ -73,12 +74,13 @@ def choice_label(u, letters):
         names.append('<b>%s</b>' % html.escape(strip_end(u['choices'][i])) if i < len(u['choices']) else x)
     return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
 
+MINE = ' <span style="font-size:12px;color:var(--muted)">✎ Claude</span>'
 def why_html(u, b, locked):
     """one rx-why paragraph; the wrong choices by their text (or by letter when the site keeps the order)"""
     if b['items'] is None:      # could not be split safely: the samplex paragraph, letters rewritten later by build_banks
-        extra = ' '.join(f'{choice_label(u, p["letters"])}: {p["html"]}' for p in b.get('written_items', []))
+        extra = why_html(u, {'items': b['written_items']}, locked)[0].split('</b> ', 1)[1] if b.get('written_items') else ''
         return b['raw'] + (' ' + extra if extra else ''), False
-    segs = []
+    segs, whole = [], all(p.get('written') for p in b['items'])      # all of it written: one mark at the end
     for p in b['items']:
         lab = choice_label(u, p['letters']) if not locked else ', '.join(f'<b>{x}</b>' for x in p['letters'])
         t = p['html'].strip()
@@ -90,11 +92,11 @@ def why_html(u, b, locked):
             elif locked: names = [f'{" and ".join(p["letters"])} ({names[0]})']
             lab = ' and '.join(f'<b>{n[:1].upper() + n[1:]}</b>' for n in names)
         if p.get('paren') or p.get('written') and re.match(r'[a-z]', t):          # reads on from the choice: "<b>Choice</b> is …"
-            segs.append(f'{lab} {t}' + ('' if re.search(r'[.!?)”"]$', vis(t)) else '.')); continue
+            segs.append(f'{lab} {t}' + ('' if re.search(r'[.!?)”"]$', vis(t)) else '.') + (MINE if p.get('written') and not whole else '')); continue
         t = t[0].upper() + t[1:] if t and t[0].islower() and not re.match(r'(e\.g\.|i\.e\.|vs\b|pH|mg|mL)', t) else t
         if t and not re.search(r'[.!?)”"]$', vis(t)): t += '.'
-        segs.append(f'{lab}: {t}')
-    return '<b>Why not the others:</b> ' + ' '.join(segs), True
+        segs.append(f'{lab}: {t}' + (MINE if p.get('written') and not whole else ''))
+    return '<b>Why not the others:</b> ' + ' '.join(segs) + (MINE if whole else ''), True
 
 def is_locked(u):
     if [c.lower() for c in u['choices']] == ['true', 'false']: return True
@@ -112,8 +114,8 @@ for u in D['units']:
     if st['html']:
         bold = re.match(r'\s*<b>(.*?)</b>\s*(.*)$', st['html'], re.S)
         star_ans, reason = (strip_end(bold.group(1)), bold.group(2).strip(' .—–-')) if bold else (strip_end(vis(st['html'])), '')
-        if st.get('reason') and len(vis(reason)) < 15: reason = st['reason']      # written for the bank (bare samplex ★)
-    else: star_ans, reason = strip_end(st['answer']), st['reason']
+        if st.get('reason') and len(vis(reason)) < 15: reason = st['reason'] + MINE      # written for the bank (bare samplex ★)
+    else: star_ans, reason = strip_end(st['answer']), st['reason'] + (MINE if st.get('written') and st['reason'] else '')
     if not tf and u['choices'] and not re.fullmatch(r'[A-H]', u['anstext'].strip()):   # the answer as the choice reads
         star_ans = html.escape(strip_end(u['anstext']))
     if st.get('written') and st['reason']: stats['star_reason_written'] += 1
@@ -142,7 +144,7 @@ for u in D['units']:
             if tf: blocks.append({'k': 'p', 'h': b['raw'] or ''}); continue
             h, named = why_html(u, b, locked); stats['why_named' if named else 'why_raw'] += 1
             blocks.append({'k': 'why', 'h': h})
-    if u['takeaway']: blocks.append({'k': 'pearl', 'h': f'<i>{u["takeaway"]["html"]}</i>'})
+    if u['takeaway']: blocks.append({'k': 'pearl', 'h': f'<i>{u["takeaway"]["html"]}</i>' + (MINE if u['takeaway'].get('written') else '')})
     also = []
     for v in u['also']:
         vb = []

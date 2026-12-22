@@ -256,16 +256,27 @@ CH = re.compile(r'^([A-Ha-h])\s*[.)]\s*(.*)$')
 
 def split_q(qlines, sec):
     stem, ch, related = [], [], False
-    for l in qlines:
+    texts = [l['text'].strip() for l in qlines]
+    for i, l in enumerate(qlines):
         t = l['text'].strip()
         if re.match(r'^Related questions', t, re.I): related = True
         if related: continue
         m = CH.match(t)
+        if not m and ch and len(ch) < 7:      # "B Atelectasis": the period is missing; no "B." comes later, but a "C." does
+            here, after = 'ABCDEFGH'[len(ch)], 'ABCDEFGH'[len(ch) + 1]
+            if re.match(here + r'\s+\S', t) and not any(re.match(here + r'\s*[.)]', x) for x in texts[i + 1:]) and any(re.match(after + r'\s*[.)]', x) for x in texts[i + 1:]): m = re.match(r'(\w)\s+(.*)$', t)
         if m and (ch or stem) and not (ch == [] and len(m.group(2)) > 0 and m.group(1).lower() not in 'ae'):
             ch.append(m.group(2)); continue
         if ch: ch[-1] += ' ' + t
         else: stem.append(t)
     return ' '.join(stem).strip(), [c.strip() for c in ch]
+
+def answer_below(qlines):
+    """section setting "answer_below_stem": the question is bold and its answer is typed under it in plain text.
+    Returns (question lines, answer text), or (all lines, '') when the cell is not built that way."""
+    k = len(qlines)
+    while k and '<b>' not in qlines[k - 1]['html']: k -= 1
+    return (qlines[:k], ' '.join(l['text'].strip() for l in qlines[k:]).strip()) if k else (qlines, '')
 
 def blocks_of(item):
     out, dropped = [], []
@@ -309,9 +320,11 @@ for sec in SECS:
     raw = parse(sec, rows)
     res = []
     for it in raw:
+        below = ''
+        if sec.get('answer_below_stem'): it['q'], below = answer_below(it['q'])
         stem, ch = split_q(it['q'], sec)
         a_txt = ' '.join(l['text'] for l in it['a']).strip()
-        at_txt = ' '.join(l['text'] for l in it['at']).strip()
+        at_txt = ' '.join(l['text'] for l in it['at']).strip() or below
         ans = ''
         tok = [t for t in a_txt.replace('.', ' ').split() if re.fullmatch(r'[A-Ea-e]', t)]
         if tok: ans = tok[0].upper()
@@ -352,3 +365,5 @@ for sec in SECS:
     dup = sorted({n for n in nums if nums.count(n) > 1})
     print(f"{sec['sec']}: {len(res)} items, nums {min(nums) if nums else '-'}..{max(nums) if nums else '-'} gaps {gaps[:20]} dups {dup[:20]} "
           f"noans {[x['n'] for x in res if not x['ans'] and not x['anstext']][:15]} nochoice {len([x for x in res if not x['ch']])}")
+    glued = [x['n'] for x in res if not x['ch'] and not x['ans'] and not x['anstext'] and re.search(r'\?\s+\S', x['stem'])]
+    if glued: print(f'   {glued}: text after the question mark and no choices or key — look at the page. If the answer is typed under a bold question, set "answer_below_stem": true')
