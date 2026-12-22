@@ -306,8 +306,22 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .qnum{font-weight:600;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
   .qnum .of{font-size:13.5px;color:var(--muted);font-weight:500}
-  .qcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-top:14px;animation:pop .25s ease}
-  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .qcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-top:14px}
+  /* motion: short, only after a tap, and never on the question while you read it (see moveCard) */
+  @keyframes fadein{from{opacity:0}}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}}
+  @keyframes slide{from{opacity:0;transform:translateX(var(--mx))}}
+  @keyframes optin{from{background:var(--card);border-color:var(--border)}}
+  @keyframes ring{from{stroke-dashoffset:326.73}}
+  @keyframes fill{from{width:0}}
+  .mv-in{animation:pop .2s ease-out}
+  .mv-next{--mx:14px;animation:slide .18s ease-out}.mv-prev{--mx:-14px;animation:slide .18s ease-out}
+  .mv-ans :is(.opt.correct,.opt.wrong){animation:optin .2s ease-out}
+  .mv-ans .explain{animation:fadein .25s ease-out}
+  details[open]>:not(summary){animation:fadein .18s ease-out}
+  .overlay:not([hidden]){animation:fadein .15s ease-out}.overlay:not([hidden])>.modal{animation:pop .2s ease-out}
+  .just-done .ringwrap circle+circle{animation:ring .7s ease-out}.just-done .bfill{animation:fill .7s ease-out}
+  .btn:active:not(:disabled),.btn-flag:active,.opt:active:not(:disabled),.rate-b:active,.seg-b:active{transform:scale(.98)}
   .qtext{font-size:18.5px;font-weight:600;margin:12px 0 20px;line-height:1.5}
   .opts{display:grid;gap:10px}
   .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;border:2px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-size:15.5px;font-family:inherit;color:var(--ink);transition:.15s;line-height:1.45}
@@ -781,7 +795,9 @@
   /* accessibility */
   :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
   .opt:focus-visible,.btn:focus-visible{outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+  html.calm *,html.calm *::before,html.calm *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  html.calm :is(.btn,.btn-flag,.opt,.rate-b,.seg-b):active{transform:none!important}
+  @media (prefers-reduced-motion:reduce){:is(.btn,.btn-flag,.opt,.rate-b,.seg-b):active{transform:none!important}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
   /* progress page, question search, sparkline */
   .spark{color:var(--blue);vertical-align:middle}
@@ -3390,7 +3406,7 @@ function closeAsk(){
   ASKP.open=false;p.classList.remove("on");document.body.classList.remove("askp-open");
   document.getElementById("askScrim").hidden=true;
   const done=()=>{if(!ASKP.open)p.hidden=true;};
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)done();else setTimeout(done,220);
+  if(calm())done();else setTimeout(done,220);
   updateAskFab();const f=document.getElementById("askFab");if(f&&!f.hidden)try{f.focus({preventScroll:true})}catch(e){}
 }
 function updateAskFab(){
@@ -4530,7 +4546,7 @@ function applyPrefs(){
   const p=getPrefs(),r=document.documentElement;
   if(PALS[p.pal]&&p.pal!=="blue")r.dataset.pal=p.pal;else delete r.dataset.pal;
   r.dataset.fs=String([0,1,2].includes(p.fs)?p.fs:0);
-  r.classList.toggle("hide-tt",!!p.hideTimer);r.classList.toggle("no-keys",!!p.noKeys);
+  r.classList.toggle("hide-tt",!!p.hideTimer);r.classList.toggle("no-keys",!!p.noKeys);r.classList.toggle("calm",!!p.calm);
 }
 function prefsHTML(){
   const p=getPrefs(),fs=[0,1,2].includes(p.fs)?p.fs:0;
@@ -4540,6 +4556,7 @@ function prefsHTML(){
     <div class="pref-row"><span>Question text size</span><div class="seg" id="prefFs">${["Normal","Large","Larger"].map((l,i)=>`<button class="seg-b${fs===i?" on":""}" data-fs="${i}" aria-pressed="${fs===i}">${l}</button>`).join("")}</div></div>
     <label class="sw pref-row"><input type="checkbox" id="prefHideT" ${p.hideTimer?"checked":""}> Hide the timer and running score in Tutor mode</label>
     <label class="sw pref-row"><input type="checkbox" id="prefThink" ${p.think?"checked":""}> Think first: hide choices until I tap</label>
+    <label class="sw pref-row"><input type="checkbox" id="prefMove" ${p.calm?"":"checked"}> Small animations</label>
     <label class="sw pref-row"><input type="checkbox" id="prefKeys" ${p.noKeys?"":"checked"}> Keyboard shortcuts (1–4, A–D, N, P, F, G…)</label>
   </div>`;
 }
@@ -4548,6 +4565,7 @@ function bindPrefs(){
   const ht=document.getElementById("prefHideT");if(ht)ht.onchange=()=>setPref("hideTimer",ht.checked);
   const tf=document.getElementById("prefThink");if(tf)tf.onchange=()=>setPref("think",tf.checked);
   document.querySelectorAll("[data-pal]").forEach(b=>{if(b.tagName==="BUTTON")b.onclick=()=>{setPref("pal",b.dataset.pal);document.querySelectorAll("button[data-pal]").forEach(x=>x.setAttribute("aria-pressed",x===b));};});
+  const mo=document.getElementById("prefMove");if(mo)mo.onchange=()=>setPref("calm",!mo.checked);
   const kb=document.getElementById("prefKeys");if(kb)kb.onchange=()=>setPref("noKeys",!kb.checked);
 }
 applyPrefs();
@@ -5062,7 +5080,20 @@ function idSubmit(){
   if(E.mode==="tutor")scrollToExplain();
   else showToast("💾 Answer saved");
 }
-function idShowClue(){E.clue[E.cur]=true;saveAtt();renderExam();const o=document.getElementById("opts");if(o)o.scrollIntoView({block:"nearest",behavior:"smooth"});}
+function idShowClue(){E.clue[E.cur]=true;saveAtt();renderExam();const o=document.getElementById("opts");if(o)o.scrollIntoView({block:"nearest",behavior:calm()?"auto":"smooth"});}
+const calm=()=>!!getPrefs().calm||!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);   /* Settings switch, or the device's own setting */
+let MV={};
+function moveCard(set,at,answered){   /* the card moves only for a new question; answering fades in just the result; Mark, Guessed and cross-out move nothing */
+  const c=app.querySelector(".qcard"),o=MV;MV={set,at,answered};if(!c)return;
+  const m=o.set!==set?"mv-in":at>o.at?"mv-next":at<o.at?"mv-prev":answered&&!o.answered?"mv-ans":"";
+  if(m)c.classList.add(m);
+}
+function finishMotion(pct){   /* once, right after finishing: the ring fills and the score counts up */
+  const c=app.querySelector(".rescard"),t=c&&c.querySelector(".ringwrap text");if(!t||calm())return;
+  c.classList.add("just-done");const t0=performance.now(),end=()=>{t.textContent=pct+"%";};
+  const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/700));if(k<1){t.textContent=Math.round(pct*(1-(1-k)**3))+"%";requestAnimationFrame(step);}else end();};
+  requestAnimationFrame(step);setTimeout(end,900);   /* the real score even if the tab was hidden */
+}
 function scrollToExplain(){
   const ex=document.getElementById("explainBox");if(!ex)return;
   const tb=document.getElementById("topbar");
@@ -5075,7 +5106,7 @@ function scrollToExplain(){
   if(exTop-t>window.innerHeight*0.7)t=Math.min(exTop-(topbarH+16),exTop-Math.round(window.innerHeight*0.7));
   const targetPos=Math.max(window.pageYOffset,t);
   if(targetPos-window.pageYOffset<8)return;
-  window.scrollTo({top:targetPos,behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")});
+  window.scrollTo({top:targetPos,behavior:calm()?"auto":"smooth"});
 }
 
 /* 🤔 Think first (Settings): the choices stay hidden until you ask for them */
@@ -5209,6 +5240,7 @@ function renderExam(){
   a11yOpts();
   updateProgress();
   syncThemeBtns();
+  moveCard("e-"+E.id,E.cur,answeredQ);
   INK.mountExam();
   /* the page was redrawn: put the keyboard back (new question → its text, just answered → the explanation, else the same button) */
   const ft=RX_AT!==at?app.querySelector(".qtext"):(keep&&app.querySelector(keep+":not(:disabled)"))||document.getElementById("explainBox");
@@ -5351,7 +5383,7 @@ function doSubmit(){
   recordResults();
   if(!E.isMissedRun)saveLast();   /* a missed-only drill must not replace the full exam's "Last result" */
   setReviewURL(E.id,true);
-  renderResults();window.scrollTo({top:0});
+  renderResults();finishMotion(E.last.pct);window.scrollTo({top:0});
 }
 function renderResults(){
   app.classList.toggle("wide-t",!!(E&&E.items&&E.items.some(x=>x.tbl)));
@@ -6102,6 +6134,7 @@ function renderAnkiCard(){
     }
   }
   syncThemeBtns();
+  moveCard("a-"+weakKey(cur.ref)+"|"+ANKI.done,0,answered);
   INK.mountAnki();
 }
 function ankiShowResult(){renderAnkiCard();scrollToExplain();const r=app.querySelector(".rate-b.rec")||app.querySelector(".rate-b.again");if(r&&window.matchMedia&&matchMedia("(pointer:fine)").matches)try{r.focus({preventScroll:true})}catch(e){}}
