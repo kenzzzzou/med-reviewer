@@ -7,7 +7,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.pat
 sys.dont_write_bytecode = True
 sys.path[:0] = [S, os.path.join(HERE, 'pool')]
 import textfix as TF, house_style as HS
-from common import split_why, signs, has_fact, exact_repeat
+from common import split_why, signs, has_fact, exact_repeat, same_papers, squash
+import receipt, corrections, trans_check, site_receipt, second_read
 
 C = ['Alpha worm', 'Beta worm', 'Gamma worm', 'Delta worm']
 def unit(tags, stem, ch=C, ans='A', **k):
@@ -48,7 +49,7 @@ class Repeats(unittest.TestCase):
 class Reading(unittest.TestCase):
     """table papers typed in unusual ways (MPPRC)"""
     src = open(os.path.join(HERE, 'pool', 'extract_tables.py')).read(); ns = {'re': re}
-    exec(src[src.index('CH = re.compile'):src.index('def blocks_of')], ns)      # the script runs on import, so only its functions
+    exec(src[src.index('NUMQ = '):src.index('CH = re.compile')] + src[src.index('CH = re.compile'):src.index('def blocks_of')], ns)      # the script runs on import, so only its functions
     def q(self, *lines): return [{'text': re.sub('<.*?>', '', x), 'html': x} for x in lines]
     def test_choice_without_its_period(self):
         self.assertEqual(self.ns['split_q'](self.q('Common x-ray finding?', 'A. Normal', 'B Atelectasis', 'C. Pneumonia'), {})[1], ['Normal', 'Atelectasis', 'Pneumonia'])
@@ -56,6 +57,12 @@ class Reading(unittest.TestCase):
     def test_answer_typed_under_a_bold_question(self):
         lines, ans = self.ns['answer_below'](self.q('<b>Which organ is the most</b>', '<b>frequent site?</b>', 'Liver'))
         self.assertEqual((len(lines), ans), (2, 'Liver')); self.assertEqual(self.ns['answer_below'](self.q('Plain question?'))[1], '')
+    def test_instruction_row_keeps_its_question(self):
+        rows = lambda gap: [{'page': 1, 'lines': {'num': self.q('6'), 'a': self.q('B'), 'q': [dict(l, top=t) for l, t in zip(self.q('For numbers 6 to 10. Answer A if the', 'statement is TRUE.', 'Directness never matters.'), (0, 10, 20 + gap))]},
+                             'full': self.q('For numbers 6 to 10. Answer A if the'), 'tables': [], 'images': []}]
+        got = self.ns['parse']({'sec': 'A'}, rows(12))[0]
+        self.assertEqual((got['n'], [l['text'] for l in got['q']], got['case']['text']), (6, ['Directness never matters.'], 'For numbers 6 to 10. Answer A if the statement is TRUE.'))
+        self.assertEqual(len(self.ns['parse']({'sec': 'A'}, rows(0))[0]['q']), 3)            # not separable: nothing is dropped
     def test_not_is_never_grouped_automatically(self):
         it = lambda s, q: {'set': s, 'ch': C, 'anstext': C[0], 'stem': 'Which statement about the treatment of tuberculosis in adults is ' + q}
         self.assertTrue(exact_repeat(it('1', 'true'), it('2', 'true'))); self.assertFalse(exact_repeat(it('1', 'true'), it('2', 'not true')))
@@ -65,6 +72,63 @@ class Reading(unittest.TestCase):
             self.assertFalse(exact_repeat(x, y), (a, b))
         x, y = ({'set': s, 'ch': C, 'anstext': C[0], 'stem': w + '-year-old, consulted for fever and cough of two weeks'} for s, w in (('1', 'Rosa, a 45'), ('2', 'Maria, a 60')))
         self.assertTrue(exact_repeat(x, y))
+
+
+class Safeguards(unittest.TestCase):
+    """each check must fail when the thing it guards against happens"""
+    foot = lambda self, *t: f'Asked in {len(t)} sets: {" · ".join(t)}</span>'
+    def it(self, tag, n, stem=None, ans='A'):
+        return {'id': f'{tag}-{n}', 'tag': tag, 'set': tag, 'n': n, 'stem': stem or f'Question {n} about organ{n} and disease{n} in adults?', 'ch': [f'{c} {n}' for c in C],
+                'ans': ans, 'anstext': f'{C["ABCD".index(ans)]} {n}', 'blocks': [{'k': 'star', 't': '<b>Alpha</b>'}], 'topic': 1}
+    def test_one_paper_in_two_files_is_noticed(self):
+        a, b, c = ([self.it(t, n) for n in r] for t, r in (('B28', range(1, 21)), ('S28', range(11, 21)), ('B27', range(18, 40))))
+        cfg = {'_tag': {x: x for x in ('B28', 'S28', 'B27')}}
+        paper, bad, _ = same_papers(cfg, a + b + c); self.assertEqual(len(bad), 1); self.assertIn('B28 and S28', bad[0])      # B27 shares 3: a real repeat
+        paper, bad, copies = same_papers({**cfg, 'same_paper': [['S28', 'B28']]}, a + b + c)
+        self.assertEqual((bad, paper['S28'], paper['B27'], len(copies)), ([], 'B28', 'B27', 10))
+        self.assertEqual(same_papers({**cfg, 'different_papers': [['B28', 'S28']]}, a + b)[1], [])
+    def test_receipt_names_every_lost_question(self):
+        items = [self.it('B28', n) for n in (1, 2, 3)]; units = [{'members': [i['id']]} for i in items]; site = {'units': [{'tags': [i['id']]} for i in items]}
+        cfg = {'sets': [{'key': 'B28'}]}; log = [{**i, 'pdf': 'x.pdf', 'page': 1, 'fate': 'pooled'} for i in items]
+        bad = lambda l=log, i=items, u=units, s=site, c=cfg: ' '.join(receipt.receipt(c, l, i, u, s)[1])
+        self.assertEqual(bad(), '')
+        self.assertIn('numbers [2]', bad([log[0], log[2]], [items[0], items[2]], [units[0], units[2]], {'units': [site['units'][0], site['units'][2]]}))
+        self.assertEqual(bad([log[0], log[2]], [items[0], items[2]], [units[0], units[2]], {'units': [site['units'][0], site['units'][2]]}, {**cfg, 'known_gaps': {'B28': [2]}}), '')
+        self.assertIn('LOST, no topic: B28-2', bad([log[0], {**log[1], 'fate': 'no topic'}, log[2]]))
+        self.assertIn("B28-2: no answer, but the paper prints 'C'", bad([log[0], {**log[1], 'key': 'C'}, log[2]], [items[0], {**items[1], 'ans': '', 'anstext': ''}, items[2]]))
+        self.assertIn('LOST, not in items.json: B28-3', bad(i=items[:2])); self.assertIn('B28-3: in 0 questions of the bank', bad(u=units[:2])); self.assertIn('B28-1: in 0 questions of the site file', bad(s={'units': site['units'][1:]}))
+    def test_second_reading_finds_wrong_keys_and_lost_lines(self):
+        i = [{**self.it('B28', n), 'a_raw': 'A', 'pages': [1], 'case': None} for n in (1, 2)]
+        lines = [l for x in i for l in (x['stem'], *(f'{c}. {t}' for c, t in zip('ABCD', x['ch'])))]
+        bad = lambda l=lines, k=('A', 'A'), skip=(): second_read.compare('S', {1: (l, list(k))}, i, skip)
+        self.assertEqual(bad(), []); self.assertIn('first differ around question 2 (page 1)', bad(k=('A', 'B'))[0]); self.assertEqual(len(bad(k=('A',))), 1)
+        self.assertIn('Epsilon worm', bad(lines + ['E. Epsilon worm'])[0]); self.assertEqual(bad(lines + ['SECTION HEADING'], skip=['^SECTION']), [])
+        self.assertEqual(bad(lines + ['Match the worm to its host'], skip=[])[0][:20], 'S p.1: not in any qu')
+        fixed = second_read.compare('S', {1: (lines + ['Match the worm to its host'], ['A', 'A'])}, i, (), [{**i[0], 'case': '<b>Match the worm</b> to its host.'}]); self.assertEqual(fixed, [])     # repaired by hand
+    def test_unread_pages_and_files_are_named(self):
+        with tempfile.TemporaryDirectory() as d:
+            for f in ('a.pdf', 'b.pdf', 'trans.pdf'): open(f'{d}/{f}', 'w').close()
+            cfg = {'_base': d, 'out_pdf': d + '/out/x.pdf', 'sections': [{'pdf': 'a.pdf', 'pages': [2, 5]}], 'trans': {'1': ['trans.pdf']}}
+            bad = receipt.unread(cfg, lambda p: 8); self.assertEqual(len(bad), 2); self.assertIn('[1, 6, 7, 8]', bad[0]); self.assertIn('b.pdf', bad[1])
+            self.assertEqual(receipt.unread({**cfg, 'skipped_pages': {'a.pdf': [[1, 1], [6, 8]]}, 'skipped_files': ['b.pdf']}, lambda p: 8), [])
+    def test_several_answers_in_one_row(self):
+        i = {**self.it('B28', 1), 'ch': ['True', 'False', 'True', 'False']}; row = {**i, 'pdf': 'x', 'page': 1, 'fate': 'pooled', 'key': 'A B'}
+        bad = lambda r, its=[i]: receipt.receipt({'sets': [{'key': 'B28'}]}, r, its, [{'members': [x['id']]} for x in its], {'units': [{'tags': [x['id']]} for x in its]})[1]
+        self.assertIn('2 answers in this row', bad([row])[0]); self.assertEqual(bad([{**row, 'pair': True}]), [])
+        j = {**i, 'id': 'B28-1.2', 'n': 1.2}; self.assertEqual(bad([{**row, 'key': 'A'}, {**row, **j, 'key': 'B'}], [i, j]), [])      # the last question, split
+    def test_correction_goes_back_into_the_bank(self):
+        i = self.it('B27', 1); row = ['L', i['stem'], [i['ch'][2], *i['ch'][:2], i['ch'][3]], 0, self.foot('B27-1')]      # the site has another order
+        done, left, _ = corrections.correct([i], {'B27-1': {'ans': 'A', 'ans_text': 'Gamma worm 1'}}, [row])
+        self.assertEqual((i['ans'], i['anstext'], i['printed']['ans'], left), ('C', 'Gamma worm 1', 'A', [])); self.assertIn('key was A', i['corrected']); self.assertIn('own key', i['blocks'][1]['t'])
+        self.assertEqual(corrections.correct([i], {'B27-1': {'ans': 'A'}}, [row])[0], [])                # a second time changes nothing
+        other = self.it('B27', 1, 'A different question that happens to carry the same tag here?')
+        self.assertEqual((len(corrections.correct([other], {'B27-1': {'ans': 'A'}}, [row])[1]), other['ans']), (1, 'A'))
+        x = self.it('B27', 1); row = ['L', x['stem'], ['Q', 'R', 'S', 'T'], 0, self.foot('B27-1')]
+        self.assertEqual(len(corrections.correct([x], {'B27-1': {'choices': {'B': 'R'}}}, [row])[1]), 1); self.assertEqual(x['ch'], self.it('B27', 1)['ch'])
+    def test_trans_verdicts_need_words_that_are_there(self):
+        text = {'t.pdf p.2': squash('The most common site is the left atrium.')}; v = {'key': 'LV', 'verdict': 'contradicts', 'where': 't.pdf p.2', 'quote': 'common site is the left atrium', 'says': 'left atrium'}
+        bad = lambda **k: len(trans_check.problems([('B1-1', 'LV')], {'B1-1': {**v, **k}}, text)[0])
+        self.assertEqual([bad(), bad(quote='common site is the right atrium'), bad(where='t.pdf p.3'), bad(quote=''), bad(verdict=''), bad(key='RA'), bad(says='')], [0, 1, 1, 1, 1, 1, 1])
 
 
 class Site(unittest.TestCase):
@@ -100,6 +164,25 @@ class Site(unittest.TestCase):
         rows = self.load([unit(['B28-9', 'B27-1'], 'Which worm?', new, 'B')])
         self.assertEqual(self.key(rows), 'Gamma worm'); self.assertIn('Reported.', rows[0][4])
         self.assertEqual(list(self.b['fixes']), ['B28-9'])
+    def test_choice_fix_already_in_the_bank(self):
+        """corrections.py put it there: the load goes on, and the samplex's own choice stays on record"""
+        self.load([unit(['B27-1'], 'Which worm?')], {'B27-1': {'choices': {'D': 'Epsilon worm'}}}); self.emit(); f = self.b['fixes']
+        rows = self.load([unit(['B27-1'], 'Which worm?', [*C[:3], 'Epsilon worm'])])
+        self.assertEqual(rows[0][2][3], 'Epsilon worm'); self.assertEqual(self.b['fixes'], f); self.assertEqual(f['B27-1']['choices_src'], {'D': 'Delta worm'})
+    def test_new_warning_shows_on_a_polished_question(self):
+        w = {'kind': 'warn', 'html': '⚠ Your trans disagrees with this key: beta worm.'}
+        r = self.load([unit(['B27-1'], 'Which worm?', note=w)], {'B27-1': {'rx': '<p>polished</p>'}})[0][4]
+        self.assertEqual(r.count('Your trans disagrees'), 1); self.assertIn('polished', r)
+        self.assertEqual(self.load([unit(['B27-1'], 'Which worm?', note=w)], {'B27-1': {'rx': f'<p>{w["html"]}</p>'}})[0][4].count('Your trans disagrees'), 1)
+    def test_site_receipt_catches_each_fault(self):
+        us = [unit(['B28-9', 'B27-1'], 'Which worm?', note={'kind': 'warn', 'html': '⚠ Check it.'}), unit(['B28-2'], 'New one?')]; self.load(us); self.emit()
+        D = json.load(open(self.d + '/b.json')); t = self.plan['topics'][0]; banks = {t['const_hy']: self.b['banks'][t['const_hy']], t['const_once']: self.b['banks'][t['const_once']]}
+        bad = lambda b, f={}: ' '.join(site_receipt.compare(D, self.plan, b, f)[0])
+        def broken(f): b = json.loads(json.dumps(banks)); f(b[t['const_hy']], b[t['const_once']]); return bad(b)
+        self.assertEqual(bad(banks), ''); self.run_('site_receipt.py', self.d + '/b.json', self.d + '/plan.json', self.site)
+        self.assertIn('NOT ON THE SITE', broken(lambda h, o: o.clear())); self.assertIn('2 times', broken(lambda h, o: o.append(o[0])))
+        self.assertIn('answer on the site “Beta worm”', broken(lambda h, o: o[0].__setitem__(3, 1))); self.assertIn('⚠', broken(lambda h, o: h[0].__setitem__(4, h[0][4].replace('⚠', ''))))
+        self.assertIn('Exam 2', broken(lambda h, o: o.append(h.pop()))); self.assertIn('lists', broken(lambda h, o: h[0].__setitem__(4, h[0][4].replace(' · B27-1', ''))))
     def test_letter_only_fix_uses_the_site_row(self):
         self.load([unit(['B27-1'], 'Which worm?')], {'B27-1': {'ans': 'C'}}); self.emit()
         f = next(f'{self.site}/samplex-fixes/{x}' for x in os.listdir(self.site + '/samplex-fixes')); json.dump({'B27-1': {'ans': 'C'}}, open(f, 'w'))

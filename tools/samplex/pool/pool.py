@@ -28,8 +28,9 @@ Writes <work>/items.json (in-scope items) and <work>/pool_review.txt: every item
 heading, with topic and how it was decided — read it all and add overrides.
 """
 import json, re, os, collections, html
+import corrections
 from difflib import SequenceMatcher
-from common import load_config, wpath, load_json, dump_json
+from common import load_config, wpath, load_json, dump_json, same_question
 
 cfg = load_config()
 W = cfg['work_dir']
@@ -37,7 +38,7 @@ TAG = {s['key']: s['tag'] for s in cfg['sets']}
 def raw(sec): return load_json(wpath(cfg, f'raw_{sec}.json'), [])
 def sim(a, b): return SequenceMatcher(None, a.lower()[:150], b.lower()[:150]).ratio()
 
-pool = []
+pool, relisted = [], []
 for src in cfg.get('sections', []) + cfg.get('list_sources', []):
     d = raw(src['sec'])
     if src.get('relisted'):
@@ -47,6 +48,8 @@ for src in cfg.get('sections', []) + cfg.get('list_sources', []):
             cur.append(it)
         runs.append(cur)
         full = max(runs, key=len); other = [it for r in runs if r is not full for it in r]
+        for g in other:      # a copy the paper itself does not hold is a question of its own: never dropped silently
+            relisted.append(dict(g, set=src.get('set'), pdf=src['pdf'], fate='relisted' if any(same_question(g['stem'], it['stem']) for it in full) else 're-listed but not in the paper'))
         merged = []
         for it in full:
             it = dict(it, heading='')
@@ -153,6 +156,9 @@ for it in pool:
     c = it.get('case') or {}
     if not it['ch'] and (TF_AUTO.match(it['stem']) or re.search(r'true or false|statement is true', c.get('text', ''), re.I)):
         it['ch'] = list(TYPES['tf']); i = 'AB'.find(it['ans']); it['anstext'] = it['ch'][i] if 0 <= i < 2 else ''
+    opts = re.split(r'\s(?=[A-H]\.\s)', c.get('text', ''))[1:]      # a matching set: its options are printed once, in the instruction
+    if not it['ch'] and len(opts) > 1 and [o[0] for o in opts] == list('ABCDEFGH'[:len(opts)]):
+        it['ch'] = [o[2:].strip() for o in opts]; i = 'ABCDEFGH'.find(it['ans'] or '?'); it['anstext'] = it['ch'][i] if 0 <= i < len(opts) else ''
 BSTRIP = [re.compile(r) for r in cfg.get('block_strip', [])]
 STEM_STRIP = [re.compile(r, re.I) for r in cfg.get('stem_strip', [])]
 FIXES = cfg.get('text_fixes', [])
@@ -272,7 +278,11 @@ for it in sorted(pool, key=lambda it: ([s['key'] for s in cfg['sets']].index(it[
     if iid in ck: ans = ck[iid]; flags.append('claude_key')
     anstext = ch['ABCDE'.index(ans)] if ans and ch and 'ABCDE'.index(ans) < len(ch) else fx(it['anstext'])
     if not ch: ans = ''
-    if len(ch) > 5 or len(ch) == 1 or (ch and not ans): warn.append(f'{iid}: {len(ch)} choices, key {ans!r}')
+    printed = (it.get('a_raw') or '').strip()
+    many = re.findall(r'\b[A-H]\b', printed)
+    if len(many) > 1: warn.append(f'{iid}: the paper prints {len(many)} keys in this row ({" ".join(many)}), only {ans!r} was used: split it into its questions with patch_items.json')
+    if len(ch) > 5 or len(ch) == 1 or (ch and not ans) or not (ans or anstext):
+        warn.append(f'{iid}: {len(ch)} choices, key {ans!r}' + (f' — the paper prints {printed!r}: give the question its choices ("item_groups", type "match") or patch it' if printed and not ans else ''))
     blocks = []
     src_blocks = it['blocks']
     for k, b in enumerate(src_blocks):   # instruction for the NEXT range of items leaked into this rationale: cut it and what follows
@@ -299,9 +309,13 @@ for it in sorted(pool, key=lambda it: ([s['key'] for s in cfg['sets']].index(it[
                   'anstext': anstext, 'topic': it['topic'], 'blocks': blocks, 'images': it.get('images', []), 'star': anstext,
                   'why': '', 'pearl': '', 'flags': flags, **({'why_letters': why_letters} if why_letters is not None else {}), 'refs': it.get('refs', []),
                   'pdf': it.get('pdf'), 'page': (it.get('pages') or [None])[0], 'section': it.get('heading', '')})
+PAIRS = {s['sec'] for s in cfg.get('sections', []) if s.get('pair_rows')}      # there, one question with two answers is right
+def line(i, fate): return {'id': f"{TAG.get(i['set'], '?')}-{i['n']}", 'pdf': os.path.basename(i.get('pdf') or 'patch_items.json'), 'page': (i.get('pages') or [None])[0], 'set': i['set'], 'n': i['n'], 'stem': i['stem'], 'fate': fate, 'key': (i.get('a_raw') or '').strip(), 'pair': i.get('sec') in PAIRS}
+dump_json([line(i, 'pooled' if i['topic'] > 0 else 'out of scope' if i['topic'] == 0 else 'no topic') for i in pool] + [line(i, i['fate']) for i in relisted], wpath(cfg, 'read_log.json'))   # for receipt.py
 ids = [i['id'] for i in items]
 dup = sorted({x for x in ids if ids.count(x) > 1})
 assert not dup, f'duplicate ids (two items with the same set and number): {dup} — split the section or patch'
+corrections.apply(cfg, items)
 dump_json(items, wpath(cfg, 'items.json'))
 # least reliable first: no rule or keywords only, then citations that the keywords disagree with,
 # then citations the keywords agree with, then your own overrides
