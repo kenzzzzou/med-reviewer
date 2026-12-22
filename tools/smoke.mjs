@@ -33,10 +33,18 @@ for (const [name, viewport, mobile] of [["phone", { width: 390, height: 844 }, t
   await p.evaluate(() => doSubmit()); await p.waitForTimeout(500);
   ok(/\/review$/.test(p.url()) || await p.locator(".statgrid").count() === 1, "finishing shows the results");
   ok(await p.locator(".statgrid .stat").count() === 4, "results show the score tiles");
-  for (const [hash, sel, what] of [["#/settings", "#syncCard", "settings"], ["#/progress", ".crumbs", "progress"], ["#/anki", ".ahero", "Anki home"]]) {
+  for (const [hash, sel, what] of [["#/settings", "#syncCard", "settings"], ["#/progress", ".crumbs", "progress"], ["#/anki", ".ahero", "Anki home"], ["#/plan/new", "#plGo", "exam plan form"], ["#/doubtful", "[data-dbok]", "doubtful answers"]]) {
     await p.goto(base + hash); await p.waitForTimeout(400);
     ok(await p.locator(sel).count() >= 1, what + " renders");
   }
+  const plan = await p.evaluate(() => {   /* exam plan: Exam 1 first, daily goal = must-do / days left, Exam 2 not counted */
+    const now = Date.now(), d = new Date(srsDayStart(now)); d.setDate(d.getDate() + 5);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    savePlan({ id: "t", n: "Test", d: iso, ex: ["para-sx12-once", "para-sx12-hy"] });
+    const nw = deckScan("p-t", now).nw, must = nw.filter(x => x.ref[0] === "para-sx12-hy").length;
+    return { first: firstNew(nw, "p-t", now).ref[0], left: newLeft("p-t", nw, now), want: Math.ceil(must / 5) };
+  });
+  ok(plan.first === "para-sx12-hy" && plan.left === plan.want, "exam plan: Exam 1 first, spread over the days left " + JSON.stringify(plan));
   ok(errors.length === 0, "no JavaScript errors" + (errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""));
   await ctx.close();
 }
