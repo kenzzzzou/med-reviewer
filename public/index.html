@@ -14,7 +14,7 @@
     --blue:#1266d4;--blue-d:#0b4ea6;--blue-l:#eaf2fd;
     --ink:#1d2733;--muted:#5c6779;--bg:#f1f5fb;--card:#fff;
     --green:#117a39;--green-l:#e8f7ee;--red:#c0271f;--red-l:#fdeaea;
-    --amber:#b45309;--amber-l:#fdf1dd;--violet:#6d28d9;--violet-l:#f2ecfd;
+    --amber:#a84d08;--amber-l:#fdf1dd;--violet:#6d28d9;--violet-l:#f2ecfd;
     --teal:#0b7a70;--teal-l:#e5f5f3;--rose:#be123c;--rose-l:#fce8ee;
     --border:#dfe6f0;--r:14px;
     --shadow:0 1px 3px rgba(16,24,40,.08),0 8px 24px rgba(16,24,40,.06);
@@ -22,6 +22,7 @@
     --grey:#eef1f6;--grey-d:#dfe6f0;
     --green-b:#bfe8cd;--red-b:#f2c4c2;--amber-b:#f3ddb4;--blue-b:#cfe0f8;
     --violet-b:#e0d3fa;--teal-b:#bfe6e1;--rose-b:#f6cdd9;--flag-b:#fcd34d;
+    --h1:#0b4a9e;--h2:#0f5abb;--h3:#1263cb;
   }
   [data-theme="dark"]{
     --bg:#0b0f19;
@@ -44,6 +45,24 @@
     --rose-b:rgba(251,113,133,.35);--flag-b:#fcd34d;
     --shadow:0 1px 3px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);
   }
+  /* color choices (Settings): the same design, other accents */
+  html[data-pal="violet"]{--h1:#4c1d95;--h2:#6425c9;--h3:#7430d8}
+  html[data-pal="violet"]:not([data-theme="dark"]){--blue:#6d28d9;--blue-d:#5b21b6;--blue-l:#f3eefe;--blue-b:#ddd0fa;--bg:#f6f4fb;--border:#e5e0f0;--grey:#f0edf7;--grey-d:#e3deef}
+  html[data-pal="violet"][data-theme="dark"]{--blue:#7c3aed;--blue-d:#c4b5fd;--btn-hover:#5b21b6;--blue-l:rgba(124,58,237,.22);--blue-b:rgba(196,181,253,.35);--bg:#0f0c18;--card:#1a1529;--border:#322a49;--grey:#141020;--grey-d:#322a49;--topbar-bg:26,21,41}
+  html[data-pal="slate"]{--h1:#1f3347;--h2:#334e68;--h3:#446079}
+  html[data-pal="slate"]:not([data-theme="dark"]){--blue:#334e68;--blue-d:#243b53;--blue-l:#e9eff5;--blue-b:#c9d6e3;--bg:#f4f6f8;--border:#dde3ea}
+  html[data-pal="slate"][data-theme="dark"]{--blue:#456685;--blue-d:#a9c4de;--btn-hover:#334e68;--blue-l:rgba(110,145,180,.2);--blue-b:rgba(169,196,222,.35);--bg:#101317;--card:#191e24;--border:#2d353f;--red:#fca5a5;--grey:#14181d;--grey-d:#2d353f;--topbar-bg:25,30,36}
+  html[data-pal="paper"]:not([data-theme="dark"]){--bg:#f6efe3;--card:#fffdf8;--border:#e6dcc9;--grey:#f3ebdd;--grey-d:#e6dcc9;--muted:#645b4d;--ink:#2a251d;--topbar-bg:255,253,248}
+  html[data-pal="paper"][data-theme="dark"]{--bg:#131210;--card:#1f1d1a;--border:#38342d;--grey:#181614;--grey-d:#38342d;--muted:#b0a898;--ink:#f3efe8;--topbar-bg:31,29,26}
+  .pals{display:flex;gap:8px;flex-wrap:wrap}.pals button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1.5px solid var(--border);border-radius:12px;background:var(--card);color:var(--ink);font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer}
+  .pals i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.pals [aria-pressed=true]{border-color:var(--blue-d);box-shadow:inset 0 0 0 1px var(--blue-d)}.pals [aria-pressed=true]::after{content:"✓"}
+  .sem-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}.sem-row .sect-h{margin:0;font-size:17px}
+  .sem-row .seg-b{padding:10px 18px;font-size:14px}body.searching .sem-row,body.searching .sem-empty,body:not(.searching) .sem-other,.sem-other:not(:has(.scard)){display:none}
+  .sbar{height:5px;border-radius:99px;background:var(--grey-d);overflow:hidden;flex:0 0 100%;margin-top:8px}.sbar i{display:block;height:100%;background:var(--green)}
+  .scard-home .scount b{display:inline;font-size:inherit;color:var(--green);font-weight:600}
+  .veil{width:100%;min-height:54px}
+  @media(max-width:600px){.sbar{grid-column:1/-1}.hero-links{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.hero-links .btn{padding:11px 4px;min-width:0;font-size:13px;white-space:nowrap}.hero-links .btn:last-child:nth-child(odd){grid-column:1/-1}.sc-x{display:none}}
+  @media(max-width:360px){.hero-links .btn{white-space:normal}.scard-home .sstats .ss:nth-child(2){display:none}}
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
   body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -67,10 +86,10 @@
     .tbleft{gap:8px}.tbleft b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13.5px;line-height:1.25}}
   .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue-d);background:var(--blue-l);padding:3px 10px;border-radius:999px}
   .pbar{height:4px;background:var(--grey-d)}
-  #pfill{height:100%;width:0;background:linear-gradient(90deg,#1266d4,#22b07d);transition:width .3s}
+  #pfill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#22b07d);transition:width .3s}
 
   /* hero + home */
-  .sitehero{background:linear-gradient(135deg,#0b4ea6,#1266d4 55%,#1c86e0);color:#fff;border-radius:20px;padding:26px 26px 24px;box-shadow:var(--shadow)}
+  .sitehero{background:linear-gradient(135deg,var(--h1),var(--h2) 55%,var(--h3));color:#fff;border-radius:20px;padding:26px 26px 24px;box-shadow:var(--shadow)}
   .hero-links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
   .btn.hero-cta{background:#fff;color:var(--blue-d);box-shadow:0 4px 14px rgba(0,0,0,.16);font-weight:700;padding:10px 18px;border-radius:12px;transition:.15s ease}
   .btn.hero-cta:hover{background:#f1f5fb;color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.22)}
@@ -79,7 +98,7 @@
   .sitehero p{opacity:.92;font-size:14.5px;margin-top:4px}
   .hstats{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
   .today{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
-  .tday{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 14px;min-width:0}
+  .tday{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 14px;min-width:0}
   .tday .tl{font-size:12.5px;opacity:.85}
   .tday .tt{font-size:18px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .tday .ts{font-size:13px;opacity:.9}
@@ -88,8 +107,9 @@
   .tday .tlink{color:#fff;opacity:.9;font-size:13px;font-weight:600}
   .tday .tlink-b{background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-decoration:underline}
   .tday .tlink-b.armed{opacity:1;text-decoration:none;background:rgba(255,255,255,.2);border-radius:6px;padding:2px 6px}
-  .btn.hero-sub{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:8px 14px;border-radius:10px;font-size:13.5px}
-  .btn.hero-sub:hover{background:rgba(255,255,255,.24);color:#fff}
+  .btn.hero-sub{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:8px 14px;border-radius:10px;font-size:13.5px}
+  .tday .btn.hero-sub{background:rgba(255,255,255,.02)}
+  .btn.hero-sub:hover,.tday .btn.hero-sub:hover{background:rgba(255,255,255,.24);color:#fff}
   .sstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
   .sstats .ss{padding:7px 10px;min-width:0}
   .sstats .ss+.ss{border-left:1px solid var(--border)}
@@ -392,7 +412,7 @@
   .bars h3{font-size:14px;margin:14px 0 8px}
   .brow{display:grid;grid-template-columns:minmax(120px,220px) 1fr 60px;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
   .btrack{height:12px;background:var(--grey);border-radius:999px;overflow:hidden}
-  .bfill{height:100%;background:linear-gradient(90deg,#1266d4,#22b07d);border-radius:999px;transition:width .8s}
+  .bfill{height:100%;background:linear-gradient(90deg,var(--blue),#22b07d);border-radius:999px;transition:width .8s}
   .bfill.hot{background:linear-gradient(90deg,#d97706,#f59e0b)}
   .bval{font-weight:700;color:var(--muted);text-align:right}
   .resbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
@@ -432,9 +452,9 @@
   /* explanation artwork & tables (feature: images, diagrams, Markdown tables in rationalizations) */
   .explain-img-wrap{margin:10px 0 2px}
   /* Anki mode */
-  .an{color:#1266d4}.al{color:#d9363e}.ar{color:#16a34a}
+  .an{color:var(--blue)}.al{color:var(--red)}.ar{color:var(--green)}
   [data-theme="dark"] .an{color:#6ea8ff}[data-theme="dark"] .al{color:#ff7a80}[data-theme="dark"] .ar{color:#4ade80}
-  .chip.anc{background:var(--blue-l);color:var(--blue)}.chip.alc{background:var(--red-l);color:var(--red)}.chip.arc{background:var(--green-l);color:var(--green)}
+  .chip.anc{background:var(--blue-l);color:var(--blue-d)}.chip.alc{background:var(--red-l);color:var(--red)}.chip.arc{background:var(--green-l);color:var(--green)}
   .acnt{display:inline-flex;gap:10px;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
   .acnt span{padding:1px 2px;border-bottom:3px solid transparent}.acnt span.on{border-bottom-color:currentColor}
   .ahero{text-align:center;padding:22px}.ahero h2{font-size:22px}
@@ -1002,7 +1022,8 @@ try{
   var t=localStorage.getItem("medrev-theme");
   if(t!=="dark"&&t!=="light")t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
   document.documentElement.setAttribute("data-theme",t||"light");
-}catch(e){document.documentElement.setAttribute("data-theme","light");}
+  var pl=(JSON.parse(localStorage.getItem("medrevlocal-prefs"))||{}).pal;if(/^(violet|slate|paper)$/.test(pl))document.documentElement.setAttribute("data-pal",pl);
+}catch(e){if(!document.documentElement.hasAttribute("data-theme"))document.documentElement.setAttribute("data-theme","light");}
 </script>
 
 </head>
@@ -1974,6 +1995,9 @@ function initSyncListeners(){   /* registered after the app's own save-on-hide h
 /* ================================================================
    1) SUBJECT REGISTRY — edit freely (name, icon, color, desc — desc is not shown, only searched)
 ================================================================ */
+/* semester: a subject with no "sem" is 1st sem; add sem:2 for a 2nd sem one. A yearly subject gets a second entry of its own
+   (e.g. ane2:{name:"Anesthesiology",…,sem:2}), so 1st sem ids and saved progress never change. CUR_SEM = the tab home opens on. */
+const CUR_SEM=1,semOf=k=>(SUBJECTS[k]||{}).sem||1;
 const SUBJECTS={
   med1:  {name:"Medicine 1",            icon:"🫀", color:"#d43a5e", desc:"Cardiovascular, pulmonary, GI, renal & hematology cores"},
   pharma:{name:"Pharmacology",          icon:"💊", color:"#7c3aed", desc:"Drug classes, mechanisms, adverse effects & clinical uses"},
@@ -3676,9 +3700,9 @@ function hideOverlays(){["navOverlay","confirmOverlay","resetOverlay","importOve
 /* ---------- THEME ---------- */
 const THEME_KEY="medrev-theme";
 function currentTheme(){return document.documentElement.getAttribute("data-theme")||"light";}
-function setTheme(t){
+function setTheme(t,auto){   /* auto = following the device, so not saved as a choice */
   document.documentElement.setAttribute("data-theme",t);
-  try{localStorage.setItem(THEME_KEY,t)}catch(e){}
+  if(!auto)try{localStorage.setItem(THEME_KEY,t)}catch(e){}
 }
 function toggleTheme(){setTheme(currentTheme()==="dark"?"light":"dark");syncThemeBtns();}
 function syncThemeBtns(){
@@ -3836,7 +3860,8 @@ function aggAllData(){ /* {key:value,...} for every backup-able key */
 const nf=n=>Number(n||0).toLocaleString("en-PH");   /* 1,922 — same number style everywhere */
 const CUSTOM_SUB={subject:"custom",icon:"🎯",cls:"sec-amber",title:"Custom Review Block",short:"Custom",desc:"Your hand-picked mix of exams."};
 const WEAK_SUB={subject:"custom",icon:"🔥",cls:"sec-amber",title:"Weak Spots Drill",short:"Weak Spots",desc:"Questions you have missed, most-missed first."};
-const SCRATCH={"custom-block":CUSTOM_SUB,"weak-drill":WEAK_SUB};   /* temporary exams: kept out of totals, search and subject stats */
+const QUICK_SUB={subject:"custom",icon:"⚡",cls:"sec-amber",title:"Quick 10",short:"Quick 10",desc:"Weak spots, due cards and the most repeated questions."};
+const SCRATCH={"custom-block":CUSTOM_SUB,"weak-drill":WEAK_SUB,"quick-ten":QUICK_SUB};   /* temporary exams: kept out of totals, search and subject stats */
 function isScratch(id){return Object.prototype.hasOwnProperty.call(SCRATCH,id);}
 let customTier="all",customSize=50,customMode="tutor",customShufQ=true,customShufO=true,customSel=new Set();
 
@@ -4201,7 +4226,7 @@ function renderHome(){
     const hay=searchHay(s.name,s.desc,exsAll.map(([id,e])=>[e.title,e.desc,(e.tags||[]).join(" "),id]).flat().join(" "));
     let metaHTML='';
     if(n>0){
-      const due=srsDueTotal("s-"+k),last=lastStudied(exs.map(([id])=>id));
+      const dc=deckCounts("s-"+k),due=dc.l+dc.r,st=dc.total?dc.seen/dc.total*100:0,pct=st>0&&st<1?1:Math.floor(st),last=lastStudied(exs.map(([id])=>id));
       const short=t=>{const d=Math.floor((srsDayStart(Date.now())-srsDayStart(t))/DAYMS);
         return d<=0?"Today":d<7?d+"d ago":d<30?Math.round(d/7)+"w ago":new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"});};
       metaHTML=`<div class="sstats">
@@ -4209,7 +4234,7 @@ function renderHome(){
         <div class="ss"><b class="${records.length?(avgScore>=80?"sc-hi":avgScore>=60?"sc-mid":"sc-lo"):"nil"}">${records.length?avgScore+"%":"—"}</b><span>avg score</span></div>
         <div class="ss"><b class="${last?"":"nil"}">${last?short(last):"—"}</b><span>studied</span></div>
       </div>
-      <div class="scount">${n} exam${n>1?"s":""} · ${nf(items)} items</div>`;
+      <div class="scount"><span class="${pct?"sc-x":""}">${n} exam${n>1?"s":""} · ${nf(items)} items${pct?" · ":""}</span>${pct?`<b>${pct}% started</b>`:""}</div><div class="sbar" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
     }else{
       metaHTML=`<span class="chip skipc">Coming soon</span>`;
     }
@@ -4218,8 +4243,10 @@ function renderHome(){
       <div class="sname"><b>${s.name}</b></div>${metaHTML}</a>`;   /* description kept for search only */
   };
   /* subjects with exams first; empty ones wait at the bottom under "Coming soon" */
-  const subs=Object.entries(SUBJECTS).filter(([k])=>hasExams(k)).map(subCard).join("");
-  const soon=Object.entries(SUBJECTS).filter(([k])=>!hasExams(k));
+  const sem=homeSem(),other=sem===1?2:1,all=Object.entries(SUBJECTS);
+  const semCards=n=>all.filter(([k])=>hasExams(k)&&semOf(k)===n).map(subCard).join("");
+  const mine=semCards(sem);
+  const soon=all.filter(([k])=>!hasExams(k)&&semOf(k)===sem);
   const soonHTML=soon.length?`<div class="search-sec soon-sec">
       <p class="soon-line"><span>Coming soon:</span>${soon.map(([k,s])=>`<a class="soon-link" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}">${s.name}</a>`).join("")}</p>
     </div>`:"";
@@ -4233,11 +4260,12 @@ function renderHome(){
     <p>2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027</p>
     ${todayHTML(prog)}
     <div class="hero-links">
+      <button class="btn hero-sub" id="quickTen" title="Ten questions: weak spots, due cards, then the most repeated ones">⚡ Quick 10</button>
       <button class="btn hero-sub" onclick="openReviewChooser('custom')">🎯 Custom review</button>
-      ${weakCount?`<a class="btn hero-sub" href="#/weak">Drill my weak spots (${weakCount})</a>`:""}
+      ${weakCount?`<a class="btn hero-sub" href="#/weak">🔥 Weak spots (${weakCount})</a>`:""}
       ${livePlans(Date.now()).length?"":`<a class="btn hero-sub" href="#/plan">🗓️ Set exam date</a>`}
       <a class="btn hero-sub" href="#/doubtful">⚠️ Doubtful answers</a>
-      <a class="btn hero-sub" href="#/progress">My progress</a>
+      <a class="btn hero-sub" href="#/progress">📈 My progress</a>
     </div>
   </div>
   ${dataWarnHTML()}
@@ -4245,10 +4273,12 @@ function renderHome(){
   ${rest.length?`<div class="cont-compact">${continueHTML(rest,"compact")}</div>`:""}
   <div class="search-area">
     <input type="search" class="search-input" placeholder="Search exams, subjects, or any question text…" aria-label="Search subjects and exams">
+    <div class="sem-row"><h3 class="sect-h">Subjects</h3>
+      <div class="seg" role="group" aria-label="Semester">${[1,2].map(n=>`<button class="seg-b${n===sem?" on":""}" data-sem="${n}" aria-pressed="${n===sem}">${n===1?"1st sem":"2nd sem"}</button>`).join("")}</div></div>
     <div class="search-sec">
-      <h3 class="sect-h">Subjects</h3>
-      <div class="sgrid">${subs}</div>
+      ${mine?`<div class="sgrid">${mine}</div>`:`<div class="emptybox sem-empty"><div class="big">🌱</div><b>No ${sem===2?"2nd":"1st"} sem subjects yet</b><p style="font-size:13.5px;margin-top:4px">They'll show up here once they're added.</p></div>`}
     </div>
+    <div class="search-sec sem-other"><h3 class="sect-h">${other===1?"1st":"2nd"} sem</h3><div class="sgrid">${semCards(other)}</div></div>
     ${soonHTML}
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
@@ -4258,7 +4288,31 @@ function renderHome(){
   bindPageSearch();
   bindResumeClear();
   bindSyncNag();
+  app.querySelectorAll("[data-sem]").forEach(b=>b.onclick=()=>{const y=scrollY,n=b.dataset.sem;setHomeSem(+n);renderHome();pageHeading();window.scrollTo({top:y});app.querySelector(`[data-sem="${n}"]`).focus({preventScroll:true});});
+  document.getElementById("quickTen").onclick=quickTen;
   syncThemeBtns();
+}
+let HOME_SEM=0;   /* the tab tapped on this visit; remembered for next time only if that semester has subjects, and only until CUR_SEM changes */
+const homeSem=()=>{const v=getPrefs().sem;return HOME_SEM||(v&&v.cur===CUR_SEM?v.n:CUR_SEM);};
+function setHomeSem(n){HOME_SEM=n;if(deckExams("all").some(([,e])=>semOf(e.subject)===n))setPref("sem",{n,cur:CUR_SEM});}
+/* ⚡ Quick 10: up to 4 weak spots and 3 due cards, then the most repeated questions not started yet. From the nearest exam plan, else the semester shown on home. */
+function quickPick(now){
+  const plan=livePlans(now)[0],inSem=Object.keys(SUBJECTS).filter(k=>semOf(k)===homeSem()&&deckExams("s-"+k).length);
+  const decks=plan?["p-"+plan.id]:inSem.length?inSem.map(k=>"s-"+k):["all"],scans=decks.map(d=>deckScan(d,now)),ids=new Set(decks.flatMap(d=>deckExams(d).map(([id])=>id)));
+  const out=[],seen=new Set(),add=(list,max)=>{let n=0;for(const x of list){if(n>=max||out.length>=10)break;const k=weakKey(x.ref);if(seen.has(k))continue;seen.add(k);out.push(Object.assign({},x.q||x.src,{_r:x.ref}));n++;}};
+  const due=shuffleArr(scans.flatMap(c=>[...c.lrn,...c.rev])),fresh=shuffleArr(scans.flatMap(c=>c.nw)).sort((a,b)=>examRank(a.ref[0])-examRank(b.ref[0])||askedN(b.q)-askedN(a.q));
+  add(weakList().filter(x=>ids.has(x.ref[0])).sort((a,b)=>b.m-a.m),4);add(due,3);add(fresh,10);add(due,10);
+  if(out.length<10)add(shuffleArr(decks.flatMap(d=>deckExams(d)).flatMap(([id,e])=>e.data.map((q,i)=>({q,ref:srsRefOf(id,q,i)})))),10);
+  return shuffleArr(out);
+}
+function quickTen(){
+  const id="quick-ten",sv=getAtt(id);
+  if(!(sv&&attStarted(sv))){   /* an unfinished set is continued, never replaced */
+    const items=quickPick(Date.now());if(!items.length){showToast("No questions loaded yet.");return;}
+    EXAMS[id]={...QUICK_SUB,data:items};clearAtt(id);const st={mode:"tutor",shuffleQ:false,shuffleO:true};
+    LAUNCH[id]=st;PA={id,...st};if(E.id===id)E.id=null;
+  }
+  location.hash="#/exam/"+id;
 }
 let CONT_ALL=false;   /* phone/iPad list: show only the 2 most recent until "Show all" */
 function continueHTML(prog,variant){
@@ -4469,24 +4523,31 @@ function renderGuide(){
 }
 /* ---------- Preferences (this device only: medrevlocal-* is never synced) ---------- */
 const PREFK="medrevlocal-prefs";
+const PALS={blue:["Blue","#1266d4","#f1f5fb"],violet:["Violet","#6d28d9","#f6f4fb"],slate:["Slate","#334e68","#f4f6f8"],paper:["Warm paper","#1266d4","#f3eadb"]};   /* no green, red or amber: those mean right, wrong and doubtful */
 function getPrefs(){try{const v=JSON.parse(localStorage.getItem(PREFK));return(v&&typeof v==="object")?v:{}}catch(e){return {}}}
 function setPref(k,v){const p=getPrefs();p[k]=v;try{localStorage.setItem(PREFK,JSON.stringify(p))}catch(e){}applyPrefs();}
 function applyPrefs(){
   const p=getPrefs(),r=document.documentElement;
+  if(PALS[p.pal]&&p.pal!=="blue")r.dataset.pal=p.pal;else delete r.dataset.pal;
   r.dataset.fs=String([0,1,2].includes(p.fs)?p.fs:0);
   r.classList.toggle("hide-tt",!!p.hideTimer);r.classList.toggle("no-keys",!!p.noKeys);
 }
 function prefsHTML(){
   const p=getPrefs(),fs=[0,1,2].includes(p.fs)?p.fs:0;
+  const pal=PALS[p.pal]?p.pal:"blue";
   return `<div class="prefs">
+    <div class="pref-row"><span>Colors</span><div class="pals" role="group" aria-label="Colors">${Object.entries(PALS).map(([k,[n,a,b]])=>`<button data-pal="${k}" aria-pressed="${k===pal}"><i style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></i>${n}</button>`).join("")}</div></div>
     <div class="pref-row"><span>Question text size</span><div class="seg" id="prefFs">${["Normal","Large","Larger"].map((l,i)=>`<button class="seg-b${fs===i?" on":""}" data-fs="${i}" aria-pressed="${fs===i}">${l}</button>`).join("")}</div></div>
     <label class="sw pref-row"><input type="checkbox" id="prefHideT" ${p.hideTimer?"checked":""}> Hide the timer and running score in Tutor mode</label>
+    <label class="sw pref-row"><input type="checkbox" id="prefThink" ${p.think?"checked":""}> Think first: hide choices until I tap</label>
     <label class="sw pref-row"><input type="checkbox" id="prefKeys" ${p.noKeys?"":"checked"}> Keyboard shortcuts (1–4, A–D, N, P, F, G…)</label>
   </div>`;
 }
 function bindPrefs(){
   document.querySelectorAll("#prefFs [data-fs]").forEach(b=>b.onclick=()=>{setPref("fs",+b.dataset.fs);document.querySelectorAll("#prefFs [data-fs]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});});
   const ht=document.getElementById("prefHideT");if(ht)ht.onchange=()=>setPref("hideTimer",ht.checked);
+  const tf=document.getElementById("prefThink");if(tf)tf.onchange=()=>setPref("think",tf.checked);
+  document.querySelectorAll("[data-pal]").forEach(b=>{if(b.tagName==="BUTTON")b.onclick=()=>{setPref("pal",b.dataset.pal);document.querySelectorAll("button[data-pal]").forEach(x=>x.setAttribute("aria-pressed",x===b));};});
   const kb=document.getElementById("prefKeys");if(kb)kb.onchange=()=>setPref("noKeys",!kb.checked);
 }
 applyPrefs();
@@ -5017,6 +5078,11 @@ function scrollToExplain(){
   window.scrollTo({top:targetPos,behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")});
 }
 
+/* 🤔 Think first (Settings): the choices stay hidden until you ask for them */
+let UNVEILED="";
+const veilOpts=(key,html,on)=>on&&getPrefs().think&&UNVEILED!==key?`<button class="btn ghost veil" id="btnVeil" data-vk="${esc(key)}">🤔 Answer in your head, then show the choices</button>${html.replace("<div ","<div hidden ")}`:html;
+function unveil(){const b=document.getElementById("btnVeil");if(!b)return false;UNVEILED=b.dataset.vk;const o=b.nextElementSibling;b.remove();o.hidden=false;const f=o.querySelector("button");if(f)f.focus({preventScroll:true});return true;}
+document.addEventListener("click",e=>{if(e.target.closest("#btnVeil"))unveil();});
 function optHTML(q,idx){
   const a=E.answers[idx];
   if(a===null){ /* unanswered → clickable + strikeable */
@@ -5108,7 +5174,7 @@ function renderExam(){
   <div class="qcard">
     ${qSplit(media,(q.kind==="id"?`<p class="qtext">${esc(q.q)}</p>${idBoxHTML(q,E.cur)}`:
     `<p class="qtext">${esc(q.q)}</p>
-    <div class="opts" id="opts" role="group" aria-label="Answer choices">${optHTML(q,E.cur)}</div>`)+
+    ${veilOpts(E.id+"|"+E.cur,`<div class="opts" id="opts" role="group" aria-label="Answer choices">${optHTML(q,E.cur)}</div>`,E.mode==="tutor"&&!answeredQ)}`)+
     ((E.mode==="tutor"&&answeredQ)?explainHTML(q):""))}
   </div>
   <div class="qnav">
@@ -5464,6 +5530,13 @@ function srsSchedule(c0,g,now,preview){ /* g: 1 Again · 2 Hard · 3 Good · 4 E
   c.e=Math.round(c.e*100)/100;
   return c;
 }
+function fitExam(ref,c0,c,now){   /* a card in an exam plan, when rated, comes back before the exam: spread over the last part of the days left (cards rated before the plan was made move at their next review) */
+  if(!c||c.s!==2)return c;
+  const p=livePlans(now).find(x=>x.ex.includes(ref[0]));if(!p)return c;
+  const last=planDays(p,now)-1;if(last<1||c.d<=srsDayAt(now,last))return c;
+  const lo=Math.max(1,Math.ceil(last*0.6)),n=lo+parseInt(qHash(cardKeyOf(ref)),36)%(last-lo+1);
+  return {...c,d:srsDayAt(now,n),i:Math.max((c0&&c0.i)||0,n)};   /* the interval doesn't grow on an early review */
+}
 function ivlLabel(c,now){ /* "<1m", "10m", "1d", "3.5mo", "1.2y" */
   if(c.s===2){const d=c.i;return d<30?d+"d":d<365?(+(d/30).toFixed(1))+"mo":(+(d/365).toFixed(1))+"y";}
   const ms=Math.max(0,c.d-now);
@@ -5477,9 +5550,9 @@ function srsFromExam(items,answers,guess){ /* a finished exam also counts as a r
     const all=byEx[id]||(byEx[id]=getSrs(id)),c=srsFind(all,q._r)[1],ok=a===q.a;
     if(!ok)srsSet(all,q._r,srsSchedule(c,1,now));                                     /* missed → relearn it soon */
     else if(guess&&guess[i]){                                                         /* 🎲 right but guessed → Hard, and never later than it was already due */
-      const h=srsSchedule(c,2,now);if(c&&c.s&&c.d>now&&c.d<h.d)h.d=c.d;srsSet(all,q._r,h);}
+      const h=fitExam(q._r,c,srsSchedule(c,2,now),now);if(c&&c.s&&c.d>now&&c.d<h.d)h.d=c.d;srsSet(all,q._r,h);}
     else if(!c||!c.s)srsSet(all,q._r,srsSchedule(srsSchedule(c,3,now),3,now));     /* first time, right → review tomorrow */
-    else if((c.s===2&&c.d<end)||(c.s!==2&&c.d<=now))srsSet(all,q._r,srsSchedule(c,3,now));   /* right and due → Good */
+    else if((c.s===2&&c.d<end)||(c.s!==2&&c.d<=now))srsSet(all,q._r,fitExam(q._r,c,srsSchedule(c,3,now),now));   /* right and due → Good */
   });
   for(const id in byEx)lsSet(SRSK(id),byEx[id]);
 }
@@ -5960,7 +6033,7 @@ function ankiOptsHTML(q){
 const ankiKeyStrip=()=>`<kbd>Z</kbd> undo · <kbd>−</kbd> bury · <kbd>@</kbd> suspend · <kbd>?</kbd> ask`;
 function ankiRateBar(){
   const q=ANKI.cur.item,ok=ANKI.ans===q.a,now=Date.now(),c=ANKI.cur.c;
-  const pv=g=>ivlLabel(srsSchedule(c,g,now,true),now);
+  const pv=g=>ivlLabel(fitExam(ANKI.cur.ref,c,srsSchedule(c,g,now,true),now),now);
   if(!ok)return `<div class="ratebar"><button class="rate-b again wide" data-g="1"><b>Again</b><span>${pv(1)}</span></button></div>
     <p class="kbd" style="margin-top:6px"><kbd>Space</kbd> again · ${ankiKeyStrip()}</p>`;
   const rec=ANKI.clue?2:3;
@@ -5982,7 +6055,7 @@ function renderAnkiCard(){
       ${answered?"":`<button class="btn" id="aCheck">Check</button>`}</div>
       ${!answered&&!ANKI.clue?`<button class="btn ghost idcluebtn" id="aClue">💡 Show clue (4 choices)</button>`:""}</div>
     ${ANKI.clue||(answered&&t===null)?`<div class="idclue-h">💡 Clue${answered?"":" — pick one:"}</div><div class="opts" id="aopts">${ankiOptsHTML(q)}</div>`:""}`;
-  }else body=`<p class="qtext">${esc(q.q)}</p><div class="opts" id="aopts">${ankiOptsHTML(q)}</div>`;
+  }else body=`<p class="qtext">${esc(q.q)}</p>${veilOpts("a"+weakKey(cur.ref)+ANKI.done,`<div class="opts" id="aopts">${ankiOptsHTML(q)}</div>`,!answered)}`;
   const media=isId?idPicsTop(q):(q.pics?idPicsHTML(q):"");
   setSplitPage(!!media);app.classList.toggle("wide-t",!!q.tbl);
   const yours=isId&&answered?(ANKI.typed!==null?`<div class="idyour">Your answer: <b>${esc(ANKI.typed)}</b> ${ok?(idGrade(q,ANKI.typed).exact?"✓":`✓ <span class="muted">— accepted; check spelling: <b>${esc(q.o[q.a])}</b></span>`):"✗"+idPartsNote(q,idGrade(q,ANKI.typed))}</div>`:"")+`<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>`:"";
@@ -6060,7 +6133,7 @@ function ankiRate(g){
   ANKI.undo={cur,ans:ANKI.ans,typed:ANKI.typed,clue:ANKI.clue,card:oldC||null,oldK,weak:weak[wk]?JSON.parse(JSON.stringify(weak[wk])):null,
     stat:stats[id]?stats[id].slice():null,cfg:{nd:cfg.nd,nn:cfg.nn},done:ANKI.done,right:ANKI.right,cust:ANKI.deck==="c"?getCustom():null,plan:isPlan(ANKI.deck)?getPlan(ANKI.deck):null};
   if(isPlan(ANKI.deck)&&(!cur.c||!cur.c.s))planCount(ANKI.deck,now);   /* before the card is saved: today's goal is fixed at the first new card */
-  srsSet(cards,cur.ref,srsSchedule(cur.c,g,now));lsSet(SRSK(id),cards);
+  srsSet(cards,cur.ref,fitExam(cur.ref,cur.c,srsSchedule(cur.c,g,now),now));lsSet(SRSK(id),cards);
   noteAnswer(weak,stats,q,ok);lsSet(WEAKK,weak);lsSet(STATSK,stats);
   if(!cur.c||!cur.c.s){const day=srsDayStart(now);cfg.nn=(cfg.nd===day?(cfg.nn||0):0)+1;cfg.nd=day;lsSet(SRSCFGK,cfg);}
   ANKI.done++;if(ok)ANKI.right++;
@@ -6181,6 +6254,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="-"||e.key==="_"){e.preventDefault();ankiHide("bury");return;}
   if(e.key==="@"){e.preventDefault();ankiHide("susp");return;}
   if(ANKI.ans===null){
+    if(/^[1-9a-d ]$|^Enter$/i.test(e.key)&&document.getElementById("btnVeil")){e.preventDefault();unveil();return;}
     let i=-1;
     if(e.key>="1"&&e.key<="9")i=+e.key-1;else if(/^[a-dA-D]$/.test(e.key))i=e.key.toLowerCase().charCodeAt(0)-97;
     if(i>=0){e.preventDefault();ankiChoose(i);}
@@ -6210,6 +6284,7 @@ document.addEventListener("keydown",e=>{
   if(!cnf.hidden||!cb.hidden||!rs.hidden){if(e.key==="Escape"){cnf.hidden=true;cb.hidden=true;rs.hidden=true;}return;}
   const q=E.items[E.cur];
   const onCtl=tg&&/^(BUTTON|A|SUMMARY)$/.test(tg.tagName);
+  if((/^[1-9a-d]$/i.test(e.key)||((e.key==="Enter"||e.key===" ")&&!onCtl))&&document.getElementById("btnVeil")){e.preventDefault();unveil();return;}   /* first press shows the choices, never answers */
   if((e.key==="Enter"||e.key===" ")&&!onCtl){        /* next question (tutor mode: only after answering, so it can't skip by accident) */
     e.preventDefault();if(E.mode==="exam"||E.answers[E.cur]!==null){
       if(E.cur===E.items.length-1){const bs=document.getElementById("btnSummary");if(bs&&!bs.disabled)bs.click();}   /* last question: open the summary */
@@ -6345,7 +6420,7 @@ try{
   const mq=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");
   if(mq&&mq.addEventListener)mq.addEventListener("change",e=>{
     let saved=null;try{saved=localStorage.getItem(THEME_KEY)}catch(err){}
-    if(saved!=="dark"&&saved!=="light"){setTheme(e.matches?"dark":"light");syncThemeBtns();}
+    if(saved!=="dark"&&saved!=="light"){setTheme(e.matches?"dark":"light",true);syncThemeBtns();}
   });
 }catch(e){}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&E.id&&!E.done)saveAtt();});  /* mobile may kill a hidden tab */
