@@ -5,7 +5,8 @@ compares, for every section:
   * the answer letters, page by page and in order, with the ones the questions got  -> a difference is a problem;
   * every line of the question column with the questions' text                      -> a line in no question is a problem,
     unless it is listed in config "not_questions": ["regex", …] (headings, footers, notes).
-Ends with SECOND READING OK. Look at the page for every ✗: it is a lost line, a wrong key, or a heading to list.
+Ends with SECOND READING OK. Look at the page for every ✗. An instruction or a piece of a question must be put back
+(patch_items.json, or "item_groups" with "case"), after which its ✗ goes away; only headings and notes are listed.
 """
 import collections, html, os, re, subprocess
 from common import load_config, wpath, load_json, dump_json, squash, plain
@@ -26,9 +27,9 @@ def letters(words): return [m.group(1).upper() for w in words for m in [LETTER.m
 
 def cells(i): return [b['rows'] for b in i.get('blocks', []) if b['k'] == 'table'] + ((i.get('case') or {}).get('tables') or [])
 
-def compare(sec, pages, items, skip=()):
-    """pages = {page: (question lines, answer letters or None)}"""
-    bad, have = [], ' '.join(squash(plain(' '.join([i['stem'], *i['ch'], i.get('anstext') or '', str((i.get('case') or {}).get('text', '')), *(c for t in cells(i) for r in t for c in r if c)]))) for i in items)
+def compare(sec, pages, items, skip=(), final=()):
+    """pages = {page: (question lines, answer letters or None)}; final = the same papers in items.json, where hand repairs show"""
+    bad, have = [], ' '.join(squash(plain(' '.join([i['stem'], *i['ch'], i.get('anstext') or '', str((i.get('case') or {}).get('text', '')), *(c for t in cells(i) for r in t for c in r if c)]))) for i in items) + ' ' + ' '.join(squash(plain(' '.join([i['stem'], *i['ch'], i.get('case') or '']))) for i in final)
     want = collections.defaultdict(list)
     for i in items:
         k = letters((i.get('a_raw') or '').split()); want[i['pages'][0]] += k
@@ -41,19 +42,21 @@ def compare(sec, pages, items, skip=()):
     on = collections.Counter(l for p in pages for l in set(pages[p][0]))      # the same line on 3 pages is a running header
     for p in sorted(pages):
         for l in pages[p][0]:
+            l0 = l; l = re.sub(r'^\W*[a-z]{0,3}\s*(?:numbers|items|nos?\.?)\s*\d{1,3}\s*(?:[-–]|to)\s*\d{1,3}\s*[.:)]*\s*', '', l, flags=re.I)      # "For numbers 6 to 10:" is not kept in the case text
             t = [squash(re.sub(r'^\(?([A-Ha-h]|\d{1,3})\s*[.)]\s+', '', c)) for c in re.split(r'\s{3,}', l)]      # a table row: cell by cell
-            if any(len(c) >= 6 and c not in have for c in t) and on[l] < 3 and not any(re.search(rx, l) for rx in skip): bad.append(f'{sec} p.{p}: not in any question: {l[:110]!r}')
+            if any(len(c) >= 6 and c not in have for c in t) and on[l0] < 3 and not any(re.search(rx, l0) for rx in skip): bad.append(f'{sec} p.{p}: not in any question: {l0[:110]!r}')
     return bad
 
 if __name__ == '__main__':
-    cfg = load_config(); bad = []; done = 0
+    cfg = load_config(); bad = []; done = 0; final = load_json(wpath(cfg, 'items.json'))
     for sec in cfg.get('sections', []):
         path = sec['pdf'] if os.path.isabs(sec['pdf']) else os.path.join(cfg['_base'], sec['pdf'])
         edge, x = {}, 0
         for name, right in sec['cols']: edge[name] = (x, right); x = right
         items = load_json(wpath(cfg, f"raw_{sec['sec']}.json")); done += len(items)
         pages = {p: (column(path, p, *edge['q']), keys(path, p, *edge['a']) if 'a' in edge else None) for p in range(sec['pages'][0], sec['pages'][-1] + 1)}
-        bad += compare(sec['sec'], pages, items, cfg.get('not_questions', []))
+        sets = {sec.get('set'), *sec.get('set_runs', []), *(k for _, k in sec.get('set_by_heading', []))}
+        bad += compare(sec['sec'], pages, items, cfg.get('not_questions', []), [i for i in final if i['set'] in sets])
     if cfg.get('list_sources'): print('plain-list papers are not read twice: compare them with the page by eye:', [s['sec'] for s in cfg['list_sources']])
     for b in bad: print('  ✗', b)
     print(f'{done} questions compared with a second reading')

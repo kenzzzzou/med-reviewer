@@ -103,6 +103,19 @@ class Safeguards(unittest.TestCase):
         bad = lambda l=lines, k=('A', 'A'), skip=(): second_read.compare('S', {1: (l, list(k))}, i, skip)
         self.assertEqual(bad(), []); self.assertIn('first differ around question 2 (page 1)', bad(k=('A', 'B'))[0]); self.assertEqual(len(bad(k=('A',))), 1)
         self.assertIn('Epsilon worm', bad(lines + ['E. Epsilon worm'])[0]); self.assertEqual(bad(lines + ['SECTION HEADING'], skip=['^SECTION']), [])
+        self.assertEqual(bad(lines + ['Match the worm to its host'], skip=[])[0][:20], 'S p.1: not in any qu')
+        fixed = second_read.compare('S', {1: (lines + ['Match the worm to its host'], ['A', 'A'])}, i, (), [{**i[0], 'case': '<b>Match the worm</b> to its host.'}]); self.assertEqual(fixed, [])     # repaired by hand
+    def test_unread_pages_and_files_are_named(self):
+        with tempfile.TemporaryDirectory() as d:
+            for f in ('a.pdf', 'b.pdf', 'trans.pdf'): open(f'{d}/{f}', 'w').close()
+            cfg = {'_base': d, 'out_pdf': d + '/out/x.pdf', 'sections': [{'pdf': 'a.pdf', 'pages': [2, 5]}], 'trans': {'1': ['trans.pdf']}}
+            bad = receipt.unread(cfg, lambda p: 8); self.assertEqual(len(bad), 2); self.assertIn('[1, 6, 7, 8]', bad[0]); self.assertIn('b.pdf', bad[1])
+            self.assertEqual(receipt.unread({**cfg, 'skipped_pages': {'a.pdf': [[1, 1], [6, 8]]}, 'skipped_files': ['b.pdf']}, lambda p: 8), [])
+    def test_several_answers_in_one_row(self):
+        i = {**self.it('B28', 1), 'ch': ['True', 'False', 'True', 'False']}; row = {**i, 'pdf': 'x', 'page': 1, 'fate': 'pooled', 'key': 'A B'}
+        bad = lambda r, its=[i]: receipt.receipt({'sets': [{'key': 'B28'}]}, r, its, [{'members': [x['id']]} for x in its], {'units': [{'tags': [x['id']]} for x in its]})[1]
+        self.assertIn('2 answers in this row', bad([row])[0]); self.assertEqual(bad([{**row, 'pair': True}]), [])
+        j = {**i, 'id': 'B28-1.2', 'n': 1.2}; self.assertEqual(bad([{**row, 'key': 'A'}, {**row, **j, 'key': 'B'}], [i, j]), [])      # the last question, split
     def test_correction_goes_back_into_the_bank(self):
         i = self.it('B27', 1); row = ['L', i['stem'], [i['ch'][2], *i['ch'][:2], i['ch'][3]], 0, self.foot('B27-1')]      # the site has another order
         done, left, _ = corrections.correct([i], {'B27-1': {'ans': 'A', 'ans_text': 'Gamma worm 1'}}, [row])

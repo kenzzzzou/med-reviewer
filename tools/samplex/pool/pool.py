@@ -309,7 +309,8 @@ for it in sorted(pool, key=lambda it: ([s['key'] for s in cfg['sets']].index(it[
                   'anstext': anstext, 'topic': it['topic'], 'blocks': blocks, 'images': it.get('images', []), 'star': anstext,
                   'why': '', 'pearl': '', 'flags': flags, **({'why_letters': why_letters} if why_letters is not None else {}), 'refs': it.get('refs', []),
                   'pdf': it.get('pdf'), 'page': (it.get('pages') or [None])[0], 'section': it.get('heading', '')})
-def line(i, fate): return {'id': f"{TAG.get(i['set'], '?')}-{i['n']}", 'pdf': os.path.basename(i.get('pdf') or 'patch_items.json'), 'page': (i.get('pages') or [None])[0], 'set': i['set'], 'n': i['n'], 'stem': i['stem'], 'fate': fate, 'key': (i.get('a_raw') or '').strip()}
+PAIRS = {s['sec'] for s in cfg.get('sections', []) if s.get('pair_rows')}      # there, one question with two answers is right
+def line(i, fate): return {'id': f"{TAG.get(i['set'], '?')}-{i['n']}", 'pdf': os.path.basename(i.get('pdf') or 'patch_items.json'), 'page': (i.get('pages') or [None])[0], 'set': i['set'], 'n': i['n'], 'stem': i['stem'], 'fate': fate, 'key': (i.get('a_raw') or '').strip(), 'pair': i.get('sec') in PAIRS}
 dump_json([line(i, 'pooled' if i['topic'] > 0 else 'out of scope' if i['topic'] == 0 else 'no topic') for i in pool] + [line(i, i['fate']) for i in relisted], wpath(cfg, 'read_log.json'))   # for receipt.py
 ids = [i['id'] for i in items]
 dup = sorted({x for x in ids if ids.count(x) > 1})
