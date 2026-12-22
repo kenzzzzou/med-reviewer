@@ -13,9 +13,9 @@
   :root{
     --blue:#1266d4;--blue-d:#0b4ea6;--blue-l:#eaf2fd;
     --ink:#1d2733;--muted:#5c6779;--bg:#f1f5fb;--card:#fff;
-    --green:#158a43;--green-l:#e8f7ee;--red:#d2322d;--red-l:#fdeaea;
+    --green:#117a39;--green-l:#e8f7ee;--red:#c0271f;--red-l:#fdeaea;
     --amber:#b45309;--amber-l:#fdf1dd;--violet:#6d28d9;--violet-l:#f2ecfd;
-    --teal:#0d9488;--teal-l:#e5f5f3;--rose:#be123c;--rose-l:#fce8ee;
+    --teal:#0b7a70;--teal-l:#e5f5f3;--rose:#be123c;--rose-l:#fce8ee;
     --border:#dfe6f0;--r:14px;
     --shadow:0 1px 3px rgba(16,24,40,.08),0 8px 24px rgba(16,24,40,.06);
     --topbar-bg:255,255,255;
@@ -291,7 +291,7 @@
   .qtext{font-size:18.5px;font-weight:600;margin:12px 0 20px;line-height:1.5}
   .opts{display:grid;gap:10px}
   .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;border:2px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-size:15.5px;font-family:inherit;color:var(--ink);transition:.15s;line-height:1.45}
-  @media (hover:hover){.opt:hover{border-color:var(--blue);background:var(--blue-l)}}   /* mouse only: on phones a tap left this "stuck" on the next question, so a choice looked picked */
+  @media (hover:hover){button.opt:hover{border-color:var(--blue);background:var(--blue-l)}}   /* mouse only: on phones a tap left this "stuck" on the next question, so a choice looked picked */
   .opt.selected{border-color:var(--blue);background:var(--blue-l);box-shadow:inset 0 0 0 1px var(--blue)}
   .opt.correct{border-color:var(--green);background:var(--green-l)}
   .opt.wrong{border-color:var(--red);background:var(--red-l)}
@@ -299,6 +299,7 @@
   .opt.selected .ol{background:var(--blue);color:#fff}
   .opt.correct .ol{background:var(--green);color:#fff}
   .opt.wrong .ol{background:var(--red);color:#fff}
+  [data-theme="dark"] :is(.opt.correct,.opt.wrong) .ol{color:#0b0f19}
   .ot{flex:1}
   .om{margin-left:auto;font-weight:800;color:var(--green);font-size:16px}
   .omx{color:var(--red)}
@@ -361,6 +362,7 @@
   .mclose{background:var(--grey);color:var(--ink);border:0;border-radius:10px;width:32px;height:32px;font-size:15px;cursor:pointer}
   .navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
   .navb{height:38px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--muted);font-family:inherit;position:relative}
+  .navb small{font-size:11px;margin-left:3px}
   .navb.ans{background:var(--green-l);border-color:var(--green-b);color:var(--green)}
   .navb.wrong{background:var(--red-l);border-color:var(--red-b);color:var(--red)}
   .navb.ansx{background:var(--blue-l);border-color:var(--blue-b);color:var(--blue-d)}
@@ -424,7 +426,7 @@
   .opt-strike-btn{margin-left:auto;align-self:center;background:transparent;border:1px solid var(--border);border-radius:6px;width:24px;height:24px;display:grid;place-items:center;cursor:pointer;color:var(--muted);font-size:11px;opacity:.7;transition:.15s;user-select:none;flex:0 0 auto}
    .opt-strike-btn:hover{opacity:1;border-color:var(--red);color:var(--red)}
    @media (hover:hover){.opt .opt-strike-btn{opacity:0}.opt:hover .opt-strike-btn,.opt:focus-visible .opt-strike-btn,.opt.eliminated .opt-strike-btn{opacity:.7}}   /* laptops: only on hover */
-   @media (hover:none){.opt .opt-strike-btn{border:0;width:22px;height:22px;opacity:.6;font-size:13px}}   /* phones: smaller, no box */
+   @media (hover:none){.opt .opt-strike-btn{border:0;width:44px;height:44px;margin:-11px -10px -11px auto;opacity:.75;font-size:17px}}   /* phones: no box, but a full finger-sized target */
    .opt-strike-btn.active{background:var(--red);border-color:var(--red);color:#fff;opacity:1}
 
   /* explanation artwork & tables (feature: images, diagrams, Markdown tables in rationalizations) */
@@ -529,13 +531,13 @@
   .adk{display:flex;align-items:center;gap:2px}.adk-l{min-width:0}
   .adecks td:first-child{white-space:normal}
   .btn.abtn{padding:6px 14px;font-size:13px;box-shadow:none}
-  .ratebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .ratebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;position:sticky;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--border);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}   /* stays in reach while you read a long explanation */
   .rate-b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 6px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:.15s}
   .rate-b b{font-size:15px}.rate-b span{font-size:12px;color:var(--muted)}
   .rate-b{position:relative}.rate-b .rk{position:absolute;top:5px;left:6px;font:600 10.5px/1.5 inherit;color:var(--muted);border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--card)}
   @media (hover:none) and (pointer:coarse){.rate-b .rk{display:none}}
   .rate-b.again{border-color:#ef9a9e}.rate-b.hard{border-color:#f3c27a}.rate-b.good{border-color:#86d8a3}.rate-b.easy{border-color:#93bdf5}
-  .rate-b.again b{color:#d9363e}.rate-b.hard b{color:#c27803}.rate-b.good b{color:#16a34a}.rate-b.easy b{color:#1266d4}
+  .rate-b.again b{color:var(--red)}.rate-b.hard b{color:var(--amber)}.rate-b.good b{color:var(--green)}.rate-b.easy b{color:var(--blue-d)}
   @media (hover:hover){.rate-b:hover{background:var(--blue-l)}}.rate-b.rec{background:var(--blue-l)}.rate-b.rec{box-shadow:inset 0 0 0 1px currentColor}
   .rate-b.wide{grid-column:1/-1}
   .askbox{margin-top:12px}.askbox:empty{display:none}
@@ -547,6 +549,7 @@
     box-shadow:0 6px 20px rgba(26,86,219,.35),0 2px 6px rgba(16,24,40,.15)}
   .ask-fab:hover{filter:brightness(1.07)}.ask-fab:focus-visible{outline:3px solid var(--blue-b);outline-offset:3px}
   .ask-fab[hidden]{display:none}
+  body:has(.ratebar) .ask-fab{bottom:calc(92px + env(safe-area-inset-bottom))}
   body:has(.qnav) .ask-fab{bottom:calc(96px + env(safe-area-inset-bottom))}
   .ask-dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--red)}
   .ask-scrim{position:fixed;inset:0;z-index:68;background:rgba(16,24,40,.35)}
@@ -685,9 +688,13 @@
   .explain table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
   /* rationalization text: document-style spacing, indented bullets, headings on their own line */
   .explain{line-height:1.6}
-  .explain .ex-h{font-weight:700;font-size:14px;color:var(--blue);margin:12px 0 6px;padding-top:10px;border-top:1px solid rgba(37,99,235,.18)}
+  .explain .ex-h{font-weight:700;font-size:15px;color:var(--blue-d);margin:12px 0 6px;padding-top:10px;border-top:1px solid rgba(37,99,235,.18)}
   .explain .ex-h:first-child{margin-top:0;padding-top:0;border-top:0}
-  .explain .ex-body{font-size:14.5px}
+  .explain .ex-body{font-size:15.5px}
+  html[data-fs="1"] .explain .ex-body{font-size:17px}html[data-fs="2"] .explain .ex-body{font-size:19px}
+  .explain .ex-body>:is(p,ul,ol),.explain .rx-also ul{max-width:76ch}
+  html[data-fs="1"] .explain .rx-tbl table{font-size:14.5px}html[data-fs="2"] .explain .rx-tbl table{font-size:16px}
+  html .ink-f1 .explain .ex-body{font-size:14.5px!important}.ink-f1 .explain .ex-body>:is(p,ul,ol),.ink-f1 .explain .rx-also ul{max-width:none}
   .explain ul,.explain ol{margin:4px 0 10px;padding-left:1.5em}
   .explain li{margin:3px 0;padding-left:.2em}
   .explain li::marker{color:var(--blue)}
@@ -716,9 +723,10 @@
   .explain .rx-tbl th,.explain .rx-tbl td{padding:5px 8px}
   .explain .rx-fig{margin:8px 0 12px}
   .explain .rx-fig img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:zoom-in}
-  .explain .rx-also{margin-top:14px;padding-top:10px;border-top:1px dashed var(--border);font-size:13.5px}
-  .explain .rx-also>ul{list-style:none;padding-left:0;margin:6px 0 4px}
-  .explain .rx-also>ul>li{margin:0 0 10px;padding-left:0}
+  .explain .rx-also{margin-top:14px;padding-top:10px;border-top:1px dashed var(--border);font-size:.93em}
+  .explain .rx-also summary{cursor:pointer;font-weight:700;color:var(--blue-d);padding:9px 0}
+  .explain .rx-also ul:where(.rx-also>details>ul){list-style:none;padding-left:0;margin:6px 0 4px}
+  .explain .rx-also>details>ul>li{margin:0 0 10px;padding-left:0}
   .explain .rx-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--grey);border-radius:6px;padding:0 6px;margin-right:4px}
   .explain .rx-vx{margin:6px 0 0 2px;padding-left:10px;border-left:2px solid var(--border)}
   .explain .rx-vx ul{margin:2px 0 6px}
@@ -973,6 +981,8 @@
   html[data-fs="2"] .qtext{font-size:23px}html[data-fs="2"] .opt{font-size:19px}html[data-fs="2"] .explain{font-size:17px}
   @media(max-width:600px){html[data-fs="1"] .qtext{font-size:19.5px}html[data-fs="2"] .qtext{font-size:21.5px}}
   /* hide timer and running score in Tutor mode (preference) */
+  html.no-keys :is(.kbd,.rate-b .rk){display:none}
+  .qtext[tabindex]:focus,.explain[tabindex]:focus{outline:0}
   html.hide-tt .topbar.is-tutor #timer,html.hide-tt .topbar.is-tutor #answeredTxt .at-s{display:none}
   /* search: highlighted words, where it matched, quiz button; phones shrink the header while you search */
   .qs-item mark{background:rgba(250,204,21,.45);color:inherit;border-radius:3px;padding:0 1px}
@@ -1267,6 +1277,7 @@ addEventListener("resize",()=>mounts.forEach(schedule));
    with the same one- or two-column photo layout, and scaled down (never up) to fit. */
 function lock(m){
   const rec=INKS.get(m.key),card=m.card,sp=card.querySelector(".qsplit");
+  card.classList.toggle("ink-f1",!!(rec&&rec.s.length&&!rec.f));   /* drawn before the larger explanation text: keep the old size so the ink still lines up */
   const host=m.wrap||card.parentElement,avail=host?host.clientWidth:0;
   /* on a much narrower screen (a phone) shrinking would make the text unreadable: lay it out normally instead */
   const on=!!(rec&&rec.s.length)&&!(avail>0&&avail/rec.w<MIN_SCALE);
@@ -1460,7 +1471,7 @@ function finish(cancel){
   let rec=INKS.get(key);
   if(!rec||!rec.s.length){
     const sp=a.m.card.querySelector(".qsplit");
-    rec={v:1,w:Math.round(a.m.card.offsetWidth),sp:sp&&getComputedStyle(sp).display==="grid"?1:0,s:[]};
+    rec={v:1,f:2,w:Math.round(a.m.card.offsetWidth),sp:sp&&getComputedStyle(sp).display==="grid"?1:0,s:[]};
     INKS.set(key,rec);
   }
   rec.s.push(st);rec.t=Date.now();
@@ -1626,7 +1637,7 @@ function wire(root){(root||document).querySelectorAll("[data-ink-toggle]").forEa
 document.addEventListener("keydown",e=>{
   const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return;
   if([...document.querySelectorAll(".overlay")].some(o=>!o.hidden))return;
-  if(!cur())return;
+  if(!cur()||(!e.ctrlKey&&!e.metaKey&&keysOff(e)))return;
   const k=(e.key||"").toLowerCase();
   if((e.ctrlKey||e.metaKey)&&!e.altKey){
     if(!S.on)return;
@@ -1677,6 +1688,7 @@ return {
     });
   },
   toggle,
+  old:q=>{const r=INKS.get(keyOf(q));return !!(r&&r.s.length&&!r.f);},   /* drawn before the versions were folded */
   isOn:()=>S.on
 };
 })();
@@ -2019,9 +2031,18 @@ function validateBank(){ /* logs problems; only structurally broken items (that 
   }
   if(BANK_ISSUES.length)console.warn("Question bank: "+BANK_ISSUES.length+" issue(s)\n"+BANK_ISSUES.join("\n"));
 }
+/* a question file didn't load: its exams look empty, but saved work in them must never be cleared or replaced */
+const bankGone=id=>{const e=EXAMS[id];return MISSING_BANKS.length>0&&!!e&&!e.data.length;};
+function renderBankGone(){
+  E.id=null;
+  app.innerHTML=`<div class="crumbs"><a href="#/">🏠 All Subjects</a>${themeBtnHTML("","margin-left:auto")}</div>
+  <div class="emptybox" style="margin-top:20px"><div class="big">📡</div><b>These questions didn't load</b>
+    <p style="margin:8px 0 14px">Your saved answers are safe. Check your internet, then reload the page.</p><button class="btn" onclick="location.reload()">Reload</button></div>`;
+  syncThemeBtns();pageHeading();window.scrollTo({top:0});
+}
 function dataWarnHTML(){
   const parts=[];
-  if(MISSING_BANKS.length)parts.push(`<b>Missing question data:</b> ${MISSING_BANKS.map(esc).join(", ")} — check the <code>data/</code> file names and paths.`);
+  if(MISSING_BANKS.length)parts.push(`<b>Some questions didn't load.</b> Your saved answers are safe. Check your internet, then reload the page. <span class="muted">(${MISSING_BANKS.length} question set${MISSING_BANKS.length>1?"s":""} missing)</span>`);
   if(BANK_ISSUES.length)parts.push(`<b>${BANK_ISSUES.length} question-bank issue${BANK_ISSUES.length>1?"s":""}</b> found — press F12 → Console for the list.`);
   return parts.length?`<div class="resumebox" style="border-color:var(--amber-b);background:var(--amber-l);margin:18px 0 0;font-size:13.5px">⚠️ ${parts.join("<br>")}</div>`:"";
 }
@@ -3435,7 +3456,7 @@ function askScan(){
 }
 new MutationObserver(askScan).observe(document.getElementById("app"),{childList:true,subtree:true});
 document.addEventListener("keydown",e=>{   /* "?" opens the tutor for the answered question */
-  if(e.key!=="?"||e.ctrlKey||e.metaKey||e.altKey||ASKP.open||!ASKP.main)return;
+  if(e.key!=="?"||keysOff(e)||e.ctrlKey||e.metaKey||e.altKey||ASKP.open||!ASKP.main)return;
   const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
   e.preventDefault();openAsk(ASKP.main,true);
 });
@@ -3705,7 +3726,7 @@ function runningScore(){
 function updateProgress(){
   const n=E.items.length,a=E.answers.filter(x=>x!==null).length;
   document.getElementById("pfill").style.width=(n?a/n*100:0)+"%";
-  document.getElementById("answeredTxt").innerHTML=`<span>Answered ${+a}/${+n}</span><span class="at-s">Score ${+runningScore()}</span>`;
+  document.getElementById("answeredTxt").innerHTML=`<span>Answered ${+a}/${+n}</span>${E.mode==="tutor"?`<span class="at-s">Score ${+runningScore()}</span>`:""}`;   /* Exam mode: a running score would give the answers away */
   document.getElementById("timer").textContent=fmt(E.elapsed);
 }
 
@@ -3723,28 +3744,29 @@ function route(){
     const sv=getAtt(sid);
     if(sv&&Array.isArray(sv.items)&&sv.items.length){
       try{EXAMS[sid]={...base,...(sv.ttl||{}),data:customSources(sv.items)};}
-      catch(err){console.warn(sid+" could not be restored:",err);clearAtt(sid);}
+      catch(err){console.warn(sid+" could not be restored:",err);if(!MISSING_BANKS.length)clearAtt(sid);}
     }
   }
   if(m=h.match(/^#\/exam\/([a-z0-9-]+)(\/review)?/i)){
     const id=m[1],wantReview=!!m[2];
     if(wantReview&&isScratch(id)&&!EXAMS[id]&&getLast(id))EXAMS[id]={...SCRATCH[id],...((getLast(id)||{}).ttl||{}),data:[]};
     if(EXAMS[id]){
+      if(bankGone(id)&&!wantReview){renderBankGone();return;}
       let loadedLast=false;
       if(wantReview&&!(E.id===id&&E.done)){
         const ls=getLast(id);
-        if(ls){try{E=restoreLast(id,ls);loadedLast=true;}catch(err){console.warn("Last result could not be restored:",err);}}
+        if(ls){try{E=restoreLast(id,ls);loadedLast=true;}catch(err){console.warn("Last result could not be restored:",err);if(MISSING_BANKS.length){renderBankGone();return;}}}
       }
       if(!loadedLast&&E.id!==id){
         const sv=getAtt(id);
         const pa=(PA.id===id)?{mode:PA.mode,shuffleQ:PA.shuffleQ,shuffleO:PA.shuffleO}:null;
         PA.id=null;
         try{E=sv?restoreSession(id,sv):fresh(id,pa||{mode:"tutor"});}
-        catch(err){console.warn("Session restore failed, resetting:",err);clearAtt(id);E=fresh(id,pa||{mode:"tutor"});}
+        catch(err){console.warn("Session restore failed, resetting:",err);if(MISSING_BANKS.length){renderBankGone();return;}clearAtt(id);E=fresh(id,pa||{mode:"tutor"});}
         if(pa)LAUNCH[id]={mode:pa.mode,shuffleQ:pa.shuffleQ,shuffleO:pa.shuffleO};
       }
       try{if(E.done){renderResults();}else{renderExam();if(E.items.length>0)startTimer();}}
-      catch(err){console.error("Exam runner error, falling back to fresh:",err);clearAtt(id);E=fresh(id);renderExam();if(E.items.length>0)startTimer();}
+      catch(err){console.error("Exam runner error, falling back to fresh:",err);if(MISSING_BANKS.length){renderBankGone();return;}clearAtt(id);E=fresh(id);renderExam();if(E.items.length>0)startTimer();}
       pageHeading();window.scrollTo({top:0});return;
     }
   }
@@ -4452,20 +4474,23 @@ function setPref(k,v){const p=getPrefs();p[k]=v;try{localStorage.setItem(PREFK,J
 function applyPrefs(){
   const p=getPrefs(),r=document.documentElement;
   r.dataset.fs=String([0,1,2].includes(p.fs)?p.fs:0);
-  r.classList.toggle("hide-tt",!!p.hideTimer);
+  r.classList.toggle("hide-tt",!!p.hideTimer);r.classList.toggle("no-keys",!!p.noKeys);
 }
 function prefsHTML(){
   const p=getPrefs(),fs=[0,1,2].includes(p.fs)?p.fs:0;
   return `<div class="prefs">
     <div class="pref-row"><span>Question text size</span><div class="seg" id="prefFs">${["Normal","Large","Larger"].map((l,i)=>`<button class="seg-b${fs===i?" on":""}" data-fs="${i}" aria-pressed="${fs===i}">${l}</button>`).join("")}</div></div>
     <label class="sw pref-row"><input type="checkbox" id="prefHideT" ${p.hideTimer?"checked":""}> Hide the timer and running score in Tutor mode</label>
+    <label class="sw pref-row"><input type="checkbox" id="prefKeys" ${p.noKeys?"":"checked"}> Keyboard shortcuts (1–4, A–D, N, P, F, G…)</label>
   </div>`;
 }
 function bindPrefs(){
   document.querySelectorAll("#prefFs [data-fs]").forEach(b=>b.onclick=()=>{setPref("fs",+b.dataset.fs);document.querySelectorAll("#prefFs [data-fs]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});});
   const ht=document.getElementById("prefHideT");if(ht)ht.onchange=()=>setPref("hideTimer",ht.checked);
+  const kb=document.getElementById("prefKeys");if(kb)kb.onchange=()=>setPref("noKeys",!kb.checked);
 }
 applyPrefs();
+const keysOff=e=>e.key.length===1&&document.documentElement.classList.contains("no-keys");   /* single-key shortcuts turned off in Settings; arrows, Enter and Esc still work */
 /* ---------- Question reports list (route #/reports; the server only answers the site owner's sync code) ---------- */
 async function renderReports(){
   app.innerHTML=`<div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <a href="#/settings">⚙️ Settings</a> <span>›</span> <b>🛠 Question reports</b>${themeBtnHTML("","margin-left:auto")}</div>
@@ -4625,6 +4650,7 @@ function bindStartNew(){
   });
   app.querySelectorAll("[data-new]").forEach(btn=>btn.onclick=()=>{
     const id=btn.dataset.new;const l=LAUNCH[id]||dfltLaunch();
+    if(bankGone(id)){renderBankGone();return;}
     const sv=getAtt(id);
     if(sv&&sv.answers.some(a=>a!==null)&&btn.dataset.armed!=="1"){   /* first tap arms, second tap discards */
       btn.dataset.armed="1";const old=btn.innerHTML;btn.textContent="⚠️ Tap again to discard progress";
@@ -5007,23 +5033,38 @@ function optHTML(q,idx){
     return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(i)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${i===a&&i!==q.a?"omx":""}">${mk}</span>`:""}</div>`;
   }).join("");
 }
+function exHTML(q){ /* explanation, with the "Also asked as" versions folded away (open when it has drawings from before the fold, so they stay in place) */
+  const e=String(q.e||"");if(e.indexOf("rx-also")<0)return e;
+  const t=document.createElement("template");t.innerHTML=e;
+  t.content.querySelectorAll(".rx-also").forEach(d=>{
+    const n=d.querySelectorAll(":scope>ul>li").length,b=d.querySelector(":scope>b"),x=document.createElement("details"),s=document.createElement("summary");
+    if(!n||!b)return;
+    s.textContent=`Also asked as: ${n} other version${n>1?"s":""}${d.textContent.includes("⚠")?" · ⚠ has a doubtful answer":""}`;
+    b.remove();x.append(s,...d.childNodes);x.open=INK.old(q);d.append(x);
+  });
+  return t.innerHTML;
+}
+document.addEventListener("toggle",()=>rxTblAll(),true);   /* tables inside a fold are measured when it opens */
 function explainHTML(q){ /* 💡 rationalization box (tutor review) */
   const ok=E.answers[E.cur]===q.a;
   if(q.kind==="id")return `<div class="explain" id="explainBox">
     <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect</span>`}${idClue(E.cur)?` <span class="chip skipc">💡 clue used</span>`:""}</div>
     ${idAnswerLine(q,E.cur)}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>
-    <div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div>${idPicsAfter(q)}
+    <div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${idPicsAfter(q)}
     ${askBoxHTML(q,E.answers[E.cur],idTyped(E.cur))}
   </div>`;
   return `<div class="explain" id="explainBox">
     <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect — correct answer: ${letter(q.a)}</span>`}</div>
     ${imgHTML(q)}
-    <div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div>
+    <div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>
     ${askBoxHTML(q,E.answers[E.cur],null)}
   </div>`;
 }
 
+let RX_AT="";
 function renderExam(){
+  const fe=document.activeElement,at=E.id+"|"+E.cur;
+  const keep=fe&&app.contains(fe)?(fe.id?"#"+fe.id:fe.dataset.i!==undefined?`#opts [data-i="${fe.dataset.i}"]`:""):"";
   const ex=EXAMS[E.id],n=E.items.length;
   const back=examBack(ex);
   if(n===0){ /* empty exam placeholder */
@@ -5103,6 +5144,10 @@ function renderExam(){
   updateProgress();
   syncThemeBtns();
   INK.mountExam();
+  /* the page was redrawn: put the keyboard back (new question → its text, just answered → the explanation, else the same button) */
+  const ft=RX_AT!==at?app.querySelector(".qtext"):(keep&&app.querySelector(keep+":not(:disabled)"))||document.getElementById("explainBox");
+  RX_AT=at;
+  if(ft&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")){if(ft.tagName!=="BUTTON")ft.tabIndex=-1;ft.focus({preventScroll:true});}
   setTimeout(()=>prefetchPics(E.items[E.cur+1],E.items[E.cur+2],E.items[E.cur+3],E.items[E.cur-1]),150);
 }
 function a11yOpts(){ /* screen-reader state for the choices */
@@ -5153,10 +5198,11 @@ function openNav(){
        Exam mode keeps results hidden until the end, so answered is a neutral blue */
     const a=E.answers[i],st=a==null?"":E.mode==="tutor"?(a===E.items[i].a?"ans":"wrong"):"ansx";
     const cls=["navb",st,i===E.cur?"cur":"",E.flags[i]?"flagged":""].filter(Boolean).join(" ");
-    return `<button class="${cls}" data-i="${i}">${i+1}</button>`;
+    const mk=st==="ans"?"✓":st==="wrong"?"✗":"",say=st==="ans"?", correct":st==="wrong"?", wrong":st?", answered":", unanswered";
+    return `<button class="${cls}" data-i="${i}" aria-label="Question ${i+1}${say}${E.flags[i]?", flagged":""}${i===E.cur?", current":""}">${i+1}${mk?`<small>${mk}</small>`:""}</button>`;
   }).join("");
   document.getElementById("navLegend").innerHTML=(E.mode==="tutor"
-    ?`<span><i class="lg lg-ans"></i>Correct</span><span><i class="lg lg-wrong"></i>Wrong</span>`
+    ?`<span><i class="lg lg-ans"></i>✓ Correct</span><span><i class="lg lg-wrong"></i>✗ Wrong</span>`
     :`<span><i class="lg lg-ansx"></i>Answered</span>`)+`<span><i class="lg"></i>Unanswered</span><span><i class="lg lg-cur"></i>Current</span><span><i class="lg lg-flag"></i>Flagged</span>`;
   const filters=document.getElementById("navFilters");
   filters.style.display="flex";
@@ -5331,7 +5377,7 @@ function reviewCard(i){
       if(oi===q.a){cls+=" correct";mk="✓";}else if(oi===a){cls+=" wrong";mk="✗";}
       return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(oi)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${oi===a&&oi!==q.a?"omx":""}">${mk}</span>`:""}</div>`;}).join("")}
     </div>`}
-    <div class="explain">${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div>${q.kind==="id"?idPicsAfter(q):""}${askBoxHTML(q,a,q.kind==="id"?idTyped(i):null,true)}</div>
+    <div class="explain">${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${q.kind==="id"?idPicsAfter(q):""}${askBoxHTML(q,a,q.kind==="id"?idTyped(i):null,true)}</div>
     <div style="margin-top:10px;text-align:right"><button class="btn-flag" data-report="${i}" title="Report a problem with this question">🛠 Report this question</button></div>
   </div>`;
 }
@@ -5438,7 +5484,7 @@ function srsFromExam(items,answers,guess){ /* a finished exam also counts as a r
   for(const id in byEx)lsSet(SRSK(id),byEx[id]);
 }
 function srsMigrateWeak(){ /* once: existing weak spots become learning cards due now */
-  const cfg=srsCfg();if(cfg.mig)return;
+  const cfg=srsCfg();if(cfg.mig||MISSING_BANKS.length)return;
   const now=Date.now(),byEx={};
   for(const w of weakList()){
     const id=w.ref[0];if(!EXAMS[id])continue;
@@ -5695,10 +5741,12 @@ function renderPlanEdit(id){
     <h3 class="sect-h" style="margin-top:16px">Topics in this exam</h3>
     <div class="card cs-tree">${pickTreeHTML(tree,open)}</div>
     <div class="cs-foot"><div class="cs-foot-row"><span id="plS" aria-live="polite"></span><button class="btn" id="plGo">Save plan</button></div></div>`;
-  const N=document.getElementById("plN"),D=document.getElementById("plD"),cnt={};exams.forEach(([k,e])=>cnt[k]=e.data.length);
-  const sum=()=>{let a=0,b=0;sel.forEach(k=>{if(!cnt[k])return;if(examRank(k)<2)a+=cnt[k];else b+=cnt[k];});
-    const days=D.value?planDays({d:D.value},Date.now()):0,must=a||b;
-    document.getElementById("plS").innerHTML=!sel.size?`<span class="muted">Tick the topics in this exam</span>`:`<b>${nf(a+b)} questions</b>${days>0?` <span class="muted">· about ${nf(Math.ceil(must/days))} new a day${a&&b?` for Exam 1${[...sel].some(k=>examRank(k)===1)?" and lecture exams":""}; Exam 2 (${nf(b)}) after`:""}</span>`:""}`;};
+  const N=document.getElementById("plN"),D=document.getElementById("plD"),cnt={},nw={};exams.forEach(([k,e])=>cnt[k]=e.data.length);
+  const sum=()=>{let all=0;const left=[],now=Date.now();
+    sel.forEach(k=>{if(!cnt[k])return;all+=cnt[k];left.push(...(nw[k]||(nw[k]=deckScan("e-"+k,now).nw)));});
+    const b=left.filter(x=>examRank(x.ref[0])===2).length,a=left.length-b,lec=left.some(x=>examRank(x.ref[0])===1);
+    const days=D.value?planDays({d:D.value},now):0,goal=planToday({...(p||{}),d:D.value,g:undefined},left,now).goal;   /* same sum as the plan page */
+    document.getElementById("plS").innerHTML=!sel.size?`<span class="muted">Tick the topics in this exam</span>`:`<b>${nf(all)} questions</b>${left.length<all?` <span class="muted">· ${left.length?nf(left.length)+" not started":"all started ✓"}</span>`:""}${days>0&&left.length?` <span class="muted">· about ${nf(goal)} new a day${a&&b?` for Exam 1${lec?" and lecture exams":""}; Exam 2 (${nf(b)}) after`:""}</span>`:""}`;};
   wirePickTree(app.querySelector(".cs-tree"),tree,{sel,open,note:k=>`${cnt[k]} Q`,onChange:sum});
   D.oninput=sum;sum();
   document.getElementById("plGo").onclick=()=>{
@@ -5747,7 +5795,7 @@ function renderDoubtful(deck){
       <span class="chip ${x.e.cls||"sec-blue"}">${x.e.icon} ${esc(x.e.short||x.e.title)} · #${x.i+1}</span>
       <p class="db-q">${esc(x.q.q)}</p><p style="font-size:14px">Site's answer: <b>${esc(x.q.o[x.q.a])}</b></p>
       ${x.notes.map(t=>`<div class="db-w">⚠️ ${esc(t)}</div>`).join("")}
-      <details><summary>Choices and full explanation</summary><ul class="pl-l">${x.q.o.map((o,i)=>`<li>${i===x.q.a?`<b>${esc(o)}</b> ✓`:esc(o)}</li>`).join("")}</ul><div class="explain"><div class="ex-body">${x.q.e}</div></div></details>
+      <details><summary>Choices and full explanation</summary><ul class="pl-l">${x.q.o.map((o,i)=>`<li>${i===x.q.a?`<b>${esc(o)}</b> ✓`:esc(o)}</li>`).join("")}</ul><div class="explain"><div class="ex-body">${exHTML(x.q)}</div></div></details>
       <button class="btn ghost abtn" data-dbok="${x.key}" aria-pressed="${ok}">${ok?"↩ Not checked yet":"✓ I checked this"}</button></div>`;};
   app.innerHTML=`<div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>⚠️ Doubtful answers</b>${themeBtnHTML("","margin-left:auto")}</div>
     <div class="card"><h2 style="font-size:20px">⚠️ Doubtful answers</h2>
@@ -5784,7 +5832,7 @@ function renderAnkiHome(){
       ex.map(([id,e])=>row("e-"+id,`${e.icon} ${esc(e.short||e.title)}`,"aex",`data-sub="${k}" ${open.has(k)?"":"hidden"}`)).join("");}).join("");
   const lim=srsNewLimit(),wk=weakList().length;
   let cu=getCustom(),cuc=null;
-  if(cu){cuc=deckCounts("c",now);if(!(cuc.n+cuc.l+cuc.r)){dropCustom();cu=null;}}
+  if(cu){cuc=deckCounts("c",now);if(!(cuc.n+cuc.l+cuc.r)){if(!MISSING_BANKS.length)dropCustom();cu=null;}}
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>🧠 Anki Mode</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="card ahero">
@@ -5953,7 +6001,7 @@ function renderAnkiCard(){
   <div class="qcard">
     ${qSplit(media,body+(answered?`<div class="explain" id="explainBox">
       <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect${isId?"":` — correct answer: ${letter(q.a)}`}</span>`}${isId&&ANKI.clue?` <span class="chip skipc">💡 clue used</span>`:""}</div>
-      ${yours}${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${q.e}</div>${isId?idPicsAfter(q):""}${askBoxHTML(q,ANKI.ans,isId?ANKI.typed:null)}</div>
+      ${yours}${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${isId?idPicsAfter(q):""}${askBoxHTML(q,ANKI.ans,isId?ANKI.typed:null)}</div>
       ${ankiRateBar()}`:""))}
   </div>
   <div class="asession">
@@ -6105,7 +6153,7 @@ function renderAnkiDone(){
   syncThemeBtns();
 }
 function renderCustomDone(){ /* every card in the custom deck is done → the deck is gone */
-  dropCustom();
+  if(!MISSING_BANKS.length)dropCustom();
   const now=Date.now(),mins=Math.max(1,Math.round((now-ANKI.t0)/60e3));
   app.innerHTML=`
   ${ankiCrumbs()}
@@ -6124,7 +6172,7 @@ function renderCustomDone(){ /* every card in the custom deck is done → the de
   syncThemeBtns();
 }
 document.addEventListener("keydown",e=>{
-  if(!ANKI.active||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(!ANKI.active||e.ctrlKey||e.metaKey||e.altKey||keysOff(e))return;
   const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return;
   if([...document.querySelectorAll(".overlay")].some(o=>!o.hidden))return;
   if(e.key==="z"||e.key==="Z"){if(ANKI.undo){e.preventDefault();ankiUndo();}return;}
@@ -6152,7 +6200,7 @@ document.addEventListener("keydown",e=>{
     const open=[...document.querySelectorAll(".overlay")].filter(o=>!o.hidden);
     if(open.length){e.preventDefault();open.forEach(closeOverlay);return;}
   }
-  if(e.ctrlKey||e.metaKey||e.altKey)return;                    /* leave Ctrl/Cmd+C, +F, +A, +D … to the browser */
+  if(e.ctrlKey||e.metaKey||e.altKey||keysOff(e))return;        /* leave Ctrl/Cmd+C, +F, +A, +D … to the browser */
   if(e.key!=="Escape"&&[...document.querySelectorAll(".overlay")].some(o=>!o.hidden))return;   /* a dialog is open: 1–4 / Enter must not answer the question behind it */
   const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return;
   if(document.getElementById("topbar").hidden||!E.id||E.done)return;
