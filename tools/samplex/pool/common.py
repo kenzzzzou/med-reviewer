@@ -36,6 +36,11 @@ def same_question(a, b):
     a, b = squash(a), squash(b)
     return a == b or (min(len(a), len(b)) > 20 and (a in b or b in a)) or SequenceMatcher(None, a, b, autojunk=False).ratio() > 0.8
 
+def trans_note(v):
+    """the ⚠ of a trans_check.json verdict (trans_check.py), or None"""
+    if not v or v.get('verdict') != 'contradicts': return None
+    return f"⚠ Your trans disagrees with this key: {html.escape(v['says'], quote=False)} ({html.escape(v['where'], quote=False)}). The samplex's key is kept; check it."
+
 def same_papers(cfg, items):
     """({tag: tag it counts as}, problems, copies [(id, id)]). One exam paper in two files would make every question of it look
     repeated. Different exams overlap by up to 40 %, copies by nearly all of the smaller one.

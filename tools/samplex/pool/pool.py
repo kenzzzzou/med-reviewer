@@ -28,6 +28,7 @@ Writes <work>/items.json (in-scope items) and <work>/pool_review.txt: every item
 heading, with topic and how it was decided — read it all and add overrides.
 """
 import json, re, os, collections, html
+import corrections
 from difflib import SequenceMatcher
 from common import load_config, wpath, load_json, dump_json, same_question
 
@@ -306,6 +307,7 @@ dump_json([line(i, 'pooled' if i['topic'] > 0 else 'out of scope' if i['topic'] 
 ids = [i['id'] for i in items]
 dup = sorted({x for x in ids if ids.count(x) > 1})
 assert not dup, f'duplicate ids (two items with the same set and number): {dup} — split the section or patch'
+corrections.apply(cfg, items)
 dump_json(items, wpath(cfg, 'items.json'))
 # least reliable first: no rule or keywords only, then citations that the keywords disagree with,
 # then citations the keywords agree with, then your own overrides

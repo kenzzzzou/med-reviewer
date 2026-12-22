@@ -27,7 +27,7 @@ import sys, re, html, json, collections, subprocess, io, os, glob, shutil
 from difflib import SequenceMatcher
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-from common import load_config, wpath, load_json, dump_json, plain, squash, table_text, load_structure, structure_needs, qtype, explains_choices, split_why, signs, has_fact, same_papers
+from common import load_config, wpath, load_json, dump_json, plain, squash, table_text, load_structure, structure_needs, qtype, explains_choices, split_why, signs, has_fact, same_papers, trans_note
 
 cfg = load_config()
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +35,8 @@ items = {i['id']: i for i in load_json(wpath(cfg, 'items.json'))}
 units = load_json(wpath(cfg, 'units.json'))
 N_EXAMS = len(set(same_papers(cfg, items.values())[0].values()))      # one paper in two files is one exam
 notes = load_json(wpath(cfg, 'notes.json'), {})
-LABEL, NOTE = notes.get('labels', {}), notes.get('notes', {})
+LABEL, NOTE = notes.get('labels', {}), notes.setdefault('notes', {})
+TRANS = load_json(wpath(cfg, 'trans_check.json'), {})
 CONFLICT = set(notes.get('conflict_variants', [])); RAT = notes.get('rationales', {})
 TOPICS = {int(k): v for k, v in cfg['topics'].items()}
 def tlabel(t):
@@ -67,6 +68,14 @@ for k, d in WHY.items():
     assert not bad, f'why_not for {k} explains {bad}: the key or a letter with no choice'
 
 import site_export
+# what the trans check and the site's corrections say goes into the same note box, ⚠ first (site_export reads the same dict)
+for _u in units:
+    _k, _c = _u['uid'], items[_u['uid']]
+    _new = [x for x in (trans_note(TRANS.get(_k)), _c.get('corrected')) if x and x not in NOTE.get(_k, '')]
+    if not _new: continue
+    if _k in NOTE: _new.append(NOTE[_k])
+    elif 'claude_key' in _c.get('flags', []): _new.append(notes.get('note_claude_key', CK_NOTE))
+    NOTE[_k] = '<br>'.join(sorted(_new, key=lambda x: not x.startswith('⚠')))
 SX = site_export.Exporter(cfg, items, notes, STAR, WHY, TAKE, RAT, TOPICS, tlabel, CK_NOTE)
 ids = list(items)
 SIM = cosine_similarity(TfidfVectorizer().fit_transform([items[k]['stem'] for k in ids])); IDX = {k: n for n, k in enumerate(ids)}

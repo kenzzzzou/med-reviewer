@@ -117,17 +117,21 @@ def pinned_choices(it, fx, tag):
     cf, chs = fx.get('choices', {}), it['choices']
     if not cf: return chs
     if not chs: return [[k, cf[k]] for k in sorted(cf)]                        # answer-only item: the choices are written here
-    src = fx.get('choices_src')
+    src, kept = fx.get('choices_src'), {}
     if src:
         at = {n_(v): k for k, v in chs}
-        lost = [k for k in cf if k in src and n_(src[k]) not in at]
+        done = [k for k in cf if k in src and n_(src[k]) not in at and n_(cf[k]) in at]      # the bank already has it (corrections.py)
+        lost = [k for k in cf if k in src and n_(src[k]) not in at and k not in done]
         if lost: BLOCK.append(f'{tag}: the choice fix for {lost} was written for choices this version does not have — rewrite it'); return chs
-        cf = {at[n_(src[k])] if k in src else k: v for k, v in cf.items()}
+        moved = {k: at[n_(cf[k])] if k in done else at[n_(src[k])] if k in src else k for k in cf}
+        kept = {moved[k]: src[k] for k in done}
+        cf = {moved[k]: v for k, v in cf.items()}
     elif set(cf) != {k for k, _ in chs} and not any('choices' in NEW.get(t, {}) for t in it['src']):                                       # older fix, letters only: is the order still the same?
         old = live_row(it)
         if old and (len(old[2]) != len(chs) or any(k not in cf and n_(old[2][i]) != n_(TF.lock_choices([v])[0][0]) for i, (k, v) in enumerate(chs))):
             BLOCK.append(f'{tag}: the choices are not in the order this choice fix was written for — check it and store it again'); return chs
-    fx['choices_src'] = {k: v for k, v in chs if k in cf}; fx['choices'] = cf
+    fx['choices_src'] = {k: v for k, v in chs if k in cf and n_(v) != n_(cf[k])} | kept; fx['choices'] = cf
+    if not fx['choices_src']: del fx['choices_src']
     return [[k, cf.get(k, v)] for k, v in chs]
 
 def pinned_answer(it, fx, ch, letters, tag):
@@ -278,9 +282,12 @@ def rat_html_v2(it, fx, ctx):
         if fx.get('rx_src'):                               # a newer PDF added facts the polish never saw → re-polish
             new = [w for w in HS.tokens(h, (ctx or {}).get('q', '') + ' ' + ' '.join((ctx or {}).get('choices', []))) if w not in fx['rx_src']]
             if new: FIX_MISSES.append(f'{tag}: polished rationale is older than this PDF\'s (new: {", ".join(new[:12])}) — re-polish it (step 5b)')
-        h = TF.fix_subscripts(fx['rx']); used_fix[tag] += 1
+        words = lambda x: set(re.findall(r'[a-z]{5,}|\d+', html.unescape(re.sub(r'<[^>]+>', ' ', x)).lower()))
+        warns = [b['h'] for b in it['blocks'] if b['k'] == 'warn' and len(words(b['h']) & words(fx['rx'])) < .6 * len(words(b['h']))]
+        h = blocks_html([{'k': 'warn', 'h': w} for w in warns], ctx, tag) + TF.fix_subscripts(fx['rx']); used_fix[tag] += 1      # a ⚠ added after the polish still shows
     elif fx.get('rat'): h = apply_pairs(h, fx['rat'], tag, 'rat')
-    if fx.get('note'): h += '<div class="rx-note">%s</div>' % esc(fx['note']); used_fix[tag] += 1
+    if fx.get('note') and esc(fx['note']) not in h: h += '<div class="rx-note">%s</div>' % esc(fx['note'])
+    if fx.get('note'): used_fix[tag] += 1
     return h + also_html_v2(it, fx) + foot_html(it)
 
 def to_row(it):

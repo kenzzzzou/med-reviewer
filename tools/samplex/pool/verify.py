@@ -19,7 +19,7 @@ rule in build.py (key_facts / variant_extras) and rebuild.
 import re, html, json, subprocess, random, collections
 from difflib import SequenceMatcher
 import pypdf
-from common import load_config, wpath, load_json, plain, squash, table_text, load_structure, structure_needs, signs, has_fact
+from common import load_config, wpath, load_json, plain, squash, table_text, load_structure, structure_needs, signs, has_fact, trans_note
 
 cfg = load_config()
 items = {i['id']: i for i in load_json(wpath(cfg, 'items.json'))}
@@ -28,6 +28,7 @@ rep = load_json(wpath(cfg, 'build_report.json'))
 H = open(wpath(cfg, 'bank.html')).read()
 TOPICS = {int(k): v for k, v in cfg['topics'].items()}
 ORDER = {s: i for i, s in enumerate(cfg['_set_order'])}
+TRANS = load_json(wpath(cfg, 'trans_check.json'), {})
 fails = []
 STAR, WHY, TAKE = load_structure(cfg, load_json(wpath(cfg, 'notes.json'), {}))
 def check(ok, msg):
@@ -110,7 +111,7 @@ print(f'1b. grouped rows: {ng - gp}/{ng} members agree with the pdftotext ★ li
 check(gp == 0, f'{gp} grouped-row disagreements')
 for k, i in (items.items() if TYPED else []):
     if i.get('group_ids'): continue
-    r = rec.get(k)
+    r = rec.get(k); i = {**i, **i.get('printed', {})}      # corrected on the site: compare what the samplex printed
     if not r: p1 += 1; print('  pass1 MISSING in pdftotext', k); continue
     if i['ch'] == ['True', 'False'] and r['ans'] in ('T', 'F'): r['ans'] = 'AB'['TF'.index(r['ans'])]
     if r['ans'] != i['ans']: p1 += 1; print('  pass1 KEY', k, 'pdftotext', r['ans'], 'items', i['ans'])
@@ -153,6 +154,8 @@ for (cls, q, r, a), u in zip(rows, order):
     if 'claude_key' in c.get('flags', []): check('key not from samplex' in a, f"{u['uid']}: key written for the bank but not flagged in ANS")
     if not c['ch']: check('see ★' in a and '★' in r, f"{u['uid']}: no-choice item without its ★ answer line")
     check('★' in r, f"{u['uid']}: row has no ★ answer line")
+    if trans_note(TRANS.get(u['uid'])): check('⚠ Your trans disagrees' in r, f"{u['uid']}: the trans check's ⚠ is not in the bank")
+    if c.get('corrected'): check(c['corrected'] in r, f"{u['uid']}: corrected on the site, but the bank does not say so")
     if u['uid'] in WHY: check('Why not the others' in r, f"{u['uid']}: written why-not not rendered")
     if u['uid'] in TAKE and not c.get('pearl'): check('class="pearl"' in r, f"{u['uid']}: written takeaway not rendered")
     for n in structure_needs(cfg, c, STAR, WHY, TAKE): check(False, f"{u['uid']}: missing {n}")

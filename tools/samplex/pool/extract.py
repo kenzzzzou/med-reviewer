@@ -20,6 +20,7 @@ cross-check keys and choices ("KEY CHECK" lines).
 """
 import sys, re, json, html, subprocess, os, collections
 import pdfplumber
+import corrections
 from PIL import Image
 from common import load_config, wpath, dump_json, fix_text, same_question
 
@@ -404,6 +405,7 @@ for a, b in cfg.get('shared_rows', []):
 dump_json([{'id': f"{i['tag']}-{i['n']}", 'pdf': i['pdf'], 'page': i['page'], 'set': i['set'], 'n': i['n'], 'stem': i['stem'] if isinstance(i['stem'], str) else ' '.join(i['stem']),
             'fate': i.get('fate') or ('copy' if c else 'no topic' if i['topic'] is None else 'pooled' if i['topic'] else 'out of scope')} for c, l in ((0, items), (1, key_checks)) for i in l], wpath(cfg, 'read_log.json'))   # for receipt.py
 items = [i for i in items if i['topic'] != 0]      # topic 0 = out of scope: listed by receipt.py
+corrections.apply(cfg, items)
 dump_json(items, wpath(cfg, 'items.json'))
 nb = collections.Counter(b['k'] for it in items for b in it['blocks'])
 print(f"{len(items)} items · {nb['bul']} bullets · {nb['table']} tables · {nb['diag']} diagrams · {sum(len(i['images']) for i in items)} question images")
