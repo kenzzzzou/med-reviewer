@@ -195,7 +195,16 @@ def parse(sec, rows):
         lead = (L['num'][0]['text'] if 'num' in L else (L.get('q') or [{'text': ''}])[0]['text'])
         m = RNG.match(lead)
         fl = r['full'][0]['text'] if r['full'] else ''
-        m2 = re.match(r'^(?:For|Refer to the table above for) (?:numbers|items|nos?\.?)\s*(\d{1,3})\s*(?:[-–]|to)\s*(\d{1,3})\s*[.:]?\s*', fl, re.I)
+        m2 = re.match(r'^\(?(?:For|Refer to the table above for) (?:numbers|items|nos?\.?)\s*(\d{1,3})\s*(?:[-–]|to)\s*(\d{1,3})\b\)?\s*[.:]?\s*', fl, re.I)
+        own = m2 and 'num' in L and re.fullmatch(r'\d{1,3}[.)]?', L['num'][0]['text'].strip()) and int(m2.group(1)) <= int(re.match(r'\d+', L['num'][0]['text']).group()) <= int(m2.group(2)) and L.get('q')
+        if own:            # a question of the range is in the same row, under the instruction: split at the blank line
+            q = L['q']; gaps = [b['top'] - a['top'] for a, b in zip(q, q[1:])]
+            at = max(range(len(gaps)), key=gaps.__getitem__) + 1 if gaps and max(gaps) > 1.4 * sorted(gaps)[(len(gaps) - 1) // 2] else 0
+            if not at: print(f"CHECK {sec['sec']}-{L['num'][0]['text'].strip()}: the instruction \"{m2.group(0).strip()}\" was left in the question; see that its choices are right")
+            else:
+                case = {'lo': int(m2.group(1)), 'hi': int(m2.group(2)), 'text': ' '.join(l['text'] for l in q[:at]), 'tables': [], 'images': []}
+                r = dict(r, lines=dict(L, q=q[at:])); L = r['lines']
+            m2 = None
         if m2 and not m:   # full-width case row: "For numbers 31-33  A 10-year-old ..."
             txt = ' '.join(l['text'] for l in r['full'])
             case = {'lo': int(m2.group(1)), 'hi': int(m2.group(2)), 'text': txt[m2.end():].strip() if txt.startswith(fl) else txt,

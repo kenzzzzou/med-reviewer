@@ -8,11 +8,11 @@ read, with what happened to it. This script follows each one to the bank and to 
     nothing, no topic, or missing from the bank or the site file;
   * a paper's numbering has holes nobody has explained. Look at the page: add what was missed, or list the numbers the
     samplex really does not have in config "known_gaps": {"SETKEY": [12, 40]};
-  * a set in the config has no questions.
+  * a set in the config has no questions, or a question has no answer.
 Questions left out as out of scope are listed, never hidden. A copy of the receipt goes into the .site.json file, and
 site_receipt.py (load-samplex-to-site) carries it on to the site.
 """
-import collections, json, re
+import collections, json, os, re
 from common import load_config, wpath, load_json, dump_json
 
 FINE = {'pooled', 'copy', 'relisted', 'out of scope'}      # every other fate is a lost question
@@ -28,6 +28,8 @@ def receipt(cfg, log, items, units, site):
         where = f"{r['id']} ({r['pdf']} p.{r['page']}) {r['stem'][:80]!r}"
         if r['fate'] not in FINE: bad.append(f"LOST, {r['fate']}: {where}")
         elif r['fate'] == 'pooled' and r['id'] not in ids: bad.append(f'LOST, not in items.json: {where}')
+    key = {r['id']: r.get('key') for r in log}
+    bad += [f"{i['id']}: no answer" + (f", but the paper prints {key[i['id']]!r}" if key.get(i['id']) else '') + f": {i['stem'][:80]!r}" for i in items if not (i['ans'] or i['anstext'])]
     known = {r['id'] for r in log if r['fate'] == 'pooled'}
     bad += [f'{i}: in the bank but never read from a PDF' for i in sorted(ids - known)]
     for i in sorted(ids):
@@ -46,8 +48,13 @@ if __name__ == '__main__':
     log, site = load_json(wpath(cfg, 'read_log.json')), load_json(path)
     if not log: raise SystemExit('no read_log.json: run extract.py or pool.py again')
     if not site: raise SystemExit(f'{path} is missing: run build.py first')
-    units = load_json(wpath(cfg, 'units.json'))
+    units = load_json(wpath(cfg, 'units.json')); late = []
+    if cfg.get('sections'):
+        raws, two = [wpath(cfg, f"raw_{s['sec']}.json") for s in cfg['sections']], wpath(cfg, 'second_read.json')
+        if not os.path.exists(two) or os.path.getmtime(two) < max(map(os.path.getmtime, raws)): late = ['run second_read.py: the papers have not been read a second time since they were extracted']
+        elif not load_json(two)['ok']: late = [f"second_read.py: {len(load_json(two)['to_check'])} lines still to check"]
     rows, bad = receipt(cfg, log, load_json(wpath(cfg, 'items.json')), units, site)
+    bad += late
     for (pdf, s), c in rows.items():
         print(f"{pdf} · {s}: {c['read']} read" + ''.join(f', {n} {k}' for k, n in c.items() if k != 'read'))
     out = [r for r in log if r['fate'] == 'out of scope']

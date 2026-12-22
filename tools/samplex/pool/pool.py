@@ -156,6 +156,9 @@ for it in pool:
     c = it.get('case') or {}
     if not it['ch'] and (TF_AUTO.match(it['stem']) or re.search(r'true or false|statement is true', c.get('text', ''), re.I)):
         it['ch'] = list(TYPES['tf']); i = 'AB'.find(it['ans']); it['anstext'] = it['ch'][i] if 0 <= i < 2 else ''
+    opts = re.split(r'\s(?=[A-H]\.\s)', c.get('text', ''))[1:]      # a matching set: its options are printed once, in the instruction
+    if not it['ch'] and len(opts) > 1 and [o[0] for o in opts] == list('ABCDEFGH'[:len(opts)]):
+        it['ch'] = [o[2:].strip() for o in opts]; i = 'ABCDEFGH'.find(it['ans'] or '?'); it['anstext'] = it['ch'][i] if 0 <= i < len(opts) else ''
 BSTRIP = [re.compile(r) for r in cfg.get('block_strip', [])]
 STEM_STRIP = [re.compile(r, re.I) for r in cfg.get('stem_strip', [])]
 FIXES = cfg.get('text_fixes', [])
@@ -275,7 +278,11 @@ for it in sorted(pool, key=lambda it: ([s['key'] for s in cfg['sets']].index(it[
     if iid in ck: ans = ck[iid]; flags.append('claude_key')
     anstext = ch['ABCDE'.index(ans)] if ans and ch and 'ABCDE'.index(ans) < len(ch) else fx(it['anstext'])
     if not ch: ans = ''
-    if len(ch) > 5 or len(ch) == 1 or (ch and not ans): warn.append(f'{iid}: {len(ch)} choices, key {ans!r}')
+    printed = (it.get('a_raw') or '').strip()
+    many = re.findall(r'\b[A-H]\b', printed)
+    if len(many) > 1: warn.append(f'{iid}: the paper prints {len(many)} keys in this row ({" ".join(many)}), only {ans!r} was used: split it into its questions with patch_items.json')
+    if len(ch) > 5 or len(ch) == 1 or (ch and not ans) or not (ans or anstext):
+        warn.append(f'{iid}: {len(ch)} choices, key {ans!r}' + (f' — the paper prints {printed!r}: give the question its choices ("item_groups", type "match") or patch it' if printed and not ans else ''))
     blocks = []
     src_blocks = it['blocks']
     for k, b in enumerate(src_blocks):   # instruction for the NEXT range of items leaked into this rationale: cut it and what follows
@@ -302,7 +309,7 @@ for it in sorted(pool, key=lambda it: ([s['key'] for s in cfg['sets']].index(it[
                   'anstext': anstext, 'topic': it['topic'], 'blocks': blocks, 'images': it.get('images', []), 'star': anstext,
                   'why': '', 'pearl': '', 'flags': flags, **({'why_letters': why_letters} if why_letters is not None else {}), 'refs': it.get('refs', []),
                   'pdf': it.get('pdf'), 'page': (it.get('pages') or [None])[0], 'section': it.get('heading', '')})
-def line(i, fate): return {'id': f"{TAG.get(i['set'], '?')}-{i['n']}", 'pdf': os.path.basename(i.get('pdf') or 'patch_items.json'), 'page': (i.get('pages') or [None])[0], 'set': i['set'], 'n': i['n'], 'stem': i['stem'], 'fate': fate}
+def line(i, fate): return {'id': f"{TAG.get(i['set'], '?')}-{i['n']}", 'pdf': os.path.basename(i.get('pdf') or 'patch_items.json'), 'page': (i.get('pages') or [None])[0], 'set': i['set'], 'n': i['n'], 'stem': i['stem'], 'fate': fate, 'key': (i.get('a_raw') or '').strip()}
 dump_json([line(i, 'pooled' if i['topic'] > 0 else 'out of scope' if i['topic'] == 0 else 'no topic') for i in pool] + [line(i, i['fate']) for i in relisted], wpath(cfg, 'read_log.json'))   # for receipt.py
 ids = [i['id'] for i in items]
 dup = sorted({x for x in ids if ids.count(x) > 1})
