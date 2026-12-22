@@ -17,7 +17,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("message", e => {
   const urls = (e.data && e.data.cache) || [];
-  if (urls.length) e.waitUntil(caches.open(CACHE).then(c => Promise.all(urls.map(u => c.add(u).catch(() => {})))));
+  if (urls.length) e.waitUntil(caches.open(CACHE).then(c => Promise.all(urls.map(u => c.match(u).then(h => (h && h.ok) ? h : c.add(u)).catch(() => {})))));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
@@ -34,7 +34,8 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (/\/data\/[^/]+\.js$/.test(url.pathname)) {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+    e.respondWith(caches.match(req).then(hit => (hit && hit.ok) ? hit : fetch(req).then(res => {
+      if (!res.ok) return res;   /* never keep a failed download, or drop the good copy for it */
       const copy = res.clone();
       caches.open(CACHE).then(async c => {
         await c.put(req, copy);

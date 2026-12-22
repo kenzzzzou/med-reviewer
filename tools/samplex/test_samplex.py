@@ -254,6 +254,11 @@ class Site(unittest.TestCase):
         self.assertEqual([x['letters'] for x in it], [['B', 'C'], ['D']]); [p.update(written=False) for p in it]
         u = unit(['B27-1'], 'Which worm?'); u['body'].append({'k': 'why', 'raw': '', 'items': it})
         self.assertIn('<b>Beta worm</b> and <b>Gamma worm</b> are rare.', self.load([u])[0][4])
+    def test_another_semesters_bank_does_not_mix(self):
+        many = lambda w: [unit([f'B27-{i}'], f'Which {w} number {i} is it?') for i in range(12)]
+        self.load(many('worm')); self.emit(); self.load(many('worm')[:6] + many('drug')[6:])      # a real update still loads
+        with self.assertRaisesRegex(AssertionError, 'STOP'): self.load(many('drug'))
+        with self.assertRaisesRegex(AssertionError, 'none of them'): self.load(many('drug'), num='78')           # numbering that carries on
     def test_topic_7_is_07(self):
         self.load([unit(['B27-1'], 'Which worm?')], num='07'); self.emit(); self.load([unit(['B27-1'], 'Which worm?')], num='7')
         self.assertEqual(self.plan['topics'][0]['status'], 'existing')

@@ -2,7 +2,7 @@
 """Work out where a parsed pooled bank goes on the site → plan.json (edit it before building if the user renames things).
 
 Usage: python3 -I plan.py items.json REPO plan.json [--numbers "01=07,02=08,…,07=13a"] [--subject para]
-                          [--group "Pre-Finals"] [--source-name FILE.pdf]
+                          [--group "Pre-Finals"] [--source-name FILE.pdf] [--same-exam]
 
 --numbers maps the PDF's own topic numbers to the numbers the user's lectures use (the order the topics were
 taught: 07, 08 … 13a, 13b, 14). The PDF usually numbers its sections 01, 02, … and that is NOT the site's number.
@@ -144,6 +144,21 @@ for pn, info in meta['expected'].items():
                  desc_hy='TODO', desc_once='TODO', tags='TODO', exams_exist=[])
     t['lecture_folder'] = lec
     topics.append(t)
+
+def stem(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'<[^>]+>', '', str(s)).lower())
+same = [t for t in topics if t['status'] == 'existing']
+def stop(why):
+    sys.exit(f'STOP: {why}\n      This looks like a different exam (another semester or year?), and loading it would mix the two.\n'
+             '      Ask the user. New exam: give it its own folder with --group "...". Really the same exam: add --same-exam.')
+if existing_in_group and '--same-exam' not in args:      # a real update repeats what is already there; another semester's bank doesn't
+    if not same: stop(f'"{group}" is already on the site with topics {", ".join(sorted(existing_in_group))}, and this bank has none of them.')
+    want = [E[k]['raw'] for t in same for k in (t['exam_hy'], t['exam_once']) if k in E and E[k]['raw']]
+    rows = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'site_registry.js'), repo, '--banks', ','.join(want)]))['banks'] if want else {}
+    live = [stem(r[1]) for b in rows.values() for r in b]
+    text = '|'.join(stem(json.dumps(i, ensure_ascii=False)) for i in items)
+    kept = sum(q in text for q in live)
+    if len(live) >= 10 and kept < len(live) * 0.2:
+        stop(f'"{group}" already has topics {", ".join(t["num"] for t in same)} on the site, but only {kept} of their {len(live)} questions are in this bank.')
 
 plan = {'subject': subj, 'subject_name': S[subj]['name'], 'samplex_id': samplex_id,
         'group': {'id': grp, 'title': group, 'status': 'new' if group_new else 'existing',
