@@ -4991,7 +4991,7 @@ function idDist(t,v){ /* typos between a typed answer and a variant; a different
 }
 function idVariants(list){ /* normalized answers + "T. solium"-style abbreviations of two-word names */
   const out=new Set();
-  for(const raw of list){const v=idNorm(raw);if(!v)continue;out.add(v);out.add(idSquash(v));
+  for(const raw of list){const v=idNorm(raw);if(!v)continue;out.add(v);if(idNums(v)&&!/\d/.test(v))continue;out.add(idSquash(v));   /* "two weeks" gets no short forms: "ten weeks" would fit them */
     const w=v.split(" ");if(w.length>=2&&w[0].length>=4&&/^[a-z]+$/.test(w[0]))out.add(w[0][0]+" "+w.slice(1).join(" "));}
   return [...out];
 }

@@ -19,7 +19,7 @@ const size = q("2–5 µm", ["2 5"], ["10–20 µm"]), many = q("100,000", [], [
 const cyst = q("Mature cyst", ["cyst", "cystic stage"], ["Trophozoite"]);
 const parts = { o: ["Taenia, 4 suckers"], a: 0, parts: [{ acc: ["taenia"], rej: [] }, { acc: ["4 suckers"], rej: [] }] };
 for (const [item, text, want] of [
-  [nuclei, "4", true], [nuclei, "Four nuclei", true], [nuclei, "4 nucli", true], [nuclei, "8 nuclei", false], [nuclei, "nuclei", false],
+  [nuclei, "4", true], [nuclei, "Four nuclei", true], [nuclei, "4 nucli", true], [nuclei, "8 nuclei", false], [nuclei, "nuclei", false], [q("2 weeks", ["two weeks"]), "ten weeks", false],
   [size, "2-5 um", true], [size, "2 to 5", false], [size, "25", false], [q("2.4%"), "2.4", true], [q("2.4%"), "24", false],
   [many, "100000", true], [many, "100 000", true], [many, "100,000", true], [many, "10000", false],
   [q("Figure-of-eight"), "figure of eigth", true], [q("Bone marrow"), "one marrow", true],
