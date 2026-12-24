@@ -196,6 +196,10 @@
   .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:4px 0 14px;font-size:13.5px;color:var(--muted)}
   .crumbs a{color:var(--blue-d);text-decoration:none;font-weight:600}
   .crumbs a:hover{text-decoration:underline}
+  .crumbs:has(.fin-here){flex-wrap:nowrap}
+  .crumbs:has(.fin-here) a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fin-here{margin-left:auto;flex:none;border:0;background:none;padding:12px 4px;margin-block:-12px;font:inherit;font-weight:600;color:var(--blue-d);cursor:pointer}   /* a big tap area that adds no height, so drawings stay in place */
+  .fin-here:disabled{visibility:hidden}
   .subjhead{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
   .subjhead .sicon{width:56px;height:56px;font-size:28px;border-radius:16px}
   .subjhead h2{font-size:21px}
@@ -860,6 +864,7 @@
   .nag-btns{display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:flex-end}
   .nag-btns .btn{padding:8px 14px;font-size:13px}
   .undo-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:310;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--card);padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px;max-width:calc(100vw - 24px)}
+  body:has(.qnav) .undo-bar{bottom:calc(84px + env(safe-area-inset-bottom))}   /* above Previous / Next */
   .undo-bar .btn{padding:7px 14px;font-size:13.5px;min-width:0}
   .sync-err{color:var(--red);font-size:13px;margin-top:8px;font-weight:600}
   .code-row{font-size:13.5px;margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -1080,11 +1085,12 @@ try{
 
 <div class="overlay" id="confirmOverlay" hidden>
   <div class="modal" style="max-width:430px">
-    <h3 style="font-size:17px;margin-bottom:8px">View summary?</h3>
-    <p style="color:var(--muted);font-size:14px">You still have <b id="unCount">0</b> unanswered item(s). Unanswered items will be marked incorrect.</p>
+    <h3 style="font-size:17px;margin-bottom:8px">Finish now?</h3>
+    <p style="color:var(--muted);font-size:14px"><b id="unCount">0</b> not answered yet. <span id="partNote"><b>Finish here</b> counts only what you answered (<b id="ansCount">0</b>) toward weak spots, Anki and accuracy, with no exam score. </span><b>Mark the rest wrong</b> scores the whole exam.</p>
     <div style="display:flex;gap:10px;margin-top:18px;justify-content:flex-end;flex-wrap:wrap">
       <button class="btn ghost" id="confirmCancel">Keep answering</button>
-      <button class="btn danger" id="confirmYes">View summary anyway</button>
+      <button class="btn danger" id="confirmYes">Mark the rest wrong</button>
+      <button class="btn" id="confirmPart">Finish here</button>
     </div>
   </div>
 </div>
@@ -3125,7 +3131,7 @@ function recordResults(){ /* once per finished attempt: history, cumulative accu
   });
   lsSet(WEAKK,weak);lsSet(STATSK,stats);
   try{srsFromExam(E.items,E.answers,E.guess);}catch(err){console.warn("Anki schedule update failed:",err);}
-  if(!E.isMissedRun){const h=getHist(E.id);h.push({t:Date.now(),pct:E.last.pct,time:E.last.time,n:E.items.length,mode:E.mode});lsSet(HISTK(E.id),h.slice(-30));}
+  if(scored()){const h=getHist(E.id);h.push({t:Date.now(),pct:E.last.pct,time:E.last.time,n:E.items.length,mode:E.mode});lsSet(HISTK(E.id),h.slice(-30));}
   E.weakNote={added,cleared,total:Object.keys(weak).length};
 }
 function sparkSVG(v,w,h){
@@ -3150,7 +3156,7 @@ function launchWeak(size,ids,mode,title){
   if(!list.length){showToast(ids?"🎉 No weak spots in what you picked.":"🎉 No weak spots yet — finish an exam and your misses collect here.");return;}
   const items=shuffleArr(list).sort((a,b)=>b.m-a.m).slice(0,size||list.length).map(x=>Object.assign({},x.src,{_r:x.ref}));   /* most-missed first */
   EXAMS["weak-drill"]={...WEAK_SUB,...(title?{title:"Weak Spots · "+title,short:"Weak Spots · "+title}:{}),data:items};   /* own slot, so an unfinished Custom Review Block is never wiped */
-  clearAtt("weak-drill");
+  clearScratch("weak-drill");
   const st={mode:mode==="exam"?"exam":"tutor",shuffleQ:true,shuffleO:true};
   LAUNCH["weak-drill"]=st;PA={id:"weak-drill",mode:st.mode,shuffleQ:true,shuffleO:true};
   if(E.id==="weak-drill")E.id=null;                /* force a fresh drill even if one was just finished */
@@ -3564,7 +3570,7 @@ function quizSearchHits(){   /* "Quiz me on these": the matching questions as a 
   const items=shuffleArr(hits.map(r=>{const src=EXAMS[r.id].data[r.i];return Object.assign({},src,{_r:src._r||[r.id,r.i,qKey(src)]});}));
   const title="Search: "+q.slice(0,40);
   EXAMS["custom-block"]={...CUSTOM_SUB,title,short:title,icon:"🔍",data:items};
-  clearAtt("custom-block");
+  clearScratch("custom-block");
   LAUNCH["custom-block"]={mode:"tutor",shuffleQ:false,shuffleO:true};
   PA={id:"custom-block",mode:"tutor",shuffleQ:false,shuffleO:true};
   location.hash="#/exam/custom-block";
@@ -3999,7 +4005,7 @@ function launchCustomBlock(title){ /* assemble the pool, register a scratch exam
   if(!pool.length){showToast("😕 No questions match those exams + question type. Try another combo.");return;}
   const items=shuffleArr(pool).slice(0,customSize?Math.min(customSize,pool.length):pool.length);
   EXAMS["custom-block"]={...CUSTOM_SUB,...(title?{title,short:title,icon:/^High-yield/.test(title)?"⭐":CUSTOM_SUB.icon}:{}),data:items};
-  clearAtt("custom-block");
+  clearScratch("custom-block");
   LAUNCH["custom-block"]={mode:customMode,shuffleQ:customShufQ,shuffleO:customShufO};
   PA={id:"custom-block",mode:customMode,shuffleQ:customShufQ,shuffleO:customShufO};
   document.getElementById("customBlockOverlay").hidden=true;
@@ -4390,6 +4396,11 @@ function keepForUndo(label,keys){
   try{_ls.set.call(_store,UNDOK,JSON.stringify({label,data,exp:Date.now()+UNDO_MS}))}catch(e){}
 }
 function getUndo(){try{const u=JSON.parse(_ls.get.call(_store,UNDOK));return(u&&u.exp>Date.now())?u:null}catch(e){return null}}
+function clearScratch(id){   /* a new custom block or drill takes the place of the unfinished one, which Undo brings back */
+  const sv=getAtt(id);
+  if(attStarted(sv)){keepForUndo("Replaced your unfinished "+((sv.ttl&&sv.ttl.short)||SCRATCH[id].short),[ATT(id)]);showUndoBar();}
+  clearAtt(id);
+}
 function showUndoBar(){
   const u=getUndo();let bar=document.getElementById("undoBar");
   if(!u){if(bar)bar.remove();return;}
@@ -4402,10 +4413,11 @@ function doUndo(){
   const u=getUndo();try{_ls.del.call(_store,UNDOK)}catch(e){}
   const bar=document.getElementById("undoBar");if(bar)bar.remove();
   if(!u)return;
+  stopTimer();E.id=null;   /* an exam on screen must not save itself over the restored one */
   for(const [k,v] of Object.entries(u.data)){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){storageWarn();}}
   for(const sid of Object.keys(SCRATCH))if(k_in(u.data,ATT(sid)))delete EXAMS[sid];
   loadLaunch();showToast("↶ Undone");
-  syncThen(()=>{E.id=null;route();});
+  route();syncThen(()=>{});
 }
 const k_in=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function bindResumeClear(){
@@ -5220,7 +5232,7 @@ function renderExam(){
   const media=q.kind==="id"?idPicsTop(q):(q.pics?idPicsHTML(q):"");
   setSplitPage(!!media);app.classList.toggle("wide-t",E.items.some(x=>x.tbl));
   app.innerHTML=`
-  <div class="crumbs"><a href="${back.href}">← ${back.label}</a></div>
+  <div class="crumbs"><a href="${back.href}">← ${back.label}</a><button class="fin-here" id="btnFinish"${a?"":" disabled"}>🏁 Finish here</button></div>
   <div class="qhead">
     <div class="chips">
       ${(()=>{const src=q._r&&EXAMS[q._r[0]];return (ex.mixed||isScratch(E.id))&&src&&q._r[0]!==E.id?`<span class="chip ${src.cls||"sec-blue"}">${src.icon} ${ex.both?(q._r[0]===ex.both[0]?"Exam 1":"Exam 2"):esc(src.short||src.title)}</span>`:"";})()}
@@ -5273,6 +5285,7 @@ function renderExam(){
   const bn=document.getElementById("btnNext");if(bn)bn.onclick=()=>{E.cur++;saveAtt();renderExam();window.scrollTo({top:0});};
   const bsm=document.getElementById("btnSummary");if(bsm)bsm.onclick=viewSummary;
   document.getElementById("btnNav").onclick=openNav;
+  document.getElementById("btnFinish").onclick=viewSummary;
   a11yOpts();
   updateProgress();
   syncThemeBtns();
@@ -5402,22 +5415,33 @@ function closeOverlay(o){
 /* ---------- SUMMARY & RESULTS ---------- */
 function viewSummary(){
   const un=E.answers.filter(a=>a==null).length;
-  if(un>0){document.getElementById("unCount").textContent=un;document.getElementById("confirmOverlay").hidden=false;return;}
+  if(un>0){
+    const n=E.answers.length-un;document.getElementById("unCount").textContent=un;document.getElementById("ansCount").textContent=n;
+    document.getElementById("partNote").hidden=document.getElementById("confirmPart").hidden=!n;
+    document.getElementById("confirmOverlay").hidden=false;return;}
   doSubmit();
 }
 document.getElementById("confirmCancel").onclick=()=>document.getElementById("confirmOverlay").hidden=true;
 document.getElementById("confirmYes").onclick=()=>{document.getElementById("confirmOverlay").hidden=true;doSubmit();};
+document.getElementById("confirmPart").onclick=()=>{document.getElementById("confirmOverlay").hidden=true;finishHere();};
+function finishHere(){   /* stop early: keep only the answered questions, then finish as usual but without a score for the exam */
+  const keep=E.answers.map((a,i)=>a==null?-1:i).filter(i=>i>=0);if(!keep.length)return;
+  const list=a=>keep.map(i=>a[i]),map=o=>Object.fromEntries(keep.map((i,k)=>[k,(o||{})[i]]).filter(x=>x[1]!==undefined));
+  E={...E,part:E.items.length,cur:0,items:list(E.items),answers:list(E.answers),flags:list(E.flags),guess:list(guessOr(E.guess,E.items.length)),elim:map(E.elim),typed:map(E.typed),clue:map(E.clue)};
+  doSubmit();
+}
+const scored=()=>!E.isMissedRun&&!E.part;   /* missed-only drills and exams stopped early never touch best score, history or "Last result" */
 
 function doSubmit(){
   stopTimer();
   const data=E.items,n=data.length;
   const correct=E.answers.reduce((s,a,i)=>s+(a===data[i].a?1:0),0);
   E.last={correct,pct:Math.round(correct/n*100),time:E.elapsed};
-  if(!E.isMissedRun)E.best=setBest(E.id,E.last.pct,E.elapsed);   /* missed-run drills never touch master stats */
-  if(!E.isMissedRun&&isBoth(E.id))creditBoth();   /* a Both run also scores its Exam 1 and Exam 2 */
+  if(scored())E.best=setBest(E.id,E.last.pct,E.elapsed);
+  if(scored()&&isBoth(E.id))creditBoth();   /* a Both run also scores its Exam 1 and Exam 2 */
   clearAtt(E.id);E.done=true;
   recordResults();
-  if(!E.isMissedRun)saveLast();   /* a missed-only drill must not replace the full exam's "Last result" */
+  if(scored())saveLast();
   setReviewURL(E.id,true);
   renderResults();finishMotion(E.last.pct);window.scrollTo({top:0});
 }
@@ -5458,7 +5482,8 @@ function renderResults(){
     </div>
     <h2>${title}</h2><p class="msg">${msg}</p>
     ${E.best?`<div class="bestline">🏆 Personal best: <b>${E.best.pct}%</b> · ${E.best.attempts} attempt${E.best.attempts>1?"s":""} · ${EXAMS[E.id].short}${E.isMissedRun?` <span class="chip skipc">missed-run drill — not scored</span>`:""}</div>`:""}
-    ${isBoth(E.id)&&!E.isMissedRun?`<div class="trendline">🔀 ${bothSplit().map(s=>`${esc(EXAMS[s.id].icon)} ${s.id===EXAMS[E.id].both[0]?"Exam 1":"Exam 2"}: <b>${s.c}/${s.n}</b> (${s.pct}%)`).join(" · ")} · ${bothSplit().some(s=>s.a)?"counted toward each exam":"not counted, nothing answered"}</div>`:""}
+    ${E.part?`<div class="trendline">🏁 Finished early: ${n} of ${E.part} questions answered. They count toward weak spots, Anki and accuracy, not your exam score.</div>`:""}
+    ${isBoth(E.id)&&scored()?`<div class="trendline">🔀 ${bothSplit().map(s=>`${esc(EXAMS[s.id].icon)} ${s.id===EXAMS[E.id].both[0]?"Exam 1":"Exam 2"}: <b>${s.c}/${s.n}</b> (${s.pct}%)`).join(" · ")} · ${bothSplit().some(s=>s.a)?"counted toward each exam":"not counted, nothing answered"}</div>`:""}
     ${(!E.isMissedRun&&getHist(E.id).length>=2)?`<div class="trendline">📈 ${sparkSVG(getHist(E.id).map(h=>h.pct))} Last ${Math.min(5,getHist(E.id).length)}: ${getHist(E.id).slice(-5).map(h=>h.pct+"%").join(" → ")}</div>`:""}
     ${E.weakNote&&(E.weakNote.added||E.weakNote.cleared)?`<div class="weaknote">🎯 ${E.weakNote.added?E.weakNote.added+" question"+(E.weakNote.added===1?"":"s")+" added to your weak spots":""}${E.weakNote.added&&E.weakNote.cleared?" · ":""}${E.weakNote.cleared?E.weakNote.cleared+" mastered and removed":""} (${E.weakNote.total} total)</div>`:""}
     ${data.some(q=>q.kind==="id")?`<div class="trendline">✏️ Typed correctly without a clue: <b>${data.filter((q,i)=>E.answers[i]===q.a&&!idClue(i)).length}</b> · 💡 clues opened: <b>${data.filter((q,i)=>q.kind==="id"&&idClue(i)).length}</b></div>`:""}
@@ -5490,7 +5515,7 @@ function renderResults(){
     const keep=[];E.answers.forEach((a,i)=>{if(a===null||a!==E.items[i].a||lucky(i))keep.push(i);});
     const items=keep.map(i=>E.items[i]);
     clearAtt(E.id);setReviewURL(E.id,false);
-    E={...E,isMissedRun:true,items,cur:0,answers:new Array(items.length).fill(null),flags:new Array(items.length).fill(false),guess:new Array(items.length).fill(false),elim:{},typed:{},clue:{},elapsed:0,tid:null,done:false,filter:"all",last:null};
+    E={...E,isMissedRun:true,part:0,items,cur:0,answers:new Array(items.length).fill(null),flags:new Array(items.length).fill(false),guess:new Array(items.length).fill(false),elim:{},typed:{},clue:{},elapsed:0,tid:null,done:false,filter:"all",last:null};
     renderExam();if(E.items.length>0)startTimer();window.scrollTo({top:0});
   };
   const ba=document.getElementById("btnAnki");
