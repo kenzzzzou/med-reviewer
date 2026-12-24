@@ -988,7 +988,7 @@
   .sub small{display:block;font-size:13px;line-height:18px;color:var(--muted)}.sub .due{color:var(--blue-d);font-weight:700}
   .sub-bar{flex:0 0 100%;height:4px;margin-top:8px;border-radius:4px;background:var(--grey-d);overflow:hidden}.sub-bar i{display:block;height:100%;background:var(--green)}
   .sync-nag{padding:4px 14px;row-gap:0}.soon-line{align-items:center}.soon-line span{margin:0}
-  .sem-row{margin-top:24px}.sem-row .seg-b,.sync-nag :is(a,button){min-height:44px}.sync-nag a,.soon-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+  .qs-quiz{min-height:44px}.sem-row{margin-top:24px;scroll-margin-top:60px}.sem-row .seg-b,.sync-nag :is(a,button){min-height:44px}.sync-nag a,.soon-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
   body.searching .home-more{display:none}
   @media(max-width:600px){.sitehero{padding:16px 18px 18px}.sitehero h1{font-size:20px}.home-sch{display:none}.search-area .sgrid.subs{grid-template-columns:1fr}
     body.searching :is(.task,.go,.home-wait){display:none}}
@@ -4201,7 +4201,7 @@ function homeTasks(prog,dc){
   const planNote=plans.length&&!pl?`${esc(plans[0].n)}: today's set is done. ${planWhen(planDays(plans[0],now)).replace(/[^!]$/,"$&.")}`:"";
   if(pl){
     const {p,c}=pl,pct=c.total?Math.floor(c.seen/c.total*100):0,sc=deckScan("p-"+p.id,now);
-    main={over:`${esc(p.n)} · ${planWhen(planDays(p,now))}`,title:[c.n?nf(c.n)+" new":"",due(c)?nf(due(c))+" to review":""].filter(Boolean).join(" + "),pct,text:`${pct}% of the plan started`,btn:"Study today's set",href:"#/anki/p-"+p.id};
+    main={over:`${esc(p.n)} · ${planWhen(planDays(p,now))}`,title:[c.n?nf(c.n)+" new":"",due(c)?nf(due(c))+" to review":""].filter(Boolean).join(" + "),pct,text:c.seen?`${pct}% of the plan started`:"Not started yet",btn:"Study today's set",href:"#/anki/p-"+p.id};
     for(const x of [...sc.lrn,...sc.rev])dueBy[EXAMS[x.ref[0]].subject]--;
     const other=sum(dueBy,n=>n);if(other)rows.push(["cards",`${nf(other)} other ${cards(other)}`,top(),"#/anki"]);
   }else if(sum(dueBy,n=>n)){
