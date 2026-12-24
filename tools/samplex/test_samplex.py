@@ -291,7 +291,10 @@ class Site(unittest.TestCase):
 
 class SameQuestion(unittest.TestCase):
     """a tag alone never decides: tags are reused, and a wrong match puts one question's answer under another"""
-    setUp, tearDown, run_, stamps, load, emit, key = (getattr(Site, x) for x in ('setUp', 'tearDown', 'run_', 'stamps', 'load', 'emit', 'key'))
+    setUp, tearDown, run_, stamps, emit, key = (getattr(Site, x) for x in ('setUp', 'tearDown', 'run_', 'stamps', 'emit', 'key'))
+    def load(self, units, *a, **k):
+        """with one question that stays, so plan.py sees an update of the same exam"""
+        rows = Site.load(self, [*units, unit(['B20-1'], 'Which snail carries the liver fluke?')], *a, **k); return [r for r in rows if 'snail' not in r[1]]
     HIV, FIT = 'Which AIDS-defining illness explains the muscle wasting of the patient?', 'Which drug is given first for a prolonged convulsive seizure?'
     DRUGS = ['Lorazepam', 'Phenytoin', 'Valproate', 'Ketamine']
     def tf(self, tags, stem, ans='TRUE'): return {**unit(tags, stem, ['True', 'False']), 'ans': ans, 'anstext': ans.title()}

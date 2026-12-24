@@ -353,7 +353,9 @@ def to_row(it):
     if it.get('case'):                       # shared case box ("CASE 1 (for numbers 16–19): …") goes before the stem
         q = TF.clean_stem(it['case']).strip() + ' ' + q
     if fx.get('q_full'): q = fx['q_full']                      # already with its case
-    elif fx.get('q_only'): q = (TF.clean_stem(it.get('case') or '').strip() + ' ' + fx['q_only']).strip()
+    elif fx.get('q_only'):
+        if it.get('case'): q = TF.clean_stem(it['case']).strip() + ' ' + fx['q_only']
+        elif not q.endswith(fx['q_only']): FIX_MISSES.append(f'{tag}: its "q_only" goes after a case, but this version has none — check the question')
     else: q = apply_pairs(q, fx.get('stem', []), tag, 'stem')
     q = TF.fix_subscripts(TF.clean_stem(q))
     ans = (fx.get('ans') or it['ans']).strip().upper()
