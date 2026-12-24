@@ -1055,6 +1055,27 @@
   /* ----- end shared ----- */
 
   /* ===== redesign: navigation ===== */
+  :root{--navh:0px}   /* room the phone bar takes at the bottom; 0 while studying and on wide screens */
+  .mnav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--border)}
+  .mnav div{display:flex;gap:4px;max-width:940px;margin:0 auto;padding:0 16px}
+  .mnav a{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+  .mnav a .ic{width:18px;height:18px}
+  .mnav a[aria-current]{color:var(--blue-d);border-color:var(--blue-d)}
+  .mnav a:focus-visible{outline:3px solid var(--blue-d);outline-offset:-3px}
+  @media(hover:hover){.mnav a:hover{color:var(--blue-d)}}
+  body:has(.qcard:not(.rev)) .mnav,body:has(#boot) .mnav{display:none}   /* nothing but the question while answering */
+  @media print{.mnav{display:none}}
+  @media(min-width:760px){html:not(:has(.qcard:not(.rev))){scroll-padding-top:56px}}
+  @media(max-width:759px){
+    body:not(:has(.qcard:not(.rev))){--navh:calc(57px + env(safe-area-inset-bottom))}
+    .mnav{position:fixed;top:auto;bottom:0;left:0;right:0;border:0;border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+    .mnav div{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0}
+    .mnav a{flex-direction:column;justify-content:center;gap:2px;height:56px;padding:0;font-size:12px;line-height:16px;border-bottom:0;border-top:3px solid transparent}
+    .mnav a .ic{width:22px;height:22px}
+    body:not(:has(.qcard:not(.rev))) .wrap{padding-bottom:calc(60px + var(--navh))}
+    .cs-foot{bottom:var(--navh)}
+    body:not(:has(.qcard:not(.rev))) .undo-bar{bottom:calc(16px + var(--navh))}
+  }
 
   /* ----- end navigation ----- */
 
@@ -1089,6 +1110,8 @@ try{
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 </header>
+
+<nav class="mnav" id="mainNav" aria-label="Main"></nav>
 
 <div class="wrap" id="app" role="main"><div class="boot" id="boot" aria-live="polite"><div class="boot-ic" aria-hidden="true">🩺</div><b>Med Reviewer Hub</b><span id="bootMsg">Loading questions…</span><div class="boot-bar"><i id="bootFill"></i></div></div></div>
 
@@ -3868,8 +3891,15 @@ function route(){
   pageHeading();
   window.scrollTo({top:0});
 }
+/* the main navigation: a bar at the bottom on phones, on top of the page on wide screens */
+function syncNav(){
+  const h=location.hash||"#/",at=/^#\/anki/i.test(h)?1:/^#\/plan/i.test(h)?2:/^#\/progress/i.test(h)?3:0;
+  document.getElementById("mainNav").innerHTML=`<div>${[["#/","Home","home"],["#/anki","Anki","cards"],["#/plan","Plan","plan"],["#/progress","Progress","chart"]]
+    .map(([u,t,i],n)=>`<a href="${u}"${n===at?' aria-current="page"':""}>${ic(i)}${t}</a>`).join("")}</div>`;
+}
 /* every page gets one main heading (for screen readers) and a matching tab title */
 function pageHeading(){
+  syncNav();
   const old=document.getElementById("pageH1");if(old)old.remove();
   let t="";
   if(!app.querySelector("h1")){
@@ -4113,7 +4143,7 @@ function reviewGo(mode){
 function showToast(msg){ /* shared toast used by features 2 & 6 (topbar pill + tbody jump) */
   let h=document.getElementById("toastHost");
   if(!h){h=document.createElement("div");h.id="toastHost";h.setAttribute("role","status");h.setAttribute("aria-live","polite");
-    h.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;transition:opacity .25s,transform .25s";
+    h.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;margin-bottom:var(--navh);transition:opacity .25s,transform .25s";
     document.body.appendChild(h);}
   const t=document.createElement("div");
   t.className="toast-pill";
