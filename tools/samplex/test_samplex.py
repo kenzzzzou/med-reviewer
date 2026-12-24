@@ -289,4 +289,74 @@ class Site(unittest.TestCase):
         self.assertIn('⚠ Other?', h); self.assertIn('key written for this bank', h)
 
 
+class SameQuestion(unittest.TestCase):
+    """a tag alone never decides: tags are reused, and a wrong match puts one question's answer under another"""
+    setUp, tearDown, run_, stamps, load, emit, key = (getattr(Site, x) for x in ('setUp', 'tearDown', 'run_', 'stamps', 'load', 'emit', 'key'))
+    HIV, FIT = 'Which AIDS-defining illness explains the muscle wasting of the patient?', 'Which drug is given first for a prolonged convulsive seizure?'
+    DRUGS = ['Lorazepam', 'Phenytoin', 'Valproate', 'Ketamine']
+    def tf(self, tags, stem, ans='TRUE'): return {**unit(tags, stem, ['True', 'False']), 'ans': ans, 'anstext': ans.title()}
+    def again(self, q, fixes=None, first=None, stored=None, **k):
+        """`first` goes on the site with the fixes `stored`, then the bank holds q"""
+        if first: self.load([first], stored); self.emit()
+        return self.load([q], fixes, **k)
+    def test_wording(self):
+        for a, b in (('Drug of choice for focal seizures in adults?', 'Drug of choice for absence seizures in adults?'), ('It is Gram positive (T/F)', 'It is Gram negative (T/F)'),
+                     ('A 75-year-old man with stage 4 lung cancer who smoked for 40 years. How is his age classified?', 'A 75-year-old man with stage 4 lung cancer who smoked for 40 years. How is his stage classified?')):
+            self.assertFalse(TF.same_wording(a, b), (a, b))
+        for a, b in (('Which gas is CO₂ in the exhaled air?\u200b', 'Which gas is CO2 in the exhalled air?'), ('CASE 2 (for numbers 81–82): It makes a potent exotoxin', 'It makes a potent exotoxin (T/F)')):
+            self.assertTrue(TF.same_wording(a, b), (a, b))
+    def test_stored_fix_of_another_question_blocks(self):
+        q = unit(['S3P1-2'], self.FIT, self.DRUGS)
+        rows = self.again(q, first=unit(['S3P1-2'], self.HIV), stored={'S3P1-2': {'rx': '<p>muscle wasting</p>'}}, ok=False)
+        self.assertNotIn('muscle wasting', next(r[4] for r in rows if r[1] == self.FIT))
+        self.assertIn(self.HIV, self.out); self.assertIn('{"S3P1-2": {"for": "' + self.FIT, self.out); self.emit(ok=False)
+        self.assertIn('muscle wasting', self.load([q], {'S3P1-2': {'for': self.FIT}})[0][4])                 # confirmed by hand
+        self.assertEqual(self.b['fixes']['S3P1-2']['for'], self.FIT)
+    def test_fix_follows_the_version_with_its_tag(self):
+        v = {'tag': 'B27-1', 'stem': self.HIV, 'case': '', 'ans': 'B', 'anstext': 'Beta worm', 'same': False, 'warn': False, 'flags': [],
+             'nochoices': False, 'qimgs': [], 'star': None, 'bullets': [], 'tables': [], 'diags': []}
+        rows = self.again(unit(['B28-9', 'B27-1'], self.FIT, self.DRUGS, also=[v]), first=unit(['B27-1'], self.HIV), stored={'B27-1': {'rx': '<p>polished</p>'}})
+        self.assertEqual(len(rows), 1); self.assertIn('polished', rows[0][4])
+    def test_reused_tag_does_not_hide_a_new_question(self):
+        self.again(self.tf(['B27-1'], 'Zinc is a trace element of the skin.'), first=self.tf(['B27-1'], 'Malaria is spread by mosquitoes.'), ok=False)
+        self.assertIn('another question under the tag B27-1', self.out); self.assertIn('Malaria', self.out); self.assertIn('Zinc', self.out)
+    def test_answer_changes_are_listed(self):
+        ch = ['1 > 2', '1 < 2', '1 = 2']; rows = self.again(unit(['B27-1'], 'Compare the two worms', ch, 'B'), first=unit(['B27-1'], 'Compare the two worms', ch))
+        self.assertEqual(self.key(rows, 'Compare the two worms'), '1 < 2'); self.assertIn('ANSWER CHANGES (1)', self.out); self.assertIn('1 > 2 -> 1 < 2', self.out)
+    def test_fix_given_now_reaches_a_kept_row(self):
+        rows = self.again(unit(['B27-1'], self.HIV), {'B27-1': {'stem': [['the patient', 'a man with HIV']], 'choices': {'D': 'Epsilon worm'}}}, first=unit(['B27-1'], self.HIV))
+        self.assertIn('a man with HIV', rows[0][1]); self.assertEqual(rows[0][2][3], 'Epsilon worm'); self.assertIn('progress resets', self.out)
+    def test_later_site_edits_and_old_rationales_are_flagged(self):
+        q = unit(['B27-1'], 'Which worm?'); self.again(q, first=q, stored={'B27-1': {'rx': '<p class="rx-star">★ <b>Alpha worm</b> — it <b>bites</b>.</p>'}})
+        self.assertNotIn('edited on the site', self.out); self.assertNotIn('★ line names', self.out)
+        f = f'{self.site}/public/data/{self.plan["data_file"]}'; s = open(f, encoding='utf-8').read(); open(f, 'w', encoding='utf-8').write(s.replace('it <b>bites</b>', 'it <b>stings</b>'))
+        self.load([{**q, 'ans': 'B', 'anstext': 'Beta worm'}]); self.assertIn('edited on the site', self.out); self.assertIn('★ line names “Alpha worm”', self.out)
+    def test_whole_question_and_version_fixes(self):
+        v = {'tag': 'B27-2', 'stem': 'Other junk?', 'case': '', 'ans': 'B', 'anstext': 'Beta worm', 'same': False, 'warn': False, 'flags': [],
+             'nochoices': False, 'qimgs': [], 'star': None, 'bullets': [], 'tables': [], 'diags': []}
+        u = [unit(['B28-1', 'B27-2'], 'Which?', also=[v], case='A man has a worm.'), unit(['B28-2'], 'Which one?', case='A dog has a worm.')]
+        rows = self.load(u, {'B28-1': {'q_full': 'A man has a worm. Which worm is it?', 'also_q': [['Other junk?', 'Other?']]}, 'B28-2': {'q_only': 'Which worm does it have?'}})
+        self.assertEqual({r[1] for r in rows}, {'A man has a worm. Which worm is it?', 'A dog has a worm. Which worm does it have?'}); self.assertIn('Other?', rows[0][4]); self.assertNotIn('junk', rows[0][4])
+    def test_question_without_its_picture_or_case_blocks(self):
+        for q in ('In the Shift 03 samplex case, what did he have?', 'The auscultogram is as shown. Which is true?', 'Same giardiasis case: Where does it live?', 'Which of these will improve his survival?'):
+            self.assertTrue(TF.missing_context(q, C, False), q)
+        for q in ('Chest x-ray showed a mass in the right lung. What is it?', 'Which diagnosis best fits this clinical picture?', 'Investigators match cases and controls on age. What remains?'):
+            self.assertEqual(TF.missing_context(q, C, False), '', q)
+        self.assertEqual(TF.missing_context('The tracing is shown below.', C, True), '')
+        q = unit(['B27-1'], 'The tracing is shown below. Which worm?'); self.load([q], ok=False); self.assertIn('students cannot answer', self.out)
+        self.load([q], {'B27-1': {'shown_ok': ''}}, ok=False); self.load([q], {'B27-1': {'shown_ok': 'the choices describe it'}}); self.emit()
+        f = next(f'{self.site}/samplex-fixes/{x}' for x in os.listdir(self.site + '/samplex-fixes')); os.remove(f)
+        self.load([unit(['B28-2'], 'New one?')], num='77'); self.assertIn('B27-1 (kept from the site', self.out)          # an old row never holds up an update
+    def test_gate_is_passed_on(self):
+        self.load([unit(['B27-1'], 'Which worm?')]); f = self.d + '/items.json'; D = json.load(open(f)); gate = {'ok': False, 'why': ['no receipt'], 'unchecked': 'trial'}
+        D['meta']['gate'] = gate; json.dump(D, open(f, 'w')); self.run_('build_banks.py', f, self.d + '/plan.json', self.site, self.d + '/banks.json')
+        self.assertEqual(json.load(open(self.d + '/banks.json'))['gate'], gate)
+    def test_receipt_compares_the_question(self):
+        self.load([unit(['B27-1'], self.HIV)], {'B27-1': {'stem': [['the patient', 'a man']]}}); self.emit()
+        f = self.d + '/b.json'; D = json.load(open(f)); a = (f, self.d + '/plan.json', self.site); self.run_('site_receipt.py', *a)
+        json.dump({**D, 'units': [{**D['units'][0], 'stem': self.FIT, 'choices': [C[0], 'Q', 'R', 'S']}]}, open(f, 'w')); self.assertIn('ANOTHER QUESTION', self.run_('site_receipt.py', *a, ok=False))
+        json.dump({k: v for k, v in D.items() if k not in ('receipt', 'checks')}, open(f, 'w')); self.assertIn('NOT CHECKED', self.run_('site_receipt.py', *a, ok=False))
+        self.assertIn('read by hand', self.run_('site_receipt.py', *a, '--unchecked', 'read by hand'))
+
+
 if __name__ == '__main__': unittest.main(warnings='ignore')

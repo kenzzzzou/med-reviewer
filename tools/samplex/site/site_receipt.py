@@ -1,18 +1,24 @@
 """The site half of the receipt: is every question of the bank on the site, with the same answer? Run after emit.py;
 it reads the site's own files, not the build's, and must end in SITE RECEIPT OK.
 
-    python3 -I site_receipt.py BANK.site.json plan.json REPO
+    python3 -I site_receipt.py BANK.site.json plan.json REPO [--unchecked "reason"]
 
-Fails when a question is missing or there twice, its answer differs, it sits in the wrong exam (Exam 1 = asked 2+ times),
-its "Asked in" line is wrong, or a ⚠ of the bank is gone. Corrections stored in samplex-fixes/ are listed as explained.
+Fails when a question is missing or there twice, another question stands in its place, its answer differs, it sits in the wrong exam (Exam 1 = asked 2+ times),
+its "Asked in" line is wrong, or a ⚠ of the bank is gone. Corrections stored in samplex-fixes/ and rows the site kept are listed as explained.
+Also fails when the bank carries no check results (receipt.py), unless --unchecked gives the reason.
 """
 import html, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import textfix as TF
+import textfix as TF, house_style as HS
 
-norm = lambda s: re.sub(r'[^a-z0-9<>=≤≥+\-]', '', html.unescape(re.sub(r'<[^>]+>', '', TF.fix_subscripts(str(s)))).lower())
+norm = lambda s: re.sub(r'[^a-z0-9<>=≤≥+\-]', '', html.unescape(re.sub(r'<[^>]+>', '', TF.fix_subscripts(TF.lock_choices([str(s)])[0][0]))).lower())
 FOOT = re.compile(r'Asked in (\d+) sets?: (.*?)</span>')
 SPELL = {'AOTA': 'All of the above', 'NOTA': 'None of the above'}
+
+def wordings(u, fx):
+    """the bank's question as it can read on the site: with its case, with the stem fixes, as one of its versions"""
+    qs = [u['stem'], f"{TF.plain_stem(u.get('case') or '')} {u['stem']}"]
+    return [TF.with_pairs(q, p) for q in qs + [v['stem'] for v in u.get('also', [])] for p in ((), fx.get('stem'))]
 
 def compare(D, plan, banks, fixes):
     """(problems, explained)"""
@@ -25,7 +31,9 @@ def compare(D, plan, banks, fixes):
     folder = {t.get('pdf_num', t['num']): t['num'] for t in plan['topics']}
     for u in D['units']:
         uid, tags = u['uid'], set(u['tags'])
-        fx = next((fixes[t] for t in u['tags'] if t in fixes), {})
+        fx = next((fixes[t] for t in u['tags'] if t in fixes), {}); qs = wordings(u, fx)
+        mine = any(TF.same_wording(fx['for'], q) for q in qs) if fx.get('for') else False      # is the stored fix this question's?
+        if not mine and (fx.get('for') or fx.get('skip')): fx = {}
         hit = [k for k, x in enumerate(rows) if tags & set(x[4])]
         used |= set(hit)
         if not hit:
@@ -38,6 +46,11 @@ def compare(D, plan, banks, fixes):
         ch = ['True', 'False'] if u['ans'] in ('TRUE', 'FALSE') else TF.lock_choices([SPELL.get(c.strip(), c) for c in u['choices']])[0]
         at = {'TRUE': 0, 'FALSE': 1}.get(u['ans'], 'ABCDEFGH'.find(u['ans'] or '?'))
         want = ch[at] if 0 <= at < len(ch) else u['anstext']
+        same = norm(r[2][r[3]]) == norm(want) and sorted(map(norm, r[2])) == sorted(map(norm, ch)) and len(ch) > 2 and not HS.is_rule(r)
+        if not any(TF.same_wording(r[1], q) for q in qs[:4]):
+            seen = mine or same or any(TF.same_wording(r[1], q) for q in qs)
+            (why if seen else bad).append(f'{uid}: {"worded differently" if seen else "ANOTHER QUESTION is there"}: site “{r[1]}” / bank “{u["stem"]}”')
+            if not seen: continue
         fixed = {'ans', 'choices', 'row'} & set(fx)
         if norm(r[2][r[3]]) != norm(want): (why if fixed else bad).append(f'{uid}: answer on the site “{r[2][r[3]]}”, in the bank “{want}”' + (' (stored correction)' if fixed else ''))
         elif sorted(map(norm, r[2])) != sorted(map(norm, ch)): why.append(f'{uid}: choices differ, answer the same ({"stored correction" if fixed else "the site’s own row was kept"}): site {r[2]} / bank {ch}')
@@ -53,11 +66,17 @@ if __name__ == '__main__':
     banks = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'site_registry.js'), repo, '--banks', names]))['banks']
     f = os.path.join(repo, 'samplex-fixes', plan['group']['id'] + '.json')
     bad, why = compare(D, plan, banks, json.load(open(f)) if os.path.exists(f) else {})
-    R = D.get('receipt')
+    R, V = D.get('receipt'), (D.get('checks') or {}).get('verify'); a = sys.argv
+    skip = a[a.index('--unchecked') + 1].strip() if '--unchecked' in a[:-1] else ''; gate = []
     if R:
         print(f"PDFs {R['read']} questions read -> {R['pooled']} pooled -> bank {R['units']} -> site")
-        if not R['ok']: bad.insert(0, 'the bank\'s own receipt has problems: settle them first (receipt.py)')
-    else: print('NOT CHECKED: PDFs to bank. This bank has no receipt (run receipt.py in the pooled-question-bank skill)')
+        if not R['ok']: gate.append('the bank\'s own receipt has problems: settle them first (receipt.py)')
+    else: gate.append('NOT CHECKED: PDFs to bank. This bank has no receipt (run receipt.py in the pooled-question-bank skill)')
+    if not V: gate.append('NOT CHECKED: this bank has no verify.py result (run verify.py and then receipt.py in the pooled-question-bank skill)')
+    elif not (V['ok'] or V.get('accepted')): gate.append(f'verify.py found {V["problems"]} problems in the bank: settle them first')
+    if skip:
+        for x in gate: print(f'  unchecked, accepted because “{skip}”: {x}')
+    else: bad = gate + bad
     for x in why: print('  explained:', x)
     for x in bad: print('  ✗', x)
     print(f'{len(D["units"])} questions of the bank compared with the site')

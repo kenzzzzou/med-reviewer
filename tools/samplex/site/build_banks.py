@@ -36,11 +36,17 @@ fixes.json: {"<first source tag>": {"stem": [[old,new]], "rat": [[old,new]], "ch
              An entry is found by ANY of the item's source tags (the first tag changes when a newer exam repeats the
              item) and is then stored under the item's current first tag. "ans_text" / "choices_src" are added by this
              script: they pin an answer or choice fix to the choice's text, because the letters can change order.
+             "for" is the samplex wording the fix was written for, added here too. A stored fix is used only on that
+             question (without "for": the one the site shows under that tag); otherwise it BLOCKS. "for" given by hand confirms it.
+             "q_full" is the whole question as the site shows it, "q_only" the question put after the case,
+             "also_q" [[old,new]] pairs for the "Also asked as" HTML; "shown_ok": "reason" lets a question stay that
+             seems to need a picture or case it does not have.
 BLOCKING problems (an answer, choice or row fix that could not be applied safely; an item with no usable choices)
 are listed at the end, the script exits 1 and emit.py refuses the banks until they are settled.
 
 Update mode (topic folder already on the site): old rows are matched to new items by wording, else by shared source
-tags. Items whose keyed answer is unchanged keep the OLD row (earlier hand fixes, later site edits and study progress stay;
+tags when they are shown to be the same question (wording of that tag's version, same choices and answer, or "for"); if
+not, it BLOCKS. Stem/choices/row fixes given now with --fixes reach the kept row too. Items whose keyed answer is unchanged keep the OLD row (earlier hand fixes, later site edits and study progress stay;
 different distractors are reported, not applied); new sources only refresh the "Also asked as"/"Asked in" footer;
 from a full-rationale PDF the kept row's rationale is replaced by the new full one ("rationale refreshed", progress
 kept, because progress follows the question wording);
@@ -54,7 +60,7 @@ sys.path.insert(0, HERE)
 import textfix as TF
 import house_style as HS
 a = sys.argv[1:]
-items = json.load(open(a[0]))['items']; plan = json.load(open(a[1])); repo = a[2]; out = a[3]
+D = json.load(open(a[0])); items = D['items']; plan = json.load(open(a[1])); repo = a[2]; out = a[3]
 # fixes: the ones stored with the site for this exam group (earlier loads), then --fixes on top
 stored = os.path.join(repo, 'samplex-fixes', plan['group']['id'] + '.json')
 fixes = json.load(open(stored)) if os.path.exists(stored) else {}
@@ -79,6 +85,38 @@ def lay_over(fx, new):
         else: fx[x] = y
     return fx
 
+nans = lambda row: akey(row[2][row[3]])
+def akey(c): return re.sub(r'[^a-z0-9<>=≤≥+↑↓]', '', TF.lock_choices([SPELL.get(str(c).strip(), str(c))])[0][0].lower()) or str(c).strip()      # "1 > 2" is not "1 < 2"
+def asks(it, tag, pairs=()):
+    """how this bank words the question: its stem and the version that carries the tag, with and without the stem fixes"""
+    qs = [it['q']] + [v['q'] for v in it['also'] if v['tag'] == tag]
+    return qs + [TF.with_pairs(q, pairs) for q in qs if pairs]
+def says(row, tag):
+    """how the site words it: its question and, under "Also asked as", the version that carries the tag"""
+    return [row[1]] + re.findall(r'<li><span (?:class="rx-tag"|style="[^"]*")>' + re.escape(esc(tag)) + r'</span> (?:⚠ )?(.*?)(?: → <b>|<div class="rx-vx">|</li>)', row[4])
+def clash(q, choices, key, row):
+    """a stem as short as "What is the diagnosis?" with other choices and another answer is another question"""
+    ch = {akey(c) for c in choices}
+    return len(TF.squash(q)) < 45 and min(len(choices), len(row[2])) > 2 and not ch & {akey(c) for c in row[2]} and akey(key) != nans(row)
+def same_choices(it, e, row):
+    """a rewritten stem is still the same question when choices and answer are, apart from what the fix itself changes"""
+    ch = {k: akey(v) for k, v in it['choices']}; site = {akey(c) for c in row[2]}
+    if len(ch) < 3 or len(ch) != len(row[2]) or HS.is_rule(row) or len(site & set(ch.values())) < max(2, len(ch) - len(e.get('choices') or {})): return False
+    key = ch.get(it['ans'].strip().upper())
+    return key == nans(row) or (akey(e['ans_text']) == nans(row) if e.get('ans_text') else bool(e.get('ans'))) or key not in site
+def fits(it, tag, e):
+    """was the stored fix `e` of this tag written for this question?"""
+    qs = asks(it, tag, e.get('stem')); qs.append(f"{it.get('case') or ''} {it['q']}"); rows = ROWS.get(tag, [])
+    given = [NEW[t]['for'] for t in it['src'] if NEW.get(t, {}).get('for')]
+    if any(TF.same_wording(f, q) for f in given for q in qs): it['_sure'] = True; return True
+    no = lambda r: clash(it['q'], [v for _, v in it['choices']], dict(it['choices']).get(it['ans'], it['ans']), r)
+    if e.get('for') and any(TF.same_wording(f, q) for f in (e['for'], TF.with_pairs(e['for'], e.get('stem'))) for q in qs): return not any(map(no, rows))
+    rows = rows or [e['row']] * bool(e.get('row'))
+    if e.get('for'): return bool(rows) and all(same_choices(it, e, r) for r in rows)
+    return bool(rows) and all(any(TF.same_wording(x, q) for x in says(r, tag) for q in qs) and not no(r) or same_choices(it, e, r) for r in rows)
+def settle(tag, new): return (f'Same question: put {json.dumps({tag: {"for": new}}, ensure_ascii=False)} in fixes.json. Another question: this tag is used twice — '
+                              'give the new exam its own "tag" in the bank\'s config.json and build the bank again')
+
 def resolve_fix(it):
     """the item's fix, found by any of its source tags and moved to its current first tag: the stored entries first,
     then the new --fixes entries on top. Stored entries that disagree are reported, never dropped silently."""
@@ -88,10 +126,16 @@ def resolve_fix(it):
     if not keys and not mine: return {}
     first, fx, new = it['src'][0], {}, {}
     for k in reversed(mine): new.update(NEW[k])
+    bad = [k for k in keys if set(fixes[k]) - set(new) - {*PAIRED.values(), 'for', 'why'} and not fits(it, k, fixes[k])]
+    for k in bad:
+        e = fixes[k]; was = e.get('for') or (ROWS.get(k) or [e.get('row') or ['', '(no question on the site has this tag)']])[0][1]
+        BLOCK.append(f'{first}: the stored fix {k} ({", ".join(x for x in e if x not in PAIRED.values() and x != "for")}) was written for “{was}”, but this question reads “{it["q"]}”. {settle(k, it["q"])}')
+    keys = [k for k in keys if k not in bad]
+    if not keys and not mine: return {}
     for k in keys:
         e = fixes[k]
         for x, y in e.items():
-            if x in PAIRED.values(): continue
+            if x in PAIRED.values() or x == 'for': continue
             if x == 'also_rx': fx[x] = {**y, **fx.get(x, {})}; continue
             if x not in fx:
                 fx[x] = y
@@ -104,7 +148,10 @@ def resolve_fix(it):
     for k in keys: del fixes[k]
     for k in mine: used_new.add(k)
     if set(keys) & STORED and 'ans' not in new: old_letter.add(first)
-    fixes[first] = fx = lay_over(fx, new); used_fix[first] += 1
+    fx = lay_over(fx, new); used_fix[first] += 1
+    if fx: fx['for'] = it['q'] if len(TF.squash(it['q'])) > 40 or not it.get('case') else f"{it['case']} {it['q']}"
+    if first not in bad: fixes[first] = fx
+    it['_fix'] = set(keys)
     return fx
 
 def live_row(it):
@@ -271,7 +318,8 @@ def also_html_v2(it, fx=None):
             mark = ''.join(f' ({"⚠ " if x == "claude_key" else ""}{FLAG[x]})' for x in v.get('flags', []) if x in FLAG)
             pics = ''.join(f'<figure class="rx-fig"><img src="{img_src(p, v["tag"] + "-q")}" alt="Question picture" loading="lazy"></figure>' for p in v.get('qimgs', []))
             lis.append(f'<li>{tag} {"⚠ " if v.get("warn") else ""}{esc(v["q"])}' + (f' → <b>{esc(a)}</b>' if a else '') + f'{mark}{pics}{extra}</li>')
-    return ('<div class="rx-also"><b>Also asked as:</b><ul>' + ''.join(lis) + '</ul></div>') if lis else ''
+    h = ('<div class="rx-also"><b>Also asked as:</b><ul>' + ''.join(lis) + '</ul></div>') if lis else ''
+    return apply_pairs(h, (fx or {}).get('also_q', []), it['src'][0], 'also_q')
 
 def rat_html_v2(it, fx, ctx):
     tag = it['src'][0] if it['src'] else '?'
@@ -304,12 +352,14 @@ def to_row(it):
     q = it['q']
     if it.get('case'):                       # shared case box ("CASE 1 (for numbers 16–19): …") goes before the stem
         q = TF.clean_stem(it['case']).strip() + ' ' + q
-    q = apply_pairs(q, fx.get('stem', []), tag, 'stem')
+    if fx.get('q_full'): q = fx['q_full']                      # already with its case
+    elif fx.get('q_only'): q = (TF.clean_stem(it.get('case') or '').strip() + ' ' + fx['q_only']).strip()
+    else: q = apply_pairs(q, fx.get('stem', []), tag, 'stem')
     q = TF.fix_subscripts(TF.clean_stem(q))
     ans = (fx.get('ans') or it['ans']).strip().upper()
     renamed = []
     if ans in ('TRUE', 'FALSE', 'T', 'F') and not it['choices']:
-        q = re.sub(r'\s*(True or False|T or F|TRUE OR FALSE)\s*[:.?]?\s*$', '', q).strip()
+        q = re.sub(r'\s*(True or False|T or F|TRUE OR FALSE|\(T/F\))\s*[:.?]?\s*$', '', q).strip()
         q = re.sub(r'^\s*(True or False|T or F)\s*[:.-]\s*', '', q).strip() + ' (T/F)'
         ch, idx = ['True', 'False'], 0 if ans in ('TRUE', 'T') else 1
     else:
@@ -390,8 +440,19 @@ def old_tags(row):
     m = FOOT_RE.search(row[4])
     return [html.unescape(t).strip() for t in m.group(2).split(' · ')] if m else []
 def nq(q): return re.sub(r'[^a-z0-9]', '', re.sub(r'\s*\((T/F|[A-Z0-9-]+ version)\)\s*$', '', q.replace('\u200b', '').strip()).lower())
-def nans(row): return re.sub(r'[^a-z0-9]', '', str(row[2][row[3]]).lower())
-def nset(row): return sorted(re.sub(r'[^a-z0-9]', '', str(c).lower()) for c in row[2])
+def nset(row): return sorted(akey(c) for c in row[2])
+def same_row(it, r, old):
+    """is the site's row `old` the question of this item, built as `r`? A shared tag alone does not show it"""
+    tags = set(it['src']) & set(old_tags(old))
+    if it.get('_sure') or it.get('_fix', set()) & tags: return True
+    if any(TF.same_wording(x, q) for t in tags for x in says(old, t) for q in asks(it, t) + [r[1]]) and not clash(r[1], r[2], r[2][r[3]], old): return True
+    return len(r[2]) > 2 and not HS.is_rule(r) and nset(r) == nset(old) and nans(r) == nans(old)
+def other_star(row):
+    """the choice the ★ line names when it is not the keyed one"""
+    m = re.search(r'<p class="rx-star">\s*★?\s*<b>(.*?)</b>', HS.split(row[4])[0], re.S); ch = [n_(c) for c in row[2]]
+    s, key = n_(m.group(1)) if m else '', ch[row[3]]
+    if not s or key and (key in s or key.startswith(s)): return None
+    return next((c for c, x in zip(row[2], ch) if x and (x == s or len(x) > 3 and s.startswith(x) or len(s) > 3 and x.startswith(s))), None)
 def refresh_footer(old_row, it, new_row=None):
     """keep the site's row; from a full-rationale PDF take its whole new rationale, else only the new footer"""
     r = list(old_row)
@@ -406,8 +467,13 @@ in_group = [e['raw'] for e in R0['exams'].values() if e['raw'] and plan['group']
 existing_consts = [c for t in plan['topics'] for c in (t['const_hy'], t['const_once']) if t['status'] == 'existing']
 OLD = registry('--banks', ','.join(dict.fromkeys(existing_consts + in_group)) or 'NONE')['banks']
 LIVE = [r for b in OLD.values() for r in b]
+ROWS = collections.defaultdict(list)
+for r in LIVE:
+    for x in old_tags(r): ROWS[x].append(r)
+QUESTION, RATIONALE = {'stem', 'choices', 'row', 'q_full', 'q_only'}, {'row', 'rat', 'sections', 'note', 'rx', 'also_rx', 'also_q'}
+CHANGED = []                      # (question, old answer, new answer)
 
-result = {'banks': {}, 'report': {}, 'flags': [], 'variant_checks': [], 'fixes': fixes}
+result = {**({'gate': D['meta']['gate']} if 'gate' in D.get('meta', {}) else {}), 'banks': {}, 'report': {}, 'flags': [], 'variant_checks': [], 'fixes': fixes}
 for t in plan['topics']:
     nn = t['num']
     tit = [i for i in items if i['topic'] == t.get('pdf_num', nn)]
@@ -421,36 +487,53 @@ for t in plan['topics']:
             rows[kind].append((r, it))
             result['flags'] += flags_for(it, r)
         for _, it in rows[kind]: result['variant_checks'] += answer_vs_variants(it)
+    new_rows = {id(r) for k in rows for r, _ in rows[k]}      # rows of this bank; the others are kept from the site
     rep = collections.Counter(); detail = collections.defaultdict(list)
     if t['status'] == 'existing':
         old = [('hy', r) for r in OLD.get(t['const_hy'], [])] + [('once', r) for r in OLD.get(t['const_once'], [])]
         used = set(); final = {'hy': [], 'once': []}
         by_q = collections.defaultdict(list)
         for i, (k, r) in enumerate(old): by_q[nq(r[1])].append(i)
+        both = [x for kind in ('hy', 'once') for x in rows[kind]]; pair = {}
+        shared = lambda it, i: len(set(it['src']) & set(old_tags(old[i][1])))
+        for step in ('text and tags', 'text', 'tags'):       # the surest matches first, so no question takes the row of another
+            for r, it in both:
+                if id(it) in pair: continue
+                if step == 'tags':
+                    near = [i for i in range(len(old)) if i not in used and shared(it, i)]
+                    cand = [i for i in near if same_row(it, r, old[i][1])]
+                    if near and not cand:
+                        o = old[max(near, key=lambda i: shared(it, i))][1]; t_ = next(x for x in it['src'] if x in old_tags(o))
+                        BLOCK.append(f'{it["src"][0]}: the site has another question under the tag {t_}: “{o[1]}” → {o[2][o[3]]}; this bank: “{r[1]}” → {r[2][r[3]]}. {settle(t_, it["q"])}')
+                else: cand = [i for i in by_q.get(nq(r[1]), []) if i not in used and (shared(it, i) or step == 'text') and not clash(r[1], r[2], r[2][r[3]], old[i][1])]
+                if cand: pair[id(it)] = i = max(cand, key=lambda i: (shared(it, i), len(set(nset(old[i][1])) & set(nset(r))), -i)); used.add(i)
         for kind in ('hy', 'once'):
             for r, it in rows[kind]:
-                cand = [i for i in by_q.get(nq(r[1]), []) if i not in used]
-                how = 'text'
-                if not cand:
-                    st = set(it['src'])
-                    sc = [(len(st & set(old_tags(old[i][1]))), i) for i in range(len(old)) if i not in used]
-                    sc = [x for x in sc if x[0] > 0]
-                    if sc: cand = [max(sc)[1]]; how = 'tags'
-                if not cand:
-                    final[kind].append(r); rep['new'] += 1; detail['new'].append(r[1][:90]); continue
-                i = cand[0]; used.add(i); okind, orow = old[i]
+                given = {x for t_ in it['src'] for x in NEW.get(t_, {})}
+                if id(it) not in pair:
+                    final[kind].append(r); new_rows.add(id(r)); rep['new'] += 1; detail['new'].append(r[1][:90]); continue
+                okind, orow = old[pair[id(it)]]
                 same_item = nans(orow) == nans(r)    # same keyed answer → the site's row wins (keeps later hand edits)
-                if same_item and nset(orow) != nset(r):
+                fx = fixes.get(it['src'][0], {}); was = HS.split((fx.get('row') or [''] * 5)[4] or fx.get('rx') or '')[0]
+                if was and it.get('fmt') == 'v2' and not given & RATIONALE and n_(TF.fix_subscripts(was)) not in n_(HS.split(orow[4])[0]):
+                    result['flags'].append(f'{it["src"][0]}: its rationale was edited on the site after the stored "{"row" if fx.get("row") else "rx"}" and this build puts the stored one back — to keep the edit, store the site\'s version')
+                if not same_item: CHANGED.append((r[1], orow[2][orow[3]], r[2][r[3]])); detail['answer_changes'].append(CHANGED[-1])
+                if same_item and nset(orow) != nset(r) and not given & QUESTION:
                     rep['site edits kept (choices differ from PDF)'] += 1; detail['site_kept'].append(orow[1][:90])
                 if same_item:
                     keep = refresh_footer(orow, it, r)
+                    if given & RATIONALE: keep[4] = r[4]
+                    if given & QUESTION:                     # a fix given now is meant for the site, also when the answer stays
+                        x = {**(orow[6] if len(orow) > 6 else {}), **(r[6] if len(r) > 6 else {})}
+                        keep = r[:4] + [keep[4]] + ([r[5] if len(r) > 5 else orow[5] if len(orow) > 5 else '', x] if x else orow[5:6])
+                        if r[1] != orow[1].rstrip('\u200b') and not x.get('k'): rep['reworded by a fix (progress resets)'] += 1; detail['replaced'].append(r[1][:90])
                     if okind != kind:
                         rep['moved to Exam 1' if kind == 'hy' else 'moved to Exam 2'] += 1
                         detail['moved'].append(orow[1][:90])
                     elif keep[4] != orow[4] and it.get('fmt') == 'v2': rep['rationale refreshed (progress kept)'] += 1
                     elif old_tags(orow) != it['src']: rep['new sources added'] += 1
                     elif nset(orow) == nset(r): rep['unchanged'] += 1
-                    final[kind].append(keep)
+                    final[kind].append(keep); new_rows.add(id(keep))
                 else:
                     if nq(orow[1]) == nq(r[1]) and okind == kind:
                         rep['answer updated'] += 1; detail['updated'].append(r[1][:90])
@@ -458,7 +541,7 @@ for t in plan['topics']:
                         if len(orow) > 6: r = r[:5] + [r[5] if len(r) > 5 else '', orow[6]]      # a reworded question's progress key
                     else:
                         rep['reworded/replaced (progress resets)'] += 1; detail['replaced'].append(r[1][:90])
-                    final[kind].append(r)
+                    final[kind].append(r); new_rows.add(id(r))
         for i, (k, r) in enumerate(old):
             if i not in used:
                 final[k].append(r); rep['kept (not in new PDF)'] += 1; detail['kept'].append(r[1][:90])
@@ -474,6 +557,12 @@ for t in plan['topics']:
             if seen[base]: r[1] = base + '​' * seen[base]
             seen[base] += 1
         assert len({r[1] for r in final[k]}) == len(final[k]), f'duplicate prompts remain in {nn} {k}'
+    for r in final['hy'] + final['once']:
+        tags = old_tags(r) or ['?']; kept = '' if id(r) in new_rows else ' (kept from the site, not in this bank)'
+        why = TF.missing_context(r[1], r[2], len(r) > 6 and bool((r[6] or {}).get('pics')))
+        if why and not any(str(fixes.get(x, {}).get('shown_ok') or '').strip() for x in tags):
+            (result['flags'] if kept else BLOCK).append(f'{tags[0]}{kept}: students cannot answer this as shown, {why}: “{r[1]}” — add what is missing ("stem", or the picture in the bank), leave it out ("skip"), or give "shown_ok": "reason"')
+        if x := other_star(r): result['flags'].append(f'{tags[0]}{kept}: the ★ line names “{x}”, the keyed answer is “{r[2][r[3]]}” — the rationale argues for another choice, rewrite it')
     result['banks'][t['const_hy']] = final['hy']; result['banks'][t['const_once']] = final['once']
     result['report'][nn] = {'hy': len(final['hy']), 'once': len(final['once']), 'changes': dict(rep), 'detail': dict(detail)}
 
@@ -491,6 +580,8 @@ json.dump(result, open(out, 'w'), ensure_ascii=False)
 if IMAGES: print(f'{len(IMAGES)} diagram image(s) → public/{IMG_DIR}/ (copied by emit.py)')
 for nn, r in result['report'].items():
     print(f"{nn}: Exam 1 {r['hy']} · Exam 2 {r['once']} | " + ', '.join(f'{v} {k}' for k, v in r['changes'].items()))
+print(f'ANSWER CHANGES ({len(CHANGED)})' + (' — if the old answer was a correction made on the site, store it as "ans" in fixes.json:' if CHANGED else ''))
+for q, x, y in CHANGED: print(f'   {q}\n      {x} -> {y}')
 L = sum(1 for b in result['banks'].values() for r in b if len(r[2]) > 2 and max(range(len(r[2])), key=lambda i: len(str(r[2][i]))) == r[3])
 T = sum(1 for b in result['banks'].values() for r in b if len(r[2]) > 2)
 print(f'correct answer is the longest choice in {L}/{T} MCQs (choices shuffle on screen)')
