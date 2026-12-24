@@ -151,7 +151,7 @@ class Site(unittest.TestCase):
         return {'receipt': {'ok': True, 'read': len(units), 'pooled': len(units), 'units': len(units), 'papers': []},
                 'checks': {'verify': {'ok': True, 'problems': 0, 'accepted': ''}, 'trans': {'status': 'ok', 'why': '', 'counts': {}}, 'digest': bank_digest(units)}}
     def load(self, units, fixes=None, num='77', ok=True, count=None, images=None):
-        bank = {'format': 'pooled-bank-site/1', 'title': 'PARASITOLOGY', 'subtitle': 'X', 'units': units, 'images': images or {},
+        bank = {'format': 'pooled-bank-site/1', 'title': 'PARASITOLOGY', 'subtitle': 'X', 'semester': 1, 'units': units, 'images': images or {},
                 'topics': [{'key': 1, 'num': num, 'num_confirmed': True, 'name': 'Testing', 'count': count or len(units)}]}
         bank.update(self.stamps(units))
         p = lambda f: f'{self.d}/{f}'
@@ -297,7 +297,7 @@ class Semesters(unittest.TestCase):
         p = self.site + '/public/index.html'; h = open(p, encoding='utf-8').read()
         h = h.replace('const SUBJECTS={\n', 'const SUBJECTS={\n' + subject + '\n' * bool(subject)).replace('const CATEGORIES={\n', 'const CATEGORIES={\n' + folder + '\n' * bool(folder))
         open(p, 'w', encoding='utf-8').write(h)
-    def plan(self, units=None, *a, title='PARASITOLOGY', sem=None, ok=True, num='77', subtitle='2ND SHIFTING EXAM'):
+    def plan(self, units=None, *a, title='PARASITOLOGY', sem=1, ok=True, num='77', subtitle='2ND SHIFTING EXAM'):
         """bank → load_bank → plan; the topic is number 77 unless told"""
         units = units or [unit(['B27-1'], 'Which worm?')]; p = lambda f: f'{self.d}/{f}'
         bank = {'format': 'pooled-bank-site/1', 'title': title, 'subtitle': subtitle, 'semester': sem, 'units': units, 'images': {},
@@ -320,7 +320,7 @@ class Semesters(unittest.TestCase):
         for title in ('MEDICINE 2', 'FAMILY MEDICINE', 'ANESTHESIOLOGY 2ND SEM'):
             self.assertIn('med1 · Medicine 1 (1st sem)', self.plan(None, '--source-name', 'MED_I_bank.pdf', title=title, ok=False))
     def test_same_name_in_two_semesters_asks_or_uses_the_banks_semester(self):
-        self.add(*self.ANE2); out = self.plan(title='ANES', ok=False)
+        self.add(*self.ANE2); out = self.plan(title='ANES', sem=None, ok=False)
         self.assertIn('ane · Anesthesiology (1st sem)', out); self.assertIn('ane2 · Anesthesiology (2nd sem)', out); self.assertNotIn('para', out)
         self.assertEqual([self.plan(title='ANES', sem=n, subtitle='ANES · ZZ TEST')[k] for n in (1, 2) for k in ('subject', 'semester')], ['ane', 1, 'ane2', 2])
         self.assertEqual(self.p['group']['title'], 'Zz Test'); self.assertIn('Anesthesiology (2nd sem) → Samplex → Zz Test', self.out)
@@ -497,6 +497,42 @@ class SameQuestion(unittest.TestCase):
         self.load([q], {'B27-1': {'shown_ok': ''}}, ok=False); self.load([q], {'B27-1': {'shown_ok': 'the choices describe it'}}); self.emit()
         f = next(f'{self.site}/samplex-fixes/{x}' for x in os.listdir(self.site + '/samplex-fixes')); os.remove(f)
         self.load([unit(['B28-2'], 'New one?')], num='77'); self.assertIn('B27-1 (kept from the site', self.out)          # an old row never holds up an update
+    def test_letters_and_signs_that_change_the_meaning(self):
+        for a, b in (('IFN-α', 'IFN-γ'), ('10³', '10⁵'), ('> 0.20 s', '< 0.20 s'), ('-5 mmHg', '5 mmHg'), ('Na ↑', 'Na ↓'), ('HBsAg +', 'HBsAg -'), ('PR < 1 and x > 3', 'PR > 1 and x > 3')): self.assertNotEqual(TF.bare(a), TF.bare(b), (a, b))
+        for a, b in (('CO₂', 'CO2'), ('IFN-α', 'IFN alpha'), ('<b>Ménière</b>', 'Meniere'), ('follow-up', 'follow up'), ('1–2 days', '1-2 days')): self.assertEqual(TF.bare(a), TF.bare(b))
+        self.assertFalse(TF.same_wording('Which drug selectively blocks α1 receptors in adults?', 'Which drug selectively blocks β1 receptors in adults?')); self.assertTrue(TF.same_wording('Which gas is α-toxin like in adults?', 'Which gas is alpha-toxin like in adults?'))
+        q, ch = 'Which cytokine activates macrophages in tuberculosis?', ['IFN-α', 'IFN-γ', 'IL-2', 'TNF']
+        rows = self.again(unit(['B27-1'], q, ch, 'B'), first=unit(['B27-1'], q, ch)); self.assertEqual(self.key(rows, q), 'IFN-γ'); self.assertIn('ANSWER CHANGES (1)', self.out)
+        self.again(self.tf(['B27-2'], 'A PR interval < 0.20 s is abnormal.', 'FALSE'), first=self.tf(['B27-2'], 'A PR interval > 0.20 s is abnormal.'), ok=False); self.assertIn('another question under the tag', self.out)
+    def test_same_words_with_other_choices_are_two_questions(self):
+        q = 'Which of the following is true?'; rows = self.again(unit(['B28-7'], q, ['Q1', 'Q2', 'Q3', 'All of the above'], 'D'), first=unit(['B27-1'], q, ['P1', 'P2', 'P3', 'All of the above'], 'D'))
+        self.assertEqual(sorted(r[2][0] for r in rows), ['P1', 'Q1'])
+        self.assertEqual(len(self.again(unit(['B29-7'], self.FIT, [*self.DRUGS[:3], 'Propofol']), first=unit(['B26-1'], self.FIT, self.DRUGS))), 2)      # P1, and one row for this pair (Q1 was never written)
+    def test_left_out_question_that_now_has_choices_blocks(self):
+        q = 'Podagra is seen in which disease?'; self.load([unit(['K1-1'], q, [], '')], {'K1-1': {'skip': True}}); self.emit(); u = unit(['B28-3', 'K1-1'], q, self.DRUGS)
+        self.load([u], ok=False); self.assertIn('when it had no choices', self.out)
+        self.assertEqual(len(self.load([u], {'K1-1': {'skip': None}})), 1); self.assertEqual(self.load([u], {'K1-1': {'skip': True}}), []); self.emit(); self.assertEqual(self.load([u]), [])
+    def test_new_fixes_are_added_to_the_stored_ones(self):
+        q = unit(['B27-1'], self.HIV); r = self.again(q, {'B27-1': {'choices': {'A': 'Omega worm'}, 'stem': [['muscle wasting', 'weight loss']]}}, first=q, stored={'B27-1': {'choices': {'D': 'Epsilon worm'}, 'stem': [['AIDS-defining', 'HIV-related']]}})[0]
+        self.assertEqual((r[2][0], r[2][3]), ('Omega worm', 'Epsilon worm')); self.assertIn('HIV-related illness explains the weight loss', r[1])
+        r[3] = 1; self.load([q], {'B27-1': {'row': r}}); self.emit(); self.load([q], {'B27-1': {'ans': 'C'}}, ok=False); self.assertIn('a whole corrected "row" is stored', self.out)
+        w = unit(['B27-2'], self.FIT, self.DRUGS); self.again(w, {'B27-2': {'stem': [['first', 'now']]}}, first=w, stored={'B27-2': {'q_full': 'A child convulses. Which drug is given first?'}}, ok=False); self.assertIn('stored as "q_full"', self.out)
+    def test_a_stopped_step_leaves_nothing_for_the_next(self):
+        self.load([unit(['B27-1'], self.HIV)]); D = json.load(open(self.d + '/items.json')); D['meta']['semester'] = 2; json.dump(D, open(self.d + '/items.json', 'w')); p = self.d + '/plan.json'
+        self.run_('plan.py', self.d + '/items.json', self.site, p, '--subject', 'para', ok=False); self.assertFalse(os.path.exists(p)); self.assertTrue(os.path.exists(p + '.old'))
+        self.run_('build_banks.py', self.d + '/items.json', p, self.site, self.d + '/banks.json', ok=False); self.assertFalse(os.path.exists(self.d + '/banks.json'))
+        D['meta']['semester'] = None; json.dump(D, open(self.d + '/items.json', 'w')); a = (self.d + '/items.json', self.site, p, '--subject', 'para', '--group', 'Zz Test')
+        self.assertIn('does not say its semester', self.run_('plan.py', *a, ok=False)); self.run_('plan.py', *a, '--semester', '1')
+    def test_two_plans_made_before_loading_do_not_overwrite(self):
+        self.load([unit(['B27-1'], self.HIV)]); old = {f: open(f'{self.d}/{f}').read() for f in ('plan.json', 'banks.json')}
+        q = {**self.b, 'banks': {k: [json.loads(json.dumps(r).replace('B27-1', 'B29-1').replace('B20-1', 'B29-2')) for r in v] for k, v in self.b['banks'].items()}}; self.emit(); self.emit()
+        json.dump(q, open(self.d + '/banks.json', 'w')); self.assertIn('run plan.py again', self.emit(ok=False))
+    def test_question_with_its_own_case_or_data_is_only_flagged(self):
+        case = 'A 45-year-old man has fever, a new murmur and splinter hemorrhages. '
+        for q, ch in ((case + 'What is the most likely diagnosis in the above case?', C), (case + 'Two weeks later the same patient returns. What is the cause?', C), ('Match Column A with Column B: Loiasis', C),
+                      ('Sensitivity is 90% and specificity is 80%. Based on the information given, what is the likelihood ratio?', C), ('Two different opioids may be used in the same patient. (T/F)', ['True', 'False'])):
+            self.assertEqual((bool(TF.context_gap(q, ch, False)[0]), TF.missing_context(q, ch, False)), (True, ''), q)
+        for q in ('What is the diagnosis in the above case?', case + 'BP is 120/80, HR 88. The ECG is shown below. What is the rhythm?'): self.assertTrue(TF.missing_context(q, C, False), q)
     def test_star_line_with_a_reason_is_kept(self):
         star = lambda h: [{'k': 'star', 'h': '★ ' + h}]
         self.assertTrue(TF.only_repeats_answer(star('<b>Beta worm.</b>'), 'Beta worm')); self.assertFalse(TF.only_repeats_answer(star('<b>Beta worm</b> — its eggs survive for years in soil'), 'Beta worm'))

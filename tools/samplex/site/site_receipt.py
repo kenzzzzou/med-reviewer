@@ -11,9 +11,10 @@ import html, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import textfix as TF, house_style as HS
 
-norm = lambda s: re.sub(r'[^a-z0-9<>=≤≥+\-]', '', html.unescape(re.sub(r'<[^>]+>', '', TF.fix_subscripts(TF.lock_choices([str(s)])[0][0]))).lower())
+norm = lambda s: TF.bare(TF.lock_choices([str(s)])[0][0])
 FOOT = re.compile(r'Asked in (\d+) sets?: (.*?)</span>')
 SPELL = {'AOTA': 'All of the above', 'NOTA': 'None of the above'}
+ALL = {norm(v) for v in SPELL.values()}
 
 def wordings(u, fx):
     """the bank's question as it can read on the site: with its case, with the stem fixes, as one of its versions"""
@@ -53,6 +54,7 @@ def compare(D, plan, banks, fixes):
             if not seen: continue
         fixed = {'ans', 'choices', 'row'} & set(fx)
         if norm(r[2][r[3]]) != norm(want): (why if fixed else bad).append(f'{uid}: answer on the site “{r[2][r[3]]}”, in the bank “{want}”' + (' (stored correction)' if fixed else ''))
+        elif not fixed and 2 * len((set(map(norm, r[2])) & set(map(norm, ch))) - ALL) < max(len(set(map(norm, x)) - ALL) for x in (r[2], ch)): bad.append(f'{uid}: OTHER CHOICES are there: site {r[2]} / bank {ch}')
         elif sorted(map(norm, r[2])) != sorted(map(norm, ch)): why.append(f'{uid}: choices differ, answer the same ({"stored correction" if fixed else "the site’s own row was kept"}): site {r[2]} / bank {ch}')
         warn = (u['note'] or {}).get('kind') == 'warn' or any(b['k'] == 'warn' for b in u['body'])
         if warn and '⚠' not in re.split(r'<div class="rx-also">', r[4])[0]: bad.append(f'{uid}: its ⚠ note is not on the site')

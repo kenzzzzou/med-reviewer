@@ -48,7 +48,8 @@ for t in plan['topics']:
         if not rows and t['exam_' + kind] not in t.get('exams_exist', []): continue      # nothing asked in 2+ sets (or once): no empty exam
         m = re.search(r'^const ' + re.escape(const) + r'\s*=\s*\[\n', src, re.M)
         if m:
-            end = src.index('\n];', m.end() - 1)
+            end = src.index('\n];', m.end() - 1); tags = lambda s: {x for f in re.findall(r'Asked in \d+ sets?: (.*?)</span>', s) for x in f.split(' · ')}
+            if t['status'] == 'new' and rows and tags(src[m.end():end]) and not tags(src[m.end():end]) & tags(body(rows)): sys.exit(f'{const} was added by another load after this plan was made: run plan.py again. Nothing written.')
             src = src[:m.end()] + body(rows) + src[end:]
         else:
             label = 'asked in 2+ sets' if kind == 'hy' else 'asked once'

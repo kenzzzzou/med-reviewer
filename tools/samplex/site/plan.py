@@ -26,6 +26,7 @@ args = sys.argv[1:]
 def opt(name, default=None):
     return args[args.index(name) + 1] if name in args else default
 items_path, repo, out = args[0], args[1], args[2]
+if os.path.exists(out): os.replace(out, out + '.old')      # when this run stops, the next step must not find the plan of the last bank
 def site_num(x):
     x = x.strip()
     m = re.fullmatch(r'(\d+)((?:\.\d+)?)([A-Za-z]?)', x)
@@ -83,7 +84,7 @@ def other_entry(sem):
     k = next((k for k in S if re.sub(r'\d+$', '', k) == base and sem_of(k) == sem), None)
     return (k, True) if k else (f'{base}{sem}', False)
 
-bank_sem = meta.get('semester')
+bank_sem = meta.get('semester') or int(opt('--semester', '0')) or None
 if bank_sem not in (None, 1, 2): sys.exit(f'the bank says semester {bank_sem!r}: it must be 1 or 2')
 subj = opt('--subject')
 if not subj:
@@ -99,7 +100,8 @@ if subj not in S:
     sys.exit(f'{subj!r} is not a subject on the site. The subjects are:\n{subject_list(S)}'
              + (f'\nIf it is a new subject: {how_to_add(subj, bank_sem or 2)}' if re.fullmatch(r'[a-z][a-z0-9]*', subj) else ''))
 sem = sem_of(subj)
-if bank_sem and bank_sem != sem:
+if not bank_sem: sys.exit(f'STOP: this bank does not say its semester, and {subj} ({S[subj]["name"]}) is a {nth(sem)} subject. Ask the user, then add --semester 1 or --semester 2.')
+if bank_sem != sem:
     k, there = other_entry(bank_sem)
     sys.exit(f'STOP: this bank is {nth(bank_sem)}, but {subj} ({S[subj]["name"]}) is a {nth(sem)} subject on the site.\n'
              + (f'Use --subject {k} ({S[k]["name"]}, {nth(bank_sem)}).' if there else
@@ -240,7 +242,7 @@ plan = {'subject': subj, 'subject_name': S[subj]['name'], 'semester': sem, 'samp
 json.dump(plan, open(out, 'w'), indent=1, ensure_ascii=False)
 
 def disp(t): return re.sub(r'^(' + NUM_RX + r')_\s*', r'\1 · ', t, flags=re.I)
-print(f"{S[subj]['name']} ({nth(sem)}{'' if bank_sem else '; the bank does not say its semester'}) → Samplex → {group}  ({'NEW folder' if group_new else 'existing folder'}, id {grp})")
+print(f"{S[subj]['name']} ({nth(sem)}) → Samplex → {group}  ({'NEW folder' if group_new else 'existing folder'}, id {grp})")
 for t in topics:
     print(f"  {disp(t['title'])}  ({'new' if t['status'] == 'new' else 'existing'}, id {t['folder_id']}) — "
           f"Exam 1: {t['hy_count']} · Exam 2: {t['once_count']}  [PDF: {t['pdf_num']} · {t['pdf_name']}]")

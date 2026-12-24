@@ -17,7 +17,7 @@
 * extra_flags(): things that still need a decision (matching-type stems, stems that lean on the previous
   item, a lone "CO" or "G" that may have lost its subscript, letter references the rewrite could not place).
 """
-import difflib, html, os, re, sys
+import difflib, html, os, re, sys, unicodedata
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pool'))      # common.py: there, or next to this file in the skill
 from common import same_question, squash, signs, diff_words
 
@@ -275,10 +275,25 @@ def only_repeats_answer(blocks, answer):
 
 
 # ---------- is it the same question? (tags are reused, and wording is cleaned up on the way to the site)
+_MARKUP = re.compile(r'</?(?:p|ul|li|div|span|table|thead|tbody|tr|th|td|figure|img|br|b|i|u|em|strong|sub|sup)(?:\s[^<>]*)?/?>', re.I)      # "< 5 … > 3" is not a tag
+_GREEK = {c: unicodedata.name(c).split()[-1].lower() for c in 'αβγδεζηθικλμνξοπρστυφχψω'}
+def spelled(s):
+    """no markup, one spelling: α → alpha, 10³ → 103, CO₂ → CO2, é → e"""
+    s = html.unescape(_MARKUP.sub('', str(s))).replace('≠', '=/=').replace('\u200b', '')
+    s = ''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))
+    return re.sub('[−–]', '-', ''.join(_GREEK.get(c.lower(), c) for c in s))
+def bare(s):
+    """what two texts are compared by: letters, digits and the signs that change a meaning (<, >, =, +, ↑, a minus before a number or at the end)"""
+    s = re.sub(r'(?<=[^\s(])-(?!\s*(?:$|[,;)/]))|-(?!\d|\s*(?:$|[,;)/]))', '', spelled(s).lower())
+    return re.sub(r'[^\w<>=≤≥±↑↓+\-]|_', '', s)
+def marks(s):
+    """Greek letters and comparison signs of a question: a different one is a different question"""
+    return sorted(re.findall('[<>=≤≥±↑↓]|' + 'alpha|beta|gamma|delta|epsilon|kappa|lambda|omega|sigma', spelled(s).lower()))
+
 _SUBDIGITS = str.maketrans('₀₁₂₃₄₅₆₇₈₉₊₋⁺⁻', '0123456789+-+-')
 def plain_stem(q):
     """a question without what the build adds or cleans: (T/F), case header, subscripts, zero-width spaces, markup"""
-    q = html.unescape(re.sub(r'<[^>]+>', ' ', str(q))).replace('\u200b', '').strip()
+    q = html.unescape(_MARKUP.sub(' ', str(q))).replace('\u200b', '').strip()
     q = re.sub(r'\s*\((T/F|[A-Z0-9-]+ version)\)\s*$', '', q)
     q = re.sub(r'^\s*(True or False|T or F)\s*[:.-]\s*|\s*(True or False|T or F)\s*[:.?]?\s*$', '', q, flags=re.I)
     return fix_subscripts(clean_stem(q)).translate(_SUBDIGITS).strip()
@@ -286,11 +301,12 @@ def plain_stem(q):
 
 def same_wording(a, b):
     """same_question(), but a swapped word, number or "not" is another question, and so is another question about one long case"""
-    a, b = plain_stem(a), plain_stem(b); x, y = squash(a), squash(b)
+    a, b = plain_stem(a), plain_stem(b); x, y = bare(a), bare(b)
     if not x or not y: return False
     if x == y or min(len(x), len(y)) > 15 and (x.endswith(y) or y.endswith(x)): return True      # a case or instruction before it
     tail = lambda s: re.split(r'(?<=[.!?:;])\s+', s)[-1]
-    d = diff_words(a, b); mine = {w for w in d if re.search(r'(?<![a-z])' + re.escape(w) + r'(?![a-z])', a.lower())}
+    if marks(a) != marks(b): return False
+    a, b = spelled(a), spelled(b); d = diff_words(a, b); mine = {w for w in d if re.search(r'(?<![a-z])' + re.escape(w) + r'(?![a-z])', a.lower())}
     typo = lambda w, other: difflib.get_close_matches(w, other, 1, .8)
     return (same_question(a, b) and same_question(tail(a), tail(b)) and signs(a.lower()) == signs(b.lower())
             and all(typo(w, d - mine) for w in mine) and all(typo(w, mine) for w in d - mine))
@@ -325,10 +341,23 @@ _LOST_CASE = re.compile(r'(?:which|what|how|why)\b(?:(?!patient|person|\ban? ).)
                         r'|(?:which|what)\b(?:(?!patient|person|\ban? ).)* at this (?:time|point)\?', re.I)
 
 
+def context_gap(q, choices, has_pic):
+    """(why the question may not be answerable as the student sees it, sure?). Not sure when it brings a case or data of its own"""
+    q, maybe = q.replace('\u200b', '').strip(), ''
+    tf, numbers = list(choices or [])[:1] == ['True'], len(re.findall(r'\d+(?:[.,]\d+)*', q))
+    for n, (rx, why) in enumerate(_UNSEEN):
+        if n == 1 and has_pic or not (m := rx.search(q)): continue
+        said = f'{why} (“{m.group(0).strip()}”)'
+        if (n == 1 and (numbers >= 4 and re.search(r'\btable', m[0], re.I) or numbers >= 2 and re.search(r'\b(?:data|information) given|^(?:agent|fiber|drug) ', m[0], re.I))
+                or n == 3 and (re.match(r'.{30,}?[.!?:]\s', q[:m.start()], re.S) or tf and 'same' in m[0].lower())
+                or n == 4 and re.search(r'[.:]\s*\S{3,}', q[m.end():])): maybe = maybe or said
+        else: return said, True
+    if not has_pic and choices and all(re.match(r'\s*(?:agent|curve|figure|graph|picture|image|point|arrow|tracing|auscultogram) [A-H1-9]\b', str(c), re.I) for c in choices): return 'its choices point into a picture, but the question has none', not maybe
+    if len(q) < 90 and _LOST_CASE.fullmatch(q): return 'its case is missing', True
+    return maybe, False
+
+
 def missing_context(q, choices, has_pic):
     """why the question cannot be answered as the student sees it (a case, picture or list that is not there), or ''"""
-    q = q.replace('\u200b', '').strip()
-    for n, (rx, why) in enumerate(_UNSEEN):
-        if (n > 1 or not has_pic) and (m := rx.search(q)): return f'{why} (“{m.group(0).strip()}”)'
-    if not has_pic and choices and all(re.match(r'\s*(?:agent|curve|figure|graph|picture|image|point|arrow|tracing|auscultogram) [A-H1-9]\b', str(c), re.I) for c in choices): return 'its choices point into a picture, but the question has none'
-    return 'its case is missing' if len(q) < 90 and _LOST_CASE.fullmatch(q) else ''
+    why, sure = context_gap(q, choices, has_pic)
+    return why if sure else ''
