@@ -50,7 +50,9 @@ assert(Math.max(...both.nw.slice(-4)) <= 60 && both.nw[13] === 0, "Exam 2 doesn'
 const early = sim(F, { "a-hy": 2, "a-once": 300 }, 14); show("2 repeated + 300 asked once, 14 days", early);
 assert(Math.max(...early.nw) <= 30, "Exam 2 stays evenly spread once Exam 1 is done");
 assert.deepEqual(early.nw.slice(-2), [0, 0]);
-console.log("  asked-once questions left for the \"more\" button:", early.unseen("a-once"));
+assert.equal(early.unseen("a-once"), 0, "Exam 2 is finished too when there is time");
+const lateTwo = sim(F, { "a-hy": 2, "a-once": 300 }, 14, { from: 9 }); show("same, started 5 days before", { nw: lateTwo.nw.slice(9), rev: lateTwo.rev.slice(9) });
+assert(Math.max(...lateTwo.nw.slice(9)) <= Math.ceil(300 / 3), "a late start doesn't pile Exam 2 into one day");
 assert.equal(sim(F, { "a-once": 100 }, 14).unseen("a-once"), 0, "a plan with only Exam 2 gets through all of it");
 
 const late = sim(F, { "a-hy": 90 }, 14, { from: 12 }); show("nothing done until 2 days before", { nw: late.nw.slice(12), rev: late.rev.slice(12) });

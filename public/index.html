@@ -5850,7 +5850,7 @@ function planToday(p,nw,now){   /* → {goal,done,more,left} for new cards */
   const same=p.nd===srsDayStart(now),done=same?(p.nn||0):0,more=same?(p.more||0):0;
   const core=(p.ex||[]).some(id=>examRank(id)<2),must=core?nw.filter(x=>examRank(x.ref[0])<2).length:nw.length;   /* a plan with only Exam 2: that is the must-do part */
   const days=planDays(p,now),r=planReserve(p,days),spread=(n,d)=>Math.ceil((n+done)/d);
-  const goal=same&&p.g!==undefined?p.g:days<1?0:must?spread(must,days>r?days-r:days):days>r?spread(nw.length,days):0;
+  const goal=same&&p.g!==undefined?p.g:days<1?0:must?spread(must,days>r?days-r:days):days>r?Math.min(spread(nw.length,days-r),Math.max(30,spread(nw.length,days))):0;   /* Exam 2 also ends before the review days, but a late start never piles it all into one day */
   return {goal,done,more,left:Math.max(0,goal+more-done)};
 }
 const newLeft=(deck,nw,now)=>{const p=isPlan(deck)?getPlan(deck):null;return p?planToday(p,nw,now).left:srsNewLeft(now);};
