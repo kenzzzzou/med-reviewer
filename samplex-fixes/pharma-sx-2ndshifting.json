@@ -14434,7 +14434,25 @@
    "decompensation",
    "euvolemic",
    "neurohormonal"
-  ]
+  ],
+  "for": "Which of the following should NOT be given at this time?",
+  "row": [
+   "H",
+   "A patient with heart failure with reduced ejection fraction (HFrEF) is in acute decompensation and is not yet euvolemic. Which of the following should NOT be given at this time?",
+   [
+    "Ramipril",
+    "Eplerenone",
+    "Carvedilol",
+    "Digoxin"
+   ],
+   2,
+   "<p class=\"rx-star\">★ <b>Carvedilol</b> — β-blockers are <b>not started during acute decompensation</b> (negative inotropy); begin at low dose once euvolemic.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Ramipril</b> and <b>Eplerenone</b>: neurohormonal blockers can be started or continued. <b>Digoxin</b>: may be used for symptoms and rate.</p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B25-125</span></div>",
+   "",
+   {
+    "k": "1jf8boa"
+   }
+  ],
+  "why": "Stem relied on a case the site does not show. Now gives the context from its own rationale (acute decompensation / not yet euvolemic: its own star line). Key unchanged; progress key k kept."
  },
  "B25-126": {
   "rx": "<p class=\"rx-star\">★ <b>Digoxin</b> — He is not hypotensive (110/70) → no IV inotrope needed; <b>digoxin</b> gives oral inotropy and slows the rapid rate in symptomatic HFrEF.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Dopamine</b> and <b>Dobutamine</b>: IV inotropes for cardiogenic shock/hypoperfusion; he has a normal BP. <b>Any of the above</b>: not interchangeable.</p>",
@@ -14447,7 +14465,25 @@
    "inotropes",
    "interchangeable",
    "symptomatic"
-  ]
+  ],
+  "for": "Which inotropic agent will you give?",
+  "row": [
+   "H",
+   "A man has symptomatic heart failure with reduced ejection fraction (HFrEF), a rapid heart rate and a BP of 110/70. Which inotropic agent will you give?",
+   [
+    "Dopamine",
+    "Dobutamine",
+    "Digoxin",
+    "Any of the above"
+   ],
+   2,
+   "<p class=\"rx-star\">★ <b>Digoxin</b> — He is not hypotensive (110/70) → no IV inotrope needed; <b>digoxin</b> gives oral inotropy and slows the rapid rate in symptomatic HFrEF.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Dopamine</b> and <b>Dobutamine</b>: IV inotropes for cardiogenic shock/hypoperfusion; he has a normal BP. <b>Any of the above</b>: not interchangeable.</p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B25-126</span></div>",
+   "",
+   {
+    "k": "1aao4t9"
+   }
+  ],
+  "why": "Stem relied on a case the site does not show. Now gives the context from its own rationale (BP 110/70, rapid rate, symptomatic HFrEF: its own star line). Key unchanged; progress key k kept."
  },
  "B25-127": {
   "rx": "<p class=\"rx-star\">★ <b>All of the above</b> — ARNI, ACEI and MRA all ↓ mortality in HFrEF.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Sacubitril-valsartan</b>, <b>Perindopril</b> and <b>Spironolactone</b>: each reduces mortality in HFrEF, so all are correct.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Role in HF</th></tr></thead><tbody><tr><td><b>Diuretics (furosemide)</b></td><td>First-line for congestion: ↓ venous pressure &amp; preload; no direct inotropy</td></tr><tr><td><b>ACEI / ARB / ARNI</b></td><td>First-line chronic HFrEF; ↓ remodeling &amp; mortality</td></tr><tr><td><b>β-blockers (carvedilol, metoprolol succinate, bisoprolol, nebivolol)</b></td><td>↓ mortality in stable class II–III HF; start low, go slow</td></tr><tr><td><b>MRA (spironolactone, eplerenone)</b></td><td>↓ mortality in severe HFrEF</td></tr><tr><td><b>SGLT2 inhibitors</b></td><td>↓ HF hospitalization &amp; death</td></tr><tr><td><b>Digoxin</b></td><td>Symptom relief, rate control in AF; no mortality benefit</td></tr><tr><td><b>Dobutamine / bipyridines (milrinone)</b></td><td>Acute decompensation: ↑ CO, ↓ filling pressure</td></tr><tr><td><b>Vasodilators</b></td><td>Venodilator (nitrates) if dyspnea/high filling pressure; arteriolar (hydralazine) if fatigue/low output</td></tr></tbody></table></div>",
@@ -14475,7 +14511,25 @@
    "succinate",
    "vasodilators",
    "venodilator"
-  ]
+  ],
+  "for": "Which of the following will improve his survival?",
+  "row": [
+   "H",
+   "A man has heart failure with reduced ejection fraction (HFrEF). Which of the following will improve his survival?",
+   [
+    "Sacubitril-valsartan",
+    "Perindopril",
+    "Spironolactone",
+    "All of the above"
+   ],
+   3,
+   "<p class=\"rx-star\">★ <b>All of the above</b> — ARNI, ACEI and MRA all ↓ mortality in HFrEF.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Sacubitril-valsartan</b>, <b>Perindopril</b> and <b>Spironolactone</b>: each reduces mortality in HFrEF, so all are correct.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Role in HF</th></tr></thead><tbody><tr><td><b>Diuretics (furosemide)</b></td><td>First-line for congestion: ↓ venous pressure &amp; preload; no direct inotropy</td></tr><tr><td><b>ACEI / ARB / ARNI</b></td><td>First-line chronic HFrEF; ↓ remodeling &amp; mortality</td></tr><tr><td><b>β-blockers (carvedilol, metoprolol succinate, bisoprolol, nebivolol)</b></td><td>↓ mortality in stable class II–III HF; start low, go slow</td></tr><tr><td><b>MRA (spironolactone, eplerenone)</b></td><td>↓ mortality in severe HFrEF</td></tr><tr><td><b>SGLT2 inhibitors</b></td><td>↓ HF hospitalization &amp; death</td></tr><tr><td><b>Digoxin</b></td><td>Symptom relief, rate control in AF; no mortality benefit</td></tr><tr><td><b>Dobutamine / bipyridines (milrinone)</b></td><td>Acute decompensation: ↑ CO, ↓ filling pressure</td></tr><tr><td><b>Vasodilators</b></td><td>Venodilator (nitrates) if dyspnea/high filling pressure; arteriolar (hydralazine) if fatigue/low output</td></tr></tbody></table></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: B25-127</span></div>",
+   "",
+   {
+    "k": "1hceqm0"
+   }
+  ],
+  "why": "Stem relied on a case the site does not show. Now gives the context from its own rationale (HFrEF: its own star line). Key unchanged; progress key k kept."
  },
  "B25-128": {
   "rx": "<p class=\"rx-star\">★ <b>Empagliflozin</b> — HF with <b>preserved EF</b> + diabetes → <b>SGLT2 inhibitor</b> (EMPEROR-Preserved, DELIVER): the only class with outcome benefit in HFpEF.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Perindopril</b> and <b>Telmisartan</b>: no outcome benefit in HFpEF. <b>Ivabradine</b>: for HFrEF in sinus rhythm with HR ≥70.</p>",
