@@ -4,6 +4,8 @@
  "work_dir": "work",
  "out_pdf": "out/SURG 1 Pooled Question Bank.pdf",
  "subject": "SURGERY 1",
+ "_semester_comment": "1 or 2. The site skill stops when it does not fit the subject.",
+ "semester": 1,
  "exam": "Hemostasis · Shock · Trauma · Oncology",
  "title": "Surgery 1 — Pooled Question Bank",
  "subtitle": "Hemostasis, Shock, Trauma & Surgical Oncology · long, cluster and shifting exams of batches 2024 to 2029",
