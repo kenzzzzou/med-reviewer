@@ -9,15 +9,17 @@ taught: 07, 08 … 13a, 13b, 14). The PDF usually numbers its sections 01, 02, �
 Without --numbers the PDF's numbers are used and the plan prints a warning: confirm the numbering with the user first.
 
 Decides, per topic in the PDF:
-  * subject (from --subject, else guessed from the PDF title), exam group folder under <subject>-samplex
+  * subject (from --subject, else the one whose name or known short name IS the bank's title; anything else stops and
+    asks) and its semester (SUBJECTS "sem", else 1): a bank of another semester stops, even with --subject; exam group folder under <subject>-samplex
     (from --group, else from the PDF subtitle, e.g. "PRE-FINALS · TOPICS 07–12" → "Pre-Finals"), existing or new;
   * topic folder: existing one with the same number in that group (update) or a new one named like the subject's
     Lecture Exams folder with that number ("07_Intestinal Cestodes"), else "NN_<PDF topic name>";
-  * ids: folder, exams <folder>-hy / <folder>-once, bank consts <P>_SXNN_HY_RAW / _ONCE_RAW (kept if they exist);
+  * ids: folder, exams <folder>-hy / <folder>-once, bank consts <P>_SXNN_HY_RAW / _ONCE_RAW (kept if they exist; a new
+    one gets the exam's name in it when the plain one is taken);
   * data file (the subject's existing file, else data/<subject>.js), short names, descriptions and tags
     (kept from existing exams; new ones get the Lecture Exams short name and "TODO" text to fill in).
 Prints the plan in plain words for the confirmation message."""
-import json, re, sys, subprocess, os, collections
+import json, re, sys, subprocess, os, collections, itertools
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[1:]
@@ -43,27 +45,74 @@ D = json.load(open(items_path)); meta, items = D['meta'], D['items']
 reg = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'site_registry.js'), repo]))
 S, C, E = reg['subjects'], reg['categories'], reg['exams']
 
-ALIASES = {'para': ['PARASITOLOGY', 'PARA'], 'micro': ['MICROBIOLOGY', 'MICRO', 'MIC'], 'patho': ['PATHOLOGY', 'PATHO', 'PTL'],
-           'pharma': ['PHARMACOLOGY', 'PHARMA', 'PHA'], 'surg': ['SURGERY', 'SURG', 'SUR'], 'ane': ['ANESTHESIOLOGY', 'ANESTHESIA', 'ANES', 'ANE'],
-           'epi': ['CLINICAL EPIDEMIOLOGY', 'CLIN EPI', 'EPIDEMIOLOGY', 'EPI', 'CE2'], 'ethics': ['ETHICS'], 'med1': ['MEDICINE 1', 'MEDICINE', 'MED 1', 'MED1']}
-def guess_subject():
-    t = (meta.get('title', '') + ' ' + opt('--source-name', '')).upper()
-    for sid, names in ALIASES.items():
-        if sid in S and any(re.search(r'(^|[^A-Z])' + re.escape(n) + r'([^A-Z]|$)', t) for n in names): return sid
-    for sid, s in S.items():
-        if s['name'].upper() in t: return sid
-    return None
-subj = opt('--subject') or guess_subject()
-if not subj or subj not in S: sys.exit(f'Could not tell the subject from {meta.get("title")!r}; pass --subject one of {list(S)}')
+def sem_of(k): return S[k].get('sem') or 1
+def nth(n): return '1st sem' if n == 1 else '2nd sem'
+ALIASES = {'para': ['PARA'], 'micro': ['MICRO', 'MIC'], 'patho': ['PATHO', 'PTL'], 'pharma': ['PHARMA', 'PHA'],
+           'surg': ['SURGERY 1', 'SURG', 'SURG 1', 'SUR'], 'ane': ['ANESTHESIA', 'ANES', 'ANE'],
+           'epi': ['CLINICAL EPIDEMIOLOGY 2', 'CLIN EPI', 'CLIN EPI 2', 'EPIDEMIOLOGY', 'EPI', 'CE2']}
+# what a real title carries besides the subject. Semester words stay in, so "ANESTHESIOLOGY 2ND SEM" is asked about
+DECOR = re.compile(r'\b(?:POOLED|QUESTION BANK|COMPILED|SAMPLEX|REVIEWER|PRO MAX|PDF|(?:CE|LE|SE) ?\d|'
+                   r'(?:(?:\d(?:ST|ND|RD|TH)|FIRST|SECOND|THIRD|FOURTH) )?(?:SHIFTING|CLUSTER|PRE ?FINALS?|FINALS?|MIDTERMS?|PRELIMS?|LONG(?= EXAM))'
+                   r'(?: EXAM(?:INATION)?)?(?: \d+)?|EXAM(?:INATION)?)\b')
+def words(s): return re.sub(r'[^A-Z0-9]+', ' ', s.upper()).strip()
+def skey(s):
+    """"Medicine I", "MEDICINE 1" → MEDICINE1"""
+    return re.sub(r' (I{1,3}|IV)$', lambda m: {'I': '1', 'II': '2', 'III': '3', 'IV': '4'}[m.group(1)], words(s)).replace(' ', '')
+def names(sid):
+    """every way a title may name this subject; a second entry with the same name (ane2) shares the first one's short names"""
+    twins = [k for k in S if skey(S[k]['name']) == skey(S[sid]['name'])]
+    return {skey(n) for n in [sid, S[sid]['name'], re.sub(r'\s*\d+$', '', S[sid]['name'])] + [a for k in twins for a in ALIASES.get(k, [])]}
+def subject_list(ids): return '\n'.join(f'  {k} · {S[k]["name"]} ({nth(sem_of(k))})' for k in ids)
+def how_to_add(sid, sem):
+    """what index.html needs before a bank can go to subject `sid`"""
+    like = S.get(sid) or next((S[k] for k in S if re.sub(r'\d+$', '', k) == re.sub(r'\d+$', '', sid)), {})
+    q = lambda x: json.dumps(x, ensure_ascii=False)
+    name = re.sub(r'\d+$', str(sem), like.get('name', 'NAME'))
+    out = []
+    if sid not in S:
+        out.append('in const SUBJECTS={, above the last entry:\n'
+                   f'  {sid}:{{name:{q(name)}, icon:{q(like.get("icon", "📘"))}, color:{q(like.get("color", "#1266d4"))}, desc:""'
+                   + (f', sem:{sem}' if sem != 1 else '') + '},')
+    if f'{sid}-samplex' not in C:
+        out.append('in const CATEGORIES={, as the first entry:\n'
+                   f'  "{sid}-samplex":{{subject:"{sid}",fixed:true,icon:"🗂️",color:"#b45309",cls:"sec-amber",title:"Samplex",\n    desc:"Past-exam samplexes"}},')
+    return 'Add to public/index.html (ask the user first):\n' + '\n'.join(out) + f'\nThen run again with --subject {sid}.'
+def other_entry(sem):
+    """(id, on the site?) of this subject's entry for another semester: ane → ane2, med1 → med2"""
+    base = re.sub(r'\d+$', '', subj)
+    k = next((k for k in S if re.sub(r'\d+$', '', k) == base and sem_of(k) == sem), None)
+    return (k, True) if k else (f'{base}{sem}', False)
+
+bank_sem = meta.get('semester')
+if bank_sem not in (None, 1, 2): sys.exit(f'the bank says semester {bank_sem!r}: it must be 1 or 2')
+subj = opt('--subject')
+if not subj:
+    title = next((t for t in (meta.get('title') or '', opt('--source-name', '')) if DECOR.sub('', words(t)).strip() or skey(t) in {n for k in S for n in names(k)}), '')
+    found = [k for k in S if {skey(title), skey(DECOR.sub('', words(title)))} & names(k)]
+    if len(found) > 1: found = [k for k in found if sem_of(k) == bank_sem] or found
+    if len(found) != 1:
+        sys.exit(f'Could not tell the subject from {title!r}: ' + ('more than one subject has that name.' if found else 'no subject on the site has exactly that name.')
+                 + f' Ask the user, then pass --subject with one of:\n{subject_list(found or S)}\n'
+                 'A subject that is not on the site yet: pass its new id (e.g. --subject ane2) to see what to add.')
+    subj = found[0]
+if subj not in S:
+    sys.exit(f'{subj!r} is not a subject on the site. The subjects are:\n{subject_list(S)}'
+             + (f'\nIf it is a new subject: {how_to_add(subj, bank_sem or 2)}' if re.fullmatch(r'[a-z][a-z0-9]*', subj) else ''))
+sem = sem_of(subj)
+if bank_sem and bank_sem != sem:
+    k, there = other_entry(bank_sem)
+    sys.exit(f'STOP: this bank is {nth(bank_sem)}, but {subj} ({S[subj]["name"]}) is a {nth(sem)} subject on the site.\n'
+             + (f'Use --subject {k} ({S[k]["name"]}, {nth(bank_sem)}).' if there else
+                f'{k} is on the site as {nth(sem_of(k))}: if it is the {nth(bank_sem)} entry, set sem:{bank_sem} on it in SUBJECTS.' if k in S else
+                f'The site sets the semester per subject, so {S[subj]["name"]} needs a second entry of its own. {how_to_add(k, bank_sem)}'))
 
 def norm(s): return re.sub(r'[^a-z0-9]', '', s.lower())
 def guess_group():
     """the exam-period part of the subtitle: "PRE-FINALS · TOPICS 07–12" or "MIC · 2ND SHIFTING EXAM" (skip the
     subject's own name/abbreviation and the "TOPICS …" part)"""
     sub = meta.get('subtitle', '')
-    names = {n.upper() for n in ALIASES.get(subj, [])} | {S[subj]['name'].upper()}
     for g in (p.strip() for p in re.split(r'\s*·\s*', sub) if p.strip()):
-        if g.upper() in names or re.match(r'^(TOPICS?|POOLED|QUESTION BANK)\b', g, re.I): continue
+        if skey(g) in names(subj) or re.match(r'^(TOPICS?|POOLED|QUESTION BANK)\b', g, re.I): continue
         return g.title() if g.isupper() else g
     return None
 group = opt('--group') or guess_group() or 'Samplex'
@@ -71,7 +120,7 @@ group = re.sub(r'\b(\d+)(St|Nd|Rd|Th)\b', lambda m: m.group(1) + m.group(2).lowe
 group = re.sub(r'\bExamination\b', 'Exam', group, flags=re.I)        # "2nd Shifting Examination" → "2nd Shifting Exam" 
 
 samplex_id = f'{subj}-samplex'
-if samplex_id not in C: sys.exit(f'{samplex_id} folder not found on the site')
+if samplex_id not in C: sys.exit(f'{S[subj]["name"]} ({subj}, {nth(sem)}) has no Samplex folder on the site. {how_to_add(subj, sem)}')
 def children(pid): return [k for k in reg['catOrder'] if C[k]['parent'] == pid]
 def descendants(pid):
     out = []
@@ -84,7 +133,13 @@ prefix = (re.match(r'^([a-z0-9]+)-sx', sx_ids[0]).group(1) if sx_ids else subj)
 raws = [e['raw'] for e in E.values() if e['subject'] == subj and e['raw']]
 sx_consts = [r for r in raws if re.match(r'^[A-Z0-9]+_SX', r)]
 cprefix = re.match(r'^([A-Z0-9]+)_SX', sx_consts[0]).group(1) if sx_consts else prefix.upper()
-all_consts = {c for f in reg['dataFiles'].values() for c in f}
+# every name in use: anything index.html mentions, the banks, and the ids given out in this plan
+used = set(re.findall(r'[\w-]+', open(os.path.join(repo, 'public/index.html'), encoding='utf-8').read())) | set(C) | set(E) | {c for f in reg['dataFiles'].values() for c in f}
+def free(make):
+    """the first names from make(tag) that nobody uses, all of them together; tag = '', the exam's slug, then slug + x, xx, …"""
+    for i in itertools.count():
+        new = make('' if i == 0 else gslug + 'x' * (i - 1))
+        if not used & set(new): used.update(new); return new
 # data file = the file holding most of this subject's banks
 cnt = collections.Counter(f for f, cs in reg['dataFiles'].items() for r in raws if r in cs)
 data_file = cnt.most_common(1)[0][0] if cnt else f'{subj}.js'
@@ -94,7 +149,8 @@ grp = next((k for k in children(samplex_id) if norm(C[k]['title']) == norm(group
 group_new = grp is None
 if group_new:
     grp = f'{prefix}-sx-{gslug}'
-    while grp in C: grp += 'x'
+    while grp in used or os.path.exists(os.path.join(repo, 'samplex-fixes', grp + '.json')): grp += 'x'     # old fixes of another exam would be read
+    used.add(grp)
 
 def lecture_folder(nn):
     for k in descendants(f'{subj}-practice'):
@@ -110,6 +166,7 @@ if unknown: sys.exit(f'--numbers names PDF topics that are not in the PDF: {unkn
 missing = [k for k in meta['expected'] if NUMS and k not in NUMS]
 if missing: sys.exit(f'--numbers leaves out PDF topic(s) {missing}: give a number for every topic')
 if len(set(NUMS.values())) != len(NUMS): sys.exit('--numbers gives two topics the same number')
+if len({NUMS.get(k) or site_num(k) for k in meta['expected']}) != len(meta['expected']): sys.exit(f'two topics of the bank have the same number: {list(meta["expected"])}')
 for pn, info in meta['expected'].items():
     nn = NUMS.get(pn) or site_num(pn)          # "7" in the bank is folder 07
     t = {'num': site_num(nn), 'pdf_num': pn, 'pdf_name': info['name'], 'count': info['count'],
@@ -119,48 +176,60 @@ for pn, info in meta['expected'].items():
     if nn in existing_in_group:
         fid = existing_in_group[nn]
         exs = [k for k in reg['examOrder'] if E[k]['category'] == fid]
-        hy = next((k for k in exs if k.endswith('-hy')), f'{fid}-hy'); on = next((k for k in exs if k.endswith('-once')), f'{fid}-once')
+        have = {kind: next((k for k in exs if k.endswith('-' + kind)), None) for kind in ('hy', 'once')}
+        raw = next((E[k]['raw'] for k in have.values() if k and E[k]['raw']), None)
+        base = re.sub(r'_(HY|ONCE)_RAW$', '', raw) if raw else f'{cprefix}_SX{const_num(nn)}'
+        miss = [kind for kind in have if not have[kind]]
+        new = free(lambda tag: [f'{fid}{"-" + tag if tag else ""}-{kind}' for kind in miss] + [f'{base}{tag.upper()}_{kind.upper()}_RAW' for kind in miss]) if miss else []
+        ids, consts = dict(zip(miss, new)), dict(zip(miss, new[len(miss):]))
+        hy, on = have['hy'] or ids['hy'], have['once'] or ids['once']
         t.update(status='existing', folder_id=fid, title=C[fid]['title'], icon=C[fid]['icon'], folder_desc=C[fid]['desc'],
-                 exam_hy=hy, exam_once=on,
-                 const_hy=E[hy]['raw'] if hy in E else E[on]['raw'].replace('_ONCE_RAW', '_HY_RAW') if on in E else f'{cprefix}_SX{const_num(nn)}_HY_RAW',
-                 const_once=E[on]['raw'] if on in E else E[hy]['raw'].replace('_HY_RAW', '_ONCE_RAW') if hy in E else f'{cprefix}_SX{const_num(nn)}_ONCE_RAW',
+                 exam_hy=hy, exam_once=on, const_hy=E[hy]['raw'] if hy in E else consts['hy'], const_once=E[on]['raw'] if on in E else consts['once'],
                  short=next((re.sub(r'\s*Samplex · Exam \d\s*$', '', E[k]['short']) for k in (hy, on) if k in E), None),
                  desc_hy=E[hy]['desc'] if hy in E else 'TODO', desc_once=E[on]['desc'] if on in E else 'TODO',
                  tags=None, exams_exist=[k for k in (hy, on) if k in E])
     else:
-        fid = f'{prefix}-sx{id_num(nn)}'
-        if fid in C: fid = f'{prefix}-sx{gslug}-{id_num(nn)}'
-        ch, co = f'{cprefix}_SX{const_num(nn)}_HY_RAW', f'{cprefix}_SX{const_num(nn)}_ONCE_RAW'
-        if ch in all_consts or co in all_consts:
-            ch, co = f'{cprefix}_SX{gslug.upper()}{const_num(nn)}_HY_RAW', f'{cprefix}_SX{gslug.upper()}{const_num(nn)}_ONCE_RAW'
+        def fresh(tag):
+            f, c = f'{prefix}-sx{tag}{"-" if tag else ""}{id_num(nn)}', f'{cprefix}_SX{tag.upper()}{const_num(nn)}'
+            return [f, f'{f}-hy', f'{f}-once', f'{c}_HY_RAW', f'{c}_ONCE_RAW']
+        fid, ex_hy, ex_once, ch, co = free(fresh)
         short = None
         if lec:
             lex = [E[k] for k in reg['examOrder'] if E[k]['category'] == lec and E[k].get('short')]
             if lex: short = re.sub(r'\s*·\s*Exam \d.*$', '', lex[0]['short'])
         t.update(status='new', folder_id=fid, title=C[lec]['title'] if lec else f"{nn}_{info['name']}",
                  icon=C[lec]['icon'] if lec else '📝', folder_desc='TODO',
-                 exam_hy=f'{fid}-hy', exam_once=f'{fid}-once', const_hy=ch, const_once=co,
+                 exam_hy=ex_hy, exam_once=ex_once, const_hy=ch, const_once=co,
                  short=short or re.sub(r'\s*\(.*?\)|\s+—.*$', '', info['name']).strip(),
                  desc_hy='TODO', desc_once='TODO', tags='TODO', exams_exist=[])
     t['lecture_folder'] = lec
     topics.append(t)
 
-def stem(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'<[^>]+>', '', str(s)).lower())
+def stem(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'<[^>]+>|\(T/F\)\s*$', '', str(s)).lower())
 same = [t for t in topics if t['status'] == 'existing']
 def stop(why):
-    sys.exit(f'STOP: {why}\n      This looks like a different exam (another semester or year?), and loading it would mix the two.\n'
-             '      Ask the user. New exam: give it its own folder with --group "...". Really the same exam: add --same-exam.')
+    k, there = other_entry(3 - sem)
+    sys.exit(f'STOP: {why}\n      This looks like a different exam, and loading it would mix the two. Ask the user which it is:\n'
+             f'      * another semester ({nth(3 - sem)}): --group does not help, because the site sets the semester per subject, not per folder. '
+             + (f'Use --subject {k}.\n' if there else f'{S[subj]["name"]} needs its own entry with sem:{3 - sem} (e.g. {k}) and its {k}-samplex folder, then --subject {k} (which also shows what to add).\n')
+             + '      * another exam of the same semester: give it its own folder with --group "...".\n'
+             '      * really the same exam: add --same-exam.')
+if not group_new and not existing_in_group and any(e['category'] in [grp] + descendants(grp) for e in E.values()):
+    sys.exit(f'STOP: "{group}" ({grp}) holds its exam directly, without numbered topic folders, so these scripts cannot update it '
+             '(--same-exam does not change that): they would add new topic folders next to the old exam and ask its questions twice.\n'
+             '      Update that exam by hand, or ask the user whether this bank is another exam that gets its own folder with --group "...".')
 if existing_in_group and '--same-exam' not in args:      # a real update repeats what is already there; another semester's bank doesn't
     if not same: stop(f'"{group}" is already on the site with topics {", ".join(sorted(existing_in_group))}, and this bank has none of them.')
-    want = [E[k]['raw'] for t in same for k in (t['exam_hy'], t['exam_once']) if k in E and E[k]['raw']]
+    want = [e['raw'] for e in E.values() if e['raw'] and e['category'] in [t['folder_id'] for t in same]]
     rows = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'site_registry.js'), repo, '--banks', ','.join(want)]))['banks'] if want else {}
-    live = [stem(r[1]) for b in rows.values() for r in b]
-    text = '|'.join(stem(json.dumps(i, ensure_ascii=False)) for i in items)
+    live = [q for q in (stem(r[1]) for b in rows.values() for r in b) if q]
+    # containment, not common.same_question: that calls "Which worm number 3 is it?" and "Which drug number 3 is it?" one question
+    text = '|'.join(stem(q) for i in items for q in [f"{i.get('case') or ''} {i['q']}"] + [v.get('q') or '' for v in i.get('also') or []])
     kept = sum(q in text for q in live)
-    if len(live) >= 10 and kept < len(live) * 0.2:
+    if live and (kept < len(live) * 0.2 if len(live) >= 10 else not kept):
         stop(f'"{group}" already has topics {", ".join(t["num"] for t in same)} on the site, but only {kept} of their {len(live)} questions are in this bank.')
 
-plan = {'subject': subj, 'subject_name': S[subj]['name'], 'samplex_id': samplex_id,
+plan = {'subject': subj, 'subject_name': S[subj]['name'], 'semester': sem, 'samplex_id': samplex_id,
         'group': {'id': grp, 'title': group, 'status': 'new' if group_new else 'existing',
                   'desc': C[grp]['desc'] if not group_new else None},
         'prefix': prefix, 'const_prefix': cprefix, 'data_file': data_file,
@@ -171,7 +240,7 @@ plan = {'subject': subj, 'subject_name': S[subj]['name'], 'samplex_id': samplex_
 json.dump(plan, open(out, 'w'), indent=1, ensure_ascii=False)
 
 def disp(t): return re.sub(r'^(' + NUM_RX + r')_\s*', r'\1 · ', t, flags=re.I)
-print(f"{S[subj]['name']} → Samplex → {group}  ({'NEW folder' if group_new else 'existing folder'}, id {grp})")
+print(f"{S[subj]['name']} ({nth(sem)}{'' if bank_sem else '; the bank does not say its semester'}) → Samplex → {group}  ({'NEW folder' if group_new else 'existing folder'}, id {grp})")
 for t in topics:
     print(f"  {disp(t['title'])}  ({'new' if t['status'] == 'new' else 'existing'}, id {t['folder_id']}) — "
           f"Exam 1: {t['hy_count']} · Exam 2: {t['once_count']}  [PDF: {t['pdf_num']} · {t['pdf_name']}]")

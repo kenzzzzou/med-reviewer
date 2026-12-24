@@ -289,4 +289,71 @@ class Site(unittest.TestCase):
         self.assertIn('⚠ Other?', h); self.assertIn('key written for this bank', h)
 
 
+class Semesters(unittest.TestCase):
+    """plan.py: the right subject, semester, folder and ids"""
+    setUp, tearDown, run_, stamps, emit = Site.setUp, Site.tearDown, Site.run_, Site.stamps, Site.emit
+    ANE2 = ('  ane2:{name:"Anesthesiology", icon:"A", color:"#1266d4", desc:"", sem:2},', '  "ane2-samplex":{subject:"ane2",fixed:true,icon:"S",color:"#b45309",cls:"sec-amber",title:"Samplex",\n    desc:"Past-exam samplexes"},')
+    def add(self, subject, folder=''):
+        p = self.site + '/public/index.html'; h = open(p, encoding='utf-8').read()
+        h = h.replace('const SUBJECTS={\n', 'const SUBJECTS={\n' + subject + '\n' * bool(subject)).replace('const CATEGORIES={\n', 'const CATEGORIES={\n' + folder + '\n' * bool(folder))
+        open(p, 'w', encoding='utf-8').write(h)
+    def plan(self, units=None, *a, title='PARASITOLOGY', sem=None, ok=True, num='77', subtitle='2ND SHIFTING EXAM'):
+        """bank → load_bank → plan; the topic is number 77 unless told"""
+        units = units or [unit(['B27-1'], 'Which worm?')]; p = lambda f: f'{self.d}/{f}'
+        bank = {'format': 'pooled-bank-site/1', 'title': title, 'subtitle': subtitle, 'semester': sem, 'units': units, 'images': {},
+                'topics': [{'key': 1, 'num': num, 'num_confirmed': True, 'name': 'Testing', 'count': len(units)}], **self.stamps(units)}
+        json.dump(bank, open(p('b.json'), 'w')); self.run_('load_bank.py', p('b.json'), p('items.json'))
+        self.out = self.run_('plan.py', p('items.json'), self.site, p('plan.json'), *a, ok=ok)
+        if not ok: return self.out
+        self.p = json.loads(open(p('plan.json')).read().replace('"TODO"', '"one, two"')); json.dump(self.p, open(p('plan.json'), 'w')); return self.p
+    def put(self, *a, **k):
+        self.plan(*a, **k); json.dump({}, open(self.d + '/fixes.json', 'w'))
+        self.run_('build_banks.py', self.d + '/items.json', self.d + '/plan.json', self.site, self.d + '/banks.json', '--fixes', self.d + '/fixes.json'); self.emit(); return self.p
+    def ids(self, p): t = p['topics'][0]; return [p['group']['id'], *(t[k] for k in ('folder_id', 'exam_hy', 'exam_once', 'const_hy', 'const_once'))]
+    def registry(self, *banks): return json.loads(subprocess.check_output(['node', S + '/site_registry.js', self.site, '--banks', ','.join(banks)]))
+
+    def test_subject_is_the_title_not_a_word_in_it(self):
+        for title, subj in (('Medicine I — Pooled Question Bank', 'med1'), ('Surgery 1 — Pooled Question Bank', 'surg'), ('CLIN EPI II 2nd Shifting Pooled Question Bank', 'epi'),
+                            ('PTL-2nd-Shifting-Pooled-Question-Bank', 'patho'), ('MPPRC Pre-Finals', 'mpprc'), ('MICROBIOLOGY', 'micro')):
+            self.assertEqual(self.plan(title=title, subtitle='Zz Test')['subject'], subj, title)
+        self.assertEqual(self.plan(None, '--source-name', 'SURG1_2nd_Shifting_Pooled_Question_Bank_Pro_Max.pdf', title='', subtitle='Zz Test')['subject'], 'surg')
+        for title in ('MEDICINE 2', 'FAMILY MEDICINE', 'ANESTHESIOLOGY 2ND SEM'):
+            self.assertIn('med1 · Medicine 1 (1st sem)', self.plan(None, '--source-name', 'MED_I_bank.pdf', title=title, ok=False))
+    def test_same_name_in_two_semesters_asks_or_uses_the_banks_semester(self):
+        self.add(*self.ANE2); out = self.plan(title='ANES', ok=False)
+        self.assertIn('ane · Anesthesiology (1st sem)', out); self.assertIn('ane2 · Anesthesiology (2nd sem)', out); self.assertNotIn('para', out)
+        self.assertEqual([self.plan(title='ANES', sem=n, subtitle='ANES · ZZ TEST')[k] for n in (1, 2) for k in ('subject', 'semester')], ['ane', 1, 'ane2', 2])
+        self.assertEqual(self.p['group']['title'], 'Zz Test'); self.assertIn('Anesthesiology (2nd sem) → Samplex → Zz Test', self.out)
+    def test_bank_of_another_semester_stops(self):
+        out = self.plan(None, '--subject', 'ane', '--same-exam', sem=2, ok=False)
+        self.assertIn('STOP: this bank is 2nd sem, but ane (Anesthesiology) is a 1st sem subject', out); self.assertIn('sem:2}', out); self.assertIn('"ane2-samplex":{subject:"ane2",fixed:true', out)
+        self.add(*self.ANE2); self.assertIn('Use --subject ane2', self.plan(None, '--subject', 'ane', sem=2, ok=False)); self.plan(None, '--subject', 'ane2', sem=1, ok=False)
+    def test_new_subject_goes_all_the_way(self):
+        """with exactly the two entries the message asks for, and no practice folder"""
+        out = self.plan(None, '--subject', 'med2', sem=2, ok=False); self.assertIn('name:"Medicine 2"', out)
+        self.add(re.search(r'^  med2:.*$', out, re.M)[0]); out = self.plan(title='MEDICINE 2', sem=2, ok=False)
+        self.assertIn('Medicine 2 (med2, 2nd sem) has no Samplex folder', out); self.assertNotIn('SUBJECTS', out)
+        self.add('', re.search(r'^  "med2-samplex".*\n.*$', out, re.M)[0]); before = open(self.site + '/public/data/med1.js', 'rb').read()
+        k = dict(title='MEDICINE 2', sem=2, num='10'); a = self.ids(self.plan(**k)); self.assertEqual(a, self.ids(self.plan(**k))); self.put(**k); self.assertEqual(self.p['data_file'], 'med2.js')
+        b = self.plan(**k); self.assertEqual((self.ids(b), b['topics'][0]['status'], b['data_file_new']), (a, 'existing', False)); self.assertEqual(a[1], 'med2-sx10')
+        r = self.registry(a[5]); self.assertEqual((len(r['banks'][a[5]]), r['exams'][a[3]]['subject'], r['subjects']['med2']['sem']), (1, 'med2', 2))
+        self.assertEqual(open(self.site + '/public/data/med1.js', 'rb').read(), before)
+    def test_two_exams_never_share_an_id(self):
+        first, second = 'Second Semester 1st Shifting Exam', 'Second Semester 2nd Shifting Exam'; seen = []
+        for n, g in enumerate((first, second, 'Second Semester 3rd Shifting Exam')):       # 07 is taken by the Pre-Finals
+            seen.append(self.ids(self.put([unit([f'B2{n}-1'], f'Question of exam {n}?')], '--group', g, num='07')))
+        self.assertEqual(len({x for i in seen for x in i}), 18); self.assertTrue(all(re.fullmatch('[A-Z0-9_]+', c) for i in seen for c in i[4:]))
+        banks = self.registry(*(i[5] for i in seen))['banks']; self.assertEqual([banks[i[5]][0][1] for i in seen], [f'Question of exam {n}?' for n in range(3)])
+        self.assertEqual(self.ids(self.plan([unit(['B20-1'], 'Question of exam 0?')], '--group', first, num='07')), seen[0])
+    def test_small_group_is_guarded_too(self):
+        tf = lambda q, tag='B27-1': unit([tag], q, ['True', 'False'], case='Case 1: a farmer.', anstext='True') | {'ans': 'TRUE'}
+        self.put([tf('It is a worm.'), tf('It has a hook.', 'B27-2')], '--group', 'Zz Test')
+        self.plan([tf('It is a worm.')], '--group', 'Zz Test')                      # a True/False question with a case is still recognised
+        out = self.plan([unit(['B27-1'], 'Which drug?')], '--group', 'Zz Test', ok=False)
+        self.assertIn('only 0 of their 2 questions', out); self.assertIn('needs its own entry with sem:2 (e.g. para2)', out)
+        self.plan([unit(['B27-1'], 'Which drug?')], '--group', 'Zz Test', '--same-exam')
+    def test_exam_without_topic_folders_is_never_updated(self):
+        self.assertIn('holds its exam directly', self.plan(None, '--same-exam', title='MPPRC', ok=False))
+
+
 if __name__ == '__main__': unittest.main(warnings='ignore')

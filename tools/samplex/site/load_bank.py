@@ -163,7 +163,7 @@ for u in D['units']:
                   'src': u['tags'], 'blocks': blocks, 'also': also, 'sections': [],
                   'rat': vis(' '.join(b.get('h', '') or ' '.join(b.get('items', [])) for b in blocks if b['k'] != 'table')),
                   'from_bank_file': True})
-meta = {'title': D['title'], 'subtitle': D['subtitle'], 'format': 'v2', 'source': 'site-data-file',
+meta = {'title': D['title'], 'subtitle': D['subtitle'], 'semester': D.get('semester'), 'format': 'v2', 'source': 'site-data-file',
         'numbers_from_bank': all(t.get('num_confirmed') for t in D['topics']),
         'expected': {t['num']: {'name': t['name'], 'count': t['count']} for t in D['topics']}}
 def deep(x):
