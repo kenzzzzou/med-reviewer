@@ -97,7 +97,8 @@
     "MATCHING TYPE (for numbers 99–100). Match the disease with the organism: A. Burkholderia cepacia B. Burkholderia mallei C. Burkholderia pseudomallei Human glanders",
     "Which Burkholderia species causes human glanders?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE (for numbers 99–100). Match the disease with the organism: A. Burkholderia cepacia B. Burkholderia mallei C. Burkholderia pseudomallei Human glanders"
  },
  "B28-100": {
   "stem": [
@@ -105,7 +106,8 @@
     "MATCHING TYPE (for numbers 99–100). Match the disease with the organism: A. Burkholderia cepacia B. Burkholderia mallei C. Burkholderia pseudomallei Whitmore's Disease",
     "Which Burkholderia species causes Whitmore's disease?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE (for numbers 99–100). Match the disease with the organism: A. Burkholderia cepacia B. Burkholderia mallei C. Burkholderia pseudomallei Whitmore's Disease"
  },
  "B27-57": {
   "stem": [
@@ -113,7 +115,8 @@
     "The antibiotic of choice for this case is:",
     "A 50-year-old with a 20-day non-productive cough and patchy lung infiltrates fails a week of a second-generation cephalosporin; the cause is Mycoplasma pneumoniae. The antibiotic of choice for this case is:"
    ]
-  ]
+  ],
+  "for": "The antibiotic of choice for this case is:"
  },
  "B27-56": {
   "stem": [
@@ -121,7 +124,8 @@
     "A 50-year-old male known hypertensive with impaired fasting glucose came into your clinic with a 20-day history of non-productive cough, accompanied by mild undocumented fever, and lethargy. The patient was given a second generation cephalosporin. After a week of treatment, the patient has persistence of symptoms and is now accompanied by blood-tinged sputum. Chest x-ray revealed patchy lung infiltrates. Sputum culture showed no growth and gram stain showed gram positive cocci in chains.",
     "A 50-year-old male known hypertensive with impaired fasting glucose came into your clinic with a 20-day history of non-productive cough, accompanied by mild undocumented fever, and lethargy. The patient was given a second generation cephalosporin. After a week of treatment, the patient has persistence of symptoms and is now accompanied by blood-tinged sputum. Chest x-ray revealed patchy lung infiltrates. Sputum culture showed no growth and gram stain showed gram positive cocci in chains. What is the most likely organism?"
    ]
-  ]
+  ],
+  "for": "A 50-year-old male known hypertensive with impaired fasting glucose came into your clinic with a 20-day history of non-productive cough, accompanied by mild undocumented fever, and lethargy. The patient was given a second generation cephalosporin. After a week of treatment, the patient has persistence of symptoms and is now accompanied by blood-tinged sputum. Chest x-ray revealed patchy lung infiltrates. Sputum culture showed no growth and gram stain showed gram positive cocci in chains."
  },
  "B26-18": {
   "rat": [
@@ -153,7 +157,8 @@
     "Initiation of Mycoplasma pneumoniae infection begins with:"
    ]
   ],
-  "why": "GitHub issue #4 (2026-12-08): the stem followed a Mycoplasma case in the paper exam (\"the offending organism\"); made self-contained, matching the B24-63 version."
+  "why": "GitHub issue #4 (2026-12-08): the stem followed a Mycoplasma case in the paper exam (\"the offending organism\"); made self-contained, matching the B24-63 version.",
+  "for": "Initiation of infection by the offending organism begins with:"
  },
  "B27-55": {
   "row": [
@@ -229,5 +234,42 @@
    "<p class=\"rx-star\">★ <b>This statement is the inconsistent one.</b> The error is the exclusion — “<b>but not the intracellular urease</b>”. Most of H. pylori’s urease is <b>intracellular (cytoplasmic)</b>, and that pool certainly does hydrolyse urea: urea reaches it through <b>UreI</b>, an acid-gated urea channel that opens as the surrounding pH falls. Surface-associated urease exists too (released when neighbouring bacteria lyse, then adsorbed onto intact cells), so <b>both</b> pools are at work — the statement is false because it rules out the larger one.</p><ul><li>What urease actually does is convert <b>urea to ammonia and CO₂</b>, creating an alkaline microenvironment that lets the organism survive gastric acid long enough to reach the mucus layer. This same enzyme is the basis of the <b>urea breath test</b> and the rapid urease (CLO) test.</li><li>The organism then sits in the mucus overlying <b>gastric-type epithelium</b>, does not invade, and causes damage by releasing toxins — <b>VacA</b>, <b>CagA</b>, mucinase, phospholipase, heat shock protein 60 and neutrophil-activating protein.</li></ul><div class=\"rx-note\"><b>Worth knowing:</b> references disagree about which pool matters more for surviving gastric acid — some make the surface enzyme essential, others the intracellular one. Either way <b>both exist</b>, so the choice that rules one out is the false one.</div><p class=\"rx-why\"><b>Why not the others:</b> “<b>Colonizes gastric-type but not intestinal-type epithelium</b>” is <b>true</b> — H. pylori binds only gastric-type mucus-secreting epithelium, which is why duodenal infection sits on patches of <b>gastric metaplasia</b>; it then injects CagA through its type IV secretion system and releases VacA, adhesins (BabA, SabA) and other cytotoxins. “<b>Does not invade but releases toxins</b>” is true — it stays in the mucus layer and damages the epithelium with mucinase, phospholipase, HSP-60 and VacA plus the host inflammatory response. “<b>Strong association with peptic and duodenal ulcer disease</b>” is true and is firmly established.</p><div class=\"rx-also\"><b>Also asked as:</b><ul><li><span class=\"rx-tag\">B26-23</span> same question — its rationale adds:<div class=\"rx-vx\"><ul><li>What urease does is unambiguous: <b>urea → ammonia + CO₂</b>, neutralizing acid around the organism so it survives long enough to reach the mucus layer.</li><li>Everything else about its pathophysiology is non-invasive: it sits on <b>gastric-type epithelium</b>, releases <b>VacA, CagA</b>, mucinase, phospholipase and HSP-60, and causes damage through toxins and the host inflammatory response.</li></ul></div></li><li><span class=\"rx-tag\">B25-9</span> Which of the following is inconsistent with the pathophysiology of H. pylori? → <b>Once in the stomach, the organism’s urease enzyme located on the cell surface, but not the intracellular urease, allows for the conversion of urea into ammonia and CO₂</b></li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 3 sets: B27-24 · B26-23 · B25-9</span></div>"
   ],
   "why": "GitHub issue #9 (2026-12-09): key kept (choice A is the inconsistent one). Star line sharpened — the error is the exclusion \"but not the intracellular urease\"; most urease is cytoplasmic, urea reaches it via the acid-gated UreI channel, and surface urease comes from autolysis. Added an rx-note that references differ on which pool matters for acid survival, and the why-not line now names the gastric-vs-intestinal-type choice (the one the user picked). Keep this row on future updates."
+ },
+ "B28-5": {
+  "rat": [
+   [
+    "<b>toxin enterotoxin",
+    "<b>toxin A (enterotoxin)"
+   ],
+   [
+    "<b>toxin cytotoxin",
+    "<b>toxin B (cytotoxin)"
+   ]
+  ]
+ },
+ "B26-40": {
+  "also_rx": {
+   "B24-8": "<p class=\"rx-star\">★ <b>Purulent conjunctivitis.</b> The <b>Koch-Weeks bacillus</b> is <b>Haemophilus aegyptius</b>, and it causes purulent conjunctivitis, especially in children.</p>"
+  }
+ },
+ "B28-39": {
+  "also_rx": {
+   "B25-16": "<p class=\"rx-star\">★ <b>Nucleic acid amplification test.</b> In women the endocervical Gram stain has only about <b>50% sensitivity</b> (95% specificity), so it cannot stand alone.</p>"
+  }
+ },
+ "B28-47": {
+  "also_rx": {
+   "B27-77": "<p class=\"rx-star\">★ <b>N. meningitidis</b> ferments <b>GLUCOSE AND MALTOSE</b>. This single pair of sugars is the classical laboratory separation of the two pathogenic Neisseria.</p>"
+  }
+ },
+ "B27-46": {
+  "also_rx": {
+   "B24-77": "<p class=\"rx-star\">★ <b>FALSE. Chlamydia trachomatis is SUSCEPTIBLE to sulfonamides</b>, not resistant.</p>"
+  }
+ },
+ "B28-32": {
+  "also_rx": {
+   "B26-59": "<p class=\"rx-star\">★ <b>M. kansasii.</b> Pigment <b>in light but not in darkness</b> defines a <b>PHOTOCHROMOGEN</b> (Runyon group I), and M. kansasii is its type species.</p>"
+  }
  }
 }

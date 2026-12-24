@@ -118,7 +118,7 @@ class Exporter:
         cfg = self.cfg
         count = {}
         for u in self.units: count[u['topic']] = count.get(u['topic'], 0) + 1
-        out = {'format': FORMAT, 'subject': cfg['subject'], 'exam': cfg['exam'], 'title': cfg['title'], 'subtitle': cfg['subtitle'],
+        out = {'format': FORMAT, 'subject': cfg['subject'], 'exam': cfg['exam'], 'title': cfg['title'], 'subtitle': cfg['subtitle'], 'semester': cfg.get('semester'),
                'source_pdf': os.path.basename(cfg['out_pdf']),
                'sets': [{'tag': s['tag'], 'label': s['label'], 'year': s.get('year', '')} for s in cfg['sets']],
                'topics': [{'key': t, 'num': self.tlabel(t), 'num_confirmed': bool(self.TOPICS[t].get('num')),

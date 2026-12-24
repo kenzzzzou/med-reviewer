@@ -5,6 +5,8 @@
   "out_pdf": "out/MED I 2nd Shifting Pooled Question Bank.pdf",
   "_sources_comment": "Optional. To read several PDFs (e.g. an existing bank's samplex plus a new one), list them here in order: [{\"pdf\": \"src/old.pdf\"}, {\"pdf\": \"src/new.pdf\", \"skip_pages\": [1], \"layout\": {...overrides}}]. The first PDF a set appears in wins; later copies only cross-check keys. Leave out to use \"pdf\".",
   "subject": "MEDICINE I",
+  "_semester_comment": "1 or 2. The site skill stops when it does not fit the subject.",
+  "semester": 1,
   "exam": "2nd Shifting Exam",
   "title": "Medicine I — Pooled Question Bank",
   "subtitle": "2nd Shifting Examination · Sem 1 · compiled from the TGC samplex, batches 2028 to 2024",
@@ -143,6 +145,8 @@
     ]
   ],
   "topic_overrides": {},
+  "_verify_accepted_comment": "False alarms of verify.py: {\"the line exactly as printed after the ✗\": \"why it is a false alarm\"}. Read the row first. receipt.py fails on every problem not listed here with a reason.",
+  "verify_accepted": {},
   "top_min": 4,
   "hide_variant_similarity": 0.75,
   "bullet_near_copy": 0.85,

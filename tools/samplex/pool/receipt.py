@@ -1,4 +1,5 @@
-"""The receipt: where did every question of every PDF go? Run after build.py; it must end in RECEIPT OK.
+"""The receipt: where did every question of every PDF go? The last step, after build.py and verify.py; it must end in
+RECEIPT OK. After another build.py, run verify.py and this again: load_bank.py refuses a bank without it.
 
     python3 receipt.py config.json
 
@@ -9,12 +10,16 @@ read, with what happened to it. This script follows each one to the bank and to 
   * a paper's numbering has holes nobody has explained. Look at the page: add what was missed, or list the numbers the
     samplex really does not have in config "known_gaps": {"SETKEY": [12, 40]};
   * a set in the config has no questions, a question has no answer, or one row holds several answers;
-  * a page or a PDF beside the samplexes was never read ("skipped_pages", "skipped_files" when that is right).
-Questions left out as out of scope are listed, never hidden. A copy of the receipt goes into the .site.json file, and
+  * a page or a PDF beside the samplexes was never read ("skipped_pages", "skipped_files" when that is right);
+  * verify.py was not run on this build, or found a problem not listed with its reason in config "verify_accepted";
+  * the trans check has something to settle. No trans at all, or none for some topics, does not fail: tell the user.
+Questions left out as out of scope are listed, never hidden. A copy of the receipt and of
+the check results ("checks", with a digest of the questions) goes into the .site.json file, and
 site_receipt.py (load-samplex-to-site) carries it on to the site.
 """
 import collections, glob, json, os, re, subprocess
-from common import load_config, wpath, load_json, dump_json
+from common import load_config, wpath, load_json, dump_json, digest, bank_stamp, verify_state
+import trans_check
 
 FINE = {'pooled', 'copy', 'relisted', 'out of scope'}      # every other fate is a lost question
 
@@ -74,6 +79,9 @@ if __name__ == '__main__':
         elif not load_json(two)['ok']: late = [f"second_read.py: {len(load_json(two)['to_check'])} lines still to check"]
     rows, bad = receipt(cfg, log, load_json(wpath(cfg, 'items.json')), units, site)
     bad += late + unread(cfg, lambda p: int(re.search(r'Pages:\s*(\d+)', subprocess.run(['pdfinfo', p], capture_output=True, text=True, check=True).stdout).group(1)))
+    verified, open_, fine = verify_state(load_json(wpath(cfg, 'verify.json')), bank_stamp(cfg, site), cfg.get('verify_accepted', {}))
+    trans, unsettled = trans_check.result(cfg, site['units'], load_json(wpath(cfg, 'trans_check.json'), {}), trans_check.page_text(trans_check.read_trans(cfg)))
+    bad += open_ + [f'trans_check.py: {b}' for b in unsettled]
     for (pdf, s), c in rows.items():
         print(f"{pdf} · {s}: {c['read']} read" + ''.join(f', {n} {k}' for k, n in c.items() if k != 'read'))
     out = [r for r in log if r['fate'] == 'out of scope']
@@ -83,6 +91,10 @@ if __name__ == '__main__':
     print(f"\n{sum(c['read'] for c in rows.values())} read -> {sum(c['pooled'] for c in rows.values())} pooled -> {len(units)} questions in the bank")
     site['receipt'] = {'ok': not bad, 'read': len(log), 'pooled': sum(c['pooled'] for c in rows.values()), 'units': len(units),
                        'papers': [{'pdf': p, 'set': s, **c} for (p, s), c in rows.items()]}
+    site['checks'] = {'verify': verified, 'trans': trans, 'digest': digest(site['units'])}
+    for p, r in fine: print(f'verify.py, accepted as a false alarm: {p} — {r}')
+    if trans['status'] == 'not done': print(f"TRANS CHECK NOT DONE: {trans['why']}. Tell the user")
+    else: print('trans check: ' + ', '.join(f'{n} {k}' for k, n in trans['counts'].items()))
     json.dump(site, open(path, 'w'), ensure_ascii=False)
     for b in bad: print('  ✗', b)
     print('RECEIPT OK' if not bad else f'RECEIPT: {len(bad)} PROBLEMS')

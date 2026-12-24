@@ -27,6 +27,21 @@ selection of repeat-version additions as the PDF. The site no longer reads the P
 The PDF still prints exactly what it printed before, apart from the lecture numbers and any ✎ lines written for the bank.
 `site/parse_bank.py` stays as the fallback for a pooled PDF that has no `.site.json` next to it.
 
+## What stops a load (since 2026-12-24)
+
+- **Checks are compulsory.** Last steps of the pool, in this order: `trans_check.py --check`, `build.py`, `verify.py`,
+  `receipt.py`. The results travel in the `.site.json`; `load_bank.py` and `emit.py` refuse a bank without them, or one changed after
+  them. `--unchecked "reason"` is for banks made before this.
+- **Semester.** `"semester"` in the pool config must fit the subject on the site (`sem` in `SUBJECTS`). A subject that
+  continues in 2nd sem gets its own entry (`ane2`), never a new exam folder in the old one. A bank that does not say its
+  semester stops: `plan.py --semester 1` or `--semester 2`.
+- **Another exam, or another question under a used tag,** is never merged into what is there. New ids are always unused ones.
+- **Corrections** (`samplex-fixes/`) are used only on the question they were written for (`"for"`), and every changed answer is
+  printed old → new.
+- **A question that needs a case or picture it does not show** blocks, unless `"shown_ok"` gives a reason.
+
+`python3 tools/samplex/test_samplex.py` tests all of this.
+
 ## Written parts live in the pool step
 
 Wrong choices that nothing explains get their why-not written **once**, at pool time (`pool/structure_auto.py` fills
