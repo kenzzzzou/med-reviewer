@@ -123,7 +123,8 @@
     "<b>Why not the others:</b> B and <b>D</b>use the <b>diaphragm</b>, which filters out low frequencies. <b>C</b>and <b>D</b>place it at the <b>base</b>",
     "<b>Why not the others:</b> The two diaphragm options use the <b>diaphragm</b>, which filters out low frequencies. The two base options place it at the <b>base</b>"
    ]
-  ]
+  ],
+  "for": "A 60-year-old patient presents with the following auscultatory findings: S1 loud at the apex, S2 soft at the apex, (+) S4, no murmurs"
  },
  "B26-4": {
   "rat": [
@@ -264,7 +265,8 @@
     "Match the carotid artery pulsation diagram with the condition. (Tracing 98)",
     "Which condition does carotid artery pulsation tracing 98 in the diagram show?"
    ]
-  ]
+  ],
+  "for": "Match the carotid artery pulsation diagram with the condition. (Tracing 98)"
  },
  "B25-78": {
   "stem": [
@@ -272,7 +274,8 @@
     "Match the carotid artery pulsation diagram with the condition. (Tracing 99)",
     "Which condition does carotid artery pulsation tracing 99 in the diagram show?"
    ]
-  ]
+  ],
+  "for": "Match the carotid artery pulsation diagram with the condition. (Tracing 99)"
  },
  "B25-79": {
   "stem": [
@@ -280,6 +283,7 @@
     "Match the carotid artery pulsation diagram with the condition. (Tracing 100)",
     "Which condition does carotid artery pulsation tracing 100 in the diagram show?"
    ]
-  ]
+  ],
+  "for": "Match the carotid artery pulsation diagram with the condition. (Tracing 100)"
  }
 }
