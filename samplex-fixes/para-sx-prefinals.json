@@ -202,18 +202,24 @@
   }
  },
  "PI26-4": {
-  "rat": [
+  "for": "Picture item — three proglottids (A, B, C). Identify the stage of development of each.",
+  "row": [
+   "L",
+   "Three tapeworm proglottids are examined. A is broader than long, with undeveloped organs. B is about square, with complete male and female organs. C is longer than broad and filled by the egg-laden uterus. Identify the stage of development of each.",
    [
-    "Read each picture by those features (A immature, B mature, C gravid).",
-    "Read each picture by those features (A immature, B mature, C gravid). The picture is not reproduced here; the answer follows the key."
-   ]
+    "A immature, B gravid, C mature",
+    "A immature, B mature, C gravid",
+    "A gravid, B mature, C immature",
+    "A mature, B immature, C gravid"
+   ],
+   1,
+   "<div style=\"margin-top:0px\">Along the strobila the proglottids mature: immature ones near the neck are broader than long with undeveloped organs, mature ones are about square with complete male and female organs, and gravid ones at the end are longer than broad and filled by the egg-laden uterus. Read each proglottid by those features (A immature, B mature, C gravid). The original picture is not available; the question describes the proglottids by these features, to match the key.</div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: PI26-4</span></div>",
+   "",
+   {
+    "k": "ztr60a"
+   }
   ],
-  "stem": [
-   [
-    "Identify the stage of development of each.",
-    "Identify the stage of development of each. (Picture not reproduced.)"
-   ]
-  ]
+  "why": "Picture item whose picture was never available. Now describes each proglottid by the features in its own rationale. Key unchanged; progress key k kept."
  },
  "S23-84": {
   "stem": [

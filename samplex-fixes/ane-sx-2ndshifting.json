@@ -1279,13 +1279,31 @@
   ]
  },
  "P27a-77": {
-  "rx": "<p class=\"rx-star\">★ <b>MC III, difficult intubation</b> — only the <b>soft and hard palate</b> are visible in the picture, which is Mallampati class III and suggests challenges in intubation.</p><ul><li><b>Mallampati III</b> shows the <b>soft and hard palate</b> only, which predicts a <b>difficult</b> intubation.</li><li>Class I–II still show the uvula and faucial pillars (easy), and class IV shows the hard palate alone.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27a-77.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>MC I, easy intubation</b> and <b>MC II, easy intubation</b> show the uvula and faucial pillars. <b>MC IV, difficult intubation</b> shows the hard palate only.</p><p class=\"rx-pearl\"><i>Soft and hard palate only = Mallampati III = difficult.</i></p>",
+  "rx": "<div class=\"rx-warn\">⚠ Check this key against the trans: the samplex’s own picture (below) shows the uvula and faucial pillars, which would be class I–II, not class III. The question describes the view given in the samplex’s rationale, and the key stays as printed.</div><p class=\"rx-star\">★ <b>MC III, difficult intubation</b> — only the <b>soft and hard palate</b> are visible in this patient, which is Mallampati class III and suggests challenges in intubation.</p><ul><li><b>Mallampati III</b> shows the <b>soft and hard palate</b> only, which predicts a <b>difficult</b> intubation.</li><li>Class I–II still show the uvula and faucial pillars (easy), and class IV shows the hard palate alone.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27a-77.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>MC I, easy intubation</b> and <b>MC II, easy intubation</b> show the uvula and faucial pillars. <b>MC IV, difficult intubation</b> shows the hard palate only.</p><p class=\"rx-pearl\"><i>Soft and hard palate only = Mallampati III = difficult.</i></p>",
   "also_rx": {
    "P27b-78": "<figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27b-78.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27b-78_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27b-78_3.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>"
   },
   "rx_src": [
    "challenges"
-  ]
+  ],
+  "for": "During airway evaluation, the patient presented with this (refer to the image on the right). What is the Mallampati classification and airway management?",
+  "row": [
+   "H",
+   "During airway evaluation, the patient opens the mouth and only the soft and hard palate are visible. What is the Mallampati classification and airway management?",
+   [
+    "MC I, easy intubation",
+    "MC II, easy intubation",
+    "MC III, difficult intubation",
+    "MC IV, difficult intubation"
+   ],
+   2,
+   "<div class=\"rx-warn\">⚠ Check this key against the trans: the samplex’s own picture (below) shows the uvula and faucial pillars, which would be class I–II, not class III. The question describes the view given in the samplex’s rationale, and the key stays as printed.</div><p class=\"rx-star\">★ <b>MC III, difficult intubation</b> — only the <b>soft and hard palate</b> are visible in this patient, which is Mallampati class III and suggests challenges in intubation.</p><ul><li><b>Mallampati III</b> shows the <b>soft and hard palate</b> only, which predicts a <b>difficult</b> intubation.</li><li>Class I–II still show the uvula and faucial pillars (easy), and class IV shows the hard palate alone.</li></ul><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27a-77.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>MC I, easy intubation</b> and <b>MC II, easy intubation</b> show the uvula and faucial pillars. <b>MC IV, difficult intubation</b> shows the hard palate only.</p><p class=\"rx-pearl\"><i>Soft and hard palate only = Mallampati III = difficult.</i></p><div class=\"rx-also\"><b>Also asked as:</b><ul><li><span class=\"rx-tag\">P27b-78</span> What is the Mallampati classification (MC) of the figure below? → <b>III</b><div class=\"rx-vx\"><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27b-78.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27b-78_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27b-78_3.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure></div></li></ul></div><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 2 sets: P27a-77 · P27b-78</span></div>",
+   "",
+   {
+    "k": "19d9ox0"
+   }
+  ],
+  "why": "Stem pointed to an image that was not on the question. P27a-77.jpg shows the uvula and pillars (class I–II), against the key MC III, so the view is described from the rationale instead and a ⚠ note added. Key unchanged; progress key k kept."
  },
  "C27A-5": {
   "rx": "<p class=\"rx-star\">★ <b>II</b> — a <b>normal healthy pregnant patient</b> is listed as ASA 2, because pregnancy changes the patient's physiology.</p><ul><li>ASA 2 is a patient with mild systemic disease: <b>controlled</b> hypertension or diabetes, <b>BMI 30–40</b>, current smoker, social alcohol drinker, or a normal pregnancy.</li><li>A <b>normal pregnancy</b> alone makes an otherwise healthy patient <b>ASA 2</b>, not ASA 1.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>I</b> — a pregnant patient is not ASA 1. <b>III</b> and <b>IV</b> need severe systemic disease.</p><p class=\"rx-pearl\"><i>Normal pregnancy = ASA 2.</i></p>",
@@ -6838,7 +6856,7 @@
   ]
  },
  "P27a-35": {
-  "rx": "<p class=\"rx-star\">★ <b>Agent A</b> — its <b>FA/FI</b> rises the highest in the first 30 minutes, so it is the <b>least blood-soluble</b> agent, with the fastest onset and the fastest <b>recovery</b>.</p><ul><li>A higher FA/FI ratio means the agent is <b>less soluble in blood</b>, so it equilibrates with the brain more rapidly and allows quicker recovery.</li><li>Agents more insoluble in blood, like agent A, stay in the alveoli and reach equal concentrations faster, which is critical for <b>minimizing recovery time</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>FA/FI in the first 30 min</th><th>Recovery</th></tr></thead><tbody><tr><td><b>A</b></td><td><b>Highest</b></td><td>Rapid onset, <b>fastest</b> recovery</td></tr><tr><td>B</td><td>Lower than A</td><td>Still effective; recovery delayed compared with A</td></tr><tr><td>D</td><td>Significantly lower than A and B</td><td><b>Slower</b> recovery</td></tr><tr><td>E</td><td><b>Lowest</b></td><td>Least suitable for quick recovery</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/ane/ane-sx-2ndshifting/P27a-35.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-why\"><b>Why not the others: </b><b>Agent B</b>, <b>Agent D</b> and <b>Agent E</b> have lower FA/FI curves, so they are more soluble in blood and slower to wash out, which would delay discharge.</p><p class=\"rx-pearl\"><i>Highest FA/FI curve = least soluble = fastest in and out.</i></p>",
+  "rx": "<p class=\"rx-star\">★ <b>Agent A</b> — its <b>FA/FI</b> rises the highest in the first 30 minutes, so it is the <b>least blood-soluble</b> agent, with the fastest onset and the fastest <b>recovery</b>.</p><ul><li>A higher FA/FI ratio means the agent is <b>less soluble in blood</b>, so it equilibrates with the brain more rapidly and allows quicker recovery.</li><li>Agents more insoluble in blood, like agent A, stay in the alveoli and reach equal concentrations faster, which is critical for <b>minimizing recovery time</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>FA/FI in the first 30 min</th><th>Recovery</th></tr></thead><tbody><tr><td><b>A</b></td><td><b>Highest</b></td><td>Rapid onset, <b>fastest</b> recovery</td></tr><tr><td>B</td><td>Lower than A</td><td>Still effective; recovery delayed compared with A</td></tr><tr><td>D</td><td>Significantly lower than A and B</td><td><b>Slower</b> recovery</td></tr><tr><td>E</td><td><b>Lowest</b></td><td>Least suitable for quick recovery</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Agent B</b>, <b>Agent D</b> and <b>Agent E</b> have lower FA/FI curves, so they are more soluble in blood and slower to wash out, which would delay discharge.</p><p class=\"rx-pearl\"><i>Highest FA/FI curve = least soluble = fastest in and out.</i></p>",
   "also_rx": {},
   "rx_src": [
    "blood-soluble",
@@ -6856,7 +6874,28 @@
    "significantly",
    "signifies",
    "therefore"
-  ]
+  ],
+  "for": "The figure to the right shows the comparative FA/FI of five different inhaled anesthetic agents during the first 30 minutes of anesthesia. Which agent will you use if your patient needs to go home at the soonest possible time?",
+  "row": [
+   "H",
+   "The figure to the right shows the comparative FA/FI of five different inhaled anesthetic agents during the first 30 minutes of anesthesia. Which agent will you use if your patient needs to go home at the soonest possible time?",
+   [
+    "Agent A",
+    "Agent B",
+    "Agent D",
+    "Agent E"
+   ],
+   0,
+   "<p class=\"rx-star\">★ <b>Agent A</b> — its <b>FA/FI</b> rises the highest in the first 30 minutes, so it is the <b>least blood-soluble</b> agent, with the fastest onset and the fastest <b>recovery</b>.</p><ul><li>A higher FA/FI ratio means the agent is <b>less soluble in blood</b>, so it equilibrates with the brain more rapidly and allows quicker recovery.</li><li>Agents more insoluble in blood, like agent A, stay in the alveoli and reach equal concentrations faster, which is critical for <b>minimizing recovery time</b>.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>FA/FI in the first 30 min</th><th>Recovery</th></tr></thead><tbody><tr><td><b>A</b></td><td><b>Highest</b></td><td>Rapid onset, <b>fastest</b> recovery</td></tr><tr><td>B</td><td>Lower than A</td><td>Still effective; recovery delayed compared with A</td></tr><tr><td>D</td><td>Significantly lower than A and B</td><td><b>Slower</b> recovery</td></tr><tr><td>E</td><td><b>Lowest</b></td><td>Least suitable for quick recovery</td></tr></tbody></table></div><p class=\"rx-why\"><b>Why not the others: </b><b>Agent B</b>, <b>Agent D</b> and <b>Agent E</b> have lower FA/FI curves, so they are more soluble in blood and slower to wash out, which would delay discharge.</p><p class=\"rx-pearl\"><i>Highest FA/FI curve = least soluble = fastest in and out.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: P27a-35</span></div>",
+   "",
+   {
+    "pics": [
+     "img/ane/ane-sx-2ndshifting/P27a-35.jpg"
+    ],
+    "mc": true
+   }
+  ],
+  "why": "Stem says \"the figure to the right\" but the FA/FI figure was only in the rationale; moved it to the question. Stem and key unchanged (progress kept)."
  },
  "P27a-85": {
   "rx": "<p class=\"rx-star\">★ <b>1 &lt; 2</b> — the <b>blood:gas</b> coefficient is directly proportional to <b>solubility in blood</b>, so 0.8 is less soluble than 1.8.</p><ul><li>A <b>lower</b> blood:gas coefficient means <b>less solubility</b> and a <b>faster onset</b>.</li><li>The <b>blood:gas coefficient</b> rises with <b>solubility in blood</b>: an agent of <b>0.8</b> is less soluble than one of <b>1.8</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: </b><b>1 &gt; 2</b> reverses the relationship. <b>1 = 2</b> would make the coefficient meaningless for solubility.</p><p class=\"rx-pearl\"><i>Higher blood:gas coefficient = more soluble in blood = slower onset.</i></p>",
