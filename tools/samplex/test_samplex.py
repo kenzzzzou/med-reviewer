@@ -498,11 +498,14 @@ class SameQuestion(unittest.TestCase):
         f = next(f'{self.site}/samplex-fixes/{x}' for x in os.listdir(self.site + '/samplex-fixes')); os.remove(f)
         self.load([unit(['B28-2'], 'New one?')], num='77'); self.assertIn('B27-1 (kept from the site', self.out)          # an old row never holds up an update
     def test_letters_and_signs_that_change_the_meaning(self):
-        for a, b in (('IFN-α', 'IFN-γ'), ('10³', '10⁵'), ('> 0.20 s', '< 0.20 s'), ('-5 mmHg', '5 mmHg'), ('Na ↑', 'Na ↓'), ('HBsAg +', 'HBsAg -'), ('PR < 1 and x > 3', 'PR > 1 and x > 3')): self.assertNotEqual(TF.bare(a), TF.bare(b), (a, b))
-        for a, b in (('CO₂', 'CO2'), ('IFN-α', 'IFN alpha'), ('<b>Ménière</b>', 'Meniere'), ('follow-up', 'follow up'), ('1–2 days', '1-2 days')): self.assertEqual(TF.bare(a), TF.bare(b))
+        for a, b in (('IFN-α', 'IFN-γ'), ('10³', '10⁵'), ('> 0.20 s', '< 0.20 s'), ('-5 mmHg', '5 mmHg'), ('Na ↑', 'Na ↓'), ('HBsAg +', 'HBsAg -'), ('PR < 1 and x > 3', 'PR > 1 and x > 3'),
+                     ('2.5 mg', '25 mg'), ('2-4 hours', '24 hours'), ('1:10', '110'), ('½', '12'), ('1/2', '12')): self.assertNotEqual(TF.bare(a), TF.bare(b), (a, b))
+        for a, b in (('CO₂', 'CO2'), ('IFN-α', 'IFN alpha'), ('<b>Ménière</b>', 'Meniere'), ('follow-up', 'follow up'), ('1–2 days', '1 - 2 days'), ('1,000 mL.', '1000 mL'), ('½', '1/2')): self.assertEqual(TF.bare(a), TF.bare(b))
         self.assertFalse(TF.same_wording('Which drug selectively blocks α1 receptors in adults?', 'Which drug selectively blocks β1 receptors in adults?')); self.assertTrue(TF.same_wording('Which gas is α-toxin like in adults?', 'Which gas is alpha-toxin like in adults?'))
         q, ch = 'Which cytokine activates macrophages in tuberculosis?', ['IFN-α', 'IFN-γ', 'IL-2', 'TNF']
         rows = self.again(unit(['B27-1'], q, ch, 'B'), first=unit(['B27-1'], q, ch)); self.assertEqual(self.key(rows, q), 'IFN-γ'); self.assertIn('ANSWER CHANGES (1)', self.out)
+        q, ch = 'What is the starting dose of the drug in adults?', ['2.5 mg', '25 mg', '2-4 mg', '24 mg']
+        rows = self.again(unit(['B27-3'], q, ch, 'B'), first=unit(['B27-3'], q, ch)); self.assertEqual(self.key(rows, q), '25 mg'); self.assertIn('ANSWER CHANGES (1)', self.out)
         self.again(self.tf(['B27-2'], 'A PR interval < 0.20 s is abnormal.', 'FALSE'), first=self.tf(['B27-2'], 'A PR interval > 0.20 s is abnormal.'), ok=False); self.assertIn('another question under the tag', self.out)
     def test_same_words_with_other_choices_are_two_questions(self):
         q = 'Which of the following is true?'; rows = self.again(unit(['B28-7'], q, ['Q1', 'Q2', 'Q3', 'All of the above'], 'D'), first=unit(['B27-1'], q, ['P1', 'P2', 'P3', 'All of the above'], 'D'))

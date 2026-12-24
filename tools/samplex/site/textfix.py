@@ -283,9 +283,12 @@ def spelled(s):
     s = ''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))
     return re.sub('[−–]', '-', ''.join(_GREEK.get(c.lower(), c) for c in s))
 def bare(s):
-    """what two texts are compared by: letters, digits and the signs that change a meaning (<, >, =, +, ↑, a minus before a number or at the end)"""
-    s = re.sub(r'(?<=[^\s(])-(?!\s*(?:$|[,;)/]))|-(?!\d|\s*(?:$|[,;)/]))', '', spelled(s).lower())
-    return re.sub(r'[^\w<>=≤≥±↑↓+\-]|_', '', s)
+    """what two texts are compared by: letters, digits and the signs that change a meaning (<, >, =, +, ↑, a minus before a number or at the end,
+    and what stands inside a number: 2.5, 2-4, 1:10, 1/2)"""
+    s = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', spelled(s).lower().replace('⁄', '/'))
+    s = re.sub(r'(?<=\d)\s*-\s*(?=\d)', '–', s)      # a range: 2-4 is not 24
+    s = re.sub(r'(?<=[^\s(])-(?!\s*(?:$|[,;)/]))|-(?!\d|\s*(?:$|[,;)/]))', '', s)
+    return re.sub(r'(?<!\d)[.:/]|[.:/](?!\d)|[^\w<>=≤≥±↑↓+\-–.:/]|_', '', s)
 def marks(s):
     """Greek letters and comparison signs of a question: a different one is a different question"""
     return sorted(re.findall('[<>=≤≥±↑↓]|' + 'alpha|beta|gamma|delta|epsilon|kappa|lambda|omega|sigma', spelled(s).lower()))

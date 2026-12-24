@@ -33,7 +33,8 @@ The PDF still prints exactly what it printed before, apart from the lecture numb
   `receipt.py`. The results travel in the `.site.json`; `load_bank.py` and `emit.py` refuse a bank without them, or one changed after
   them. `--unchecked "reason"` is for banks made before this.
 - **Semester.** `"semester"` in the pool config must fit the subject on the site (`sem` in `SUBJECTS`). A subject that
-  continues in 2nd sem gets its own entry (`ane2`), never a new exam folder in the old one.
+  continues in 2nd sem gets its own entry (`ane2`), never a new exam folder in the old one. A bank that does not say its
+  semester stops: `plan.py --semester 1` or `--semester 2`.
 - **Another exam, or another question under a used tag,** is never merged into what is there. New ids are always unused ones.
 - **Corrections** (`samplex-fixes/`) are used only on the question they were written for (`"for"`), and every changed answer is
   printed old → new.
