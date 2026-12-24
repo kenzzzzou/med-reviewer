@@ -1,5 +1,6 @@
 /* Med Reviewer Hub — offline support.
    - data/*.js (versioned with ?v=): cache-first, so bump ?v= in index.html after editing a data file.
+     If the new version can't be downloaded, the newest saved older one is used, so an exam never opens empty.
    - img/*: served from the cache instantly, refreshed in the background (stale-while-revalidate),
      so a photo you've seen once never waits on the network again.
    - everything else: network-first, falling back to the cache when offline or when the network
@@ -34,15 +35,19 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (/\/data\/[^/]+\.js$/.test(url.pathname)) {
-    e.respondWith(caches.match(req).then(hit => (hit && hit.ok) ? hit : fetch(req).then(res => {
-      if (!res.ok) return res;   /* never keep a failed download, or drop the good copy for it */
+    const older = async () => {
+      const c = await caches.open(CACHE), k = (await c.keys()).filter(k => new URL(k.url).pathname === url.pathname).pop();
+      return k && c.match(k);
+    };
+    e.respondWith(caches.match(req).then(hit => (hit && hit.ok) ? hit : fetch(req).then(async res => {
+      if (!res.ok) return (await older()) || res;   /* never keep a failed download, or drop the good copy for it */
       const copy = res.clone();
       caches.open(CACHE).then(async c => {
         await c.put(req, copy);
         for (const k of await c.keys()) { const u = new URL(k.url); if (u.pathname === url.pathname && u.search !== url.search) c.delete(k); }
       });
       return res;
-    })));
+    }, async err => { const old = await older(); if (old) return old; throw err; })));
     return;
   }
   /* network first, but don't hang on weak Wi-Fi: after NET_WAIT ms the saved copy is shown
