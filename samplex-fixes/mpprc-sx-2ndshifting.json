@@ -174,7 +174,8 @@
    "intensive",
    "monitoring",
    "thereafter"
-  ]
+  ],
+  "for": "On initiating anti-Koch’s treatment, how soon with the patient be advised to follow-up?"
  },
  "S3C2-1": {
   "stem": [
@@ -207,7 +208,8 @@
    "congestive",
    "decompensation",
    "especially"
-  ]
+  ],
+  "for": "The immediate drug of choice to be given to our patient is"
  },
  "S3C2-4": {
   "stem": [

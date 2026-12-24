@@ -47,7 +47,8 @@
    "steroid-dependent",
    "tiotropium",
    "transient"
-  ]
+  ],
+  "for": "MATCHING TYPE: Match each asthma therapy with the patient scenario, biomarker, or mechanism that best explains its therapeutic effect. A monoclonal antibody targeting IL-5 given to a patient with severe eosinophilic asthma."
  },
  "B28-8": {
   "stem": [
@@ -96,7 +97,8 @@
    "steroid-dependent",
    "tiotropium",
    "transient"
-  ]
+  ],
+  "for": "MATCHING TYPE: Match each asthma therapy with the patient scenario, biomarker, or mechanism that best explains its therapeutic effect. Indicated for a patient with uncontrolled asthma with an exhaled nitric oxide level of 100 ppb."
  },
  "B28-9": {
   "stem": [
@@ -143,7 +145,8 @@
    "switching",
    "tiotropium",
    "transient"
-  ]
+  ],
+  "for": "MATCHING TYPE: Match each asthma therapy with the patient scenario, biomarker, or mechanism that best explains its therapeutic effect. A steroid-dependent asthmatic with Type 2 inflammation driven by IL4 & IL3 signaling."
  },
  "B28-10": {
   "stem": [
@@ -192,7 +195,8 @@
    "steroid-dependent",
    "tiotropium",
    "transient"
-  ]
+  ],
+  "for": "MATCHING TYPE: Match each asthma therapy with the patient scenario, biomarker, or mechanism that best explains its therapeutic effect. For moderate to severe allergic asthma with elevated IgE levels and sensitivity to perennial allergens."
  },
  "B26-125": {
   "stem": [
@@ -232,7 +236,8 @@
    "reductase",
    "secretion",
    "transporter"
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with the appropriate anti-lipid of choice. 45-year-old diabetic with triglyceride of 400 mg/dL (NV 150 mg/dL)"
  },
  "B26-124": {
   "stem": [
@@ -273,7 +278,8 @@
    "reductase",
    "secretion",
    "transporter"
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with the appropriate anti-lipid of choice. 68-year-old male, post-MI, on maximum dose of ezetimibe and rosuvastatin; LDL persistently >300 mg/dL (target <55 mg/dL)"
  },
  "B28-152": {
   "stem": [
@@ -320,7 +326,8 @@
    "uniformly",
    "use-dependence",
    "ventricular"
-  ]
+  ],
+  "for": "MATCHING TYPE: Match each antiarrhythmic drug with the description that best reflects its mechanism. Has beta blocking and K channel blocking effects, prolonging the action potential."
  },
  "B28-151": {
   "stem": [
@@ -404,7 +411,8 @@
    "selectively",
    "uniformly",
    "use-dependence"
-  ]
+  ],
+  "for": "MATCHING TYPE: Match each antiarrhythmic drug with the description that best reflects its mechanism. Sodium channel blocker acting as a membrane stabilizer."
  },
  "B28-154": {
   "stem": [
@@ -445,7 +453,8 @@
    "quinidine",
    "uniformly",
    "use-dependence"
-  ]
+  ],
+  "for": "MATCHING TYPE: Match each antiarrhythmic drug with the description that best reflects its mechanism. Increases SA and AV nodal conduction time and prolongs the effective refractory period."
  },
  "B26-17": {
   "stem": [
@@ -461,7 +470,8 @@
    "bronchospasm",
    "indicated",
    "mucolytics"
-  ]
+  ],
+  "for": "PRESCRIPTION: John Carlo, a 4-year-old male weighing 20 kg, has cough, colds and increased mucus secretions for 2 days. He is not in respiratory distress, but auscultation reveals occasional bilateral wheezing and coarse crackles. Impression: acute bronchitis. Prescribe a drug to relieve his symptoms, good for 7 days."
  },
  "B28-68": {
   "stem": [
@@ -489,7 +499,8 @@
    "selective",
    "tachycardia",
    "tamsulosin"
-  ]
+  ],
+  "for": "A 55-year-old man with hypertension and benign prostatic hyperplasia (BPH) is prescribed a drug that improves urinary flow by relaxing smooth muscle in the bladder neck and prostate. This drug acts by selectively blocking α1 receptors while sparing α2 receptors."
  },
  "B27-160": {
   "stem": [
@@ -514,7 +525,8 @@
    "permanent",
    "ritonavir",
    "substrates"
-  ]
+  ],
+  "for": "An antiarrhythmic drug that is both a substrate and an inhibitor of CYP3A4 should not be co-administered with potent inhibitors of this enzyme, such as the azole and similar antifungal agents."
  },
  "B28-98": {
   "stem": [
@@ -554,7 +566,8 @@
    "ticagrelor",
    "ticlopidine",
    "tirofiban"
-  ]
+  ],
+  "for": "Risk of GI bleeding: (1) Aspirin (2) Clopidogrel"
  },
  "B28-99": {
   "stem": [
@@ -590,7 +603,8 @@
    "replacement",
    "teratogenic",
    "treatment"
-  ]
+  ],
+  "for": "Prevention of VTE: (1) Rivaroxaban (2) Apixaban"
  },
  "B28-100": {
   "stem": [
@@ -628,7 +642,8 @@
    "rivaroxaban",
    "synthesis",
    "teratogenic"
-  ]
+  ],
+  "for": "Need for liver function monitoring: (1) Dabigatran (2) Warfarin"
  },
  "B26-24": {
   "stem": [
@@ -668,7 +683,8 @@
    "prednisolone",
    "salt-retaining",
    "triamcinolone"
-  ]
+  ],
+  "for": "Convert prednisone 30 mg to its steroid equivalence: Methylprednisolone"
  },
  "B26-25": {
   "stem": [
@@ -708,7 +724,8 @@
    "prednisolone",
    "salt-retaining",
    "triamcinolone"
-  ]
+  ],
+  "for": "Convert prednisone 30 mg to its steroid equivalence: Hydrocortisone"
  },
  "B25-129": {
   "stem": [
@@ -727,7 +744,8 @@
    "inotropes",
    "partially",
    "vasodilators"
-  ]
+  ],
+  "for": "Match the drug/drug combination with the resulting curve in a patient with orthopnea, PND and EF 30%. IV furosemide"
  },
  "B25-130": {
   "stem": [
@@ -747,7 +765,8 @@
    "inotropes",
    "partially",
    "vasodilators"
-  ]
+  ],
+  "for": "Match the drug/drug combination with the resulting curve in a patient with orthopnea, PND and EF 30%. IV drip of dobutamine"
  },
  "B25-131": {
   "stem": [
@@ -766,7 +785,8 @@
    "inotropes",
    "partially",
    "vasodilators"
-  ]
+  ],
+  "for": "Match the drug/drug combination with the resulting curve in a patient with orthopnea, PND and EF 30%. Captopril and isosorbide mononitrate"
  },
  "B25-132": {
   "stem": [
@@ -787,7 +807,8 @@
    "up-and-left",
    "vasodilator",
    "vasodilators"
-  ]
+  ],
+  "for": "Match the drug/drug combination with the resulting curve in a patient with orthopnea, PND and EF 30%. Digoxin, furosemide, spironolactone and enalapril"
  },
  "B26-8": {
   "choices": {
@@ -837,7 +858,8 @@
    "procainamide",
    "quinidine",
    "verapamil"
-  ]
+  ],
+  "for": "Write A for drugs that have antiarrhythmic properties on both ventricles and atria with no effect on atrioventricular nodes; B if otherwise. Lidocaine"
  },
  "B26-160": {
   "stem": [
@@ -857,7 +879,8 @@
    "procainamide",
    "quinidine",
    "verapamil"
-  ]
+  ],
+  "for": "Write A for drugs that have antiarrhythmic properties on both ventricles and atria with no effect on atrioventricular nodes; B if otherwise. Amiodarone"
  },
  "B26-161": {
   "stem": [
@@ -877,7 +900,8 @@
    "procainamide",
    "quinidine",
    "verapamil"
-  ]
+  ],
+  "for": "Write A for drugs that have antiarrhythmic properties on both ventricles and atria with no effect on atrioventricular nodes; B if otherwise. Flecainide"
  },
  "B26-162": {
   "stem": [
@@ -897,7 +921,8 @@
    "procainamide",
    "quinidine",
    "verapamil"
-  ]
+  ],
+  "for": "Write A for drugs that have antiarrhythmic properties on both ventricles and atria with no effect on atrioventricular nodes; B if otherwise. Diltiazem"
  },
  "B26-163": {
   "stem": [
@@ -917,7 +942,8 @@
    "mexiletine",
    "procainamide",
    "verapamil"
-  ]
+  ],
+  "for": "Write A for drugs that have antiarrhythmic properties on both ventricles and atria with no effect on atrioventricular nodes; B if otherwise. Quinidine"
  },
  "B28-4": {
   "rx": "<p class=\"rx-star\">★ <b>Additive</b> — Salbutamol (β2 agonist → ↑cAMP → smooth-muscle relaxation) and ipratropium (M3 antagonist → removes vagal bronchoconstrictor tone) act through <b>independent pathways</b> toward the same effect, so their bronchodilator effects <b>sum</b> → <b>additive</b>.</p><ul><li>This is the basis of SABA + SAMA nebulization in acute asthma/COPD exacerbations.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Synergism</b>: synergy implies a greater-than-sum effect. <b>Antagonism</b>: they do not oppose each other. <b>Potentiation</b>: both drugs are active alone.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-4.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Interaction</th><th>Definition</th><th>Example</th></tr></thead><tbody><tr><td><b>Additive</b></td><td>Combined effect = sum of individual effects</td><td>Salbutamol + ipratropium</td></tr><tr><td><b>Synergism</b></td><td>Combined effect &gt; sum</td><td>Trimethoprim + sulfamethoxazole</td></tr><tr><td><b>Potentiation</b></td><td>Drug with no effect of its own enhances another</td><td>Clavulanic acid + amoxicillin</td></tr><tr><td><b>Antagonism</b></td><td>One drug opposes another (pharmacologic, physiologic, chemical)</td><td>Epinephrine vs histamine (physiologic)</td></tr></tbody></table></div>",
@@ -949,7 +975,8 @@
     "MATCHING TYPE: Below are drug combinations. Match each with the correct type of drug interaction. Salbutamol and Ipratropium",
     "What type of drug interaction occurs when salbutamol and ipratropium are combined?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Below are drug combinations. Match each with the correct type of drug interaction. Salbutamol and Ipratropium"
  },
  "B28-13": {
   "rx": "<p class=\"rx-star\">★ <b>True</b> — <b>Montelukast</b> is an oral, once-daily <b>CysLT1-receptor antagonist</b> used as an <b>asthma controller</b> (especially aspirin-exacerbated and exercise-induced asthma) and for <b>allergic rhinitis</b>.</p>",
@@ -1051,7 +1078,8 @@
     "MATCHING TYPE: Match the drug combination with the type of drug interaction. Steroid and salbutamol",
     "What type of drug interaction occurs when a steroid and salbutamol are combined?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug combination with the type of drug interaction. Steroid and salbutamol"
  },
  "B26-10": {
   "rx": "<p class=\"rx-star\">★ <b>Tiotropium</b> — Low FeNO without eosinophilia = <b>Th2-low</b> asthma (poor steroid response) → add <b>tiotropium</b>, the only LAMA recommended as add-on in asthma (or macrolides).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Aclidinium</b> and <b>Umeclidinium</b>: LAMAs approved for COPD, not asthma. <b>Ipratropium</b>: short-acting; reliever, not controller.</p><div class=\"rx-tbl\"><table><thead><tr><th>Biomarker</th><th>Phenotype</th><th>Predicted response</th></tr></thead><tbody><tr><td><b>Periostin ↑</b></td><td>Th2-high</td><td>Anti-IL-13 / IL-4 therapy</td></tr><tr><td><b>FeNO &gt;50 ppb (adults), &gt;35 ppb (children)</b></td><td>Th2-high</td><td><b>Inhaled steroids</b></td></tr><tr><td><b>Sputum eosinophilia &gt;3%</b></td><td>Th2-high</td><td><b>Inhaled steroids</b></td></tr><tr><td><b>Peripheral eosinophilia ≥300/µL</b></td><td>Th2-high</td><td><b>Anti-IL-5</b> (mepolizumab, reslizumab, benralizumab)</td></tr><tr><td><b>Total IgE &gt;30 IU; + skin test / specific IgE</b></td><td>Allergic</td><td>Omalizumab; immunotherapy</td></tr><tr><td><b>No eosinophilia + low FeNO</b></td><td><b>Th2-low</b></td><td><b>Tiotropium, macrolides</b> (poor steroid responders)</td></tr></tbody></table></div>",
@@ -1410,7 +1438,8 @@
     "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. Levorotatory substitution on beta carbon",
     "In the structure-activity relationship of sympathomimetic amines, what is the effect of levorotatory substitution on the beta carbon?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. Levorotatory substitution on beta carbon"
  },
  "B27-19": {
   "rx": "<p class=\"rx-star\">★ <b>Salbutamol</b> — <b>Salbutamol</b> (SABA) acts within <b>5 minutes</b> and lasts 4–6 h → the classic <b>reliever</b>.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Salmeterol</b>: slow onset; never a rescue drug (and never as LABA monotherapy). <b>Montelukast</b> and <b>Theophylline</b>: controllers.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>Onset</th><th>Duration</th><th>Role</th></tr></thead><tbody><tr><td><b>Salbutamol, terbutaline (SABA)</b></td><td>&lt;5 min</td><td>4–6 h</td><td><b>Reliever</b></td></tr><tr><td><b>Formoterol (LABA)</b></td><td>Rapid (~5 min)</td><td>~12 h</td><td>Controller; also reliever in ICS-formoterol (MART)</td></tr><tr><td><b>Salmeterol (LABA)</b></td><td>Slow (~20 min)</td><td>~12 h</td><td>Controller only</td></tr><tr><td><b>Indacaterol, olodaterol, vilanterol (ultra-LABA)</b></td><td>Rapid</td><td>24 h</td><td>Once-daily controller (COPD)</td></tr></tbody></table></div>",
@@ -1683,7 +1712,8 @@
     "MATCHING TYPE: Match each drug with anticholinergic action to its corresponding clinical indication. 65yo with shortness of breath and dyspnea due to COPD.",
     "A 65-year-old has shortness of breath and dyspnea due to COPD. Which drug is indicated?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match each drug with anticholinergic action to its corresponding clinical indication. 65yo with shortness of breath and dyspnea due to COPD."
  },
  "B28-5": {
   "rx": "<div class=\"rx-warn\">⚠ The principal organ injured is the LIVER; renal tubular necrosis can also occur. NAPQI is the culprit either way.</div><p class=\"rx-star\">★ <b>NAPQI</b> — Normally paracetamol is glucuronidated and sulfated.</p><ul><li>In overdose these pathways saturate → more is oxidized by <b>CYP2E1/3A4</b> to <b>NAPQI</b>, a reactive metabolite detoxified by <b>glutathione</b>. When glutathione is depleted, NAPQI binds hepatocyte (and renal tubular) proteins → <b>centrilobular hepatic necrosis</b> (± acute tubular necrosis).</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Glutathione synthase</b>: enzyme, not a metabolite. <b>Acetylcysteine</b>: N-acetylcysteine is the ANTIDOTE (also a mucolytic). <b>PABA</b>: PABA relates to sulfonamides/folate.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-5.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-5_2.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -2116,7 +2146,8 @@
     "MATCHING TYPE: Match each antimuscarinic drug with the patient who will benefit most. An 18 year old female with bronchospasm",
     "Which antimuscarinic drug will most benefit an 18-year-old female with bronchospasm?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match each antimuscarinic drug with the patient who will benefit most. An 18 year old female with bronchospasm"
  },
  "B27-4": {
   "rx": "<p class=\"rx-star\">★ <b>Clonidine</b> — <b>Clonidine</b> is a centrally acting <b>α2-selective</b> agonist with negligible β action.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Epinephrine</b> matches “α1 = α2; β1 = β2”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Relative receptor affinity</th><th>Clinical pearl</th></tr></thead><tbody><tr><td><b>Norepinephrine</b></td><td>α1 = α2; β1 &gt;&gt; β2</td><td>Pressor of choice in septic shock; little β2 → no bronchodilation</td></tr><tr><td><b>Epinephrine</b></td><td>α1 = α2; β1 = β2</td><td>Anaphylaxis; β2 → bronchodilation</td></tr><tr><td><b>Dobutamine</b></td><td>β1 &gt; β2 &gt;&gt;&gt; α</td><td>Inotrope for cardiogenic shock / acute HF</td></tr><tr><td><b>Clonidine</b></td><td>α2 &gt; α1 &gt;&gt;&gt;&gt; β</td><td>Central α2 agonist → ↓ sympathetic outflow</td></tr><tr><td><b>Isoproterenol</b></td><td>β1 = β2 &gt;&gt;&gt;&gt; α</td><td>Pure β agonist</td></tr></tbody></table></div>",
@@ -2135,7 +2166,8 @@
     "MATCHING TYPE: Match the drug with its relative receptor affinities. α2 > α1 >>>>>> β",
     "Which drug has the relative receptor affinity α2 > α1 >>>>>> β?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its relative receptor affinities. α2 > α1 >>>>>> β"
  },
  "B27-6": {
   "rx": "<p class=\"rx-star\">★ <b>Epinephrine</b> — <b>Epinephrine</b> stimulates α and β receptors <b>equally</b> (α1 = α2, β1 = β2).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Clonidine</b> matches “α2 &gt; α1 &gt;&gt;&gt;&gt;&gt;&gt; β”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Relative receptor affinity</th><th>Clinical pearl</th></tr></thead><tbody><tr><td><b>Norepinephrine</b></td><td>α1 = α2; β1 &gt;&gt; β2</td><td>Pressor of choice in septic shock; little β2 → no bronchodilation</td></tr><tr><td><b>Epinephrine</b></td><td>α1 = α2; β1 = β2</td><td>Anaphylaxis; β2 → bronchodilation</td></tr><tr><td><b>Dobutamine</b></td><td>β1 &gt; β2 &gt;&gt;&gt; α</td><td>Inotrope for cardiogenic shock / acute HF</td></tr><tr><td><b>Clonidine</b></td><td>α2 &gt; α1 &gt;&gt;&gt;&gt; β</td><td>Central α2 agonist → ↓ sympathetic outflow</td></tr><tr><td><b>Isoproterenol</b></td><td>β1 = β2 &gt;&gt;&gt;&gt; α</td><td>Pure β agonist</td></tr></tbody></table></div>",
@@ -2153,7 +2185,8 @@
     "MATCHING TYPE: Match the drug with its relative receptor affinities. α1 = α2; β1 = β2",
     "Which drug has the relative receptor affinity α1 = α2; β1 = β2?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its relative receptor affinities. α1 = α2; β1 = β2"
  },
  "B27-12": {
   "rx": "<p class=\"rx-star\">★ <b>Benralizumab</b> — Among the choices, only the <b>monoclonal antibody</b> carries a risk of <b>anaphylaxis</b>; biologics (omalizumab ~0.1–0.2%, reslizumab ~0.3%, benralizumab) require observation after injection.</p><ul><li><b>Benralizumab</b> targets the <b>IL-5 receptor α</b> and depletes eosinophils by ADCC.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Montelukast</b>: neuropsychiatric events. <b>Tiotropium</b>: dry mouth, urinary retention. <b>Theophylline</b>: GI upset, seizures, arrhythmias at toxic levels.</p><div class=\"rx-tbl\"><table><thead><tr><th>Biologic</th><th>Notable side effects</th></tr></thead><tbody><tr><td><b>Omalizumab</b></td><td><b>Anaphylaxis</b>, injection-site reaction</td></tr><tr><td><b>Mepolizumab</b></td><td>Hypersensitivity, herpes zoster reactivation</td></tr><tr><td><b>Reslizumab</b></td><td><b>Anaphylaxis</b> (0.3%), myalgia</td></tr><tr><td><b>Benralizumab</b></td><td>Hypersensitivity/ <b>anaphylaxis</b>, headache, pharyngitis</td></tr><tr><td><b>Dupilumab</b></td><td>Transient eosinophilia, conjunctivitis</td></tr></tbody></table></div>",
@@ -2233,7 +2266,8 @@
     "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. OH substitution at the 3,5 positions with a large amino group",
     "In the structure-activity relationship of sympathomimetic amines, what is the effect of OH substitution at the 3,5 positions with a large amino group?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. OH substitution at the 3,5 positions with a large amino group"
  },
  "B27-15": {
   "rx": "<p class=\"rx-star\">★ <b>Crosses the BBB</b> — Replacing polar ring OH groups with nonpolar alkyl groups ↑ <b>lipophilicity</b> → the drug <b>crosses the BBB</b> (CNS effects).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Greatest peripheral activity</b> matches “Levorotatory substitution on beta carbon”. <b>Greatest sympathomimetic activity</b> matches “OH substitution at the 3,5 positions with a large amino group”. <b>Long duration of action</b> matches “OH group not acted on by COMT”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Structural change</th><th>Effect</th></tr></thead><tbody><tr><td><b>OH at 3,4 (catechol) + 2 carbons between ring &amp; amine</b></td><td><b>Maximal α/β (greatest sympathomimetic) activity</b></td></tr><tr><td><b>OH moved to 3,5 + large amino substituent</b></td><td>Resorcinol: ↑ β2 selectivity, resistant to COMT (terbutaline, metaproterenol)</td></tr><tr><td><b>Remove one/both ring OH (not acted on by COMT)</b></td><td>↑ oral effectiveness, <b>↑ duration of action</b></td></tr><tr><td><b>Loss of polar groups / alkyl substitution on the ring</b></td><td>↑ lipophilicity → <b>crosses the BBB</b> (CNS effects)</td></tr><tr><td><b>Bulky alkyl on the amino group</b></td><td>↑ β (especially β2) selectivity</td></tr><tr><td><b>α-carbon substitution</b></td><td>Blocks MAO → prolonged action of non-catecholamines (amphetamine)</td></tr><tr><td><b>β-carbon OH (levorotatory isomer)</b></td><td>↓ CNS action, <b>↑ peripheral α and β activity</b></td></tr></tbody></table></div>",
@@ -2263,7 +2297,8 @@
     "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. Alkyl substitution in the aromatic nucleus",
     "In the structure-activity relationship of sympathomimetic amines, what is the effect of alkyl substitution in the aromatic nucleus?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. Alkyl substitution in the aromatic nucleus"
  },
  "B27-16": {
   "rx": "<p class=\"rx-star\">★ <b>Long duration of action</b> — Compounds without one or both catechol OH groups escape <b>COMT</b> → enhanced oral effectiveness and <b>long duration</b>.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Greatest peripheral activity</b> matches “Levorotatory substitution on beta carbon”. <b>Crosses the BBB</b> matches “Alkyl substitution in the aromatic nucleus”. <b>Greatest sympathomimetic activity</b> matches “OH substitution at the 3,5 positions with a large amino group”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Structural change</th><th>Effect</th></tr></thead><tbody><tr><td><b>OH at 3,4 (catechol) + 2 carbons between ring &amp; amine</b></td><td><b>Maximal α/β (greatest sympathomimetic) activity</b></td></tr><tr><td><b>OH moved to 3,5 + large amino substituent</b></td><td>Resorcinol: ↑ β2 selectivity, resistant to COMT (terbutaline, metaproterenol)</td></tr><tr><td><b>Remove one/both ring OH (not acted on by COMT)</b></td><td>↑ oral effectiveness, <b>↑ duration of action</b></td></tr><tr><td><b>Loss of polar groups / alkyl substitution on the ring</b></td><td>↑ lipophilicity → <b>crosses the BBB</b> (CNS effects)</td></tr><tr><td><b>Bulky alkyl on the amino group</b></td><td>↑ β (especially β2) selectivity</td></tr><tr><td><b>α-carbon substitution</b></td><td>Blocks MAO → prolonged action of non-catecholamines (amphetamine)</td></tr><tr><td><b>β-carbon OH (levorotatory isomer)</b></td><td>↓ CNS action, <b>↑ peripheral α and β activity</b></td></tr></tbody></table></div>",
@@ -2294,7 +2329,8 @@
     "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. OH group not acted on by COMT",
     "In the structure-activity relationship of sympathomimetic amines, what is the effect of having an OH group that is not acted on by COMT?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Chemistry and structure-activity relationship of sympathomimetic amines. OH group not acted on by COMT"
  },
  "B27-20": {
   "rx": "<p class=\"rx-star\">★ <b>Levalbuterol via nebulization</b> — Acute bronchospasm with respiratory distress → <b>nebulized SABA</b>.</p><ul><li><b>Levalbuterol</b> is the pure <b>(R)-enantiomer</b> of salbutamol, the active isomer; the (S)-isomer is inactive at β2 and may promote airway hyperreactivity.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Oral theophylline</b>: slow, narrow therapeutic index; not first line for acute relief. <b>Salmeterol via an MDI</b>: slow onset LABA; not for acute symptoms. <b>Nebulized ipratropium</b>: useful add-on, but slower and weaker than a SABA alone.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B27-20.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -2389,7 +2425,8 @@
     "MATCHING TYPE: Match the side effect with the cough preparation. Fatigue",
     "Which type of cough preparation has fatigue as a side effect?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the side effect with the cough preparation. Fatigue"
  },
  "B27-26": {
   "rx": "<p class=\"rx-star\">★ <b>Mucolytic</b> — <b>Mucolytics</b> (especially inhaled N-acetylcysteine) can provoke <b>bronchospasm</b> → wheezing.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Antitussive</b> matches “Seizures”. <b>Expectorant</b> matches “Fatigue”. <b>Antihistamine</b> matches “Blurring of vision”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Examples</th><th>Side effects</th></tr></thead><tbody><tr><td><b>Antitussive</b></td><td>Codeine, dextromethorphan, levodropropizine, butamirate</td><td>Drowsiness, constipation; <b>seizures</b> /CNS toxicity in overdose (dextromethorphan, codeine)</td></tr><tr><td><b>Mucolytic</b></td><td>N-acetylcysteine, bromhexine, ambroxol, carbocisteine</td><td>N/V, <b>bronchospasm/wheezing</b> (inhaled NAC), angioedema, rash</td></tr><tr><td><b>Expectorant</b></td><td>Guaifenesin</td><td>GI upset, dizziness, drowsiness/ <b>fatigue</b>, headache</td></tr><tr><td><b>Antihistamine (1st gen)</b></td><td>Diphenhydramine, chlorphenamine</td><td>Sedation, antimuscarinic effects: dry mouth, urinary retention, <b>blurred vision</b></td></tr></tbody></table></div>",
@@ -2419,7 +2456,8 @@
     "MATCHING TYPE: Match the side effect with the cough preparation. Wheezing",
     "Which type of cough preparation has wheezing as a side effect?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the side effect with the cough preparation. Wheezing"
  },
  "B27-27": {
   "rx": "<p class=\"rx-star\">★ <b>Antitussive</b> — <b>Antitussives</b> (dextromethorphan, codeine) in excess cause CNS toxicity including <b>seizures</b>.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Mucolytic</b> matches “Wheezing”. <b>Expectorant</b> matches “Fatigue”. <b>Antihistamine</b> matches “Blurring of vision”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Examples</th><th>Side effects</th></tr></thead><tbody><tr><td><b>Antitussive</b></td><td>Codeine, dextromethorphan, levodropropizine, butamirate</td><td>Drowsiness, constipation; <b>seizures</b> /CNS toxicity in overdose (dextromethorphan, codeine)</td></tr><tr><td><b>Mucolytic</b></td><td>N-acetylcysteine, bromhexine, ambroxol, carbocisteine</td><td>N/V, <b>bronchospasm/wheezing</b> (inhaled NAC), angioedema, rash</td></tr><tr><td><b>Expectorant</b></td><td>Guaifenesin</td><td>GI upset, dizziness, drowsiness/ <b>fatigue</b>, headache</td></tr><tr><td><b>Antihistamine (1st gen)</b></td><td>Diphenhydramine, chlorphenamine</td><td>Sedation, antimuscarinic effects: dry mouth, urinary retention, <b>blurred vision</b></td></tr></tbody></table></div>",
@@ -2449,7 +2487,8 @@
     "MATCHING TYPE: Match the side effect with the cough preparation. Seizures",
     "Which type of cough preparation has seizures as a side effect?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the side effect with the cough preparation. Seizures"
  },
  "B27-28": {
   "rx": "<p class=\"rx-star\">★ <b>Antihistamine</b> — First-generation <b>antihistamines</b> are antimuscarinic → mydriasis, cycloplegia → blurred vision.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Antitussive</b> matches “Seizures”. <b>Mucolytic</b> matches “Wheezing”. <b>Expectorant</b> matches “Fatigue”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Examples</th><th>Side effects</th></tr></thead><tbody><tr><td><b>Antitussive</b></td><td>Codeine, dextromethorphan, levodropropizine, butamirate</td><td>Drowsiness, constipation; <b>seizures</b> /CNS toxicity in overdose (dextromethorphan, codeine)</td></tr><tr><td><b>Mucolytic</b></td><td>N-acetylcysteine, bromhexine, ambroxol, carbocisteine</td><td>N/V, <b>bronchospasm/wheezing</b> (inhaled NAC), angioedema, rash</td></tr><tr><td><b>Expectorant</b></td><td>Guaifenesin</td><td>GI upset, dizziness, drowsiness/ <b>fatigue</b>, headache</td></tr><tr><td><b>Antihistamine (1st gen)</b></td><td>Diphenhydramine, chlorphenamine</td><td>Sedation, antimuscarinic effects: dry mouth, urinary retention, <b>blurred vision</b></td></tr></tbody></table></div>",
@@ -2481,7 +2520,8 @@
     "MATCHING TYPE: Match the side effect with the cough preparation. Blurring of vision",
     "Which type of cough preparation has blurring of vision as a side effect?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the side effect with the cough preparation. Blurring of vision"
  },
  "B27-29": {
   "rx": "<p class=\"rx-star\">★ <b>Increase</b> — Macrolide CYP3A4/1A2 inhibitor → ↓ theophylline clearance → ↑ t½.</p><div class=\"rx-tbl\"><table><thead><tr><th>Effect on theophylline level / t½</th><th>Mechanism</th><th>Drugs</th></tr></thead><tbody><tr><td><b>↑ level, ↑ t½ (toxicity)</b></td><td>CYP1A2 / 3A4 inhibition</td><td>Erythromycin, clarithromycin, <b>cimetidine</b>, ciprofloxacin, fluvoxamine, allopurinol, <b>oral contraceptives</b>, propranolol</td></tr><tr><td><b>↓ level, ↓ t½ (loss of control)</b></td><td>CYP induction</td><td><b>Carbamazepine</b>, phenytoin, rifampin, phenobarbital, <b>smoking</b></td></tr></tbody></table></div>",
@@ -2512,7 +2552,8 @@
     "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Erythromycin",
     "What is the effect of erythromycin on the half-life of theophylline?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Erythromycin"
  },
  "B27-30": {
   "rx": "<p class=\"rx-star\">★ <b>Increase</b> — Cimetidine inhibits CYP1A2 → ↑ t½.</p><div class=\"rx-tbl\"><table><thead><tr><th>Effect on theophylline level / t½</th><th>Mechanism</th><th>Drugs</th></tr></thead><tbody><tr><td><b>↑ level, ↑ t½ (toxicity)</b></td><td>CYP1A2 / 3A4 inhibition</td><td>Erythromycin, clarithromycin, <b>cimetidine</b>, ciprofloxacin, fluvoxamine, allopurinol, <b>oral contraceptives</b>, propranolol</td></tr><tr><td><b>↓ level, ↓ t½ (loss of control)</b></td><td>CYP induction</td><td><b>Carbamazepine</b>, phenytoin, rifampin, phenobarbital, <b>smoking</b></td></tr></tbody></table></div>",
@@ -2540,7 +2581,8 @@
     "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Cimetidine",
     "What is the effect of cimetidine on the half-life of theophylline?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Cimetidine"
  },
  "B27-31": {
   "rx": "<p class=\"rx-star\">★ <b>Increase</b> — Estrogens ↓ hepatic theophylline clearance → ↑ t½.</p><div class=\"rx-tbl\"><table><thead><tr><th>Effect on theophylline level / t½</th><th>Mechanism</th><th>Drugs</th></tr></thead><tbody><tr><td><b>↑ level, ↑ t½ (toxicity)</b></td><td>CYP1A2 / 3A4 inhibition</td><td>Erythromycin, clarithromycin, <b>cimetidine</b>, ciprofloxacin, fluvoxamine, allopurinol, <b>oral contraceptives</b>, propranolol</td></tr><tr><td><b>↓ level, ↓ t½ (loss of control)</b></td><td>CYP induction</td><td><b>Carbamazepine</b>, phenytoin, rifampin, phenobarbital, <b>smoking</b></td></tr></tbody></table></div>",
@@ -2570,7 +2612,8 @@
     "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Oral contraceptives",
     "What is the effect of oral contraceptives on the half-life of theophylline?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Oral contraceptives"
  },
  "B27-32": {
   "rx": "<p class=\"rx-star\">★ <b>Decrease</b> — CYP inducer → ↑ clearance → ↓ t½.</p><div class=\"rx-tbl\"><table><thead><tr><th>Effect on theophylline level / t½</th><th>Mechanism</th><th>Drugs</th></tr></thead><tbody><tr><td><b>↑ level, ↑ t½ (toxicity)</b></td><td>CYP1A2 / 3A4 inhibition</td><td>Erythromycin, clarithromycin, <b>cimetidine</b>, ciprofloxacin, fluvoxamine, allopurinol, <b>oral contraceptives</b>, propranolol</td></tr><tr><td><b>↓ level, ↓ t½ (loss of control)</b></td><td>CYP induction</td><td><b>Carbamazepine</b>, phenytoin, rifampin, phenobarbital, <b>smoking</b></td></tr></tbody></table></div>",
@@ -2599,7 +2642,8 @@
     "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Carbamazepine",
     "What is the effect of carbamazepine on the half-life of theophylline?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its effect on the half-life of theophylline. Carbamazepine"
  },
  "B27-33": {
   "rx": "<p class=\"rx-star\">★ <b>True</b> — In <b>aspirin-exacerbated respiratory disease (AERD; Samter's triad: asthma, nasal polyps, aspirin/NSAID sensitivity)</b>, COX-1 inhibition shunts arachidonic acid into the <b>5-lipoxygenase</b> pathway → ↑ cysteinyl leukotrienes → bronchospasm.</p><div class=\"rx-tbl\"><table><thead><tr><th colspan=\"2\">⊣ Aspirin / nonselective NSAID COX-1</th></tr></thead><tbody><tr><td><b>Shunt to 5-LOX</b></td><td><b>Bronchospasm, rhinorrhea</b></td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Leukotriene modifiers (montelukast, zileuton) help in AERD; COX-2-selective agents and paracetamol are usually tolerated.</i></p>",
@@ -2653,7 +2697,8 @@
     "MATCHING TYPE: Side effects of cough preparations. Drowsiness",
     "Which type of cough preparation has drowsiness as a side effect?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Side effects of cough preparations. Drowsiness"
  },
  "B26-3": {
   "rx": "<p class=\"rx-star\">★ <b>Expectorant</b> — Guaifenesin's listed side effects: headache, <b>constipation</b>, fatigue, rash.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Antitussive</b> matches “Drowsiness”. <b>Mucolytic</b> matches “Runny nose”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Examples</th><th>Side effects</th></tr></thead><tbody><tr><td><b>Antitussive</b></td><td>Codeine, dextromethorphan, levodropropizine, butamirate</td><td>Drowsiness, constipation; <b>seizures</b> /CNS toxicity in overdose (dextromethorphan, codeine)</td></tr><tr><td><b>Mucolytic</b></td><td>N-acetylcysteine, bromhexine, ambroxol, carbocisteine</td><td>N/V, <b>bronchospasm/wheezing</b> (inhaled NAC), angioedema, rash</td></tr><tr><td><b>Expectorant</b></td><td>Guaifenesin</td><td>GI upset, dizziness, drowsiness/ <b>fatigue</b>, headache</td></tr><tr><td><b>Antihistamine (1st gen)</b></td><td>Diphenhydramine, chlorphenamine</td><td>Sedation, antimuscarinic effects: dry mouth, urinary retention, <b>blurred vision</b></td></tr></tbody></table></div>",
@@ -2681,7 +2726,8 @@
     "MATCHING TYPE: Side effects of cough preparations. Constipation",
     "Which type of cough preparation has constipation as a side effect?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Side effects of cough preparations. Constipation"
  },
  "B26-4": {
   "rx": "<p class=\"rx-star\">★ <b>Mucolytic</b> — N-acetylcysteine (inhaled) can cause <b>rhinorrhea</b>, bronchospasm, stomatitis.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Antitussive</b> matches “Drowsiness”. <b>Expectorant</b> matches “Constipation”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Examples</th><th>Side effects</th></tr></thead><tbody><tr><td><b>Antitussive</b></td><td>Codeine, dextromethorphan, levodropropizine, butamirate</td><td>Drowsiness, constipation; <b>seizures</b> /CNS toxicity in overdose (dextromethorphan, codeine)</td></tr><tr><td><b>Mucolytic</b></td><td>N-acetylcysteine, bromhexine, ambroxol, carbocisteine</td><td>N/V, <b>bronchospasm/wheezing</b> (inhaled NAC), angioedema, rash</td></tr><tr><td><b>Expectorant</b></td><td>Guaifenesin</td><td>GI upset, dizziness, drowsiness/ <b>fatigue</b>, headache</td></tr><tr><td><b>Antihistamine (1st gen)</b></td><td>Diphenhydramine, chlorphenamine</td><td>Sedation, antimuscarinic effects: dry mouth, urinary retention, <b>blurred vision</b></td></tr></tbody></table></div>",
@@ -2712,7 +2758,8 @@
     "MATCHING TYPE: Side effects of cough preparations. Runny nose",
     "Which type of cough preparation has runny nose as a side effect?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Side effects of cough preparations. Runny nose"
  },
  "B26-5": {
   "rx": "<p class=\"rx-star\">★ <b>Mucolytic</b> — Mucolytics (NAC) can cause <b>stomatitis</b> (mouth sores) and nausea.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Antitussive</b> matches “Drowsiness”. <b>Expectorant</b> matches “Constipation”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Examples</th><th>Side effects</th></tr></thead><tbody><tr><td><b>Antitussive</b></td><td>Codeine, dextromethorphan, levodropropizine, butamirate</td><td>Drowsiness, constipation; <b>seizures</b> /CNS toxicity in overdose (dextromethorphan, codeine)</td></tr><tr><td><b>Mucolytic</b></td><td>N-acetylcysteine, bromhexine, ambroxol, carbocisteine</td><td>N/V, <b>bronchospasm/wheezing</b> (inhaled NAC), angioedema, rash</td></tr><tr><td><b>Expectorant</b></td><td>Guaifenesin</td><td>GI upset, dizziness, drowsiness/ <b>fatigue</b>, headache</td></tr><tr><td><b>Antihistamine (1st gen)</b></td><td>Diphenhydramine, chlorphenamine</td><td>Sedation, antimuscarinic effects: dry mouth, urinary retention, <b>blurred vision</b></td></tr></tbody></table></div>",
@@ -2743,7 +2790,8 @@
     "MATCHING TYPE: Side effects of cough preparations. Mouth sore",
     "Which type of cough preparation has mouth sores as a side effect?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Side effects of cough preparations. Mouth sore"
  },
  "B26-6": {
   "rx": "<p class=\"rx-star\">★ <b>Antitussive</b> — Antitussives at high doses cause CNS <b>depression</b> (codeine; dextromethorphan: seizures, ataxia).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Mucolytic</b> matches “Runny nose”. <b>Expectorant</b> matches “Constipation”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Examples</th><th>Side effects</th></tr></thead><tbody><tr><td><b>Antitussive</b></td><td>Codeine, dextromethorphan, levodropropizine, butamirate</td><td>Drowsiness, constipation; <b>seizures</b> /CNS toxicity in overdose (dextromethorphan, codeine)</td></tr><tr><td><b>Mucolytic</b></td><td>N-acetylcysteine, bromhexine, ambroxol, carbocisteine</td><td>N/V, <b>bronchospasm/wheezing</b> (inhaled NAC), angioedema, rash</td></tr><tr><td><b>Expectorant</b></td><td>Guaifenesin</td><td>GI upset, dizziness, drowsiness/ <b>fatigue</b>, headache</td></tr><tr><td><b>Antihistamine (1st gen)</b></td><td>Diphenhydramine, chlorphenamine</td><td>Sedation, antimuscarinic effects: dry mouth, urinary retention, <b>blurred vision</b></td></tr></tbody></table></div>",
@@ -2773,7 +2821,8 @@
     "MATCHING TYPE: Side effects of cough preparations. Depression",
     "Which type of cough preparation has depression as a side effect?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Side effects of cough preparations. Depression"
  },
  "B26-7": {
   "rx": "<p class=\"rx-star\">★ <b>Indacaterol</b> — <b>Indacaterol</b> has the longest half-life among LABAs (&gt;30 h) → once-daily dosing (24-h bronchodilation).</p><p class=\"rx-why\"><b>Why not the others: Formoterol</b> lasts about 12 h (twice daily). <b>Vilanterol</b> and <b>Olodaterol</b> are once-daily 24-h LABAs, but their half-lives are shorter than indacaterol's.</p><div class=\"rx-tbl\"><table><thead><tr><th>LABA</th><th>Onset (min)</th><th>Duration (h)</th><th>Half-life (h)</th></tr></thead><tbody><tr><td><b>Salmeterol</b></td><td>10–30</td><td>12</td><td>12–15</td></tr><tr><td><b>Formoterol</b></td><td><b>1–3</b> (fastest)</td><td>12</td><td>10</td></tr><tr><td><b>Olodaterol</b></td><td>5</td><td>24</td><td>7.5</td></tr><tr><td><b>Vilanterol</b></td><td>~5</td><td>24</td><td>2.5</td></tr><tr><td><b>Indacaterol</b></td><td>~4</td><td>24</td><td><b>&gt;30</b></td></tr></tbody></table></div>",
@@ -3361,7 +3410,8 @@
     "MATCHING TYPE: Steroid equivalence. 4.5 mg of dexamethasone",
     "Which steroid dose is equivalent to 4.5 mg of dexamethasone?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Steroid equivalence. 4.5 mg of dexamethasone"
  },
  "B27-38": {
   "rx": "<p class=\"rx-star\">★ <b>Reduced expression of COX-2</b> — The glucocorticoid–GR complex enters the nucleus and <b>transrepresses</b> NF-κB/AP-1- driven genes, including inducible <b>COX-2</b>, iNOS and pro-inflammatory cytokines; it also induces <b>annexin-1 (lipocortin)</b>, which inhibits phospholipase A2 → ↓ prostaglandins and leukotrienes.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Increased production of TNF-α</b>: steroids <b>decrease</b> TNF-α. <b>Decreased production of IFN-γ</b>: IFN-γ suppression contributes to immunosuppression but is not the main anti-inflammatory mechanism of the question. <b>Suppression of mast cells</b>: they reduce mast-cell mediator release, but the key molecular step is inhibition of COX-2 expression.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B27-38.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -3454,7 +3504,8 @@
     "MATCHING TYPE: Match the drug with the related drug class. Mifepristone",
     "Which drug class does mifepristone belong to?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the related drug class. Mifepristone"
  },
  "B27-50": {
   "rx": "<p class=\"rx-star\">★ <b>Mineralocorticoid receptor antagonist</b> — Nonselective MR antagonist (also blocks androgen receptors → gynecomastia).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Glucocorticoid receptor antagonist</b> matches “Mifepristone”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>Class</th><th>Use</th></tr></thead><tbody><tr><td><b>Spironolactone, eplerenone, finerenone</b></td><td><b>Mineralocorticoid receptor antagonist</b></td><td>Primary aldosteronism, HF, resistant HTN</td></tr><tr><td><b>Mifepristone (RU-486)</b></td><td><b>Glucocorticoid (and progesterone) receptor antagonist</b></td><td>Cushing syndrome (hyperglycemia), abortion</td></tr><tr><td><b>Ketoconazole, metyrapone, etomidate, aminoglutethimide, mitotane</b></td><td><b>Synthesis inhibitors</b></td><td>Cushing syndrome; metyrapone for ACTH-reserve testing</td></tr></tbody></table></div>",
@@ -3482,7 +3533,8 @@
     "MATCHING TYPE: Match the drug with the related drug class. Spironolactone",
     "Which drug class does spironolactone belong to?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the related drug class. Spironolactone"
  },
  "B27-53": {
   "rx": "<div class=\"rx-warn\">⚠ The source key listed “Alternate day dosing”. Alternate-day dosing lessens HPA suppression during maintenance in selected conditions, but it is not how steroids are discontinued; gradual tapering is.</div><p class=\"rx-star\">★ <b>Gradually taper the dose</b> — After prolonged therapy the <b>HPA axis is suppressed</b>; abrupt withdrawal risks <b>acute adrenal insufficiency</b> and disease flare.</p><ul><li>The dose is reduced stepwise (e.g., 20 → 18 → 15 → 10 → 5 mg) until off, allowing ACTH and cortisol production to recover.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Administer steroids until the patient feels better</b> and <b>Just give the last dose</b>: abrupt cessation → adrenal crisis. <b>Alternate day dosing</b>: a maintenance regimen, not a withdrawal method.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B27-53.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -3645,7 +3697,8 @@
     "MATCHING TYPE: Intermediate-acting steroid",
     "Which of the following is an intermediate-acting steroid?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Intermediate-acting steroid"
  },
  "B25-42": {
   "rx": "<div class=\"rx-warn\">⚠ The source key listed “Short-to medium-acting steroid”. Prednisone is <b>intermediate-acting</b> (12–36 h), like prednisolone and methylprednisolone.</div><p class=\"rx-star\">★ <b>Long-acting steroid</b> — <b>Dexamethasone</b> is a <b>long-acting</b> glucocorticoid (biologic half-life <b>36–72 h</b>), like betamethasone.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Short-to medium-acting steroid</b> matches “Cortisone”. <b>Intermediate-acting steroid</b> matches “Prednisone”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>Anti-inflammatory</th><th>Salt-retaining</th><th>Equiv. dose (mg)</th><th>Duration</th></tr></thead><tbody><tr><td><b>Hydrocortisone (cortisol)</b></td><td>1</td><td>1</td><td>20</td><td>Short (8–12 h)</td></tr><tr><td><b>Prednisone</b></td><td>4</td><td>0.3</td><td>5</td><td>Intermediate (12–36 h)</td></tr><tr><td><b>Prednisolone</b></td><td>5</td><td>0.3</td><td>5</td><td>Intermediate</td></tr><tr><td><b>Methylprednisolone</b></td><td>5</td><td>0.25</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Triamcinolone</b></td><td>5</td><td>0</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Betamethasone</b></td><td>25–40</td><td>0</td><td>0.6</td><td>Long (36–72 h)</td></tr><tr><td><b>Dexamethasone</b></td><td>30</td><td>0</td><td>0.75</td><td>Long (36–72 h)</td></tr><tr><td><b>Fludrocortisone</b></td><td>10</td><td><b>250</b></td><td>2</td><td>Mineralocorticoid</td></tr></tbody></table></div>",
@@ -3689,7 +3742,8 @@
     "MATCHING TYPE: Dexamethasone",
     "How is dexamethasone classified by its duration of action?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Dexamethasone"
  },
  "B28-33": {
   "rx": "<p class=\"rx-star\">★ <b>1 &gt; 2</b> — Prednisone has a <b>Δ1,2 double bond</b> in ring A → <b>slower metabolism</b> → longer biologic half-life (intermediate-acting, 12–36 h) than hydrocortisone (short-acting, 8–12 h).</p><ul><li>The Δ1,2 bond also raises glucocorticoid activity (×4) and lowers mineralocorticoid activity.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>1 &lt; 2</b> would make Hydrocortisone greater; <b>1 = 2</b> would make the two equal; <b>Relationship cannot be determined</b> does not apply, since both are measured on the same property, which the reason above rules out.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>Anti-inflammatory</th><th>Salt-retaining</th><th>Equiv. dose (mg)</th><th>Duration</th></tr></thead><tbody><tr><td><b>Hydrocortisone (cortisol)</b></td><td>1</td><td>1</td><td>20</td><td>Short (8–12 h)</td></tr><tr><td><b>Prednisone</b></td><td>4</td><td>0.3</td><td>5</td><td>Intermediate (12– 36 h)</td></tr><tr><td><b>Prednisolone</b></td><td>5</td><td>0.3</td><td>5</td><td>Intermediate</td></tr><tr><td><b>Methylprednisolone</b></td><td>5</td><td>0.25</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Triamcinolone</b></td><td>5</td><td>0</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Betamethasone</b></td><td>25–40</td><td>0</td><td>0.6</td><td>Long (36–72 h)</td></tr><tr><td><b>Dexamethasone</b></td><td>30</td><td>0</td><td>0.75</td><td>Long (36–72 h)</td></tr><tr><td><b>Fludrocortisone</b></td><td>10</td><td><b>250</b></td><td>2</td><td>Mineralocorticoid</td></tr></tbody></table></div><div class=\"rx-tbl\"><table><thead><tr><th>Structural modification</th><th>Effect</th><th>Example</th></tr></thead><tbody><tr><td><b>Δ1,2 double bond (A ring)</b></td><td>↑ glucocorticoid, ↓ mineralocorticoid; slower metabolism → longer t½</td><td>Prednisone, prednisolone</td></tr><tr><td><b>9α-fluorination</b></td><td><b>Marked ↑ mineralocorticoid</b> (and ↑ glucocorticoid)</td><td>Fludrocortisone</td></tr><tr><td><b>16α-methyl / 16α-OH</b></td><td>↓ mineralocorticoid, keeps glucocorticoid</td><td>Dexamethasone, betamethasone / triamcinolone</td></tr><tr><td><b>6α-methyl</b></td><td>↑ glucocorticoid, slight ↓ mineralocorticoid</td><td>Methylprednisolone</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Prednisone is a prodrug activated in the liver to prednisolone — prefer prednisolone in severe liver disease. ★ Dexamethasone: most potent, long-acting, negligible mineralocorticoid activity. Potency ≠ safety; dose equivalence ≠ duration equivalence. ★ Hydrocortisone is the replacement drug of choice in adrenal insufficiency precisely because it has both glucocorticoid and mineralocorticoid activity.</i></p>",
@@ -3954,7 +4008,8 @@
     "MATCHING TYPE: Steroid equivalence. 16 mg of methylprednisolone",
     "Which steroid dose is equivalent to 16 mg of methylprednisolone?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Steroid equivalence. 16 mg of methylprednisolone"
  },
  "B27-36": {
   "rx": "<p class=\"rx-star\">★ <b>50 mg prednisolone</b> — 200 ÷ 20 = 10 units × 5 mg prednisolone = <b>50 mg prednisolone</b> (equivalent doses: hydrocortisone 20 · prednisone/prednisolone 5 · methylprednisolone 4 · dexamethasone 0.75).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>30 mg prednisone</b> matches “4.5 mg of dexamethasone”. <b>80 mg of hydrocortisone</b> matches “16 mg of methylprednisolone”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>Anti-inflammatory</th><th>Salt-retaining</th><th>Equiv. dose (mg)</th><th>Duration</th></tr></thead><tbody><tr><td><b>Hydrocortisone (cortisol)</b></td><td>1</td><td>1</td><td>20</td><td>Short (8–12 h)</td></tr><tr><td><b>Prednisone</b></td><td>4</td><td>0.3</td><td>5</td><td>Intermediate (12–36 h)</td></tr><tr><td><b>Prednisolone</b></td><td>5</td><td>0.3</td><td>5</td><td>Intermediate</td></tr><tr><td><b>Methylprednisolone</b></td><td>5</td><td>0.25</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Triamcinolone</b></td><td>5</td><td>0</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Betamethasone</b></td><td>25–40</td><td>0</td><td>0.6</td><td>Long (36–72 h)</td></tr><tr><td><b>Dexamethasone</b></td><td>30</td><td>0</td><td>0.75</td><td>Long (36–72 h)</td></tr><tr><td><b>Fludrocortisone</b></td><td>10</td><td><b>250</b></td><td>2</td><td>Mineralocorticoid</td></tr></tbody></table></div>",
@@ -3993,7 +4048,8 @@
     "MATCHING TYPE: Steroid equivalence. 200 mg of hydrocortisone",
     "Which steroid dose is equivalent to 200 mg of hydrocortisone?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Steroid equivalence. 200 mg of hydrocortisone"
  },
  "B27-39": {
   "rx": "<p class=\"rx-star\">★ <b>Dexamethasone</b> — <b>Dexamethasone</b> crosses the placenta because it is <b>not inactivated by placental 11β-HSD2</b> and has low protein binding → suppresses fetal ACTH → ↓ fetal adrenal androgen excess → prevents virilization of a female fetus with 21-hydroxylase deficiency (started before 9 weeks).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Prednisone</b> and <b>Prednisolone</b>: inactivated by placental 11β-HSD2 → little fetal effect (preferred when the <b>mother</b> needs treatment). <b>Triamcinolone</b>: intermediate-acting; not the agent used for fetal suppression.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B27-39.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th colspan=\"2\">Maternal dexamethasone</th></tr></thead><tbody><tr><td><b>↓ adrenal androgens</b></td><td><b>Prevents female virilization</b></td></tr></tbody></table></div>",
@@ -4096,7 +4152,8 @@
     "MATCHING TYPE: Match the topical steroid with its potency. Desonide",
     "What is the potency of the topical steroid desonide?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the topical steroid with its potency. Desonide"
  },
  "B27-45": {
   "rx": "<p class=\"rx-star\">★ <b>Super high</b> — Clobetasol propionate 0.05% = super-high potency (class I).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Low</b> matches “Desonide”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Potency class</th><th>Examples</th></tr></thead><tbody><tr><td><b>Super-high (I)</b></td><td><b>Clobetasol propionate 0.05%</b>, betamethasone dipropionate (augmented) 0.05%, halobetasol</td></tr><tr><td><b>High (II–III)</b></td><td>Fluocinonide 0.05%, betamethasone dipropionate, <b>triamcinolone 0.5%</b></td></tr><tr><td><b>Medium (IV– V)</b></td><td><b>Triamcinolone acetonide 0.1%</b>, mometasone furoate 0.1%, fluocinolone 0.025%</td></tr><tr><td><b>Low (VI–VII)</b></td><td><b>Desonide 0.05%</b>, <b>hydrocortisone 1%</b>, fluocinolone 0.01%</td></tr></tbody></table></div>",
@@ -4125,7 +4182,8 @@
     "MATCHING TYPE: Match the topical steroid with its potency. Clobetasol",
     "What is the potency of the topical steroid clobetasol?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the topical steroid with its potency. Clobetasol"
  },
  "B27-46": {
   "rx": "<p class=\"rx-star\">★ <b>Low</b> — Hydrocortisone 1% = low potency (class VII); safest for face and infants.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Super high</b> matches “Clobetasol”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Potency class</th><th>Examples</th></tr></thead><tbody><tr><td><b>Super-high (I)</b></td><td><b>Clobetasol propionate 0.05%</b>, betamethasone dipropionate (augmented) 0.05%, halobetasol</td></tr><tr><td><b>High (II–III)</b></td><td>Fluocinonide 0.05%, betamethasone dipropionate, <b>triamcinolone 0.5%</b></td></tr><tr><td><b>Medium (IV– V)</b></td><td><b>Triamcinolone acetonide 0.1%</b>, mometasone furoate 0.1%, fluocinolone 0.025%</td></tr><tr><td><b>Low (VI–VII)</b></td><td><b>Desonide 0.05%</b>, <b>hydrocortisone 1%</b>, fluocinolone 0.01%</td></tr></tbody></table></div>",
@@ -4154,7 +4212,8 @@
     "MATCHING TYPE: Match the topical steroid with its potency. Hydrocortisone",
     "What is the potency of the topical steroid hydrocortisone?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the topical steroid with its potency. Hydrocortisone"
  },
  "B27-47": {
   "rx": "<p class=\"rx-star\">★ <b>Mineralocorticoid receptor antagonist</b> — Selective MR antagonist (fewer antiandrogenic effects than spironolactone).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Glucocorticoid receptor antagonist</b> matches “Mifepristone”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>Class</th><th>Use</th></tr></thead><tbody><tr><td><b>Spironolactone, eplerenone, finerenone</b></td><td><b>Mineralocorticoid receptor antagonist</b></td><td>Primary aldosteronism, HF, resistant HTN</td></tr><tr><td><b>Mifepristone (RU-486)</b></td><td><b>Glucocorticoid (and progesterone) receptor antagonist</b></td><td>Cushing syndrome (hyperglycemia), abortion</td></tr><tr><td><b>Ketoconazole, metyrapone, etomidate, aminoglutethimide, mitotane</b></td><td><b>Synthesis inhibitors</b></td><td>Cushing syndrome; metyrapone for ACTH-reserve testing</td></tr></tbody></table></div>",
@@ -4181,7 +4240,8 @@
     "MATCHING TYPE: Match the drug with the related drug class. Eplerenone",
     "Which drug class does eplerenone belong to?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the related drug class. Eplerenone"
  },
  "B27-51": {
   "rx": "<p class=\"rx-star\">★ <b>Hydrocortisone and fludrocortisone</b> — Hyperpigmentation (↑ ACTH/POMC) + hypotension + very low cortisol = <b>primary adrenal insufficiency (Addison disease)</b> → both glucocorticoid and mineralocorticoid are lost → replace with <b>hydrocortisone</b> (15–25 mg/day in divided doses, larger dose in the morning) <b>plus fludrocortisone</b> (0.05–0.2 mg/day).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Prednisone and dexamethasone</b> and <b>Dexamethasone alone</b>: no mineralocorticoid coverage (dexamethasone has none). <b>Fludrocortisone alone</b>: leaves glucocorticoid deficiency untreated.</p><p class=\"rx-pearl\"><i>Secondary (pituitary) insufficiency: no hyperpigmentation and aldosterone is preserved → glucocorticoid alone.</i></p>",
@@ -4277,7 +4337,8 @@
     "MATCHING TYPE: Has potent salt-retaining property",
     "Which steroid has a potent salt-retaining property?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Has potent salt-retaining property"
  },
  "B26-28": {
   "rx": "<p class=\"rx-star\">★ <b>Glaucoma</b> — Chronic glucocorticoids ↑ outflow resistance of aqueous humor → <b>↑ intraocular pressure / glaucoma</b>; systemic use also causes <b>posterior subcapsular cataracts</b>.</p><p class=\"rx-why\"><b>Why not the others: Allergic conjunctivitis</b> is treated, not caused, by steroids. <b>Retinal detachment</b> and <b>Error of refraction</b> are not steroid adverse effects.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B26-28.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -4635,7 +4696,8 @@
     "MATCHING TYPE: Cortisone",
     "How is cortisone classified by its duration of action?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Cortisone"
  },
  "B25-43": {
   "rx": "<div class=\"rx-warn\">⚠ The source key listed “Short-to medium-acting steroid”. Prednisone is <b>intermediate-acting</b> (12–36 h), like prednisolone and methylprednisolone.</div><p class=\"rx-star\">★ <b>Intermediate-acting steroid</b> — <b>Prednisone</b> is <b>intermediate-acting</b> (biologic half-life <b>12–36 h</b>), like prednisolone and methylprednisolone.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Short-to medium-acting steroid</b> matches “Cortisone”. <b>Long-acting steroid</b> matches “Dexamethasone”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>Anti-inflammatory</th><th>Salt-retaining</th><th>Equiv. dose (mg)</th><th>Duration</th></tr></thead><tbody><tr><td><b>Hydrocortisone (cortisol)</b></td><td>1</td><td>1</td><td>20</td><td>Short (8–12 h)</td></tr><tr><td><b>Prednisone</b></td><td>4</td><td>0.3</td><td>5</td><td>Intermediate (12–36 h)</td></tr><tr><td><b>Prednisolone</b></td><td>5</td><td>0.3</td><td>5</td><td>Intermediate</td></tr><tr><td><b>Methylprednisolone</b></td><td>5</td><td>0.25</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Triamcinolone</b></td><td>5</td><td>0</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Betamethasone</b></td><td>25–40</td><td>0</td><td>0.6</td><td>Long (36–72 h)</td></tr><tr><td><b>Dexamethasone</b></td><td>30</td><td>0</td><td>0.75</td><td>Long (36–72 h)</td></tr><tr><td><b>Fludrocortisone</b></td><td>10</td><td><b>250</b></td><td>2</td><td>Mineralocorticoid</td></tr></tbody></table></div>",
@@ -4676,7 +4738,8 @@
     "MATCHING TYPE: Prednisone",
     "How is prednisone classified by its duration of action?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Prednisone"
  },
  "B25-45": {
   "rx": "<p class=\"rx-star\">★ <b>Spironolactone</b> — <b>Spironolactone</b> blocks <b>androgen receptors</b> as well as aldosterone receptors → <b>gynecomastia</b> and antiandrogen uses (hirsutism).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Aminoglutethimide</b> matches “Blocks conversion of cholesterol to pregnenolone”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Adrenocortical antagonist</th><th>Mechanism</th><th>Notes</th></tr></thead><tbody><tr><td><b>Etomidate</b></td><td>Inhibits 11β-hydroxylase</td><td><b>Parenteral</b> (IV) → severe Cushing's when oral therapy impossible</td></tr><tr><td><b>Ketoconazole</b></td><td>Inhibits P450scc, 17α-hydroxylase, 11β-hydroxylase</td><td><b>Hepatotoxicity</b>, gynecomastia, ↓ libido; QT interactions</td></tr><tr><td><b>Metyrapone</b></td><td>11β-hydroxylase inhibitor</td><td>ACTH-reserve testing; Cushing's</td></tr><tr><td><b>Aminoglutethimide</b></td><td>Blocks cholesterol → pregnenolone (P450scc) and <b>aromatase</b></td><td>Formerly for <b>postmenopausal breast cancer</b> (medical adrenalectomy)</td></tr><tr><td><b>Mitotane</b></td><td>Adrenolytic (adrenal cortex destruction)</td><td>Adrenocortical carcinoma</td></tr><tr><td><b>Mifepristone (RU-486)</b></td><td>GR (and PR) antagonist: stabilizes the hsp90–receptor complex</td><td>Cushing syndrome; abortion</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Spironolactone also blocks androgen receptors → gynecomastia; ketoconazole and aminoglutethimide block steroid synthesis.</i></p>",
@@ -4716,7 +4779,8 @@
     "MATCHING TYPE: Androgen antagonist",
     "Which of the following drugs is an androgen antagonist?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Androgen antagonist"
  },
  "B25-46": {
   "rx": "<p class=\"rx-star\">★ <b>Aminoglutethimide</b> — <b>Aminoglutethimide</b> blocks <b>cholesterol side-chain cleavage</b> (P450scc, desmolase) → no <b>pregnenolone</b> → ↓ all adrenal steroids.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Spironolactone</b> matches “Androgen antagonist”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Adrenocortical antagonist</th><th>Mechanism</th><th>Notes</th></tr></thead><tbody><tr><td><b>Etomidate</b></td><td>Inhibits 11β-hydroxylase</td><td><b>Parenteral</b> (IV) → severe Cushing's when oral therapy impossible</td></tr><tr><td><b>Ketoconazole</b></td><td>Inhibits P450scc, 17α-hydroxylase, 11β-hydroxylase</td><td><b>Hepatotoxicity</b>, gynecomastia, ↓ libido; QT interactions</td></tr><tr><td><b>Metyrapone</b></td><td>11β-hydroxylase inhibitor</td><td>ACTH-reserve testing; Cushing's</td></tr><tr><td><b>Aminoglutethimide</b></td><td>Blocks cholesterol → pregnenolone (P450scc) and <b>aromatase</b></td><td>Formerly for <b>postmenopausal breast cancer</b> (medical adrenalectomy)</td></tr><tr><td><b>Mitotane</b></td><td>Adrenolytic (adrenal cortex destruction)</td><td>Adrenocortical carcinoma</td></tr><tr><td><b>Mifepristone (RU-486)</b></td><td>GR (and PR) antagonist: stabilizes the hsp90–receptor complex</td><td>Cushing syndrome; abortion</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Spironolactone also blocks androgen receptors → gynecomastia; ketoconazole and aminoglutethimide block steroid synthesis.</i></p>",
@@ -4755,7 +4819,8 @@
     "MATCHING TYPE: Blocks conversion of cholesterol to pregnenolone",
     "Which drug blocks the conversion of cholesterol to pregnenolone?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Blocks conversion of cholesterol to pregnenolone"
  },
  "B24-28": {
   "rx": "<p class=\"rx-star\">★ <b>Slit lamp examination of the eye</b> — Chronic steroids cause <b>posterior subcapsular cataract</b> and <b>glaucoma</b> → baseline and periodic slit-lamp/eye examination.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Renal ultrasound</b>, <b>CBC with platelet</b> and <b>Liver function tests</b>: not specific baselines for steroid therapy (glucose, BP, bone density and eyes are).</p>",
@@ -5172,7 +5237,8 @@
     "MATCHING TYPE: A patient with rheumatoid arthritis is on different DMARDs. To prevent drug toxicity appropriate monitoring is required. Match each DMARD with the most important monitoring test. Anti-TNF biologics",
     "A patient with rheumatoid arthritis is on different DMARDs and needs appropriate monitoring to prevent drug toxicity. For which DMARD is TB screening before therapy the most important monitoring test?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: A patient with rheumatoid arthritis is on different DMARDs. To prevent drug toxicity appropriate monitoring is required. Match each DMARD with the most important monitoring test. Anti-TNF biologics"
  },
  "B28-41": {
   "rx": "<p class=\"rx-star\">★ <b>Depletes CD20+ B cells</b> — <b>Rituximab</b> = chimeric anti- <b>CD20</b> antibody → B-cell depletion via ADCC, complement-dependent cytotoxicity and apoptosis.</p><ul><li>Used for RA with inadequate anti-TNF response (with methotrexate), plus lymphomas and vasculitis.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Works as an IL-6 ligand blocker</b>: siltuximab (IL-6 ligand) / tocilizumab (IL-6 receptor). <b>Binds the TNF-α</b>: anti- TNF agents. <b>Inhibition of dihydrofolate dehydrogenase</b>: methotrexate inhibits dihydrofolate reductase.</p><div class=\"rx-tbl\"><table><thead><tr><th>DMARD</th><th>MOA</th><th>Key toxicity / monitoring</th></tr></thead><tbody><tr><td><b>Methotrexate</b></td><td>DHFR inhibition; ↑ adenosine (anti-inflammatory)</td><td>Myelosuppression, hepatotoxicity → <b>CBC, LFT, creatinine</b>; give folic acid</td></tr><tr><td><b>Hydroxychloroquine</b></td><td>↓ antigen processing (lysosomal pH), TLR inhibition</td><td><b>Retinal toxicity → eye exam</b>; safest csDMARD (pregnancy OK)</td></tr><tr><td><b>Sulfasalazine</b></td><td>5-ASA + sulfapyridine; ↓ cytokines</td><td>GI upset, myelosuppression; CBC/LFT</td></tr><tr><td><b>Leflunomide</b></td><td>Dihydroorotate dehydrogenase inhibition (pyrimidine synthesis)</td><td>Hepatotoxic, teratogenic (cholestyramine washout)</td></tr><tr><td><b>Cyclosporine / tacrolimus</b></td><td><b>Calcineurin inhibitors</b> → ↓ NFAT → ↓ IL-2</td><td>Nephrotoxicity, HTN</td></tr><tr><td><b>Tofacitinib, baricitinib</b></td><td>JAK/STAT inhibition</td><td>Infection, zoster, VTE</td></tr><tr><td><b>Anti-TNF (infliximab, adalimumab, etanercept, golimumab, certolizumab)</b></td><td>Bind TNF-α</td><td><b>TB screening (PPD/IGRA) before start</b>, hepatitis B</td></tr><tr><td><b>Tocilizumab / sarilumab</b></td><td><b>IL-6 receptor</b> blockade</td><td>Infection, ↑ lipids, LFT</td></tr><tr><td><b>Rituximab</b></td><td>Anti- <b>CD20</b> → B-cell depletion</td><td>Infusion reactions, HBV reactivation</td></tr><tr><td><b>Abatacept</b></td><td>CTLA4-Ig binds <b>CD80/86</b> → blocks CD28 costimulation</td><td>Infection</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Rituximab: infusion reactions (premedicate), hepatitis B reactivation, PML.</i></p>",
@@ -5433,7 +5499,8 @@
     "MATCHING TYPE: A patient with rheumatoid arthritis is on different DMARDs. To prevent drug toxicity appropriate monitoring is required. Match each DMARD with the most important monitoring test. Eye Examination",
     "A patient with rheumatoid arthritis is on different DMARDs and needs appropriate monitoring to prevent drug toxicity. For which DMARD is eye examination the most important monitoring test?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: A patient with rheumatoid arthritis is on different DMARDs. To prevent drug toxicity appropriate monitoring is required. Match each DMARD with the most important monitoring test. Eye Examination"
  },
  "B28-47": {
   "rx": "<div class=\"rx-warn\">⚠ The recalled stem lists the drug class rather than the test; the pairing is TB screening ↔ anti-TNF biologics.</div><p class=\"rx-star\">★ <b>Methotrexate</b> — <b>Methotrexate</b> (DHFR inhibitor) → <b>bone marrow suppression</b>, hepatotoxicity, mucositis, pneumonitis.</p><ul><li>Monitor <b>CBC, LFTs and creatinine</b> every 4–12 weeks; give folic acid to reduce toxicity; avoid alcohol; teratogenic.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Hydroxychloroquine</b> matches “Eye Examination”. <b>Anti-TNF biologics</b> matches “Anti-TNF biologics”.</p><div class=\"rx-tbl\"><table><thead><tr><th>DMARD</th><th>MOA</th><th>Key toxicity / monitoring</th></tr></thead><tbody><tr><td><b>Methotrexate</b></td><td>DHFR inhibition; ↑ adenosine (anti-inflammatory)</td><td>Myelosuppression, hepatotoxicity → <b>CBC, LFT, creatinine</b>; give folic acid</td></tr><tr><td><b>Hydroxychloroquine</b></td><td>↓ antigen processing (lysosomal pH), TLR inhibition</td><td><b>Retinal toxicity → eye exam</b>; safest csDMARD (pregnancy OK)</td></tr><tr><td><b>Sulfasalazine</b></td><td>5-ASA + sulfapyridine; ↓ cytokines</td><td>GI upset, myelosuppression; CBC/LFT</td></tr><tr><td><b>Leflunomide</b></td><td>Dihydroorotate dehydrogenase inhibition (pyrimidine synthesis)</td><td>Hepatotoxic, teratogenic (cholestyramine washout)</td></tr><tr><td><b>Cyclosporine / tacrolimus</b></td><td><b>Calcineurin inhibitors</b> → ↓ NFAT → ↓ IL-2</td><td>Nephrotoxicity, HTN</td></tr><tr><td><b>Tofacitinib, baricitinib</b></td><td>JAK/STAT inhibition</td><td>Infection, zoster, VTE</td></tr><tr><td><b>Anti-TNF (infliximab, adalimumab, etanercept, golimumab, certolizumab)</b></td><td>Bind TNF-α</td><td><b>TB screening (PPD/IGRA) before start</b>, hepatitis B</td></tr><tr><td><b>Tocilizumab / sarilumab</b></td><td><b>IL-6 receptor</b> blockade</td><td>Infection, ↑ lipids, LFT</td></tr><tr><td><b>Rituximab</b></td><td>Anti- <b>CD20</b> → B-cell depletion</td><td>Infusion reactions, HBV reactivation</td></tr><tr><td><b>Abatacept</b></td><td>CTLA4-Ig binds <b>CD80/86</b> → blocks CD28 costimulation</td><td>Infection</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Other anti-TNF risks: serious infections, demyelination, worsening HF, lupus-like syndrome, lymphoma.</i></p>",
@@ -5503,7 +5570,8 @@
     "MATCHING TYPE: A patient with rheumatoid arthritis is on different DMARDs. To prevent drug toxicity appropriate monitoring is required. Match each DMARD with the most important monitoring test. CBC Monitoring",
     "A patient with rheumatoid arthritis is on different DMARDs and needs appropriate monitoring to prevent drug toxicity. For which DMARD is CBC monitoring the most important monitoring test?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: A patient with rheumatoid arthritis is on different DMARDs. To prevent drug toxicity appropriate monitoring is required. Match each DMARD with the most important monitoring test. CBC Monitoring"
  },
  "B27-55": {
   "rx": "<p class=\"rx-star\">★ <b>Specifically target immune system components</b> — Biologic DMARDs are engineered proteins (monoclonal antibodies, receptor fusion proteins) aimed at <b>a single defined immune target</b>: a cytokine (TNF-α, IL-6, IL-1), a co-stimulatory signal (CD80/86) or a cell (CD20 B cells).</p><ul><li>Conventional DMARDs act broadly on immune-cell metabolism.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Can be taken orally rather than by injection</b>: biologics are <b>injected</b> (SC/IV); the oral targeted agents are JAK inhibitors. <b>Have lower risks of infection</b>: infection risk is <b>higher</b> (TB, HBV, opportunistic). <b>Act faster than traditional DMARDs</b>: many act relatively quickly, but specificity is the defining difference.</p><div class=\"rx-tbl\"><table><thead><tr><th>Biologic DMARD</th><th>Target</th><th>Key precaution</th></tr></thead><tbody><tr><td><b>Adalimumab, infliximab, etanercept, golimumab, certolizumab</b></td><td>TNF-α</td><td><b>Screen for latent TB and HBV</b>; avoid in CHF (NYHA III–IV), demyelinating disease</td></tr><tr><td><b>Tocilizumab, sarilumab</b></td><td>IL-6 receptor</td><td>Infection, ↑ ALT/AST, <b>↑ cholesterol/TG/LDL</b>, GI perforation</td></tr><tr><td><b>Anakinra</b></td><td>IL-1 receptor antagonist</td><td>Daily injection; neutropenia; less effective in RA than TNF inhibitors</td></tr><tr><td><b>Abatacept</b></td><td>CD80/86 (blocks CD28 co-stimulation)</td><td>Infection</td></tr><tr><td><b>Rituximab</b></td><td>CD20 (B cells)</td><td>Infusion reactions, <b>HBV reactivation</b>, PML</td></tr></tbody></table></div>",
@@ -5805,7 +5873,8 @@
     "MATCHING TYPE: Match the biologic DMARD with its mechanism. Blocks TNF-α",
     "Which biologic DMARD blocks TNF-α?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the biologic DMARD with its mechanism. Blocks TNF-α"
  },
  "B24-46": {
   "rx": "<p class=\"rx-star\">★ <b>Hydroxychloroquine</b> — <b>Hydroxychloroquine</b> accumulates in lysosomes → ↓ antigen processing/MHC-II presentation and TLR signaling → suppresses <b>T-lymphocyte</b> responses.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Methotrexate</b>: DHFR/AICAR transformylase; broad antiproliferative. <b>Rituximab</b>: depletes B cells (CD20). <b>Etanercept</b>: neutralizes TNF-α.</p><div class=\"rx-tbl\"><table><thead><tr><th>DMARD</th><th>MOA</th><th>Key toxicity / monitoring</th></tr></thead><tbody><tr><td><b>Methotrexate</b></td><td>DHFR inhibition; ↑ adenosine (anti-inflammatory)</td><td>Myelosuppression, hepatotoxicity → <b>CBC, LFT, creatinine</b>; give folic acid</td></tr><tr><td><b>Hydroxychloroquine</b></td><td>↓ antigen processing (lysosomal pH), TLR inhibition</td><td><b>Retinal toxicity → eye exam</b>; safest csDMARD (pregnancy OK)</td></tr><tr><td><b>Sulfasalazine</b></td><td>5-ASA + sulfapyridine; ↓ cytokines</td><td>GI upset, myelosuppression; CBC/LFT</td></tr><tr><td><b>Leflunomide</b></td><td>Dihydroorotate dehydrogenase inhibition (pyrimidine synthesis)</td><td>Hepatotoxic, teratogenic (cholestyramine washout)</td></tr><tr><td><b>Cyclosporine / tacrolimus</b></td><td><b>Calcineurin inhibitors</b> → ↓ NFAT → ↓ IL-2</td><td>Nephrotoxicity, HTN</td></tr><tr><td><b>Tofacitinib, baricitinib</b></td><td>JAK/STAT inhibition</td><td>Infection, zoster, VTE</td></tr><tr><td><b>Anti-TNF (infliximab, adalimumab, etanercept, golimumab, certolizumab)</b></td><td>Bind TNF-α</td><td><b>TB screening (PPD/IGRA) before start</b>, hepatitis B</td></tr><tr><td><b>Tocilizumab / sarilumab</b></td><td><b>IL-6 receptor</b> blockade</td><td>Infection, ↑ lipids, LFT</td></tr><tr><td><b>Rituximab</b></td><td>Anti- <b>CD20</b> → B-cell depletion</td><td>Infusion reactions, HBV reactivation</td></tr><tr><td><b>Abatacept</b></td><td>CTLA4-Ig binds <b>CD80/86</b> → blocks CD28 costimulation</td><td>Infection</td></tr></tbody></table></div>",
@@ -6068,7 +6137,8 @@
     "MATCHING TYPE: Match the drug most likely responsible for the adverse drug reaction. Patient with an acute gout attack complained of nausea, vomiting, and diarrhea",
     "A patient with an acute gout attack complained of nausea, vomiting, and diarrhea. Which drug is most likely responsible for this adverse drug reaction?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug most likely responsible for the adverse drug reaction. Patient with an acute gout attack complained of nausea, vomiting, and diarrhea"
  },
  "B28-50": {
   "rx": "<p class=\"rx-star\">★ <b>Converts uric acid to soluble allantoin</b> — <b>Pegloticase</b> = recombinant mammalian <b>urate oxidase (uricase)</b> conjugated to methoxy-PEG (longer half-life, less immunogenic).</p><ul><li>Humans lack uricase; the drug converts uric acid → <b>allantoin</b>, which is highly soluble and readily excreted.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Inhibition of the production of uric acid</b>: XO inhibitors. <b>Inhibits urate crystal phagocytosis</b>: colchicine (↓ neutrophil migration/phagocytosis). <b>Increases the elimination of uric acid via urine formation</b>: uricosurics.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>MOA</th><th>Pearl</th></tr></thead><tbody><tr><td><b>Colchicine</b></td><td>Binds tubulin → ↓ neutrophil migration</td><td>Acute flare &amp; prophylaxis; diarrhea</td></tr><tr><td><b>Allopurinol</b></td><td><b>Purine analog</b> (of hypoxanthine); XO inhibitor (active metabolite alloxanthine)</td><td>Rash → stop; <b>SJS/TEN</b>, hypersensitivity (HLA-B*58:01); may precipitate flare</td></tr><tr><td><b>Febuxostat</b></td><td><b>Non-purine selective</b> XO inhibitor</td><td>Alternative if allopurinol intolerant; CV death warning</td></tr><tr><td><b>Probenecid / lesinurad</b></td><td>Uricosuric (URAT1 inhibition)</td><td>Avoid in urate stones, CKD</td></tr><tr><td><b>Pegloticase</b></td><td>Recombinant <b>uricase</b> (PEGylated) → uric acid → <b>allantoin</b></td><td>Refractory chronic gout; anaphylaxis, G6PD hemolysis</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Pegloticase: IV q2 weeks for refractory chronic gout; infusion reactions/anaphylaxis; check G6PD (hemolysis, methemoglobinemia).</i></p>",
@@ -6188,7 +6258,8 @@
     "MATCHING TYPE: Match the drug most likely responsible for the adverse drug reaction. Patient with hyperuricemia developed uric acid stones",
     "A patient with hyperuricemia developed uric acid stones. Which drug is most likely responsible for this adverse drug reaction?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug most likely responsible for the adverse drug reaction. Patient with hyperuricemia developed uric acid stones"
  },
  "B28-49": {
   "rx": "<p class=\"rx-star\">★ <b>Non-purine selective inhibition of xanthine oxidase</b> — <b>Febuxostat</b> is a <b>non-purine</b>, potent, <b>selective xanthine oxidase inhibitor</b> → ↓ hypoxanthine → xanthine → uric acid.</p><ul><li>It is used when allopurinol is not tolerated.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Inhibition of uric acid secretion</b>: no ULT inhibits urate secretion — uricosurics (probenecid) block REabsorption. <b>Conversion to allantoin</b>: pegloticase (uricase). <b>Purine analog of hypoxanthine</b>: describes allopurinol (purine analog of hypoxanthine).</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-49.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>MOA</th><th>Pearl</th></tr></thead><tbody><tr><td><b>Colchicine</b></td><td>Binds tubulin → ↓ neutrophil migration</td><td>Acute flare &amp; prophylaxis; diarrhea</td></tr><tr><td><b>Allopurinol</b></td><td><b>Purine analog</b> (of hypoxanthine); XO inhibitor (active metabolite alloxanthine)</td><td>Rash → stop; <b>SJS/TEN</b>, hypersensitivity (HLA-B*58:01); may precipitate flare</td></tr><tr><td><b>Febuxostat</b></td><td><b>Non-purine selective</b> XO inhibitor</td><td>Alternative if allopurinol intolerant; CV death warning</td></tr><tr><td><b>Probenecid / lesinurad</b></td><td>Uricosuric (URAT1 inhibition)</td><td>Avoid in urate stones, CKD</td></tr><tr><td><b>Pegloticase</b></td><td>Recombinant <b>uricase</b> (PEGylated) → uric acid → <b>allantoin</b></td><td>Refractory chronic gout; anaphylaxis, G6PD hemolysis</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Febuxostat: boxed warning for ↑ CV death vs allopurinol; ↑ LFTs; flare at initiation → colchicine prophylaxis.</i></p>",
@@ -9135,7 +9206,8 @@
     "MATCHING TYPE: Match the drug– receptor pair with the type of action. Valsartan – AT1 receptor",
     "What type of action does valsartan have at the AT1 receptor?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug– receptor pair with the type of action. Valsartan – AT1 receptor"
  },
  "B27-108": {
   "rx": "<p class=\"rx-star\">★ <b>Amlodipine</b> — <b>Amlodipine</b> (DHP CCB): precapillary arteriolar dilation without venodilation → ↑ capillary hydrostatic pressure → <b>ankle edema</b> (not fluid retention).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Metoprolol</b> matches “55 year old clerk complains of fatigue after 2 blocks of walk”. <b>Indapamide</b> matches “48 year old female complains of weakness and thirst”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Hallmark adverse effect</th></tr></thead><tbody><tr><td><b>Methyldopa</b></td><td>Sedation; long-term <b>mental lassitude, impaired concentration</b>; Coombs+ hemolytic anemia</td></tr><tr><td><b>Clonidine</b></td><td><b>Dry mouth, sedation</b>; rebound hypertension on abrupt withdrawal</td></tr><tr><td><b>Hydralazine</b></td><td>Headache, reflex tachycardia; <b>drug-induced lupus</b> (&gt;400 mg/d, slow acetylators)</td></tr><tr><td><b>Minoxidil</b></td><td><b>Hypertrichosis</b>, fluid retention, pericardial effusion</td></tr><tr><td><b>Nitroprusside</b></td><td><b>Cyanide</b> (and thiocyanate) toxicity → metabolic acidosis; antidote: sodium thiosulfate, hydroxocobalamin</td></tr><tr><td><b>α1 blockers (prazosin)</b></td><td>First-dose orthostatic hypotension</td></tr><tr><td><b>ACEI</b></td><td>Dry cough, angioedema, hyperkalemia; teratogenic</td></tr><tr><td><b>CCB</b></td><td>DHP: edema, flushing, headache · Verapamil: constipation, AV block, HF</td></tr></tbody></table></div>",
@@ -9182,7 +9254,8 @@
     "MATCHING TYPE: The following hypertensive patients return to your clinic with complaints. Which drug could they have been given? Match the case with the drug. 70 year old male with edema",
     "A 70-year-old hypertensive male returns to your clinic with edema. Which drug could he have been given?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: The following hypertensive patients return to your clinic with complaints. Which drug could they have been given? Match the case with the drug. 70 year old male with edema"
  },
  "B28-82": {
   "rx": "<p class=\"rx-star\">★ <b>Hydralazine</b> — <b>Hydralazine</b> at doses <b>&gt;400 mg/day</b>, especially in <b>slow acetylators</b>, causes a reversible <b>drug-induced lupus</b> (arthralgia, myalgia, rash, fever; anti-histone antibodies; usually no renal involvement).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Minoxidil</b>: hypertrichosis, fluid retention. <b>Clonidine</b>: dry mouth, sedation, rebound HTN. <b>Hydrochlorothiazide</b>: hypokalemia, hyperglycemia, hyperuricemia.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Hallmark adverse effect</th></tr></thead><tbody><tr><td><b>Methyldopa</b></td><td>Sedation; long-term <b>mental lassitude, impaired concentration</b>; Coombs+ hemolytic anemia</td></tr><tr><td><b>Clonidine</b></td><td><b>Dry mouth, sedation</b>; rebound hypertension on abrupt withdrawal</td></tr><tr><td><b>Hydralazine</b></td><td>Headache, reflex tachycardia; <b>drug-induced lupus</b> (&gt;400 mg/d, slow acetylators)</td></tr><tr><td><b>Minoxidil</b></td><td><b>Hypertrichosis</b>, fluid retention, pericardial effusion</td></tr><tr><td><b>Nitroprusside</b></td><td><b>Cyanide</b> (and thiocyanate) toxicity → metabolic acidosis; antidote: sodium thiosulfate, hydroxocobalamin</td></tr><tr><td><b>α1 blockers (prazosin)</b></td><td>First-dose orthostatic hypotension</td></tr><tr><td><b>ACEI</b></td><td>Dry cough, angioedema, hyperkalemia; teratogenic</td></tr><tr><td><b>CCB</b></td><td>DHP: edema, flushing, headache · Verapamil: constipation, AV block, HF</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Drug-induced lupus: hydralazine, procainamide, isoniazid, methyldopa, quinidine.</i></p>",
@@ -9282,7 +9355,8 @@
     "MATCHING TYPE: Match the drug with its receptor affinity. Atenolol",
     "What is the receptor affinity of atenolol?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its receptor affinity. Atenolol"
  },
  "B27-113": {
   "rx": "<p class=\"rx-star\">★ <b>IV nitroprusside</b> — <b>Nitroprusside</b>: rapid onset (~30 s), very short acting and <b>titratable</b> → precise MAP reduction; NO → cGMP → arterial and venous dilation.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>IV esmolol</b> matches “50-year-old male, BP of 180/110, intraoperatively, PR 102/min”. <b>IV nitroglycerine</b> matches “60-year-old male, BP 150/100, 78/min, with substernal chest pain, NSTEMI ECG”. <b>IV hydralazine</b> matches “30-year-old, pregnant with BP of 220/100, PR 80/min”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Parenteral agent</th><th>Best setting</th></tr></thead><tbody><tr><td><b>Nitroprusside</b></td><td colspan=\"2\">Most emergencies (titratable, seconds onset); aortic dissection with a β-blocker; cerebral vessels</td></tr><tr><td><b>Nitroglycerin</b></td><td colspan=\"2\"><b>Acute coronary syndrome</b>, pulmonary edema (venodilator, coronary dilator)</td></tr><tr><td><b>Esmolol / labetalol</b></td><td colspan=\"2\"><b>Perioperative</b> hypertension with tachycardia, aortic dissection</td></tr><tr><td><b>Hydralazine (IV), labetalol, nifedipine</b></td><td colspan=\"2\"><b>Severe hypertension in pregnancy</b> / pre-eclampsia</td></tr><tr><td><b>Nicardipine, clevidipine</b></td><td colspan=\"2\">Stroke, postoperative hypertension</td></tr><tr><td><b>Nitroprusside</b></td><td><b>→</b></td><td>⁻ <b>NO (vasodilation) + 5 CN</b></td></tr><tr><td colspan=\"3\"><b>Thiocyanate → renal excretion</b></td></tr></tbody></table></div>",
@@ -9315,7 +9389,8 @@
     "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 60-year-old male, BP 220/100, with left cerebral infarction, MAP goal of 15% reduction",
     "A 60-year-old male with a hypertensive urgency/emergency has a BP of 220/100 and a left cerebral infarction, with a MAP goal of 15% reduction. Which drug should be given?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 60-year-old male, BP 220/100, with left cerebral infarction, MAP goal of 15% reduction"
  },
  "B27-114": {
   "rx": "<p class=\"rx-star\">★ <b>Alpha methyldopa</b> — <b>α-Methyldopa</b> (→ α-methylnorepinephrine, central α2 agonist) has the longest record of <b>fetal safety</b>, including follow-up of children exposed in utero, and is the classic drug for chronic hypertension in pregnancy (labetalol and nifedipine are alternatives).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Amlodipine</b>: alternative, but methyldopa is the classic first choice in the first trimester. <b>Verapamil</b>: not a standard choice in pregnancy. <b>Telmisartan</b>: ARBs (and ACEIs) are <b>fetotoxic</b>: renal dysgenesis, oligohydramnios, skull hypoplasia.</p><p class=\"rx-pearl\"><i>Methyldopa: sedation, positive Coombs test (hemolytic anemia), hepatitis.</i></p>",
@@ -9361,7 +9436,8 @@
     "MATCHING TYPE: Match the drug with its compelling indication. Indapamide",
     "Which of the following is a compelling indication for indapamide?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its compelling indication. Indapamide"
  },
  "B27-118": {
   "rx": "<div class=\"rx-note\">Different choice lists: B27 pairs candesartan with diabetes (nephroprotection) from three options; B26 offers heart failure, CKD and recurrent stroke plus \"All of the above\", and keys all of them.</div><p class=\"rx-star\">★ <b>Diabetes</b> — ARBs ↓ albuminuria and slow nephropathy → <b>diabetes</b>.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Recurrent stroke</b> matches “Indapamide”. <b>Pregnancy</b> matches “Nifedipine”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Compelling indication</th><th>Preferred drug(s)</th></tr></thead><tbody><tr><td><b>Diabetes / CKD with albuminuria</b></td><td><b>ACEI or ARB</b> (renoprotective)</td></tr><tr><td><b>Heart failure</b></td><td>ACEI/ARB/ARNI, β-blocker (carvedilol, metoprolol succinate, bisoprolol), MRA, diuretic</td></tr><tr><td><b>Post-MI</b></td><td>β-blocker, ACEI, MRA</td></tr><tr><td><b>Recurrent stroke prevention</b></td><td><b>Thiazide-like diuretic (indapamide) + ACEI (perindopril)</b> (PROGRESS)</td></tr><tr><td><b>Pregnancy</b></td><td><b>Methyldopa, labetalol, nifedipine</b>, hydralazine</td></tr><tr><td><b>Asthma</b></td><td>Avoid nonselective β-blockers; ACEI cough may confuse</td></tr></tbody></table></div>",
@@ -9393,7 +9469,8 @@
     "MATCHING TYPE: Match the drug with its compelling indication. Candesartan",
     "Which of the following is a compelling indication for candesartan?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its compelling indication. Candesartan"
  },
  "B26-80": {
   "rx": "<p class=\"rx-star\">★ <b>A diuretic</b> — Potent vasodilators trigger <b>renin-mediated salt and water retention</b> that gradually erodes their effect.</p><ul><li>With a normal heart rate (no reflex tachycardia), the compensation to block is fluid retention → add a <b>diuretic</b>.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>A beta blocker</b>: would address reflex tachycardia, but PR is 65/min. <b>An ARB</b>: reasonable add-on in general, but a diuretic directly counters the Na ⁺ /water retention. <b>Any of the above</b>: the compensation here is specifically volume-mediated.</p><div class=\"rx-tbl\"><table><thead><tr><th>Compensatory response to ↓ BP</th><th>Result</th><th>Counter with</th></tr></thead><tbody><tr><td><b>Baroreflex ↑ sympathetic outflow</b></td><td><b>Tachycardia</b>, palpitations, flushing (vasodilators, DHP CCBs)</td><td><b>β-blocker</b></td></tr><tr><td><b>↑ Renin → aldosterone, ADH</b></td><td>⁺ <b>Na and water retention</b> → edema, BP creeps up</td><td><b>Diuretic</b> or ACEI/ARB</td></tr></tbody></table></div>",
@@ -9463,7 +9540,8 @@
     "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Metoprolol",
     "What is the mechanism of antihypertensive action of metoprolol?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Metoprolol"
  },
  "B26-87": {
   "rx": "<p class=\"rx-star\">★ <b>Decrease total peripheral resistance</b> — DHP CCB → arteriolar dilation → ↓ TPR only.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Decrease cardiac output</b> matches “Metoprolol”. <b>Both</b> matches “Hydrochlorothiazide”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antihypertensive</th><th>↓ Cardiac output</th><th>↓ Total peripheral resistance</th></tr></thead><tbody><tr><td><b>β-blockers (metoprolol)</b></td><td>✔ (↓ HR, ↓ contractility)</td><td>— (vasodilating BBs: carvedilol, nebivolol ✔)</td></tr><tr><td><b>DHP CCBs (amlodipine)</b></td><td>—</td><td>✔ (arteriolar dilation)</td></tr><tr><td><b>NDHP CCBs (verapamil, diltiazem)</b></td><td>✔ (negative inotropy/chronotropy)</td><td>✔</td></tr><tr><td><b>Thiazides (HCTZ)</b></td><td>✔ (early: ↓ plasma volume)</td><td>✔ ⁺ ⁺ (later: Na depletion, K -channel opening → vasodilation)</td></tr><tr><td><b>ACEI/ARB (captopril)</b></td><td>✔ (↓ aldosterone → ↓ ECV)</td><td>✔ (↓ Ang II, ↑ bradykinin)</td></tr><tr><td><b>Central α2 agonists</b></td><td>✔ (↓ HR)</td><td>✔ (↓ sympathetic outflow)</td></tr></tbody></table></div>",
@@ -9491,7 +9569,8 @@
     "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Amlodipine",
     "What is the mechanism of antihypertensive action of amlodipine?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Amlodipine"
  },
  "B28-70": {
   "rx": "<p class=\"rx-star\">★ <b>TRUE</b> — <b>Nebivolol</b> is the <b>most highly β1-selective</b> blocker and also causes vasodilation via ↑ endothelial <b>nitric oxide</b>.</p><ul><li>It reduces mortality in heart failure.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>β-blocker</th><th>Selectivity / property</th></tr></thead><tbody><tr><td><b>Propranolol, timolol, nadolol</b></td><td>Nonselective β1 = β2</td></tr><tr><td><b>Metoprolol, atenolol, bisoprolol, esmolol</b></td><td>β1-selective</td></tr><tr><td><b>Nebivolol</b></td><td><b>Most β1-selective</b> + NO-mediated vasodilation</td></tr><tr><td><b>Labetalol, carvedilol</b></td><td>β + α1 blockade</td></tr><tr><td><b>Pindolol, acebutolol</b></td><td>Intrinsic sympathomimetic activity (ISA)</td></tr></tbody></table></div>",
@@ -9816,7 +9895,8 @@
     "MATCHING TYPE: Match the drug with its clinical indication. 45 y/o M with diabetes mellitus and hypertension",
     "Which drug is indicated for a 45-year-old male with diabetes mellitus and hypertension?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its clinical indication. 45 y/o M with diabetes mellitus and hypertension"
  },
  "B27-96": {
   "rx": "<p class=\"rx-star\">★ <b>1 &lt; 2</b> — <b>Propranolol</b> is a nonselective β1/β2 antagonist; <b>metoprolol</b> is β1-selective (cardioselective), especially at lower doses → 1 &lt; 2.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>1 &gt; 2</b> would make Propranolol greater; <b>1 = 2</b> would make the two equal, which the reason above rules out.</p><div class=\"rx-tbl\"><table><thead><tr><th>β-blocker</th><th>Selectivity / property</th></tr></thead><tbody><tr><td><b>Propranolol, timolol, nadolol</b></td><td>Nonselective β1 = β2</td></tr><tr><td><b>Metoprolol, atenolol, bisoprolol, esmolol</b></td><td>β1-selective</td></tr><tr><td><b>Nebivolol</b></td><td><b>Most β1-selective</b> + NO-mediated vasodilation</td></tr><tr><td><b>Labetalol, carvedilol</b></td><td>β + α1 blockade</td></tr><tr><td><b>Pindolol, acebutolol</b></td><td>Intrinsic sympathomimetic activity (ISA)</td></tr></tbody></table></div>",
@@ -9895,7 +9975,8 @@
     "MATCHING TYPE: Match the drug with its receptor affinity. Phenoxybenzamine",
     "What is the receptor affinity of phenoxybenzamine?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its receptor affinity. Phenoxybenzamine"
  },
  "B27-100": {
   "rx": "<p class=\"rx-star\">★ <b>β1 = β2</b> — Nonselective β blocker: β1 = β2.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>β1 &gt;&gt;&gt; β2</b> matches “Atenolol”. <b>α1 &gt; α2</b> matches “Phenoxybenzamine”.</p><div class=\"rx-tbl\"><table><thead><tr><th>β-blocker</th><th>Selectivity / property</th></tr></thead><tbody><tr><td><b>Propranolol, timolol, nadolol</b></td><td>Nonselective β1 = β2</td></tr><tr><td><b>Metoprolol, atenolol, bisoprolol, esmolol</b></td><td>β1-selective</td></tr><tr><td><b>Nebivolol</b></td><td><b>Most β1-selective</b> + NO-mediated vasodilation</td></tr><tr><td><b>Labetalol, carvedilol</b></td><td>β + α1 blockade</td></tr><tr><td><b>Pindolol, acebutolol</b></td><td>Intrinsic sympathomimetic activity (ISA)</td></tr></tbody></table></div>",
@@ -9919,7 +10000,8 @@
     "MATCHING TYPE: Match the drug with its receptor affinity. Propranolol",
     "What is the receptor affinity of propranolol?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its receptor affinity. Propranolol"
  },
  "B27-104": {
   "rx": "<p class=\"rx-star\">★ <b>Hydrochlorothiazide</b> — <b>Thiazides</b> compete with uric acid for the proximal organic-acid secretory pathway and cause volume contraction (↑ proximal urate reabsorption) → <b>hyperuricemia</b> → may precipitate acute gout.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Amlodipine</b>: edema, flushing. <b>Enalapril</b>: cough, hyperkalemia. <b>Carvedilol</b>: bradycardia, bronchospasm.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Hallmark adverse effect</th></tr></thead><tbody><tr><td><b>Methyldopa</b></td><td>Sedation; long-term <b>mental lassitude, impaired concentration</b>; Coombs+ hemolytic anemia</td></tr><tr><td><b>Clonidine</b></td><td><b>Dry mouth, sedation</b>; rebound hypertension on abrupt withdrawal</td></tr><tr><td><b>Hydralazine</b></td><td>Headache, reflex tachycardia; <b>drug-induced lupus</b> (&gt;400 mg/d, slow acetylators)</td></tr><tr><td><b>Minoxidil</b></td><td><b>Hypertrichosis</b>, fluid retention, pericardial effusion</td></tr><tr><td><b>Nitroprusside</b></td><td><b>Cyanide</b> (and thiocyanate) toxicity → metabolic acidosis; antidote: sodium thiosulfate, hydroxocobalamin</td></tr><tr><td><b>α1 blockers (prazosin)</b></td><td>First-dose orthostatic hypotension</td></tr><tr><td><b>ACEI</b></td><td>Dry cough, angioedema, hyperkalemia; teratogenic</td></tr><tr><td><b>CCB</b></td><td>DHP: edema, flushing, headache · Verapamil: constipation, AV block, HF</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Losartan is uricosuric; useful in a hypertensive with gout.</i></p>",
@@ -10049,7 +10131,8 @@
     "MATCHING TYPE: The following hypertensive patients return to your clinic with complaints. Which drug could they have been given? Match the case with the drug. 55 year old clerk complains of fatigue after 2 blocks of walk",
     "A 55-year-old hypertensive clerk returns to your clinic complaining of fatigue after walking 2 blocks. Which drug could the patient have been given?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: The following hypertensive patients return to your clinic with complaints. Which drug could they have been given? Match the case with the drug. 55 year old clerk complains of fatigue after 2 blocks of walk"
  },
  "B27-109": {
   "rx": "<p class=\"rx-star\">★ <b>Indapamide</b> — <b>Indapamide</b> (thiazide-like): volume depletion (thirst) and <b>hypokalemia</b> (weakness); also hyperglycemia → thirst.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Amlodipine</b> matches “70 year old male with edema”. <b>Metoprolol</b> matches “55 year old clerk complains of fatigue after 2 blocks of walk”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Hallmark adverse effect</th></tr></thead><tbody><tr><td><b>Methyldopa</b></td><td>Sedation; long-term <b>mental lassitude, impaired concentration</b>; Coombs+ hemolytic anemia</td></tr><tr><td><b>Clonidine</b></td><td><b>Dry mouth, sedation</b>; rebound hypertension on abrupt withdrawal</td></tr><tr><td><b>Hydralazine</b></td><td>Headache, reflex tachycardia; <b>drug-induced lupus</b> (&gt;400 mg/d, slow acetylators)</td></tr><tr><td><b>Minoxidil</b></td><td><b>Hypertrichosis</b>, fluid retention, pericardial effusion</td></tr><tr><td><b>Nitroprusside</b></td><td><b>Cyanide</b> (and thiocyanate) toxicity → metabolic acidosis; antidote: sodium thiosulfate, hydroxocobalamin</td></tr><tr><td><b>α1 blockers (prazosin)</b></td><td>First-dose orthostatic hypotension</td></tr><tr><td><b>ACEI</b></td><td>Dry cough, angioedema, hyperkalemia; teratogenic</td></tr><tr><td><b>CCB</b></td><td>DHP: edema, flushing, headache · Verapamil: constipation, AV block, HF</td></tr></tbody></table></div>",
@@ -10095,7 +10178,8 @@
     "MATCHING TYPE: The following hypertensive patients return to your clinic with complaints. Which drug could they have been given? Match the case with the drug. 48 year old female complains of weakness and thirst",
     "A 48-year-old hypertensive female returns to your clinic complaining of weakness and thirst. Which drug could she have been given?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: The following hypertensive patients return to your clinic with complaints. Which drug could they have been given? Match the case with the drug. 48 year old female complains of weakness and thirst"
  },
  "B27-110": {
   "rx": "<p class=\"rx-star\">★ <b>IV hydralazine</b> — <b>Hydralazine</b> IV: direct arteriolar dilator, long track record and <b>safe in pregnancy</b> → emergency in hypertensive pregnancy.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>IV nitroprusside</b> matches “60-year-old male, BP 220/100, with left cerebral infarction, MAP goal of 15% reduction”. <b>IV esmolol</b> matches “50-year-old male, BP of 180/110, intraoperatively, PR 102/min”. <b>IV nitroglycerine</b> matches “60-year-old male, BP 150/100, 78/min, with substernal chest pain, NSTEMI ECG”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Parenteral agent</th><th>Best setting</th></tr></thead><tbody><tr><td><b>Nitroprusside</b></td><td colspan=\"2\">Most emergencies (titratable, seconds onset); aortic dissection with a β-blocker; cerebral vessels</td></tr><tr><td><b>Nitroglycerin</b></td><td colspan=\"2\"><b>Acute coronary syndrome</b>, pulmonary edema (venodilator, coronary dilator)</td></tr><tr><td><b>Esmolol / labetalol</b></td><td colspan=\"2\"><b>Perioperative</b> hypertension with tachycardia, aortic dissection</td></tr><tr><td><b>Hydralazine (IV), labetalol, nifedipine</b></td><td colspan=\"2\"><b>Severe hypertension in pregnancy</b> / pre-eclampsia</td></tr><tr><td><b>Nicardipine, clevidipine</b></td><td colspan=\"2\">Stroke, postoperative hypertension</td></tr><tr><td><b>Nitroprusside</b></td><td><b>→</b></td><td>⁻ <b>NO (vasodilation) + 5 CN</b></td></tr><tr><td colspan=\"3\"><b>Thiocyanate → renal excretion</b></td></tr></tbody></table></div>",
@@ -10128,7 +10212,8 @@
     "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 30-year-old, pregnant with BP of 220/100, PR 80/min",
     "A 30-year-old pregnant patient with a hypertensive urgency/emergency has a BP of 220/100 and PR of 80/min. Which drug should be given?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 30-year-old, pregnant with BP of 220/100, PR 80/min"
  },
  "B27-111": {
   "rx": "<p class=\"rx-star\">★ <b>IV esmolol</b> — <b>Esmolol</b>: ultrashort-acting β1 blocker (t½ ~9 min, RBC esterases) → titratable control of <b>perioperative</b> hypertension with tachycardia.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>IV nitroprusside</b> matches “60-year-old male, BP 220/100, with left cerebral infarction, MAP goal of 15% reduction”. <b>IV nitroglycerine</b> matches “60-year-old male, BP 150/100, 78/min, with substernal chest pain, NSTEMI ECG”. <b>IV hydralazine</b> matches “30-year-old, pregnant with BP of 220/100, PR 80/min”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Parenteral agent</th><th>Best setting</th></tr></thead><tbody><tr><td><b>Nitroprusside</b></td><td colspan=\"2\">Most emergencies (titratable, seconds onset); aortic dissection with a β-blocker; cerebral vessels</td></tr><tr><td><b>Nitroglycerin</b></td><td colspan=\"2\"><b>Acute coronary syndrome</b>, pulmonary edema (venodilator, coronary dilator)</td></tr><tr><td><b>Esmolol / labetalol</b></td><td colspan=\"2\"><b>Perioperative</b> hypertension with tachycardia, aortic dissection</td></tr><tr><td><b>Hydralazine (IV), labetalol, nifedipine</b></td><td colspan=\"2\"><b>Severe hypertension in pregnancy</b> / pre-eclampsia</td></tr><tr><td><b>Nicardipine, clevidipine</b></td><td colspan=\"2\">Stroke, postoperative hypertension</td></tr><tr><td><b>Nitroprusside</b></td><td><b>→</b></td><td>⁻ <b>NO (vasodilation) + 5 CN</b></td></tr><tr><td colspan=\"3\"><b>Thiocyanate → renal excretion</b></td></tr></tbody></table></div>",
@@ -10164,7 +10249,8 @@
     "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 50-year-old male, BP of 180/110, intraoperatively, PR 102/min",
     "A 50-year-old male with a hypertensive urgency/emergency has a BP of 180/110 and PR of 102/min intraoperatively. Which drug should be given?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 50-year-old male, BP of 180/110, intraoperatively, PR 102/min"
  },
  "B27-112": {
   "rx": "<p class=\"rx-star\">★ <b>IV nitroglycerine</b> — <b>Nitroglycerin</b> IV: venodilation ↓ preload and O₂ demand, dilates epicardial coronaries → hypertension with <b>acute coronary syndrome</b>.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>IV nitroprusside</b> matches “60-year-old male, BP 220/100, with left cerebral infarction, MAP goal of 15% reduction”. <b>IV esmolol</b> matches “50-year-old male, BP of 180/110, intraoperatively, PR 102/min”. <b>IV hydralazine</b> matches “30-year-old, pregnant with BP of 220/100, PR 80/min”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Parenteral agent</th><th>Best setting</th></tr></thead><tbody><tr><td><b>Nitroprusside</b></td><td colspan=\"2\">Most emergencies (titratable, seconds onset); aortic dissection with a β-blocker; cerebral vessels</td></tr><tr><td><b>Nitroglycerin</b></td><td colspan=\"2\"><b>Acute coronary syndrome</b>, pulmonary edema (venodilator, coronary dilator)</td></tr><tr><td><b>Esmolol / labetalol</b></td><td colspan=\"2\"><b>Perioperative</b> hypertension with tachycardia, aortic dissection</td></tr><tr><td><b>Hydralazine (IV), labetalol, nifedipine</b></td><td colspan=\"2\"><b>Severe hypertension in pregnancy</b> / pre-eclampsia</td></tr><tr><td><b>Nicardipine, clevidipine</b></td><td colspan=\"2\">Stroke, postoperative hypertension</td></tr><tr><td><b>Nitroprusside</b></td><td><b>→</b></td><td>⁻ <b>NO (vasodilation) + 5 CN</b></td></tr><tr><td colspan=\"3\"><b>Thiocyanate → renal excretion</b></td></tr></tbody></table></div>",
@@ -10199,7 +10285,8 @@
     "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 60-year-old male, BP 150/100, 78/min, with substernal chest pain, NSTEMI ECG",
     "A 60-year-old male with a hypertensive urgency/emergency has a BP of 150/100, a rate of 78/min, substernal chest pain, and an NSTEMI ECG. Which drug should be given?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with hypertensive urgency/emergency with the drug to give. 60-year-old male, BP 150/100, 78/min, with substernal chest pain, NSTEMI ECG"
  },
  "B27-116": {
   "rx": "<p class=\"rx-star\">★ <b>Pregnancy</b> — Long-acting nifedipine is a first-line agent for hypertension in <b>pregnancy</b>.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Recurrent stroke</b> matches “Indapamide”. <b>Diabetes</b> matches “Candesartan”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Compelling indication</th><th>Preferred drug(s)</th></tr></thead><tbody><tr><td><b>Diabetes / CKD with albuminuria</b></td><td><b>ACEI or ARB</b> (renoprotective)</td></tr><tr><td><b>Heart failure</b></td><td>ACEI/ARB/ARNI, β-blocker (carvedilol, metoprolol succinate, bisoprolol), MRA, diuretic</td></tr><tr><td><b>Post-MI</b></td><td>β-blocker, ACEI, MRA</td></tr><tr><td><b>Recurrent stroke prevention</b></td><td><b>Thiazide-like diuretic (indapamide) + ACEI (perindopril)</b> (PROGRESS)</td></tr><tr><td><b>Pregnancy</b></td><td><b>Methyldopa, labetalol, nifedipine</b>, hydralazine</td></tr><tr><td><b>Asthma</b></td><td>Avoid nonselective β-blockers; ACEI cough may confuse</td></tr></tbody></table></div>",
@@ -10228,7 +10315,8 @@
     "MATCHING TYPE: Match the drug with its compelling indication. Nifedipine",
     "Which of the following is a compelling indication for nifedipine?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its compelling indication. Nifedipine"
  },
  "B27-119": {
   "rx": "<p class=\"rx-star\">★ <b>Beta-blockers</b> — <b>β-blockers</b> (especially nonselective ones without ISA) ↑ <b>triglycerides</b> and ↓ <b>HDL</b>; thiazides also ↑ LDL and TG.</p><ul><li>CCBs, ACEIs and ARBs are <b>lipid-neutral</b>.</li></ul><p class=\"rx-why\"><b>Why not the others: CCBs</b>, <b>ACE inhibitors</b> and <b>ARBs</b> are lipid-neutral.</p><div class=\"rx-tbl\"><table><thead><tr><th>Class</th><th>Metabolic effect</th></tr></thead><tbody><tr><td><b>β-blockers (non-vasodilating)</b></td><td>↑ TG, ↓ HDL, ↑ glucose, mask hypoglycemia</td></tr><tr><td><b>Thiazides</b></td><td>↑ LDL, TG, glucose, uric acid</td></tr><tr><td><b>α1 blockers</b></td><td><b>Favorable</b>: ↓ LDL, ↑ HDL</td></tr><tr><td><b>CCB, ACEI, ARB</b></td><td>Neutral</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Carvedilol and nebivolol (vasodilating) have neutral or favorable metabolic profiles.</i></p>",
@@ -10379,7 +10467,8 @@
     "MATCHING TYPE: Match the teratogenic drug with its associated trimester of highest risk for major malformations. ACE inhibitors",
     "In which trimester(s) do ACE inhibitors carry the highest risk for major malformations?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the teratogenic drug with its associated trimester of highest risk for major malformations. ACE inhibitors"
  },
  "B27-126": {
   "rx": "<p class=\"rx-star\">★ <b>Renal damage, hypocalvaria</b> — Fetal kidneys depend on Ang II to maintain GFR in the 2nd–3rd trimesters.</p><ul><li>ACEIs/ARBs → <b>fetal renal failure</b> → <b>oligohydramnios</b> → pulmonary hypoplasia, limb contractures, <b>skull (calvarial) hypoplasia</b>, neonatal anuria and death.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Neonatal dependence</b>: barbiturates, opioids. <b>Prolonged symptomatic neonatal hypoglycemia</b>: sulfonylureas (chlorpropamide). <b>Discoloration and defects of teeth</b>: tetracyclines.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>Fetal/neonatal effect</th></tr></thead><tbody><tr><td><b>ACEIs/ARBs</b></td><td>Renal damage, oligohydramnios, hypocalvaria</td></tr><tr><td><b>Chlorpropamide</b></td><td>Prolonged neonatal hypoglycemia</td></tr><tr><td><b>Barbiturates (chronic)</b></td><td>Neonatal dependence</td></tr><tr><td><b>Tetracycline</b></td><td>Discolored, defective teeth</td></tr></tbody></table></div>",
@@ -10405,7 +10494,8 @@
     "MATCHING TYPE: Match the drug with its potential neonatal effect. ACE inhibitors (especially second and third trimester)",
     "Which potential neonatal effect is associated with ACE inhibitors (especially in the second and third trimester)?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its potential neonatal effect. ACE inhibitors (especially second and third trimester)"
  },
  "B26-78": {
   "rx": "<p class=\"rx-star\">★ <b>Amlodipine: blocks L-type calcium channel</b> — <b>Amlodipine</b> (DHP CCB) blocks voltage-gated <b>L-type Ca²</b> ⁺ <b>channels</b> in arteriolar smooth muscle → vasodilation, ↓ TPR.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Alpha methyldopa: α1 agonism in the midbrain</b>: methyldopa → α-methyl-NE → central <b>α2</b> agonism. <b>Perindopril: blocks the AT1 receptor</b>: perindopril is an <b>ACE inhibitor</b>. <b>Hydrochlorothiazide: inhibits Na ⁺ - K ⁺ -2Cl ⁻ cotransporter</b>: HCTZ inhibits the <b>Na</b> ⁺ <b>-Cl</b> ⁻ <b>cotransporter</b> (NCC); NKCC2 is the loop target.</p><div class=\"rx-tbl\"><table><thead><tr><th></th><th>Dihydropyridines (amlodipine, nifedipine, felodipine)</th><th>Verapamil</th><th>Diltiazem</th></tr></thead><tbody><tr><td><b>Vascular selectivity</b></td><td>High — mainly vasodilators</td><td>Low</td><td>Intermediate</td></tr><tr><td><b>Cardiac depression (HR, AV, contractility)</b></td><td>Minimal; reflex tachycardia possible</td><td><b>Greatest</b></td><td>Intermediate</td></tr><tr><td><b>Use</b></td><td>HTN, angina with bradycardia</td><td>SVT, rate control</td><td>SVT, rate control</td></tr></tbody></table></div>",
@@ -10487,7 +10577,8 @@
     "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Hydrochlorothiazide",
     "What is the mechanism of antihypertensive action of hydrochlorothiazide?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Hydrochlorothiazide"
  },
  "B26-89": {
   "rx": "<p class=\"rx-star\">★ <b>Both</b> — ↓ Ang II/↑ bradykinin (↓ TPR) and ↓ aldosterone → ↓ ECV (↓ CO).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Decrease cardiac output</b> matches “Metoprolol”. <b>Decrease total peripheral resistance</b> matches “Amlodipine”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antihypertensive</th><th>↓ Cardiac output</th><th>↓ Total peripheral resistance</th></tr></thead><tbody><tr><td><b>β-blockers (metoprolol)</b></td><td>✔ (↓ HR, ↓ contractility)</td><td>— (vasodilating BBs: carvedilol, nebivolol ✔)</td></tr><tr><td><b>DHP CCBs (amlodipine)</b></td><td>—</td><td>✔ (arteriolar dilation)</td></tr><tr><td><b>NDHP CCBs (verapamil, diltiazem)</b></td><td>✔ (negative inotropy/chronotropy)</td><td>✔</td></tr><tr><td><b>Thiazides (HCTZ)</b></td><td>✔ (early: ↓ plasma volume)</td><td>✔ ⁺ ⁺ (later: Na depletion, K -channel opening → vasodilation)</td></tr><tr><td><b>ACEI/ARB (captopril)</b></td><td>✔ (↓ aldosterone → ↓ ECV)</td><td>✔ (↓ Ang II, ↑ bradykinin)</td></tr><tr><td><b>Central α2 agonists</b></td><td>✔ (↓ HR)</td><td>✔ (↓ sympathetic outflow)</td></tr></tbody></table></div>",
@@ -10515,7 +10606,8 @@
     "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Captopril",
     "What is the mechanism of antihypertensive action of captopril?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the corresponding mechanism of antihypertensive action. Captopril"
  },
  "B26-90": {
   "rx": "<p class=\"rx-star\">★ <b>Nebivolol</b> — <b>Nebivolol</b>: highly β1-selective blocker (↓ HR, CO, renin) with <b>NO-mediated vasodilation</b> (↓ TPR) → treats both the BP and the tachycardia.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Captopril</b>, <b>Losartan</b> and <b>Hydrochlorothiazide</b>: lower BP but do not lower heart rate (may raise it reflexly).</p><div class=\"rx-tbl\"><table><thead><tr><th>β-blocker</th><th>Selectivity / property</th></tr></thead><tbody><tr><td><b>Propranolol, timolol, nadolol</b></td><td>Nonselective β1 = β2</td></tr><tr><td><b>Metoprolol, atenolol, bisoprolol, esmolol</b></td><td>β1-selective</td></tr><tr><td><b>Nebivolol</b></td><td><b>Most β1-selective</b> + NO-mediated vasodilation</td></tr><tr><td><b>Labetalol, carvedilol</b></td><td>β + α1 blockade</td></tr><tr><td><b>Pindolol, acebutolol</b></td><td>Intrinsic sympathomimetic activity (ISA)</td></tr></tbody></table></div>",
@@ -10707,7 +10799,8 @@
     "MATCHING TYPE: Match the drug with its compelling indication. Ramipril",
     "Which of the following is a compelling indication for ramipril?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its compelling indication. Ramipril"
  },
  "B26-110": {
   "rx": "<div class=\"rx-warn\">⚠ Strictly, the compelling-indications table lists ARBs for HF and CKD but not for recurrent stroke (that row lists indapamide and perindopril). D is the keyed answer as the closest fit, since HF and CKD are both correct and only one letter can be chosen.</div><p class=\"rx-star\">★ <b>Heart failure</b> — β-blocker → <b>heart failure</b> (COPERNICUS).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>All of the above</b> matches “Ramipril”.</p><div class=\"rx-tbl\"><table><thead><tr><th colspan=\"7\">⚠ Diuretics are also listed for heart failure, but indapamide's distinctive compelling indication is recurrent stroke prevention.</th></tr></thead><tbody><tr><td><b>Compelling indication</b></td><td><b>Diuretic</b></td><td><b>β- blocker</b></td><td><b>ACEI</b></td><td><b>ARB</b></td><td><b>CCB</b></td><td><b>MRA</b></td></tr><tr><td><b>Heart failure</b></td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td></td><td>✔</td></tr><tr><td><b>Post-MI</b></td><td></td><td>✔</td><td>✔</td><td></td><td></td><td>✔</td></tr><tr><td><b>High CAD risk</b></td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td></td></tr><tr><td><b>Diabetes</b></td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td></td></tr><tr><td><b>Chronic kidney disease</b></td><td></td><td></td><td>✔</td><td>✔</td><td></td><td></td></tr><tr><td><b>Recurrent stroke prevention</b></td><td>✔ (indapamide)</td><td></td><td>✔ (perindopril)</td><td></td><td></td><td></td></tr></tbody></table></div>",
@@ -10725,7 +10818,8 @@
     "MATCHING TYPE: Match the drug with its compelling indication. Carvedilol",
     "Which of the following is a compelling indication for carvedilol?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its compelling indication. Carvedilol"
  },
  "B26-112": {
   "rx": "<p class=\"rx-star\">★ <b>Vasodilators</b> — ↓ BP from <b>vasodilators</b> (hydralazine, minoxidil, DHP CCBs, nitrates) triggers the baroreflex → ↑ sympathetic outflow → <b>tachycardia</b>, palpitations, flushing → add a β- blocker.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Beta-blockers</b>: β-blockers prevent tachycardia. <b>Diuretics</b>: diuretics mainly trigger renin/volume compensation.</p><div class=\"rx-tbl\"><table><thead><tr><th>Compensatory response to ↓ BP</th><th>Result</th><th>Counter with</th></tr></thead><tbody><tr><td><b>Baroreflex ↑ sympathetic outflow</b></td><td><b>Tachycardia</b>, palpitations, flushing (vasodilators, DHP CCBs)</td><td><b>β-blocker</b></td></tr><tr><td><b>↑ Renin → aldosterone, ADH</b></td><td>⁺ <b>Na and water retention</b> → edema, BP creeps up</td><td><b>Diuretic</b> or ACEI/ARB</td></tr></tbody></table></div>",
@@ -10824,7 +10918,8 @@
     "MATCHING TYPE: Mechanism of antihypertensive action. Indapamide",
     "What is the mechanism of antihypertensive action of indapamide?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Mechanism of antihypertensive action. Indapamide"
  },
  "B25-83": {
   "rx": "<p class=\"rx-star\">★ <b>Both</b> — Negative inotropy/chronotropy (CO) + vasodilation (TPR).</p><p class=\"rx-why\"><b>Why not the others: Decreases peripheral resistance</b> and <b>Decreases cardiac output</b> each name only one of the two effects. <b>None</b> is wrong because diltiazem lowers both.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antihypertensive</th><th>↓ Cardiac output</th><th>↓ Total peripheral resistance</th></tr></thead><tbody><tr><td><b>β-blockers (metoprolol)</b></td><td>✔ (↓ HR, ↓ contractility)</td><td>— (vasodilating BBs: carvedilol, nebivolol ✔)</td></tr><tr><td><b>DHP CCBs (amlodipine)</b></td><td>—</td><td>✔ (arteriolar dilation)</td></tr><tr><td><b>NDHP CCBs (verapamil, diltiazem)</b></td><td>✔ (negative inotropy/chronotropy)</td><td>✔</td></tr><tr><td><b>Thiazides (HCTZ)</b></td><td>✔ (early: ↓ plasma volume)</td><td>✔ ⁺ ⁺ (later: Na depletion, K -channel opening → vasodilation)</td></tr><tr><td><b>ACEI/ARB (captopril)</b></td><td>✔ (↓ aldosterone → ↓ ECV)</td><td>✔ (↓ Ang II, ↑ bradykinin)</td></tr><tr><td><b>Central α2 agonists</b></td><td>✔ (↓ HR)</td><td>✔ (↓ sympathetic outflow)</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>CO = HR × SV; BP = CO × TPR. Drugs that act on both (diuretics, NDHP CCBs, RAAS blockers) lower both terms.</i></p>",
@@ -10853,7 +10948,8 @@
     "MATCHING TYPE: Mechanism of antihypertensive action. Diltiazem",
     "What is the mechanism of antihypertensive action of diltiazem?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Mechanism of antihypertensive action. Diltiazem"
  },
  "B25-84": {
   "rx": "<p class=\"rx-star\">★ <b>Both</b> — ↓ TPR (Ang II blockade) and ↓ aldosterone → ↓ ECV (CO).</p><p class=\"rx-why\"><b>Why not the others: Decreases peripheral resistance</b> and <b>Decreases cardiac output</b> each name only one of the two effects. <b>None</b> is wrong because losartan lowers both.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antihypertensive</th><th>↓ Cardiac output</th><th>↓ Total peripheral resistance</th></tr></thead><tbody><tr><td><b>β-blockers (metoprolol)</b></td><td>✔ (↓ HR, ↓ contractility)</td><td>— (vasodilating BBs: carvedilol, nebivolol ✔)</td></tr><tr><td><b>DHP CCBs (amlodipine)</b></td><td>—</td><td>✔ (arteriolar dilation)</td></tr><tr><td><b>NDHP CCBs (verapamil, diltiazem)</b></td><td>✔ (negative inotropy/chronotropy)</td><td>✔</td></tr><tr><td><b>Thiazides (HCTZ)</b></td><td>✔ (early: ↓ plasma volume)</td><td>✔ ⁺ ⁺ (later: Na depletion, K -channel opening → vasodilation)</td></tr><tr><td><b>ACEI/ARB (captopril)</b></td><td>✔ (↓ aldosterone → ↓ ECV)</td><td>✔ (↓ Ang II, ↑ bradykinin)</td></tr><tr><td><b>Central α2 agonists</b></td><td>✔ (↓ HR)</td><td>✔ (↓ sympathetic outflow)</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>CO = HR × SV; BP = CO × TPR. Drugs that act on both (diuretics, NDHP CCBs, RAAS blockers) lower both terms.</i></p>",
@@ -10883,7 +10979,8 @@
     "MATCHING TYPE: Mechanism of antihypertensive action. Losartan",
     "What is the mechanism of antihypertensive action of losartan?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Mechanism of antihypertensive action. Losartan"
  },
  "B25-85": {
   "rx": "<div class=\"rx-warn\">⚠ The source key listed “Losartan or ramipril”. Ramipril is another ACEI and would bring back the cough, so only losartan fits.</div><p class=\"rx-star\">★ <b>Losartan</b> — She needs RAAS blockade for diabetic proteinuria, but she had <b>ACEI cough</b>, a class effect (bradykinin).</p><ul><li>Switch to an <b>ARB (losartan)</b>: same renoprotection, no cough.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Lercanidipine</b>: lowers BP but lacks the antiproteinuric effect. <b>Ramipril</b>: ACEI → cough again. <b>Losartan or ramipril</b>: includes ramipril.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug class</th><th>Site</th><th>Bradykinin</th><th>Pearls</th></tr></thead><tbody><tr><td><b>ACE inhibitors (captopril, enalapril, perindopril, ramipril)</b></td><td>ACE (kininase II)</td><td><b>↑</b> (not degraded)</td><td>Dry cough, angioedema, hyperkalemia, ↑ creatinine; <b>fetotoxic</b></td></tr><tr><td><b>ARBs (losartan, valsartan, telmisartan, candesartan)</b></td><td><b>AT1 receptor antagonist</b></td><td>No change</td><td>More complete Ang II blockade (no ACE escape); no cough; fetotoxic</td></tr><tr><td><b>Direct renin inhibitor (aliskiren)</b></td><td>Renin</td><td>No change</td><td>Do not combine with ACEI/ARB in diabetics</td></tr><tr><td><b>MRAs (spironolactone, eplerenone)</b></td><td>Mineralocorticoid receptor</td><td>No change</td><td>Hyperkalemia; gynecomastia (spironolactone)</td></tr></tbody></table></div>",
@@ -11697,7 +11794,8 @@
     "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Warfarin",
     "Which antidote will you give if a patient develops bleeding while on warfarin?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Warfarin"
  },
  "B27-136": {
   "rx": "<p class=\"rx-star\">★ <b>Stabilize the plaque</b> — Early high-intensity statin in ACS acts largely through <b>pleiotropic effects</b>: ↓ lipid core and inflammation, ↑ fibrous cap thickness and endothelial function → <b>plaque stabilization</b>, reducing rupture risk regardless of baseline LDL.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Decrease the LDL further</b>: LDL lowering takes weeks and is not the immediate goal in ACS. <b>Decrease the infarct size</b>: statins do not limit infarct size acutely. <b>Prevent another MI</b>: the long-term outcome, achieved <b>through</b> plaque stabilization.</p><div class=\"rx-tbl\"><table><thead><tr><th>Statin pleiotropic effect</th><th>Consequence</th></tr></thead><tbody><tr><td><b>↓ macrophage activity, MMPs, CRP</b></td><td><b>Plaque stabilization</b></td></tr><tr><td><b>↑ endothelial NO</b></td><td>Improved vasodilation</td></tr><tr><td><b>↓ platelet aggregation, ↓ thrombogenicity</b></td><td>Less thrombus formation</td></tr></tbody></table></div>",
@@ -12631,7 +12729,8 @@
     "MATCHING TYPE: Match the drug with its clinical indication. 50 yo M with chest pain due to stable angina, to prevent thrombus formation",
     "Which drug is indicated for a 50-year-old male with chest pain due to stable angina, to prevent thrombus formation?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its clinical indication. 50 yo M with chest pain due to stable angina, to prevent thrombus formation"
  },
  "B27-131": {
   "rx": "<p class=\"rx-star\">★ <b>Niacin</b> — <b>Niacin</b> competes with uric acid for <b>renal tubular secretion</b> → <b>hyperuricemia</b> → may precipitate gout; it also causes flushing (PGD2; prevent with aspirin), hyperglycemia and hepatotoxicity.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Simvastatin</b>: myopathy, ↑ transaminases. <b>Ezetimibe</b>: well tolerated. <b>Fenofibrate</b>: actually <b>lowers</b> uric acid; risk of gallstones and myopathy with statins.</p><div class=\"rx-tbl\"><table><thead><tr><th>Drug</th><th>MOA</th><th>Key effect / toxicity</th></tr></thead><tbody><tr><td><b>Statins</b></td><td>HMG-CoA reductase inhibition → ↑ LDL receptors</td><td>↓↓ LDL; myopathy, ↑ LFT; CYP3A4: lova-, simva-, <b>atorva</b> statin</td></tr><tr><td><b>Fibrates (gemfibrozil, fenofibrate)</b></td><td><b>PPAR-α agonists</b> → ↑ LPL</td><td>↓↓ TG; myopathy esp. gemfibrozil + statin</td></tr><tr><td><b>Niacin</b></td><td>↓ VLDL secretion (DGAT2 inhibition), ↓ lipolysis</td><td>↑↑ HDL; flushing, hyperuricemia, hyperglycemia</td></tr><tr><td><b>Bile acid resins (cholestyramine)</b></td><td>Bind bile acids → hepatic bile-acid depletion → ↑ LDL receptors</td><td>↑ TG; GI, binds drugs</td></tr><tr><td><b>Ezetimibe</b></td><td>Blocks <b>NPC1L1</b> intestinal sterol transporter</td><td>Add-on to statin (IMPROVE-IT)</td></tr><tr><td><b>PCSK9 inhibitors (evolocumab, alirocumab)</b></td><td>Antibody binds PCSK9 → LDL-R recycled</td><td>↓ LDL 50–60%</td></tr></tbody></table></div>",
@@ -12689,7 +12788,8 @@
     "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Dabigatran",
     "Which antidote will you give if a patient develops bleeding while on dabigatran?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Dabigatran"
  },
  "B27-134": {
   "rx": "<p class=\"rx-star\">★ <b>No known antidote</b> — LMWH has <b>no specific antidote</b>; protamine reverses only ~60% of anti-Xa activity.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Vitamin K</b> matches “Warfarin”. <b>Idarucizumab</b> matches “Dabigatran”. <b>Andexanet alfa</b> matches “Rivaroxaban”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Anticoagulant</th><th>Reversal agent</th></tr></thead><tbody><tr><td><b>Warfarin</b></td><td><b>Vitamin K</b> (+ 4-factor PCC or FFP for urgent reversal)</td></tr><tr><td><b>Dabigatran (direct thrombin inhibitor)</b></td><td><b>Idarucizumab</b> (humanized Fab)</td></tr><tr><td><b>Rivaroxaban, apixaban, edoxaban (Xa inhibitors)</b></td><td><b>Andexanet alfa</b> (decoy Xa)</td></tr><tr><td><b>Unfractionated heparin</b></td><td>Protamine sulfate (complete)</td></tr><tr><td><b>Enoxaparin (LMWH)</b></td><td>Protamine only <b>partially</b> reverses anti-Xa activity (~60%); no specific antidote</td></tr><tr><td><b>Fondaparinux</b></td><td>None</td></tr></tbody></table></div>",
@@ -12712,7 +12812,8 @@
     "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Enoxaparin",
     "Which antidote will you give if a patient develops bleeding while on enoxaparin?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Enoxaparin"
  },
  "B27-135": {
   "rx": "<p class=\"rx-star\">★ <b>Andexanet alfa</b> — <b>Andexanet alfa</b>: inactive recombinant Xa that acts as a decoy for Xa inhibitors.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Vitamin K</b> matches “Warfarin”. <b>Idarucizumab</b> matches “Dabigatran”. <b>No known antidote</b> matches “Enoxaparin”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Anticoagulant</th><th>Reversal agent</th></tr></thead><tbody><tr><td><b>Warfarin</b></td><td><b>Vitamin K</b> (+ 4-factor PCC or FFP for urgent reversal)</td></tr><tr><td><b>Dabigatran (direct thrombin inhibitor)</b></td><td><b>Idarucizumab</b> (humanized Fab)</td></tr><tr><td><b>Rivaroxaban, apixaban, edoxaban (Xa inhibitors)</b></td><td><b>Andexanet alfa</b> (decoy Xa)</td></tr><tr><td><b>Unfractionated heparin</b></td><td>Protamine sulfate (complete)</td></tr><tr><td><b>Enoxaparin (LMWH)</b></td><td>Protamine only <b>partially</b> reverses anti-Xa activity (~60%); no specific antidote</td></tr><tr><td><b>Fondaparinux</b></td><td>None</td></tr></tbody></table></div>",
@@ -12736,7 +12837,8 @@
     "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Rivaroxaban",
     "Which antidote will you give if a patient develops bleeding while on rivaroxaban?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: What will you give if a patient develops bleeding while on the following? Rivaroxaban"
  },
  "B27-137": {
   "rx": "<div class=\"rx-warn\">⚠ The source key listed “If 1) is greater than 2)”. Fibrin-specific agents carry <b>less</b> systemic bleeding than streptokinase, so 1 &lt; 2.</div><p class=\"rx-star\">★ <b>If 1) is less than 2)</b> — Streptokinase is <b>not fibrin-specific</b> → systemic plasminogen activation and fibrinogen depletion → more systemic bleeding.</p><ul><li>Tenecteplase has the greatest fibrin specificity → fewer bleeding complications → 1 &lt; 2.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>If 1) is greater than 2)</b> would make tenecteplase greater; <b>If 1) and 2) are equal</b> would make the two equal; <b>They cannot be compared</b> does not apply, since both are measured on the same property, which the reason above rules out.</p><div class=\"rx-tbl\"><table><thead><tr><th>Fibrinolytic</th><th>Fibrin specificity</th><th>Pearl</th></tr></thead><tbody><tr><td><b>Streptokinase</b></td><td>Non-specific (systemic plasminogen activation)</td><td><b>Antigenic</b> (streptococcal protein): allergy, antibodies → don't repeat</td></tr><tr><td><b>Alteplase (tPA), reteplase, tenecteplase</b></td><td><b>Fibrin-specific</b></td><td>Less systemic lytic state; TNK single bolus</td></tr></tbody></table></div>",
@@ -13017,7 +13119,8 @@
     "MATCHING TYPE: Match the drug with the mechanism of anginal relief. Bisoprolol",
     "What is the mechanism of anginal relief of bisoprolol?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the mechanism of anginal relief. Bisoprolol"
  },
  "B26-130": {
   "rx": "<p class=\"rx-star\">★ <b>Decrease preload and afterload</b> — Venodilation (↓ preload) and some arteriolar dilation (↓ afterload).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Decrease contractility and heart rate</b> matches “Bisoprolol”. <b>Decrease afterload, contractility, and heart rate</b> matches “Diltiazem”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antianginal</th><th>Mechanism of relief</th></tr></thead><tbody><tr><td><b>Nitrates (ISMN)</b></td><td>Venodilation ↓ <b>preload</b>; arteriolar dilation ↓ <b>afterload</b></td></tr><tr><td><b>β-blockers (bisoprolol)</b></td><td>↓ <b>contractility and heart rate</b> (↑ diastolic perfusion time)</td></tr><tr><td><b>Non-DHP CCB (diltiazem)</b></td><td>↓ <b>afterload, contractility and heart rate</b></td></tr><tr><td><b>Ivabradine</b></td><td>↓ <b>heart rate only</b> (I blockade in the SA node) f</td></tr><tr><td><b>Trimetazidine</b></td><td>Metabolic: ⊣ 3-KAT → shift from FA to glucose oxidation</td></tr><tr><td><b>Ranolazine</b></td><td>⁺ ⁺ ⊣ late I → ↓ Na /Ca² overload → ↓ diastolic stiffness Na</td></tr></tbody></table></div>",
@@ -13042,7 +13145,8 @@
     "MATCHING TYPE: Match the drug with the mechanism of anginal relief. Isosorbide mononitrate",
     "What is the mechanism of anginal relief of isosorbide mononitrate?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the mechanism of anginal relief. Isosorbide mononitrate"
  },
  "B26-132": {
   "rx": "<p class=\"rx-star\">★ <b>Decrease afterload, contractility, and heart rate</b> — NDHP CCB → ↓ afterload (vasodilation), contractility and HR.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Decrease preload and afterload</b> matches “Isosorbide mononitrate”. <b>Decrease contractility and heart rate</b> matches “Bisoprolol”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antianginal</th><th>Mechanism of relief</th></tr></thead><tbody><tr><td><b>Nitrates (ISMN)</b></td><td>Venodilation ↓ <b>preload</b>; arteriolar dilation ↓ <b>afterload</b></td></tr><tr><td><b>β-blockers (bisoprolol)</b></td><td>↓ <b>contractility and heart rate</b> (↑ diastolic perfusion time)</td></tr><tr><td><b>Non-DHP CCB (diltiazem)</b></td><td>↓ <b>afterload, contractility and heart rate</b></td></tr><tr><td><b>Ivabradine</b></td><td>↓ <b>heart rate only</b> (I blockade in the SA node) f</td></tr><tr><td><b>Trimetazidine</b></td><td>Metabolic: ⊣ 3-KAT → shift from FA to glucose oxidation</td></tr><tr><td><b>Ranolazine</b></td><td>⁺ ⁺ ⊣ late I → ↓ Na /Ca² overload → ↓ diastolic stiffness Na</td></tr></tbody></table></div>",
@@ -13067,7 +13171,8 @@
     "MATCHING TYPE: Match the drug with the mechanism of anginal relief. Diltiazem",
     "What is the mechanism of anginal relief of diltiazem?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the mechanism of anginal relief. Diltiazem"
  },
  "B26-136": {
   "rx": "<p class=\"rx-star\">★ <b>Irreversible inhibition of the ADP receptor</b> — Prodrug (CYP2C19) whose active metabolite <b>irreversibly</b> blocks P2Y12.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Reversible inhibition of the ADP receptor</b> matches “Ticagrelor”. <b>Inhibition of phosphodiesterase</b> matches “Cilostazol”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antiplatelet</th><th>Mechanism</th></tr></thead><tbody><tr><td><b>Aspirin</b></td><td>Irreversible COX-1 acetylation → ↓ TXA2</td></tr><tr><td><b>Clopidogrel, ticlopidine, prasugrel</b></td><td><b>Irreversible</b> P2Y12 (ADP receptor) blockade (prodrugs)</td></tr><tr><td><b>Ticagrelor, cangrelor</b></td><td><b>Reversible</b> (allosteric) P2Y12 blockade</td></tr><tr><td><b>Abciximab, eptifibatide, tirofiban</b></td><td>GP IIb/IIIa blockade = <b>final common pathway</b></td></tr><tr><td><b>Dipyridamole, cilostazol</b></td><td><b>PDE inhibition</b> (↑ cAMP) ± ↓ adenosine uptake</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B26-137.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -13097,7 +13202,8 @@
     "MATCHING TYPE: Match the drug with the mechanism of platelet inhibition. Clopidogrel",
     "What is the mechanism of platelet inhibition of clopidogrel?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the mechanism of platelet inhibition. Clopidogrel"
  },
  "B26-138": {
   "rx": "<p class=\"rx-star\">★ <b>Reversible inhibition of the ADP receptor</b> — Direct-acting, <b>reversible</b> allosteric P2Y12 antagonist.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Irreversible inhibition of the ADP receptor</b> matches “Clopidogrel”. <b>Inhibition of phosphodiesterase</b> matches “Cilostazol”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antiplatelet</th><th>Mechanism</th></tr></thead><tbody><tr><td><b>Aspirin</b></td><td>Irreversible COX-1 acetylation → ↓ TXA2</td></tr><tr><td><b>Clopidogrel, ticlopidine, prasugrel</b></td><td><b>Irreversible</b> P2Y12 (ADP receptor) blockade (prodrugs)</td></tr><tr><td><b>Ticagrelor, cangrelor</b></td><td><b>Reversible</b> (allosteric) P2Y12 blockade</td></tr><tr><td><b>Abciximab, eptifibatide, tirofiban</b></td><td>GP IIb/IIIa blockade = <b>final common pathway</b></td></tr><tr><td><b>Dipyridamole, cilostazol</b></td><td><b>PDE inhibition</b> (↑ cAMP) ± ↓ adenosine uptake</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B26-137.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -13126,7 +13232,8 @@
     "MATCHING TYPE: Match the drug with the mechanism of platelet inhibition. Ticagrelor",
     "What is the mechanism of platelet inhibition of ticagrelor?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the mechanism of platelet inhibition. Ticagrelor"
  },
  "B26-139": {
   "rx": "<p class=\"rx-star\">★ <b>Inhibition of phosphodiesterase</b> — PDE-3 inhibitor → ↑ platelet cAMP; also vasodilator (claudication).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Reversible inhibition of the ADP receptor</b> matches “Ticagrelor”. <b>Irreversible inhibition of the ADP receptor</b> matches “Clopidogrel”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antiplatelet</th><th>Mechanism</th></tr></thead><tbody><tr><td><b>Aspirin</b></td><td>Irreversible COX-1 acetylation → ↓ TXA2</td></tr><tr><td><b>Clopidogrel, ticlopidine, prasugrel</b></td><td><b>Irreversible</b> P2Y12 (ADP receptor) blockade (prodrugs)</td></tr><tr><td><b>Ticagrelor, cangrelor</b></td><td><b>Reversible</b> (allosteric) P2Y12 blockade</td></tr><tr><td><b>Abciximab, eptifibatide, tirofiban</b></td><td>GP IIb/IIIa blockade = <b>final common pathway</b></td></tr><tr><td><b>Dipyridamole, cilostazol</b></td><td><b>PDE inhibition</b> (↑ cAMP) ± ↓ adenosine uptake</td></tr></tbody></table></div><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B26-137.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -13157,7 +13264,8 @@
     "MATCHING TYPE: Match the drug with the mechanism of platelet inhibition. Cilostazol",
     "What is the mechanism of platelet inhibition of cilostazol?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with the mechanism of platelet inhibition. Cilostazol"
  },
  "B25-102": {
   "rx": "<p class=\"rx-star\">★ <b>Ivabradine</b> — Nitrate reflex tachycardia needs HR control; he is <b>asthmatic</b> (avoid β-blockers) and his BP is already controlled → <b>ivabradine</b> slows the sinus rate without BP or bronchial effects.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Diltiazem</b>: ↓ HR too but also ↓ BP and contractility. <b>Amlodipine</b>: adds reflex tachycardia. <b>Atenolol</b>: β-blocker in an asthmatic.</p>",
@@ -13267,7 +13375,8 @@
     "MATCHING TYPE: Relieve ischemia through blockade of L-type calcium channels",
     "Which drug class relieves ischemia through blockade of L-type calcium channels?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Relieve ischemia through blockade of L-type calcium channels"
  },
  "B25-109": {
   "rx": "<p class=\"rx-star\">★ <b>β-blockers</b> — <b>β-blockers</b> relieve angina by <b>adrenergic (β1) blockade</b> → ↓ HR, contractility and BP → ↓ <b>myocardial O₂ demand</b>.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Non-dihydropyridine CCBs</b> matches “Relieve ischemia through blockade of L-type calcium channels”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antianginal</th><th>Mechanism of relief</th></tr></thead><tbody><tr><td><b>Nitrates (ISMN)</b></td><td>Venodilation ↓ <b>preload</b>; arteriolar dilation ↓ <b>afterload</b></td></tr><tr><td><b>β-blockers (bisoprolol)</b></td><td>↓ <b>contractility and heart rate</b> (↑ diastolic perfusion time)</td></tr><tr><td><b>Non-DHP CCB (diltiazem)</b></td><td>↓ <b>afterload, contractility and heart rate</b></td></tr><tr><td><b>Ivabradine</b></td><td>↓ <b>heart rate only</b> (I blockade in the SA node) f</td></tr><tr><td><b>Trimetazidine</b></td><td>Metabolic: ⊣ 3-KAT → shift from FA to glucose oxidation</td></tr><tr><td><b>Ranolazine</b></td><td>⁺ ⁺ ⊣ late I → ↓ Na /Ca² overload → ↓ diastolic stiffness Na</td></tr></tbody></table></div><p class=\"rx-pearl\"><i>Combination logic: nitrates + β-blocker/NDHP CCB cancel each other's reflex tachycardia and ↑ EDV.</i></p>",
@@ -13296,7 +13405,8 @@
     "MATCHING TYPE: Anginal relief is through adrenergic blockade",
     "Which drug class provides anginal relief through adrenergic blockade?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Anginal relief is through adrenergic blockade"
  },
  "B25-110": {
   "rx": "<p class=\"rx-star\">★ <b>ASA</b> — Chronic CAD → <b>low-dose aspirin</b> (↓ MI and death).</p><ul><li>Anticoagulants are not first-line for stable angina.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Rivaroxaban</b> and <b>Warfarin</b>: anticoagulants for AF/VTE, not stable angina. <b>Any of the above</b>: only aspirin.</p><div class=\"rx-tbl\"><table><thead><tr><th>Antiplatelet</th><th>Mechanism</th></tr></thead><tbody><tr><td><b>Aspirin</b></td><td>Irreversible COX-1 acetylation → ↓ TXA2</td></tr><tr><td><b>Clopidogrel, ticlopidine, prasugrel</b></td><td><b>Irreversible</b> P2Y12 (ADP receptor) blockade (prodrugs)</td></tr><tr><td><b>Ticagrelor, cangrelor</b></td><td><b>Reversible</b> (allosteric) P2Y12 blockade</td></tr><tr><td><b>Abciximab, eptifibatide, tirofiban</b></td><td>GP IIb/IIIa blockade = <b>final common pathway</b></td></tr><tr><td><b>Dipyridamole, cilostazol</b></td><td><b>PDE inhibition</b> (↑ cAMP) ± ↓ adenosine uptake</td></tr></tbody></table></div>",
@@ -13393,7 +13503,8 @@
     "MATCHING TYPE: Choose the most appropriate drug for a patient with vasospastic CAD. 50-year-old with atrial fibrillation, ventricular response 100/min, BP 140/90",
     "Which drug is most appropriate for a 50-year-old patient with vasospastic CAD who has atrial fibrillation, a ventricular response of 100/min and BP 140/90?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Choose the most appropriate drug for a patient with vasospastic CAD. 50-year-old with atrial fibrillation, ventricular response 100/min, BP 140/90"
  },
  "B25-119": {
   "rx": "<p class=\"rx-star\">★ <b>Amlodipine</b> — <b>Amlodipine</b>: relieves spasm and lowers BP without slowing a normal HR.</p><p class=\"rx-pearl\"><i>Vasospasm: CCBs are first-line; avoid β-blockers alone (unopposed α vasoconstriction).</i></p><p class=\"rx-why\"><b>Why not the others:</b> <b>Verapamil</b> matches “50-year-old with atrial fibrillation, ventricular response 100/min, BP 140/90”. <b>Isosorbide mononitrate</b> matches “55-year-old non-hypertensive, BP 120/80, PR 70/min”.</p>",
@@ -13408,7 +13519,8 @@
     "MATCHING TYPE: Choose the most appropriate drug for a patient with vasospastic CAD. 60-year-old with BP 150– 160/100, PR 65/min",
     "Which drug is most appropriate for a 60-year-old patient with vasospastic CAD who has BP 150–160/100 and PR 65/min?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Choose the most appropriate drug for a patient with vasospastic CAD. 60-year-old with BP 150– 160/100, PR 65/min"
  },
  "B25-120": {
   "rx": "<p class=\"rx-star\">★ <b>Isosorbide mononitrate</b> — <b>Isosorbide mononitrate</b>: coronary vasodilation without needing to lower BP or HR.</p><p class=\"rx-pearl\"><i>Vasospasm: CCBs are first-line; avoid β-blockers alone (unopposed α vasoconstriction).</i></p><p class=\"rx-why\"><b>Why not the others:</b> <b>Amlodipine</b> matches “60-year-old with BP 150– 160/100, PR 65/min”. <b>Verapamil</b> matches “50-year-old with atrial fibrillation, ventricular response 100/min, BP 140/90”.</p>",
@@ -13424,7 +13536,8 @@
     "MATCHING TYPE: Choose the most appropriate drug for a patient with vasospastic CAD. 55-year-old non-hypertensive, BP 120/80, PR 70/min",
     "Which drug is most appropriate for a 55-year-old non-hypertensive patient with vasospastic CAD who has BP 120/80 and PR 70/min?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Choose the most appropriate drug for a patient with vasospastic CAD. 55-year-old non-hypertensive, BP 120/80, PR 70/min"
  },
  "B24-100": {
   "rx": "<p class=\"rx-star\">★ <b>Warfarin</b> — <b>Warfarin</b> inhibits vitamin K-dependent <b>matrix Gla protein</b> (a calcification inhibitor) → vascular calcification (and calciphylaxis in ESRD).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Apixaban</b>, <b>Rivaroxaban</b> and <b>Dabigatran</b>: DOACs; no vitamin K antagonism.</p>",
@@ -13595,7 +13708,8 @@
     "MATCHING TYPE: Match the drug with its relative receptor affinities. β1 > β2 >>>> α",
     "Which drug has the relative receptor affinities β1 > β2 >>>> α?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its relative receptor affinities. β1 > β2 >>>> α"
  },
  "B28-144": {
   "rx": "<p class=\"rx-star\">★ <b>Norepinephrine</b> — <b>Norepinephrine</b>: α1, α2 and β1, little β2.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Phenylephrine</b> matches “α1 &gt; α2 &gt;&gt;&gt;&gt;&gt; β”. <b>Dobutamine</b> matches “β1 &gt; β2 &gt;&gt;&gt;&gt; α”. <b>Isoproterenol</b> matches “β1 = β2 &gt;&gt;&gt;&gt; α”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agonist</th><th>Relative receptor affinity</th><th>Clinical use</th></tr></thead><tbody><tr><td><b>Phenylephrine</b></td><td>α1 &gt; α2 &gt;&gt;&gt;&gt;&gt; β</td><td>Pure α1 vasoconstrictor (hypotension, decongestant); reflex bradycardia</td></tr><tr><td><b>Norepinephrine</b></td><td>α1 = α2; β1 &gt;&gt; β2</td><td>Septic/vasodilatory shock: ↑ SVR, maintains CO</td></tr><tr><td><b>Dobutamine</b></td><td>β1 &gt; β2 &gt;&gt;&gt;&gt; α</td><td>Inotrope for cardiogenic shock / acute HF (↑ CO, ↓ PCWP)</td></tr><tr><td><b>Isoproterenol</b></td><td>β1 = β2 &gt;&gt;&gt;&gt; α</td><td>Pure β agonist: bradycardia/heart block bridge; ↑ HR, vasodilation</td></tr><tr><td><b>Epinephrine</b></td><td>α1 = α2; β1 = β2</td><td>Anaphylaxis, cardiac arrest</td></tr></tbody></table></div>",
@@ -13619,7 +13733,8 @@
     "MATCHING TYPE: Match the drug with its relative receptor affinities. α1 = α2; β1 >> β2",
     "Which drug has the relative receptor affinities α1 = α2; β1 >> β2?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its relative receptor affinities. α1 = α2; β1 >> β2"
  },
  "B28-134": {
   "rx": "<p class=\"rx-star\">★ <b>Inhibit phosphodiesterase and increase cAMP</b> — <b>Bipyridines (inamrinone, milrinone)</b> inhibit <b>PDE-3</b> → ↑ cAMP (and cGMP) in heart and vascular smooth muscle → ↑ inward Ca² ⁺ current during the AP and altered SR Ca² ⁺ handling → <b>positive inotropy + vasodilation (\"inodilators\")</b>.</p><ul><li>Used IV only for acute HF.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Reduction in calcium expulsion by SERCA</b>: SERCA pumps Ca² ⁺ INTO the SR; not their mechanism. <b>Direct stimulation of beta receptors to increase calcium</b>: β- agonists (dobutamine). <b>All of the above</b>: only B is correct.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-134.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Inamrinone: thrombocytopenia, hepatotoxicity. Milrinone: arrhythmias; ↑ mortality with chronic oral use.</i></p>",
@@ -13863,7 +13978,8 @@
     "MATCHING TYPE: Match the drug with its relative receptor affinities. α1 > α2 >>>>> β",
     "Which drug has the relative receptor affinities α1 > α2 >>>>> β?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its relative receptor affinities. α1 > α2 >>>>> β"
  },
  "B28-146": {
   "rx": "<p class=\"rx-star\">★ <b>Isoproterenol</b> — <b>Isoproterenol</b>: nonselective pure β agonist.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Phenylephrine</b> matches “α1 &gt; α2 &gt;&gt;&gt;&gt;&gt; β”. <b>Norepinephrine</b> matches “α1 = α2; β1 &gt;&gt; β2”. <b>Dobutamine</b> matches “β1 &gt; β2 &gt;&gt;&gt;&gt; α”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agonist</th><th>Relative receptor affinity</th><th>Clinical use</th></tr></thead><tbody><tr><td><b>Phenylephrine</b></td><td>α1 &gt; α2 &gt;&gt;&gt;&gt;&gt; β</td><td>Pure α1 vasoconstrictor (hypotension, decongestant); reflex bradycardia</td></tr><tr><td><b>Norepinephrine</b></td><td>α1 = α2; β1 &gt;&gt; β2</td><td>Septic/vasodilatory shock: ↑ SVR, maintains CO</td></tr><tr><td><b>Dobutamine</b></td><td>β1 &gt; β2 &gt;&gt;&gt;&gt; α</td><td>Inotrope for cardiogenic shock / acute HF (↑ CO, ↓ PCWP)</td></tr><tr><td><b>Isoproterenol</b></td><td>β1 = β2 &gt;&gt;&gt;&gt; α</td><td>Pure β agonist: bradycardia/heart block bridge; ↑ HR, vasodilation</td></tr><tr><td><b>Epinephrine</b></td><td>α1 = α2; β1 = β2</td><td>Anaphylaxis, cardiac arrest</td></tr></tbody></table></div>",
@@ -13885,7 +14001,8 @@
     "MATCHING TYPE: Match the drug with its relative receptor affinities. β1 = β2 >>>> α",
     "Which drug has the relative receptor affinities β1 = β2 >>>> α?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its relative receptor affinities. β1 = β2 >>>> α"
  },
  "B27-146": {
   "rx": "<p class=\"rx-star\">★ <b>Atrial fibrillation with Wolff-Parkinson-White syndrome</b> — In <b>WPW</b>, impulses can bypass the AV node via the accessory pathway.</p><ul><li>Digoxin slows the AV node (vagal effect) and <b>shortens the refractory period of the accessory pathway</b> → more atrial impulses conducted straight to the ventricles → very rapid ventricular rate → <b>ventricular fibrillation</b>.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Atrial flutter</b> and <b>Atrial fibrillation with rapid ventricular response</b>: digoxin is used to <b>control</b> the ventricular rate in flutter and AF. <b>Paroxysmal atrioventricular nodal tachycardia</b>: AV-nodal reentry can be terminated by AV-nodal slowing.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-132.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure><p class=\"rx-pearl\"><i>Pre-excited AF: avoid all AV-nodal blockers (digoxin, verapamil, diltiazem, adenosine, β- blockers); give procainamide or ibutilide, or cardiovert.</i></p>",
@@ -13919,7 +14036,8 @@
     "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve in the figure. Diuretic only",
     "Which letter in the LV pressure curve figure shows the hemodynamic effect of a diuretic only?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve. Diuretic only"
  },
  "B27-148": {
   "rx": "<p class=\"rx-star\">★ <b>D</b> — Inotropes ↑ contractility → stroke work rises (<b>upward</b> move) but filling pressure is barely changed (D).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>A</b> matches “Diuretic only”. <b>B</b> matches “Vasodilators”. <b>C</b> matches “Inotropic agent + vasodilators”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B27-147.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -13936,7 +14054,8 @@
     "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve in the figure. Inotropic agent only",
     "Which letter in the LV pressure curve figure shows the hemodynamic effect of an inotropic agent only?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve. Inotropic agent only"
  },
  "B27-149": {
   "rx": "<p class=\"rx-star\">★ <b>C</b> — Combined ↑ contractility and ↓ preload/afterload → higher stroke work at a lower filling pressure: <b>up and to the left</b> (C) = the ideal effect.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>A</b> matches “Diuretic only”. <b>B</b> matches “Vasodilators”. <b>D</b> matches “Inotropic agent only”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B27-147.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -13953,7 +14072,8 @@
     "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve in the figure. Inotropic agent + vasodilators",
     "Which letter in the LV pressure curve figure shows the hemodynamic effect of an inotropic agent plus vasodilators?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve. Inotropic agent + vasodilators"
  },
  "B27-150": {
   "rx": "<p class=\"rx-star\">★ <b>B</b> — Vasodilators ↓ afterload and preload → ↑ stroke work and ↓ filling pressure, intermediate between the diuretic and combined effects (B).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>A</b> matches “Diuretic only”. <b>C</b> matches “Inotropic agent + vasodilators”. <b>D</b> matches “Inotropic agent only”.</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B27-147.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -13970,7 +14090,8 @@
     "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve in the figure. Vasodilators",
     "Which letter in the LV pressure curve figure shows the hemodynamic effect of vasodilators?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the hemodynamic effects of the different drugs using the LV pressure curve. Vasodilators"
  },
  "B27-151": {
   "rx": "<p class=\"rx-star\">★ <b>False</b> — In HFrEF with a <b>wide QRS</b> (ventricular dyssynchrony; e.g., <b>LBBB</b>), biventricular pacing resynchronizes contraction → ↑ EF and reverse remodeling, ↓ symptoms and hospitalization <b>and ↓ mortality</b> (<b>CARE-HF, COMPANION</b>).</p>",
@@ -14432,7 +14553,8 @@
     "MATCHING TYPE: Match the drug with its property. Flecainide",
     "Which property describes flecainide?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its property. Flecainide"
  },
  "B28-147": {
   "rx": "<p class=\"rx-star\">★ <b>FALSE</b> — <b>Type 1</b> = excessive thyroxine <b>production</b> (iodine-induced, Graves-like, in pre-existing thyroid disease).</p><ul><li><b>Type 2</b> = <b>destructive thyroiditis</b> releasing preformed hormone. Amiodarone (37% iodine by weight) also blocks peripheral T4 → T3 conversion and can cause hypothyroidism.</li></ul><div class=\"rx-tbl\"><table><thead><tr><th>Amiodarone toxicity</th><th></th></tr></thead><tbody><tr><td><b>Lung</b></td><td>Pulmonary fibrosis (most serious)</td></tr><tr><td><b>Thyroid</b></td><td>Hypo-or hyperthyroidism</td></tr><tr><td><b>Liver</b></td><td>Hepatitis, ↑ LFT</td></tr><tr><td><b>Skin/eye</b></td><td>Blue-gray discoloration, photosensitivity, corneal microdeposits</td></tr><tr><td><b>Heart</b></td><td>Bradycardia, AV block; QT ↑ but torsades rare</td></tr></tbody></table></div>",
@@ -14850,7 +14972,8 @@
     "MATCHING TYPE: Match the drug with its property. Disopyramide",
     "Which property describes disopyramide?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the drug with its property. Disopyramide"
  },
  "B26-158": {
   "rx": "<p class=\"rx-star\">★ <b>Conduction velocity (phase 0 slope)</b> — Phase 0 upstroke is carried by fast Na ⁺ current; its slope determines <b>conduction velocity</b>.</p><ul><li>Na ⁺ blockers ↓ phase 0 slope → slower conduction. Refractory period (phases 2–3) is set mainly by K ⁺ currents.</li></ul><p class=\"rx-why\"><b>Why not the others:</b> <b>Duration of relative refractory period (phases 2 and 3)</b> and <b>Duration of the absolute refractory period (phases 2 and 3)</b>: governed by K ⁺ (and Ca² ⁺) currents. <b>Afterdepolarizations in the resting membrane potential (phase 4)</b>: afterdepolarizations relate to Ca² ⁺ overload (DAD) or prolonged repolarization (EAD).</p><figure class=\"rx-fig\"><img src=\"img/pharma/pharma-sx-2ndshifting/B28-152.jpg\" alt=\"Diagram\" loading=\"lazy\"></figure>",
@@ -14947,7 +15070,8 @@
     "MATCHING TYPE: Match the patient with the most appropriate therapy. Cold clammy sweats, palpitations; BP 80/60, PR 160/min; monitor: SVT",
     "What is the most appropriate therapy for a patient with cold clammy sweats, palpitations, BP 80/60 and PR 160/min whose monitor shows SVT?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with the most appropriate therapy. Cold clammy sweats, palpitations; BP 80/60, PR 160/min; monitor: SVT"
  },
  "B25-139": {
   "rx": "<p class=\"rx-star\">★ <b>Medical cardioversion</b> — Stable → <b>medical cardioversion</b> (vagal maneuvers, adenosine).</p><p class=\"rx-why\"><b>Why not the others:</b> <b>None of the above</b> matches “Chest pain; BP 120/80, PR 70/min; sinus rhythm with frequent PVCs”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Situation</th><th>Therapy</th></tr></thead><tbody><tr><td><b>Pulseless VT / VF</b></td><td><b>Defibrillation</b> (unsynchronized)</td></tr><tr><td><b>Unstable tachyarrhythmia with a pulse (hypotension, shock, chest pain, altered sensorium)</b></td><td><b>Synchronized electrical cardioversion</b></td></tr><tr><td><b>Stable SVT / AF</b></td><td><b>Medical cardioversion</b> (vagal maneuvers, adenosine, antiarrhythmics) or rate control</td></tr><tr><td><b>Isolated PVCs, sinus rhythm</b></td><td>No cardioversion; treat cause (β-blocker if symptomatic)</td></tr></tbody></table></div>",
@@ -14969,7 +15093,8 @@
     "MATCHING TYPE: Match the patient with the most appropriate therapy. First episode of palpitations; BP 140/80, PR 160/min",
     "What is the most appropriate therapy for a patient with a first episode of palpitations, BP 140/80 and PR 160/min?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with the most appropriate therapy. First episode of palpitations; BP 140/80, PR 160/min"
  },
  "B25-140": {
   "rx": "<p class=\"rx-star\">★ <b>None of the above</b> — No tachyarrhythmia to convert → <b>none</b> of these.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Medical cardioversion</b> matches “First episode of palpitations; BP 140/80, PR 160/min”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Situation</th><th>Therapy</th></tr></thead><tbody><tr><td><b>Pulseless VT / VF</b></td><td><b>Defibrillation</b> (unsynchronized)</td></tr><tr><td><b>Unstable tachyarrhythmia with a pulse (hypotension, shock, chest pain, altered sensorium)</b></td><td><b>Synchronized electrical cardioversion</b></td></tr><tr><td><b>Stable SVT / AF</b></td><td><b>Medical cardioversion</b> (vagal maneuvers, adenosine, antiarrhythmics) or rate control</td></tr><tr><td><b>Isolated PVCs, sinus rhythm</b></td><td>No cardioversion; treat cause (β-blocker if symptomatic)</td></tr></tbody></table></div>",
@@ -14991,7 +15116,8 @@
     "MATCHING TYPE: Match the patient with the most appropriate therapy. Chest pain; BP 120/80, PR 70/min; sinus rhythm with frequent PVCs",
     "What is the most appropriate therapy for a patient with chest pain, BP 120/80, PR 70/min and sinus rhythm with frequent PVCs?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with the most appropriate therapy. Chest pain; BP 120/80, PR 70/min; sinus rhythm with frequent PVCs"
  },
  "B25-141": {
   "rx": "<p class=\"rx-star\">★ <b>Defibrillation</b> — Pulseless VF → immediate <b>defibrillation</b>.</p><p class=\"rx-why\"><b>Why not the others: Electrical cardioversion</b> (synchronized) is for unstable rhythms with a pulse. <b>Medical cardioversion</b> is for stable patients. <b>None of the above</b> is wrong because VF needs an immediate shock.</p><div class=\"rx-tbl\"><table><thead><tr><th>Situation</th><th>Therapy</th></tr></thead><tbody><tr><td><b>Pulseless VT / VF</b></td><td><b>Defibrillation</b> (unsynchronized)</td></tr><tr><td><b>Unstable tachyarrhythmia with a pulse (hypotension, shock, chest pain, altered sensorium)</b></td><td><b>Synchronized electrical cardioversion</b></td></tr><tr><td><b>Stable SVT / AF</b></td><td><b>Medical cardioversion</b> (vagal maneuvers, adenosine, antiarrhythmics) or rate control</td></tr><tr><td><b>Isolated PVCs, sinus rhythm</b></td><td>No cardioversion; treat cause (β-blocker if symptomatic)</td></tr></tbody></table></div>",
@@ -15014,6 +15140,7 @@
     "MATCHING TYPE: Match the patient with the most appropriate therapy. Loss of consciousness; BP 0, PR 0, RR 0; monitor: VF",
     "What is the most appropriate therapy for a patient with loss of consciousness, BP 0, PR 0 and RR 0 whose monitor shows VF?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Match the patient with the most appropriate therapy. Loss of consciousness; BP 0, PR 0, RR 0; monitor: VF"
  }
 }
