@@ -215,7 +215,7 @@
   "for": "In the past medical history of the patient, this is not included.",
   "row": [
    "H",
-   "A man admitted for heart failure is maintained on insulin, carvedilol 6.25 mg, losartan 50 mg BID, aspirin 80 mg OD and clopidogrel 75 mg OD. He has had one coronary vessel stented. Which of these is NOT in his past medical history?",
+   "A man admitted for heart failure is maintained on insulin, on carvedilol 6.25 mg and losartan 50 mg BID to control his blood pressure, and on aspirin 80 mg OD and clopidogrel 75 mg OD since one coronary vessel was stented. Which of these is NOT in his past medical history?",
    [
     "Diabetes mellitus",
     "Hypertension",
@@ -229,7 +229,7 @@
     "k": "3ay7kd"
    }
   ],
-  "why": "Stem pointed to \"the Shift 03 … samplex case\", which the site does not show. Now gives the maintenance drugs and stent from its own rationale. Key unchanged; progress key k kept."
+  "why": "Stem pointed to \"the Shift 03 … samplex case\", which the site does not show. Now gives the maintenance drugs, what they are for and the stent from its own rationale. Key unchanged; progress key k kept."
  },
  "S3C2-3": {
   "stem": [
