@@ -96,12 +96,6 @@
   ]
  },
  "S3P1-2": {
-  "stem": [
-   [
-    "What AIDS - defining illness is present in our patient?",
-    "In the Shift 03 Pulmo 1 samplex case, which AIDS-defining illness is present in the patient?"
-   ]
-  ],
   "rx": "<p class=\"rx-star\">★ <b>Muscle wasting</b> — <b>HIV wasting syndrome</b> (marked weight loss with muscle wasting) is an AIDS-defining condition, and it is the one this patient shows.</p><ul><li>The trans marks <b>wasting syndrome attributed to HIV</b> as present in the case (CDC list, and mentioned during the presentation).</li><li>Other CDC <b>AIDS-defining conditions</b>: multiple or recurrent bacterial infections; candidiasis; invasive cervical cancer; coccidioidomycosis; extrapulmonary cryptococcosis; chronic intestinal cryptosporidiosis or isosporiasis (&gt;1 month).</li><li>CMV disease (other than liver, spleen or nodes) with onset at age &gt;1 month; HIV-related encephalopathy; herpes simplex with chronic ulcers (&gt;1 month) or bronchitis, pneumonitis or esophagitis; disseminated or extrapulmonary histoplasmosis.</li><li><b>Kaposi sarcoma</b>; lymphoid interstitial pneumonia or pulmonary lymphoid hyperplasia complex; Burkitt or immunoblastic <b>lymphoma</b>; disseminated or extrapulmonary MAC or M. kansasii; <b>M. tuberculosis</b> of any site.</li><li><b>Pneumocystis jirovecii pneumonia</b>; recurrent pneumonia; progressive multifocal leukoencephalopathy; recurrent Salmonella septicemia; toxoplasmosis of the brain (onset at age &gt;1 month).</li></ul><p class=\"rx-why\"><b>Why not the others: TB meningitis</b> is not on the AIDS-defining list as such (extrapulmonary TB is), and the case does not describe it. <b>Lung malignancy</b> is not AIDS-defining (only invasive cervical cancer, Kaposi sarcoma and lymphomas are). <b>Pneumocystis infection</b> is AIDS-defining, but the case does not describe it.</p><p class=\"rx-pearl\"><i>HIV wasting syndrome is AIDS-defining.</i></p>",
   "rx_src": [
    "attributed",
@@ -141,15 +135,27 @@
    "septicemia",
    "toxoplasmosis",
    "tuberculosis"
-  ]
+  ],
+  "for": "What AIDS - defining illness is present in our patient?",
+  "row": [
+   "H",
+   "A patient with HIV infection has marked weight loss. Which AIDS-defining illness is present in this patient?",
+   [
+    "TB meningitis",
+    "Lung malignancy",
+    "Muscle wasting",
+    "Pneumocystis infection"
+   ],
+   2,
+   "<p class=\"rx-star\">★ <b>Muscle wasting</b> — <b>HIV wasting syndrome</b> (marked weight loss with muscle wasting) is an AIDS-defining condition, and it is the one this patient shows.</p><ul><li>The trans marks <b>wasting syndrome attributed to HIV</b> as present in the case (CDC list, and mentioned during the presentation).</li><li>Other CDC <b>AIDS-defining conditions</b>: multiple or recurrent bacterial infections; candidiasis; invasive cervical cancer; coccidioidomycosis; extrapulmonary cryptococcosis; chronic intestinal cryptosporidiosis or isosporiasis (&gt;1 month).</li><li>CMV disease (other than liver, spleen or nodes) with onset at age &gt;1 month; HIV-related encephalopathy; herpes simplex with chronic ulcers (&gt;1 month) or bronchitis, pneumonitis or esophagitis; disseminated or extrapulmonary histoplasmosis.</li><li><b>Kaposi sarcoma</b>; lymphoid interstitial pneumonia or pulmonary lymphoid hyperplasia complex; Burkitt or immunoblastic <b>lymphoma</b>; disseminated or extrapulmonary MAC or M. kansasii; <b>M. tuberculosis</b> of any site.</li><li><b>Pneumocystis jirovecii pneumonia</b>; recurrent pneumonia; progressive multifocal leukoencephalopathy; recurrent Salmonella septicemia; toxoplasmosis of the brain (onset at age &gt;1 month).</li></ul><p class=\"rx-why\"><b>Why not the others: TB meningitis</b> is not on the AIDS-defining list as such (extrapulmonary TB is), and the case does not describe it. <b>Lung malignancy</b> is not AIDS-defining (only invasive cervical cancer, Kaposi sarcoma and lymphomas are). <b>Pneumocystis infection</b> is AIDS-defining, but the case does not describe it.</p><p class=\"rx-pearl\"><i>HIV wasting syndrome is AIDS-defining.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: S3P1-2</span></div>",
+   "",
+   {
+    "k": "eq7lk6"
+   }
+  ],
+  "why": "Stem pointed to \"the Shift 03 … samplex case\", which the site does not show. Now gives the finding from its own rationale (marked weight loss in HIV). Key unchanged; progress key k kept."
  },
  "S3P1-3": {
-  "stem": [
-   [
-    "Which clinical data is needed to be elicited that places our patient at highest risk for acquiring HIV infection",
-    "In the Shift 03 Pulmo 1 samplex case, which history detail places the patient at highest risk for acquiring HIV infection?"
-   ]
-  ],
   "rx": "<p class=\"rx-star\">★ <b>Anal receptive intercourse practices</b> — <b>Receptive anal intercourse</b> is the riskiest type of sex for acquiring HIV.</p><ul><li>Either partner in anal sex can get HIV, but it is much riskier for an HIV-negative partner to be the <b>receptive</b> partner (the bottom) than the insertive partner (the top).</li><li>You can get HIV from anal sex with someone who has HIV <b>without protection</b> (condoms or medicine to treat or prevent HIV); anal sex is the riskiest type of sex for getting or transmitting HIV (CDC, and mentioned during the presentation).</li></ul><p class=\"rx-why\"><b>Why not the others: Unprotected sex</b> is a risk factor, but less specific than receptive anal intercourse. <b>Multiple sexual partners</b> is a risk factor, but less than receptive anal sex. <b>MSM sexual practices</b> is a group, not the specific practice; receptive anal intercourse is the riskiest act.</p><p class=\"rx-pearl\"><i>Receptive anal intercourse carries the highest sexual risk of HIV.</i></p>",
   "rx_src": [
    "hiv-negative",
@@ -159,7 +165,25 @@
    "protection",
    "receiving",
    "transmitting"
-  ]
+  ],
+  "for": "Which clinical data is needed to be elicited that places our patient at highest risk for acquiring HIV infection",
+  "row": [
+   "H",
+   "A patient is found to have HIV infection. Which detail in the history would place the patient at the highest risk for having acquired it?",
+   [
+    "Unprotected sex",
+    "Anal receptive intercourse practices",
+    "Multiple sexual partners",
+    "MSM sexual practices"
+   ],
+   1,
+   "<p class=\"rx-star\">★ <b>Anal receptive intercourse practices</b> — <b>Receptive anal intercourse</b> is the riskiest type of sex for acquiring HIV.</p><ul><li>Either partner in anal sex can get HIV, but it is much riskier for an HIV-negative partner to be the <b>receptive</b> partner (the bottom) than the insertive partner (the top).</li><li>You can get HIV from anal sex with someone who has HIV <b>without protection</b> (condoms or medicine to treat or prevent HIV); anal sex is the riskiest type of sex for getting or transmitting HIV (CDC, and mentioned during the presentation).</li></ul><p class=\"rx-why\"><b>Why not the others: Unprotected sex</b> is a risk factor, but less specific than receptive anal intercourse. <b>Multiple sexual partners</b> is a risk factor, but less than receptive anal sex. <b>MSM sexual practices</b> is a group, not the specific practice; receptive anal intercourse is the riskiest act.</p><p class=\"rx-pearl\"><i>Receptive anal intercourse carries the highest sexual risk of HIV.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: S3P1-3</span></div>",
+   "",
+   {
+    "k": "10b4okt"
+   }
+  ],
+  "why": "Stem pointed to \"the Shift 03 … samplex case\", which the site does not show. The original asks which history detail to elicit, so no case detail is needed. Key unchanged; progress key k kept."
  },
  "S3P1-5": {
   "stem": [
@@ -178,12 +202,6 @@
   "for": "On initiating anti-Koch’s treatment, how soon with the patient be advised to follow-up?"
  },
  "S3C2-1": {
-  "stem": [
-   [
-    "In the past medical history of the patient, this is not included.",
-    "In the Shift 03 Cardio 2 samplex heart failure case, which of these is NOT in the patient's past medical history?"
-   ]
-  ],
   "rx": "<p class=\"rx-star\">★ <b>Cancer</b> — The patient's history lists <b>diabetes</b>, <b>hypertension</b> and <b>coronary artery disease</b> (stented), but no cancer.</p><ul><li>Past medical history: <b>DM type 2</b> on insulin; <b>HPN stage 2</b> on carvedilol 6.25 mg and losartan 50 mg BID; <b>CAD</b>, 1-vessel disease, s/p stenting of 1 vessel, maintained on aspirin 80 mg/tab OD and clopidogrel 75 mg/tab OD.</li></ul><p class=\"rx-why\"><b>Why not the others: Diabetes mellitus</b> is in his history: type 2 DM on insulin. <b>Hypertension</b> is in his history: stage 2 hypertension on carvedilol and losartan. <b>Coronary artery disease</b> is in his history: 1-vessel CAD after stenting, on aspirin and clopidogrel.</p><p class=\"rx-pearl\"><i>Past medical history: DM 2, stage 2 HPN, CAD s/p stent; no cancer.</i></p>",
   "rx_src": [
    "1",
@@ -194,7 +212,25 @@
    "carvedilol",
    "clopidogrel",
    "maintained"
-  ]
+  ],
+  "for": "In the past medical history of the patient, this is not included.",
+  "row": [
+   "H",
+   "A man admitted for heart failure is maintained on insulin, on carvedilol 6.25 mg and losartan 50 mg BID to control his blood pressure, and on aspirin 80 mg OD and clopidogrel 75 mg OD since one coronary vessel was stented. Which of these is NOT in his past medical history?",
+   [
+    "Diabetes mellitus",
+    "Hypertension",
+    "Coronary artery disease",
+    "Cancer"
+   ],
+   3,
+   "<p class=\"rx-star\">★ <b>Cancer</b> — The patient's history lists <b>diabetes</b>, <b>hypertension</b> and <b>coronary artery disease</b> (stented), but no cancer.</p><ul><li>Past medical history: <b>DM type 2</b> on insulin; <b>HPN stage 2</b> on carvedilol 6.25 mg and losartan 50 mg BID; <b>CAD</b>, 1-vessel disease, s/p stenting of 1 vessel, maintained on aspirin 80 mg/tab OD and clopidogrel 75 mg/tab OD.</li></ul><p class=\"rx-why\"><b>Why not the others: Diabetes mellitus</b> is in his history: type 2 DM on insulin. <b>Hypertension</b> is in his history: stage 2 hypertension on carvedilol and losartan. <b>Coronary artery disease</b> is in his history: 1-vessel CAD after stenting, on aspirin and clopidogrel.</p><p class=\"rx-pearl\"><i>Past medical history: DM 2, stage 2 HPN, CAD s/p stent; no cancer.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: S3C2-1</span></div>",
+   "",
+   {
+    "k": "3ay7kd"
+   }
+  ],
+  "why": "Stem pointed to \"the Shift 03 … samplex case\", which the site does not show. Now gives the maintenance drugs, what they are for and the stent from its own rationale. Key unchanged; progress key k kept."
  },
  "S3C2-3": {
   "stem": [
@@ -212,12 +248,6 @@
   "for": "The immediate drug of choice to be given to our patient is"
  },
  "S3C2-4": {
-  "stem": [
-   [
-    "The aggravating factor for our patient’s condition is related to",
-    "In the Shift 03 Cardio 2 samplex heart failure case, the patient's exertional dyspnea was aggravated by"
-   ]
-  ],
   "rx": "<p class=\"rx-star\">★ <b>Climbing of stairs</b> — The case says his shortness of breath came on <b>exertion</b>, especially when <b>climbing stairs</b>.</p><ul><li>In the case, <b>3 months prior to admission</b>, the patient had intermittent shortness of breath, usually on exertion and especially when climbing up the stairs, with <b>bipedal edema</b>. No consult was done.</li></ul><p class=\"rx-why\"><b>Why not the others: Doing the laundry</b> is not mentioned in the case. <b>Lifting heavy objects</b> is not mentioned in the case. <b>Talking</b> is not mentioned in the case.</p><p class=\"rx-pearl\"><i>His exertional dyspnea was brought on by climbing stairs.</i></p>",
   "rx_src": [
    "3",
@@ -230,15 +260,27 @@
    "intermittent",
    "mentioned",
    "shortness"
-  ]
+  ],
+  "for": "The aggravating factor for our patient’s condition is related to",
+  "row": [
+   "H",
+   "A man is brought to the emergency room with heart failure. Three months before admission he had intermittent shortness of breath, usually on exertion and especially when going upstairs, with bipedal edema; he did not consult. Twelve hours before admission, while walking, he had palpitations and chest heaviness, relieved by rest and one sublingual isosorbide dinitrate. One hour before admission he could not sleep and felt as if he was drowning when he lay down for long. His exertional dyspnea was aggravated by",
+   [
+    "Climbing of stairs",
+    "Doing the laundry",
+    "Lifting heavy objects",
+    "Talking"
+   ],
+   0,
+   "<p class=\"rx-star\">★ <b>Climbing of stairs</b> — The case says his shortness of breath came on <b>exertion</b>, especially when <b>climbing stairs</b>.</p><ul><li>In the case, <b>3 months prior to admission</b>, the patient had intermittent shortness of breath, usually on exertion and especially when climbing up the stairs, with <b>bipedal edema</b>. No consult was done.</li></ul><p class=\"rx-why\"><b>Why not the others: Doing the laundry</b> is not mentioned in the case. <b>Lifting heavy objects</b> is not mentioned in the case. <b>Talking</b> is not mentioned in the case.</p><p class=\"rx-pearl\"><i>His exertional dyspnea was brought on by climbing stairs.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: S3C2-4</span></div>",
+   "",
+   {
+    "k": "17lrkaj"
+   }
+  ],
+  "why": "Stem pointed to \"the Shift 03 … samplex case\", which the site does not show. Now gives the history from the rationales of S3C2-4 and S3C2-5. Key unchanged; progress key k kept."
  },
  "S3C2-5": {
-  "stem": [
-   [
-    "One hour prior to admission, our patient complained of",
-    "In the Shift 03 Cardio 2 samplex heart failure case, one hour prior to admission the patient complained of"
-   ]
-  ],
   "rx": "<p class=\"rx-star\">★ <b>Difficulty of breathing</b> — One hour before admission he had <b>dyspnea</b> with a drowning feeling on lying down (<b>orthopnea</b> / paroxysmal nocturnal dyspnea).</p><ul><li><b>3 months</b> prior to admission: intermittent shortness of breath on exertion, especially when climbing stairs, with bipedal edema; no consult was done.</li><li><b>12 hours</b> prior to admission: while walking, he had palpitations and chest heaviness; he sat to rest and took 1 SL <b>isosorbide dinitrate</b>, which relieved the chest pain.</li><li><b>1 hour</b> prior to admission: dyspnea and difficulty sleeping, as if he was drowning, on prolonged lying down. He was rushed to the ER.</li></ul><p class=\"rx-why\"><b>Why not the others: Coughing</b> is not part of the case's history one hour before admission. <b>Retrosternal pain</b> happened 12 hours before admission (chest heaviness relieved by isosorbide dinitrate). <b>Swelling of the legs</b> was the bipedal edema that started 3 months before admission.</p><p class=\"rx-pearl\"><i>One hour before admission: dyspnea and a drowning feeling when lying down.</i></p>",
   "rx_src": [
    "1",
@@ -257,7 +299,25 @@
    "paroxysmal",
    "prolonged",
    "shortness"
-  ]
+  ],
+  "for": "One hour prior to admission, our patient complained of",
+  "row": [
+   "H",
+   "A man is brought to the emergency room with heart failure. Three months before admission he had intermittent shortness of breath, usually on exertion and especially when going upstairs, with bipedal edema; he did not consult. Twelve hours before admission, while walking, he had palpitations and chest heaviness, relieved by rest and one sublingual isosorbide dinitrate. One hour before admission he could not sleep and felt as if he was drowning when he lay down for long. One hour prior to admission, the patient complained of",
+   [
+    "Coughing",
+    "Difficulty of breathing",
+    "Retrosternal pain",
+    "Swelling of the legs"
+   ],
+   1,
+   "<p class=\"rx-star\">★ <b>Difficulty of breathing</b> — One hour before admission he had <b>dyspnea</b> with a drowning feeling on lying down (<b>orthopnea</b> / paroxysmal nocturnal dyspnea).</p><ul><li><b>3 months</b> prior to admission: intermittent shortness of breath on exertion, especially when climbing stairs, with bipedal edema; no consult was done.</li><li><b>12 hours</b> prior to admission: while walking, he had palpitations and chest heaviness; he sat to rest and took 1 SL <b>isosorbide dinitrate</b>, which relieved the chest pain.</li><li><b>1 hour</b> prior to admission: dyspnea and difficulty sleeping, as if he was drowning, on prolonged lying down. He was rushed to the ER.</li></ul><p class=\"rx-why\"><b>Why not the others: Coughing</b> is not part of the case's history one hour before admission. <b>Retrosternal pain</b> happened 12 hours before admission (chest heaviness relieved by isosorbide dinitrate). <b>Swelling of the legs</b> was the bipedal edema that started 3 months before admission.</p><p class=\"rx-pearl\"><i>One hour before admission: dyspnea and a drowning feeling when lying down.</i></p><div style=\"margin-top:6px\"><span style=\"font-size:12px;color:var(--muted)\">Asked in 1 set: S3C2-5</span></div>",
+   "",
+   {
+    "k": "1tj5x7h"
+   }
+  ],
+  "why": "Stem pointed to \"the Shift 03 … samplex case\", which the site does not show. Now gives the history from the rationales of S3C2-4 and S3C2-5. Key unchanged; progress key k kept."
  },
  "24B-11": {
   "rx": "<p class=\"rx-star\">★ <b>Normal chest X-ray</b> — The chest x-ray is usually <b>normal</b> in asthma; only severe cases show hyperinflation.</p><ul><li>The chest x-ray can be <b>normal in up to 75%</b> of patients with asthma.</li><li>In more severe patients it may show <b>hyperinflated lungs</b>.</li><li>Normal film: the heart occupies <b>less than half</b> of the transverse chest diameter, and the diaphragm is at the <b>8th–10th posterior rib</b>.</li><li>Hyperinflated lungs, compared with normal, show <b>dark lung fields</b>, a depressed or low-set (<b>11th or 12th posterior rib</b>) and <b>flattened diaphragm</b>, and a <b>narrow, elongated heart</b> from the downward push of the lungs on the diaphragm.</li></ul><p class=\"rx-why\"><b>Why not the others: Atelectasis</b> is seen with mucus plugging or a complication, not the usual asthma film. <b>Pneumonia</b> is a complication or a different diagnosis, not the common finding. <b>Pulmonary edema</b> points to heart failure or fluid overload, not asthma.</p><p class=\"rx-pearl\"><i>The chest x-ray is normal in up to 75% of patients with asthma.</i></p>",
