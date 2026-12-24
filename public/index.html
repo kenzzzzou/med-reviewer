@@ -157,10 +157,7 @@
   .chip.sec-rose{background:var(--rose-l);color:var(--rose);border-color:var(--rose-b)}
 
   /* quiz */
-  .qhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:6px}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
-  .qnum{font-weight:600;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .qnum .of{font-size:13.5px;color:var(--muted);font-weight:500}
   .qcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-top:14px}
   /* motion: short, only after a tap, and never on the question while you read it (see moveCard) */
   @keyframes fadein{from{opacity:0}}
@@ -237,10 +234,8 @@
   .sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
   .sw input{accent-color:var(--blue);width:15px;height:15px;cursor:pointer}
   .btn-flag{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;transition:.15s;white-space:nowrap}
-  .btn-flag:hover{border-color:var(--amber);color:var(--amber)}
-  .btn-flag.on{background:var(--amber-l);color:var(--amber);border-color:var(--flag-b)}
-  .btn-flag.guess-tg:hover{border-color:var(--violet);color:var(--violet)}
-  .btn-flag.guess-tg.on{background:var(--violet-l);color:var(--violet);border-color:var(--violet-b)}   /* 🎲 Guessed: violet, so it never reads as the amber flag */
+  .btn-flag:hover{border-color:var(--blue-d);color:var(--blue-d)}
+  .btn-flag.on{background:var(--blue-l);color:var(--blue-d);border-color:var(--blue-d)}
   .guess-in{position:relative;font-family:inherit;line-height:inherit;margin:0;cursor:pointer;background:none;color:var(--muted);border-color:var(--border)}   /* same size as the chip beside it, so saved drawings below don't move */
   .guess-in::after{content:"";position:absolute;inset:-10px -4px}
   .chip.guessc{background:var(--violet-l);color:var(--violet);border-color:var(--violet-b)}
@@ -323,7 +318,6 @@
   /* Anki mode */
   .an{color:var(--blue)}.al{color:var(--red)}.ar{color:var(--green)}
   [data-theme="dark"] .an{color:#6ea8ff}[data-theme="dark"] .al{color:#ff7a80}[data-theme="dark"] .ar{color:#4ade80}
-  .chip.anc{background:var(--blue-l);color:var(--blue-d)}.chip.alc{background:var(--red-l);color:var(--red)}.chip.arc{background:var(--green-l);color:var(--green)}
   .acnt{display:inline-flex;gap:10px;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
   .acnt span{padding:1px 2px;border-bottom:3px solid transparent}.acnt span.on{border-bottom-color:currentColor}
   .adecks td.an,.adecks td.al,.adecks td.ar{font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
@@ -490,7 +484,6 @@
   .ask-row .btn{padding:9px 16px}
   .ask-foot{font-size:11.5px;color:var(--muted);margin-top:8px}
   .ask-off{font-size:13px;margin-bottom:8px}
-  .aflags{display:flex;gap:6px;flex-wrap:wrap}
   /* exam plan · doubtful answers */
   .pl-h{display:flex;align-items:flex-start;gap:12px}.pl-h h3{font-size:18px}.pl-h .pl-d{margin-left:auto;text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}.pl-d b{display:block;font-size:20px;color:var(--ink)}
   .pl-bar{height:8px;border-radius:99px;background:var(--grey-d);overflow:hidden;margin:12px 0 8px}.pl-bar i{display:block;height:100%;background:var(--green)}
@@ -784,8 +777,7 @@
   .ink-size i{width:18px;height:2.5px;border-radius:2px;background:var(--ink);display:block}
   .ink-size.thick i{height:6px;border-radius:3px}
   .ink-sep{flex:0 0 1px;align-self:stretch;margin:5px 3px;background:var(--border)}
-  .btn-flag.ink-tg.on{background:var(--blue-l);color:var(--blue);border-color:var(--blue)}
-  @media(max-width:600px){.ink-tg-l{display:none}.ink-bar{border-radius:20px}.ink-b{width:34px;height:34px;font-size:16px}.ink-sw{width:26px;height:34px}}
+  @media(max-width:600px){.ink-bar{border-radius:20px}.ink-b{width:34px;height:34px;font-size:16px}.ink-sw{width:26px;height:34px}}
   @media print{.ink-bar{display:none}}
   /* loading screen shown while the question files download (replaced by the app once they're in) */
   .boot{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--muted);font-size:14px}
@@ -794,33 +786,19 @@
   .boot-bar{width:min(240px,70vw);height:6px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:6px}
   .boot-bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}
   /* exam screen on phones: one slim top bar and one tool row, so the question starts higher up */
-  .qtools{display:flex;gap:10px;align-items:center}
   @media(max-width:600px){
     .topbar .theme-btn{display:none}
     .tbwrap{padding:7px 12px}
     .topbar .tbleft b{-webkit-line-clamp:1;font-size:14px}
-    .qhead{flex-wrap:nowrap;align-items:center;margin-top:0}
-    .qhead .chips{flex-wrap:nowrap;overflow:hidden;min-width:0}
-    .qhead .chip{padding:3px 8px;font-size:11px;white-space:nowrap}
-    .qtools{gap:6px;flex:0 0 auto}
-    .qtools .btn-flag{padding:5px 9px}
-    .bf-l,.qn-w{display:none}
     .qhead+.qcard,.qhead~.qcard{margin-top:10px}
     .qcard{padding:16px}
     .qtext{margin:4px 0 16px}
     body:has(.qhead) .crumbs{margin:0 0 8px}
-    /* small labels under the tool icons, so a phone shows what each one does */
-    .qtools{gap:3px}.qhead{gap:6px}
-    .qhead .chip.flag{display:none}   /* the button already says Marked */
-    .qtools .btn-flag{flex-direction:column;gap:1px;padding:4px 2px;min-width:44px;min-height:44px;justify-content:center;border-radius:12px;font-size:15px;line-height:1.2}
-    .qtools .btn-flag .bf-l,.qtools .btn-flag .ink-tg-l{display:block;font-size:10.5px}
-    .qtools .qnum{font-size:11px;margin-left:2px;white-space:nowrap}
   }
   /* phones: the chat button sits in the bottom bar and under the explanation, never on top of it */
   .ask-nav .ask-dot,.ask-ph .ask-dot{margin-left:3px}
-  @media(min-width:701px){.ask-nav,.ask-ph{display:none!important}}
-  @media(max-width:700px){#askFab{display:none}.qnav{gap:8px}.qnav .btn{padding-left:4px;padding-right:4px}.qnav .ask-nav{flex:0 0 48px;font-size:18px}}
-  @media(max-width:360px){.qnav:has(.ask-nav) .pv-l{display:none}.qnav:has(.ask-nav) #btnPrev{flex:0 0 48px}}
+  @media(min-width:701px){.ask-ph{display:none!important}}
+  @media(max-width:700px){#askFab{display:none}}
   /* question report form */
   .rp-q{font-size:13.5px;color:var(--muted);margin:2px 0 12px;line-height:1.45}
   .rp-reasons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -1017,6 +995,34 @@
   /* ----- end subjects ----- */
 
   /* ===== redesign: questions ===== */
+  /* above the card: one quiet line and the tools. Nothing here may change the size of anything inside .qcard, because saved drawings are placed on it */
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:6px}
+  .qkind{flex:1 1 180px;min-width:0;font-size:13px;line-height:1.4;color:var(--muted)}
+  .qkind b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .qkind .acnt{margin-right:8px;vertical-align:middle}
+  .qtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .qtools .ic{width:17px;height:17px}
+  #btnFlag.on .ic{fill:currentColor}
+  #btnMore{display:none}#btnMore .ic{stroke-width:3.5}
+  .explain.rx-ok{border-left-color:var(--green)}.explain.rx-no{border-left-color:var(--red)}
+  .qnav .ic{width:18px;height:18px}
+  .qnav .ask-nav{flex:0 1 110px}
+  body:has(#askNav) #askFab{display:none}   /* Ask is in the bottom bar */
+  @media(max-width:600px){
+    .qhead{flex-wrap:nowrap;margin-top:0}
+    .qtools{flex:none;flex-wrap:nowrap;gap:4px}
+    .qtools .btn-flag{flex-direction:column;justify-content:center;gap:1px;padding:4px 2px;min-width:48px;min-height:44px;border-radius:12px;font-size:11px;line-height:1.2}
+    .qtools .q-sub:not(.ink-tg.on){display:none}   /* these wait in the More sheet; Draw comes back while drawing is on */
+    .qtools #btnMore{display:inline-flex}
+    .qnav .btn:not(#btnNext,#btnSummary){flex:0 0 52px}
+    .qnav .lb{display:none}
+  }
+  #moreOverlay{place-items:end center;padding:0}
+  #moreOverlay .modal{max-width:480px;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  #moreOverlay .mclose{width:44px;height:44px}
+  .more-b{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 4px;border:0;border-top:1px solid var(--border);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+  .more-b small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.4}
+  .more-b[aria-pressed="true"]{color:var(--blue-d)}
 
   /* ----- end questions ----- */
 </style>
@@ -1054,6 +1060,14 @@ try{
     </div>
     <div class="navgrid" id="navGrid"></div>
     <div class="navlegend" id="navLegend"></div>
+  </div>
+</div>
+
+<!-- phones: the question tools that don't fit beside the question -->
+<div class="overlay" id="moreOverlay" hidden>
+  <div class="modal">
+    <div class="mhead"><h3>More tools</h3><button class="mclose" id="moreClose" aria-label="Close">✕</button></div>
+    <div id="moreList"></div>
   </div>
 </div>
 
@@ -1679,7 +1693,7 @@ document.addEventListener("keydown",e=>{
 /* ---------- public ---------- */
 function mountOne(card,q){prune();mount(card,q,true);wire();showBar();}
 return {
-  btn(q){return keyOf(q)?`<button class="btn-flag ink-tg${S.on?" on":""}" data-ink-toggle aria-pressed="${S.on}" title="Draw on this question with a stylus, mouse or finger (I)">🖊️<span class="ink-tg-l"> Draw</span></button>`:"";},
+  btn(q){return keyOf(q)?`<button class="btn-flag q-sub ink-tg${S.on?" on":""}" data-ink-toggle aria-pressed="${S.on}" title="Draw on this question with a stylus, mouse or finger (I)">${ic("pen")}Draw</button>`:"";},
   mountExam(){remount=()=>{const c=document.querySelector("#app .qcard:not(.rev)");if(c&&E&&E.items)mountOne(c,E.items[E.cur]);};remount();},
   mountAnki(){remount=()=>{const c=document.querySelector("#app .qcard");if(c&&ANKI.cur)mountOne(c,ANKI.cur.item);};remount();},
   mountReview(wrap){   /* the end-of-exam review list: your ink, read-only */
@@ -3704,7 +3718,7 @@ function startTimer(){
   },250);
 }
 function stopTimer(){if(E.tid){clearInterval(E.tid);E.tid=null;}}
-function hideOverlays(){["navOverlay","confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay","imgLightbox"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});}
+function hideOverlays(){["navOverlay","moreOverlay","confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay","imgLightbox"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});}
 
 /* ---------- THEME ---------- */
 const THEME_KEY="medrev-theme";
@@ -5145,13 +5159,13 @@ document.addEventListener("toggle",()=>rxTblAll(),true);   /* tables inside a fo
 function explainHTML(q){ /* 💡 rationalization box (tutor review) */
   const ok=E.answers[E.cur]===q.a,gs=!!(E.guess&&E.guess[E.cur]);
   const right=`<span class="chip lot">✓ Correct!</span> <button class="chip guess-in ${gs?"guessc":""}" id="btnGuessIn" aria-pressed="${gs}" title="Your score stays the same, but this question comes back sooner.">🎲 I guessed${gs?" ✓":""}</button>`;
-  if(q.kind==="id")return `<div class="explain" id="explainBox">
+  if(q.kind==="id")return `<div class="explain ${rxEdge(ok)}" id="explainBox">
     <div style="margin-bottom:6px">${ok?right:`<span class="chip wrongc">✗ Incorrect</span>`}${idClue(E.cur)?` <span class="chip skipc">💡 clue used</span>`:""}</div>
     ${idAnswerLine(q,E.cur)}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>
     <div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${idPicsAfter(q)}
     ${askBoxHTML(q,E.answers[E.cur],idTyped(E.cur))}
   </div>`;
-  return `<div class="explain" id="explainBox">
+  return `<div class="explain ${rxEdge(ok)}" id="explainBox">
     <div style="margin-bottom:6px">${ok?right:`<span class="chip wrongc">✗ Incorrect — correct answer: ${letter(q.a)}</span>`}</div>
     ${imgHTML(q)}
     <div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>
@@ -5159,6 +5173,9 @@ function explainHTML(q){ /* 💡 rationalization box (tutor review) */
   </div>`;
 }
 
+const kindName=q=>q.t==="LOTS"?"Recall":"Application";
+const askedTxt=q=>askedN(q)>1?` · asked in ${askedN(q)} exams`:"";   /* only after answering: it hints at what is high-yield */
+const rxEdge=ok=>ok?"rx-ok":"rx-no";
 let RX_AT="";
 function renderExam(){
   const fe=document.activeElement,at=E.id+"|"+E.cur;
@@ -5181,26 +5198,22 @@ function renderExam(){
   const answeredQ=E.answers[E.cur]!==null;
   const a=E.answers.filter(x=>x!==null).length;
   const flagged=E.flags[E.cur]===true,guessed=!!(E.guess&&E.guess[E.cur]);
+  const src=(ex.mixed||isScratch(E.id))&&q._r&&q._r[0]!==E.id?EXAMS[q._r[0]]:null;   /* which exam it came from, in mixed sets */
   document.getElementById("tbTitle").textContent=ex.icon+" "+ex.short;
   document.getElementById("topbar").classList.toggle("is-tutor",E.mode==="tutor");document.title=(ex.short||ex.title)+" · Med Reviewer Hub";
   {const mp=document.getElementById("tbMode");if(mp){mp.textContent=E.mode==="exam"?"Exam mode":"Tutor mode";mp.title=E.shuffleO?"Choices are shuffled":"";mp.hidden=false;}}
   const media=q.kind==="id"?idPicsTop(q):(q.pics?idPicsHTML(q):"");
   setSplitPage(!!media);app.classList.toggle("wide-t",E.items.some(x=>x.tbl));
   app.innerHTML=`
-  <div class="crumbs"><a href="${back.href}">← ${back.label}</a><button class="fin-here" id="btnFinish"${a?"":" disabled"}>🏁 Finish here</button></div>
+  <div class="crumbs"><a href="${back.href}">← ${back.label}</a><button class="fin-here" id="btnFinish"${a?"":" disabled"}>Finish here</button></div>
   <div class="qhead">
-    <div class="chips">
-      ${(()=>{const src=q._r&&EXAMS[q._r[0]];return (ex.mixed||isScratch(E.id))&&src&&q._r[0]!==E.id?`<span class="chip ${src.cls||"sec-blue"}">${src.icon} ${ex.both?(q._r[0]===ex.both[0]?"Exam 1":"Exam 2"):esc(src.short||src.title)}</span>`:"";})()}
-      <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>
-      ${answeredQ&&E.mode!=="tutor"?`<span class="chip sec-blue" title="Answered">✓<span class="bf-l"> Answered</span></span>`:""}   <!-- tutor: the choices and the banner below already say right/wrong -->
-      ${flagged?`<span class="chip flag">🚩 Flagged</span>`:""}
-    </div>
+    <div class="qkind"><b>Item ${E.cur+1} of ${n}</b> · ${kindName(q)}${src?" · "+(ex.both?(q._r[0]===ex.both[0]?"Exam 1":"Exam 2"):esc(src.short||src.title)):""}${E.mode==="tutor"&&answeredQ?askedTxt(q):""}</div>
     <div class="qtools">
       ${INK.btn(q)}
-      <button class="btn-flag" id="btnReport" title="Report a problem with this question" aria-label="Report a problem with this question">🛠<span class="bf-l"> Report</span></button>
-      <button class="btn-flag guess-tg ${guessed?"on":""}" id="btnGuess" aria-pressed="${guessed}" title="Not sure? Mark it as a guess (G). Your score stays the same, but a correct guess still comes back in your weak spots, missed review and Anki.">🎲<span class="bf-l"> Guessed</span></button>
-      <button class="btn-flag ${flagged?"on":""}" id="btnFlag" aria-label="${flagged?"Marked for review":"Mark for review"}">${flagged?"🚩<span class=\"bf-l\"> Marked</span>":"🏳️<span class=\"bf-l\"> Mark</span>"}</button>
-      <div class="qnum"><span class="qn-w">Item </span>${E.cur+1} <span class="of">of ${n}</span></div>
+      <button class="btn-flag q-sub" id="btnReport" title="Report a problem with this question">${ic("warn")}Report</button>
+      <button class="btn-flag${answeredQ?" q-sub":""}${guessed?" on":""}" id="btnGuess" aria-pressed="${guessed}" title="Not sure? Mark it as a guess (G). Your score stays the same, but a correct guess still comes back in your weak spots, missed review and Anki.">${ic("dice")}Guessed</button>
+      <button class="btn-flag${flagged?" on":""}" id="btnFlag" aria-label="${flagged?"Marked for review":"Mark for review"}" title="Mark for review (F)">${ic("flag")}${flagged?"Marked":"Mark"}</button>
+      ${moreBtn}
     </div>
   </div>
   <div class="qcard">
@@ -5210,12 +5223,12 @@ function renderExam(){
     ((E.mode==="tutor"&&answeredQ)?explainHTML(q):""))}
   </div>
   <div class="qnav">
-    <button class="btn ghost" id="btnPrev" aria-label="Previous" ${E.cur===0?"disabled":""}>←<span class="pv-l"> Previous</span></button>
-    <button class="btn ghost" id="btnNav">☰ Navigator <span class="mini">(${a}/${n})</span></button>
-    ${E.mode==="tutor"&&answeredQ&&q._r?`<button class="btn ghost ask-nav" id="askNav" title="Ask the AI tutor about this question" aria-label="Ask the AI tutor about this question">💬<span class="ask-dot" hidden></span></button>`:""}
+    <button class="btn ghost" id="btnPrev" aria-label="Previous question" ${E.cur===0?"disabled":""}>${ic("prev")}<span class="lb">Previous</span></button>
+    <button class="btn ghost" id="btnNav" aria-label="Question navigator">${ic("grid")}<span class="lb">Navigator <span class="mini">(${a}/${n})</span></span></button>
+    ${E.mode==="tutor"&&answeredQ&&q._r?`<button class="btn ghost ask-nav" id="askNav" title="Ask the AI tutor about this question" aria-label="Ask the AI tutor about this question">${ic("ask")}<span class="lb">Ask</span><span class="ask-dot" hidden></span></button>`:""}
     ${E.cur===n-1
-      ?`<button class="btn warn" id="btnSummary" ${E.mode==="tutor"&&!answeredQ?"disabled":""} title="${E.mode==="tutor"&&!answeredQ?"Answer this question to unlock the summary":""}">🏁 View Summary →</button>`
-      :`<button class="btn" id="btnNext">Next →</button>`}
+      ?`<button class="btn" id="btnSummary" ${E.mode==="tutor"&&!answeredQ?"disabled":""} title="${E.mode==="tutor"&&!answeredQ?"Answer this question to unlock the summary":""}">View summary${ic("next")}</button>`
+      :`<button class="btn" id="btnNext">Next${ic("next")}</button>`}
   </div>
   ${q.kind==="id"?`<p class="kbd">Type, then <kbd>Enter</kbd> to ${E.mode==="tutor"?"check":"save"}${q.after||!(q.pics&&q.pics.length)?"":" · click a photo to enlarge"} · with the clue open, <kbd>1</kbd>–<kbd>4</kbd> pick · <kbd>←</kbd> <kbd>→</kbd> move</p>`:`<p class="kbd"><kbd>1</kbd>–<kbd>4</kbd> ${E.mode==="tutor"?"answer":"select"} · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>Enter</kbd> next · <kbd>F</kbd> flag · <kbd>G</kbd> guessed · <kbd>X</kbd> cross-out mode · right-click crosses out a choice${E.mode==="tutor"?"":" · answers stay editable until the summary"}</p>`}`;
   if(q.kind==="id"){
@@ -5352,11 +5365,27 @@ document.getElementById("navOverlay").addEventListener("click",e=>{
 function closeOverlay(o){
   if(!o)return;o.hidden=true;
   if(o.id==="importOverlay")PENDING_IMPORT=null;
+  if(o.id==="moreOverlay")document.getElementById("btnMore")?.focus({preventScroll:true});
 }
-["confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay"].forEach(id=>{
+document.getElementById("moreClose").onclick=()=>closeOverlay(document.getElementById("moreOverlay"));
+["moreOverlay","confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay"].forEach(id=>{
   const o=document.getElementById(id);
   if(o)o.addEventListener("click",e=>{if(e.target===o)closeOverlay(o);});
 });
+
+/* phones: the sheet lists whatever tools the row above the card has hidden, and a tap presses the real button */
+const moreBtn=`<button class="btn-flag" id="btnMore" aria-haspopup="dialog" onclick="openMore()">${ic("more")}More</button>`;
+function openMore(){
+  const ov=document.getElementById("moreOverlay"),list=document.getElementById("moreList");list.innerHTML="";
+  app.querySelectorAll(".qtools .q-sub").forEach(b=>{
+    if(b.getClientRects().length||(b.id==="btnGuess"&&E.mode==="tutor"))return;   /* Tutor: "I guessed" is beside a right answer, and a wrong one comes back anyway */
+    const m=document.createElement("button"),on=b.getAttribute("aria-pressed");m.className="more-b";if(on)m.setAttribute("aria-pressed",on);
+    m.innerHTML=b.querySelector(".ic").outerHTML+`<span>${esc(b.textContent.trim())}${on==="true"?" ✓":""}<small>${esc(b.title.replace(/ \(.\)/g,""))}</small></span>`;
+    m.onclick=()=>{closeOverlay(ov);b.click();};
+    list.append(m);
+  });
+  ov.hidden=false;list.querySelector("button")?.focus();
+}
 
 /* feature-2 · reset-progress modal wiring (close / cancel / yes) */
 (function(){
@@ -5492,7 +5521,7 @@ function reviewCard(i){
       if(oi===q.a){cls+=" correct";mk="✓";}else if(oi===a){cls+=" wrong";mk="✗";}
       return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(oi)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${oi===a&&oi!==q.a?"omx":""}">${mk}</span>`:""}</div>`;}).join("")}
     </div>`}
-    <div class="explain">${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${q.kind==="id"?idPicsAfter(q):""}${askBoxHTML(q,a,q.kind==="id"?idTyped(i):null,true)}</div>
+    <div class="explain${a==null?"":" "+rxEdge(a===q.a)}">${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${q.kind==="id"?idPicsAfter(q):""}${askBoxHTML(q,a,q.kind==="id"?idTyped(i):null,true)}</div>
     <div style="margin-top:10px;text-align:right"><button class="btn-flag" data-report="${i}" title="Report a problem with this question">🛠 Report this question</button></div>
   </div>`;
 }
@@ -6094,7 +6123,7 @@ function ankiRateBar(){
 function renderAnkiCard(){
   const cur=ANKI.cur,q=cur.item,ex=EXAMS[cur.ref[0]]||{},c=cur.c,now=Date.now();
   const counts=deckCounts(ANKI.deck,now),answered=ANKI.ans!==null,ok=answered&&ANKI.ans===q.a;
-  const state=!c?["🆕 New card","an"]:c.s===2?["🔁 Review","ar"]:c.s===3?["🩹 Relearning","al"]:["📘 Learning","al"];
+  const state=!c?"New card":c.s===2?"Review":c.s===3?"Relearning":"Learning";
   const isId=q.kind==="id";
   let body;
   if(isId){
@@ -6113,23 +6142,24 @@ function renderAnkiCard(){
   app.innerHTML=`
   ${ankiCrumbs()}
   <div class="qhead">
-    <div class="chips">
-      ${ANKI.deck.indexOf("e-")===0?"":`<span class="chip ${ex.cls||"sec-blue"}">${ex.icon||""} ${esc(ex.short||"")}</span>`}   <!-- which exam: only needed when the deck mixes exams -->
-      <span class="chip ${state[1]}c">${state[0]}</span>
-      <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>
-      ${c&&(c.l||0)>=SRS_P.leech?`<span class="chip wrongc" title="Forgotten ${c.l} times">🩸 Forgotten ${c.l}×</span>`:""}
+    <div class="qkind">${cntHTML(counts,cur.kind)}<span>${state} · ${kindName(q)}${ANKI.deck.indexOf("e-")===0||!ex.short?"":" · "+esc(ex.short)}${c&&(c.l||0)>=SRS_P.leech?` · forgotten ${c.l}×`:""}${answered?askedTxt(q):""}</span></div>   <!-- which exam: only needed when the deck mixes exams -->
+    <div class="qtools">
+      ${ANKI.undo?`<button class="btn-flag" id="aUndo" title="Undo the last action (Z)">${ic("redo")}Undo</button>`:""}
+      ${INK.btn(q)}
+      <button class="btn-flag q-sub" id="aReport" title="Something wrong with this card? Opens a report I can fix">${ic("warn")}Report</button>
+      <button class="btn-flag q-sub" id="aBury" title="Hide this card until tomorrow. Its schedule doesn't change. (−)">${ic("moon")}Bury</button>
+      <button class="btn-flag q-sub" id="aSusp" title="Hide this card until you unsuspend it on the Anki Mode page (@)">${ic("ban")}Suspend</button>
+      ${moreBtn}
     </div>
-    ${cntHTML(counts,cur.kind)}
   </div>
   <div class="qcard">
-    ${qSplit(media,body+(answered?`<div class="explain" id="explainBox">
+    ${qSplit(media,body+(answered?`<div class="explain ${rxEdge(ok)}" id="explainBox">
       <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect${isId?"":` — correct answer: ${letter(q.a)}`}</span>`}${isId&&ANKI.clue?` <span class="chip skipc">💡 clue used</span>`:""}</div>
       ${yours}${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${isId?idPicsAfter(q):""}${askBoxHTML(q,ANKI.ans,isId?ANKI.typed:null)}</div>
       ${ankiRateBar()}`:""))}
   </div>
   <div class="asession">
     <span>📚 ${ANKI.done} studied${ANKI.done?` · ${Math.round(ANKI.right/ANKI.done*100)}% right`:""} · ⏱ ${mins} min</span>
-    <span class="aflags">${INK.btn(q)}${ANKI.undo?`<button class="btn-flag" id="aUndo" title="Undo the last action (Z)">↶ Undo</button>`:""}<button class="btn-flag" id="aReport" title="Something wrong with this card? Opens a report I can fix">🛠 Report</button><button class="btn-flag" id="aBury" title="Hide this card until tomorrow. Its schedule doesn't change. (−)">⏭ Bury</button><button class="btn-flag" id="aSusp" title="Hide this card until you unsuspend it on the Anki Mode page (@)">⏸ Suspend</button></span>
   </div>
   ${answered?"":`<p class="kbd">${isId?`<kbd>Enter</kbd> check · `:""}<kbd>1</kbd>–<kbd>4</kbd> answer · then <kbd>1</kbd>–<kbd>4</kbd> rate · <kbd>Z</kbd> undo · <kbd>−</kbd> bury · <kbd>@</kbd> suspend</p>`}`;
   app.querySelectorAll("[data-ai]").forEach(b=>{
