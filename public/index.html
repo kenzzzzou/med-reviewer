@@ -934,14 +934,13 @@
   .hycard .hy-b{min-height:44px;padding:8px 4px;font-size:14px}
   :root{--rep:#e0b878}[data-theme="dark"]{--rep:rgba(251,191,36,.45)}
   /* how exams start: one line that opens the settings */
-  .search-sec>h3.sect-h:has(+.session-bar){margin-bottom:0}
-  .session-bar{margin:0 0 8px;font-size:14px}
-  .session-bar>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;color:var(--muted)}
-  .session-bar>summary::-webkit-details-marker{display:none}
-  .session-bar>summary::after{content:"Change";color:var(--blue-d);font-weight:600;padding:0 4px}.session-bar[open]>summary::after{content:"Done"}
-  .sb-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px}
-  .sb-in .seg-b,#npdSeg .seg-b{min-height:44px;font-size:13.5px}.sb-in .seg-b{padding:0 18px}
-  .sb-in .sw{min-height:44px;gap:9px;font-size:14px;color:var(--ink)}.sb-in .sw input{width:20px;height:20px}
+  /* how exams start: Tutor / Exam and the two shuffles, always in view */
+  .session-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .session-bar .seg-b,#npdSeg .seg-b{min-height:44px;font-size:13.5px}.session-bar .seg-b{padding:0 20px;gap:7px;justify-content:center}.session-bar .seg-b .ic{width:17px;height:17px}
+  .session-bar .sw{min-height:47px;gap:9px;padding:0 16px 0 13px;border:1.5px solid var(--border);border-radius:999px;background:var(--card);font-size:13.5px;white-space:nowrap}
+  .session-bar .sw input{width:18px;height:18px}
+  .session-bar .sw:has(:checked){background:var(--blue-l);border-color:var(--blue-b);color:var(--blue-d)}
+  .session-bar .sw:has(:focus-visible){outline:3px solid var(--blue-d);outline-offset:2px}.session-bar .sw input:focus-visible{outline:0}
   /* topic list */
   .tlist{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
   .tl-row{display:grid;grid-template-columns:minmax(0,1fr) 200px 200px;gap:10px;align-items:center;padding:12px 14px}
@@ -988,7 +987,7 @@
     .tl-th{grid-column:1/-1}.tl-ex{grid-column:auto;height:100%}.tl-th+.tl-ex:last-child{grid-column:1/-1}
     .ebtns{flex:0 0 100%}
     .ah-acts .btn,.pl-b .btn{flex:1 1 auto}.card .pl-b>.btn:first-child{flex-basis:100%}
-    .sb-in{gap:4px 8px}.sb-in .seg{flex:0 0 100%}.sb-in .seg-b{flex:1;justify-content:center}.sb-in .sw{flex:1 1 40%;white-space:nowrap}
+    .session-bar .seg{flex:0 0 100%}.session-bar .seg-b{flex:1}.session-bar .sw{flex:1 1 0;justify-content:center;padding:0 8px;gap:7px;font-size:13px}
     .adecks .afold{width:30px;margin-left:-8px}.adecks th:nth-child(n+2):nth-child(-n+4){width:34px}.adecks th:nth-child(5){width:68px}
     .pstat:last-child:nth-child(odd){grid-column:1/-1}
   }
@@ -3055,7 +3054,7 @@ function catOf(e){const c=e&&e.category;return(c&&CATEGORIES[c]&&(CATEGORIES[c].
       results, review
 ================================================================ */
 const app=document.getElementById("app");
-const ICON={ban:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M6 18L18 6',home:'M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6',cards:'M4 8h12v12H4zM8 8V4h12v12h-4',plan:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',chart:'M4 20V10M10 20V4M16 20v-7M21 20H3',gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',moon:'M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10z',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5',find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',bolt:'M13 2L5 13h6l-1 9 8-11h-6z',aim:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',next:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',star:'M12 3l2.8 5.8 6.2.9-4.500 4.400 1.100 6.200L12 17.300 6.400 20.300l1.100-6.200L3 9.700l6.200-.9z',flag:'M5 21V4h13l-3 4.500 3 4.500H5',dice:'M4 4h16v16H4zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',more:'M5 12h.01M12 12h.01M19 12h.01',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',ask:'M4 5h16v11H10l-5 4v-4H4z',pen:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',warn:'M12 4L2.500 20h19zM12 10v4M12 17h.01',play:'M7 4l12 8-12 8z',redo:'M4 12a8 8 0 1 0 3-6M4 4v5h5',save:'M6 3h12v18l-6-4-6 4z',sheet:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4'};
+const ICON={book:'M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14',ban:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M6 18L18 6',home:'M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6',cards:'M4 8h12v12H4zM8 8V4h12v12h-4',plan:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',chart:'M4 20V10M10 20V4M16 20v-7M21 20H3',gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',moon:'M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10z',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5',find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',bolt:'M13 2L5 13h6l-1 9 8-11h-6z',aim:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',next:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',star:'M12 3l2.8 5.8 6.2.9-4.500 4.400 1.100 6.200L12 17.300 6.400 20.300l1.100-6.200L3 9.700l6.200-.9z',flag:'M5 21V4h13l-3 4.500 3 4.500H5',dice:'M4 4h16v16H4zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',more:'M5 12h.01M12 12h.01M19 12h.01',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',ask:'M4 5h16v11H10l-5 4v-4H4z',pen:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',warn:'M12 4L2.500 20h19zM12 10v4M12 17h.01',play:'M7 4l12 8-12 8z',redo:'M4 12a8 8 0 1 0 3-6M4 4v5h5',save:'M6 3h12v18l-6-4-6 4z',sheet:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;   /* line icons for buttons and rows; subjects keep their emoji */
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const letter=i=>String.fromCharCode(65+i);
@@ -4694,27 +4693,24 @@ function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
   </div>`;
 }
 /* session settings for all the exams listed on a page, folded into one line (remembered per exam) */
-const launchText=l=>`<b>${l.mode==="exam"?"Exam":"Tutor"}</b> · ${l.shuffleQ&&l.shuffleO?"questions and choices shuffled":l.shuffleQ?"questions shuffled":l.shuffleO?"choices shuffled":"not shuffled"}`;
 const startLabel=(mode,again)=>`${ic("play")}Start${again?" new":""} · ${mode==="exam"?"Exam":"Tutor"}`;   /* the button says which mode it will open */
 function sessionBarHTML(ids){
   if(!ids.length)return "";
   const l=LAUNCH[ids[0]]||dfltLaunch();
-  return `<details class="session-bar" data-ids="${ids.join(",")}"><summary><span class="sb-sum">${launchText(l)}</span></summary>
-    <div class="sb-in"><div class="seg">
-      <button class="seg-b ${l.mode==="tutor"?"on":""}" data-mode="tutor" title="See the answer and rationalization after each question">Tutor</button>
-      <button class="seg-b ${l.mode==="exam"?"on":""}" data-mode="exam" title="Answers and rationalizations only at the end">Exam</button>
-    </div>
+  const mode=(m,i,t,tip)=>`<button class="seg-b ${l.mode===m?"on":""}" data-mode="${m}" aria-pressed="${l.mode===m}" title="${tip}">${ic(i)}${t}</button>`;
+  return `<div class="session-bar" role="group" aria-label="How exams start" data-ids="${ids.join(",")}">
+    <div class="seg">${mode("tutor","book","Tutor","See the answer and rationalization after each question")}${mode("exam","sheet","Exam","Answers and rationalizations only at the end")}</div>
     <label class="sw"><input type="checkbox" data-shuf="q" ${l.shuffleQ?"checked":""}> Shuffle questions</label>
-    <label class="sw"><input type="checkbox" data-shuf="o" ${l.shuffleO?"checked":""}> Shuffle choices</label></div>
-  </details>`;
+    <label class="sw"><input type="checkbox" data-shuf="o" ${l.shuffleO?"checked":""}> Shuffle choices</label>
+  </div>`;
 }
 function bindStartNew(){
   app.querySelectorAll(".session-bar").forEach(bar=>{
     const ids=bar.dataset.ids.split(",");
-    const setAll=f=>ids.forEach(id=>{const l=LAUNCH[id]||(LAUNCH[id]=dfltLaunch());f(l);saveLaunch(id);bar.querySelector(".sb-sum").innerHTML=launchText(l);});
+    const setAll=f=>ids.forEach(id=>{const l=LAUNCH[id]||(LAUNCH[id]=dfltLaunch());f(l);saveLaunch(id);});
     bar.querySelectorAll(".seg-b").forEach(b=>b.onclick=()=>{
       setAll(l=>{l.mode=b.dataset.mode;});
-      bar.querySelectorAll(".seg-b").forEach(x=>x.classList.toggle("on",x===b));
+      bar.querySelectorAll(".seg-b").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});
       app.querySelectorAll("[data-new]").forEach(btn=>{if(ids.includes(btn.dataset.new)&&btn.dataset.armed!=="1"&&!btn.dataset.keep)btn.innerHTML=startLabel(b.dataset.mode,btn.dataset.np==="1");});});
     bar.querySelectorAll("[data-shuf]").forEach(cb=>cb.onchange=()=>setAll(l=>{if(cb.dataset.shuf==="q")l.shuffleQ=cb.checked;else l.shuffleO=cb.checked;}));
   });
