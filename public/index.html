@@ -58,11 +58,7 @@
   .pals i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.pals [aria-pressed=true]{border-color:var(--blue-d);box-shadow:inset 0 0 0 1px var(--blue-d)}.pals [aria-pressed=true]::after{content:"✓"}
   .sem-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}.sem-row .sect-h{margin:0;font-size:17px}
   .sem-row .seg-b{padding:10px 18px;font-size:14px}body.searching .sem-row,body.searching .sem-empty,body:not(.searching) .sem-other,.sem-other:not(:has(.scard)){display:none}
-  .sbar{height:5px;border-radius:99px;background:var(--grey-d);overflow:hidden;flex:0 0 100%;margin-top:8px}.sbar i{display:block;height:100%;background:var(--green)}
-  .scard-home .scount b{display:inline;font-size:inherit;color:var(--green);font-weight:600}
   .veil{width:100%;min-height:54px}
-  @media(max-width:600px){.sbar{grid-column:1/-1}.hero-links{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.hero-links .btn{padding:11px 4px;min-width:0;font-size:13px;white-space:nowrap}.hero-links .btn:last-child:nth-child(odd){grid-column:1/-1}.sc-x{display:none}}
-  @media(max-width:360px){.hero-links .btn{white-space:normal}.scard-home .sstats .ss:nth-child(2){display:none}}
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
   body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -90,72 +86,21 @@
 
   /* hero + home */
   .sitehero{background:linear-gradient(135deg,var(--h1),var(--h2) 55%,var(--h3));color:#fff;border-radius:20px;padding:26px 26px 24px;box-shadow:var(--shadow)}
-  .hero-links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
   .btn.hero-cta{background:#fff;color:var(--blue-d);box-shadow:0 4px 14px rgba(0,0,0,.16);font-weight:700;padding:10px 18px;border-radius:12px;transition:.15s ease}
   .btn.hero-cta:hover{background:#f1f5fb;color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.22)}
-  [data-theme="dark"] .btn.hero-cta{background:rgba(255,255,255,.95);color:#0b4ea6}
+  [data-theme="dark"] .btn.hero-cta{background:rgba(255,255,255,.95);color:var(--h1)}
   .sitehero h1{font-size:28px}
   .sitehero p{opacity:.92;font-size:14.5px;margin-top:4px}
-  .hstats{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
-  .today{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
-  .tday{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 14px;min-width:0}
-  .tday .tl{font-size:12.5px;opacity:.85}
-  .tday .tt{font-size:18px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .tday .ts{font-size:13px;opacity:.9}
-  .tday .tbtns{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:12px}
-  .tday .btn.hero-cta,.tday .btn.hero-sub{padding:8px 14px;font-size:14px}
-  .tday .tlink{color:#fff;opacity:.9;font-size:13px;font-weight:600}
-  .tday .tlink-b{background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-decoration:underline}
-  .tday .tlink-b.armed{opacity:1;text-decoration:none;background:rgba(255,255,255,.2);border-radius:6px;padding:2px 6px}
-  .btn.hero-sub{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:8px 14px;border-radius:10px;font-size:13.5px}
-  .tday .btn.hero-sub{background:rgba(255,255,255,.02)}
-  .btn.hero-sub:hover,.tday .btn.hero-sub:hover{background:rgba(255,255,255,.24);color:#fff}
-  .sstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
-  .sstats .ss{padding:7px 10px;min-width:0}
-  .sstats .ss+.ss{border-left:1px solid var(--border)}
-  .sstats .ss b{display:block;font-size:16px;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sstats .ss span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap}
-  .sstats .ss-due b{color:var(--blue)}[data-theme="dark"] .sstats .ss-due b{color:var(--blue-d)}
-  .scount{font-size:12.5px;color:var(--muted);margin-top:8px}
   /* ---- home polish: one spacing scale (24 between blocks · 12 heading→content), fewer lines, fewer bolds ---- */
   .search-area{margin-top:24px}
   .search-sec > h3.sect-h{margin:28px 0 12px;font-size:15px;font-weight:650;letter-spacing:-.005em}
   .search-area .search-input{padding-left:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px 50%}
-  .scard-home .sname b{font-weight:650}
-  .scard-home .sstats{border:0;border-radius:0;margin-top:16px;overflow:visible}
-  .scard-home .sstats .ss{padding:0 12px}.scard-home .sstats .ss:first-child{padding-left:0}
-  .scard-home .sstats .ss+.ss{border-left:1px solid var(--border)}
-  .scard-home .sstats .ss b{font-weight:650;font-size:17px}
-  .scard-home .sstats .ss:last-child b{font-weight:500}
-  .scard-home .sstats .ss b.nil{color:var(--muted);font-weight:500}   /* nothing here yet: recede */
-  .scard-home .sstats .ss span{margin-top:1px}
-  .scard-home .scount{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
   .soon-sec{margin-top:24px}
   .soon-line{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 0}
   .soon-line span{margin-right:6px}
   .soon-link{color:var(--ink);font-weight:500;text-decoration:none}.soon-link:hover{color:var(--blue)}
   .soon-link+.soon-link::before{content:"·";color:var(--muted);margin:0 8px;display:inline-block}
   .soon-link[hidden]{display:none}
-  .scard.scard-home{flex-wrap:wrap;align-items:center;row-gap:0}
-  .scard-home .sname{flex:1;min-width:0}
-  @media(max-width:600px){   /* phones: one compact row per subject (icon · name + size · due / avg / studied) */
-    .sgrid:has(.scard-home){gap:10px}
-    .scard.scard-home{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ic nm st" "ic ct st";column-gap:12px;row-gap:1px;padding:12px 14px;align-items:center}
-    .scard-home .sicon{grid-area:ic;width:40px;height:40px;flex-basis:40px;font-size:20px;border-radius:11px}
-    .scard-home .sname{grid-area:nm;align-self:end;font-size:15px}
-    .scard-home .scount{grid-area:ct;align-self:start;margin:0;padding:0;border:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .scard-home .sstats{grid-area:st;display:flex;margin:0}
-    .scard-home .sstats .ss{padding:0 6px;text-align:center}.scard-home .sstats .ss:first-child{padding-left:0}.scard-home .sstats .ss:last-child{padding-right:0}
-    .scard-home .sstats .ss b{font-size:14.5px}.scard-home .sstats .ss span{font-size:10.5px}
-    .scard-home .skipc{grid-area:st}
-  }
-  .scard-home .sstats,.scard-home .scount{flex:0 0 100%}
-  .scard-home .sstats{margin-top:14px}
-  .pstats-sub{margin-top:12px}
-  .pstats-sub .pstat b{font-size:20px}
-  .hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 16px;text-align:center;min-width:86px}
-  .hstat b{display:block;font-size:20px}
-  .hstat span{font-size:11.5px;opacity:.9}
   .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px;margin-top:14px}
   .scard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:.18s;display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit}
   @media (hover:hover){.scard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(16,24,40,.13);border-color:var(--blue)}}
@@ -164,33 +109,6 @@
   .scard .sd{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
   .smeta{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
   .resumebox{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin:18px 0 14px}
-  .resumeitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
-  .resumeitem:last-child{border-bottom:0}
-  .resume-sec{margin-top:18px}
-  .resume-sec .resumebox{margin:0 0 18px;padding:4px 18px}
-  .cont-more{display:block;width:100%;background:none;border:0;border-top:1px solid var(--border);padding:10px 0;color:var(--blue);font-weight:600;font-size:13.5px;cursor:pointer}
-  .home-side{display:none}
-  .side-item{padding:10px 0;border-bottom:1px solid var(--border)}
-  .side-item:last-child{border-bottom:0}
-  .side-title{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;display:block;line-height:1.35}
-  .side-title:hover{color:var(--blue)}
-  .side-meta{font-size:12px;color:var(--muted);margin-top:2px}
-  .side-btns{display:flex;gap:6px;margin-top:8px}
-  .side-btns .btn{padding:6px 10px;font-size:12.5px;min-width:0}
-  /* wide screens: the page stays centered at its normal width; Continue sits in the empty space on the right */
-  @media(min-width:1320px){
-    .wrap.wide{max-width:none}
-    .home-grid.has-side{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,908px) minmax(230px,1fr);align-items:start}
-    .home-grid.has-side .home-main{grid-column:2;grid-row:1}
-    .home-grid.has-side .home-side{grid-column:3;grid-row:1;display:block;margin-left:18px;width:min(300px,calc(100% - 18px));position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain}
-    .home-grid.has-side .home-side .resume-sec{margin-top:0}
-    .home-grid.has-side .home-side .resumebox{margin:0;padding:4px 14px}
-    .home-grid.has-side .cont-compact{display:none}
-  }
-  .resume-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
-  .resume-btns{display:flex;gap:8px;align-items:center}
-  .resume-x{color:var(--muted);border-color:var(--border)}
-  .btn.ghost.resume-x.armed,.btn-flag[data-clear-all].armed{color:var(--red);border-color:var(--red-b);background:var(--red-l)}
 
   /* subject page */
   .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:4px 0 14px;font-size:13.5px;color:var(--muted)}
@@ -200,83 +118,16 @@
   .crumbs:has(.fin-here) a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .fin-here{margin-left:auto;flex:none;border:0;background:none;padding:12px 4px;margin-block:-12px;font:inherit;font-weight:600;color:var(--blue-d);cursor:pointer}   /* a big tap area that adds no height, so drawings stay in place */
   .fin-here:disabled{visibility:hidden}
-  .subjhead{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
-  .subjhead .sicon{width:56px;height:56px;font-size:28px;border-radius:16px}
-  .subjhead h2{font-size:21px}
-  .subjhead .sd{color:var(--muted);font-size:13.5px;margin-top:2px}
-  .sh-main{flex:1;min-width:0}
-  .sh-meta{font-size:13px;color:var(--muted);margin-top:8px}
-  .sh-prog{margin-top:12px}
-  .subjhead h2+.sh-meta{margin-top:3px}   /* no description line under the name (subject pages, 2026-12-09) */
-  .subjhead h2+.sh-meta+.sh-prog{margin-top:9px}
-  .sh-acts{display:flex;flex-direction:column;gap:8px;flex:0 0 auto;align-self:center}
-  .sh-acts .btn{margin:0;justify-content:center}
-  .hycard{display:flex;align-items:center;gap:18px;margin-top:14px;padding:16px 20px;border-radius:16px;background:#fff3d6;border:1px solid #f0c46c;border-left:5px solid #e3a008;box-shadow:var(--shadow)}
-  [data-theme="dark"] .hycard{background:var(--amber-l);border-color:var(--amber-b);border-left-color:#d97706}
-  .hy-txt{flex:1;min-width:0}.hy-txt h3{font-size:16px;color:#92400e}[data-theme="dark"] .hy-txt h3{color:#fbbf24}
-  .hycard .btn.ghost{border-color:#ecc77a}[data-theme="dark"] .hycard .btn.ghost{border-color:var(--border)}
-  .hy-txt p{font-size:13.5px;margin-top:4px}.hy-txt .hy-anki{color:var(--muted);font-size:12.5px}
-  .hy-due{color:var(--blue)}[data-theme="dark"] .hy-due{color:var(--blue-d)}
-  .hy-btns{display:flex;gap:8px;flex:0 0 auto}
-  .hycard .btn.ghost{background:var(--card)}
-  /* samplex topic list */
-  .tlist{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;margin-top:12px}
-  .tl-row{display:grid;grid-template-columns:minmax(0,1fr) 210px 210px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--border)}
-  .tl-row:first-child{border-top:0}
-  .tl-head{font-size:12px;font-weight:600;color:var(--muted);padding-top:10px;padding-bottom:8px;background:var(--grey)}
-  .tl-topic{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:var(--ink)}
-  .tl-topic:hover .tl-name b{color:var(--blue)}
-  .tl-num{flex:0 0 40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
-  .tl-name{min-width:0;display:flex;flex-direction:column}.tl-name b{font-size:14.5px;font-weight:650;line-height:1.3}
-  .tl-name small{font-size:12px;color:var(--muted);margin-top:2px}.tl-due{color:var(--blue);font-weight:600}
-  .tl-ex{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:8px 12px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;text-decoration:none;transition:.15s}
-  @media (hover:hover){.tl-ex:hover{border-color:var(--blue);background:var(--blue-l)}}
-  .tl-hy{border-color:#f0c46c;background:#fffaf0}[data-theme="dark"] .tl-hy{border-color:var(--amber-b);background:transparent}
-  .tl-prof{border-color:#8fcfc7;background:#f2faf9}[data-theme="dark"] .tl-prof{border-color:var(--teal-b);background:transparent}
-  .tl-gap{border-color:#f3a3b5;background:#fff5f7}[data-theme="dark"] .tl-gap{border-color:var(--rose-b);background:transparent}
-  .tl-one .tl-row{grid-template-columns:minmax(0,1fr) 300px}
-  .tl-th{display:flex;align-items:center;gap:12px;min-width:0}.tl-th .tl-num{text-decoration:none}   /* topic cell: number tile, name, "N items · Start all ›" */
-  .tl-tn{color:var(--ink);text-decoration:none}.tl-tn:hover b{color:var(--blue)}
-  .tl-all{display:inline;padding:6px 2px;margin:-6px -2px;border:0;background:none;font:inherit;color:var(--blue);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}   /* Start all: both exams in one run; the padding is the tap area, the negative margin keeps the line height */
-  @media (hover:hover){.tl-all:hover{text-decoration:underline}}
-  .tl-ex.tl-on{border-color:var(--blue);background:var(--blue-l)}
-  .tl-s b.sc-hi{color:var(--green)}.tl-s b.sc-mid{color:#d97706}.tl-s b.sc-lo{color:var(--red)}
-  .tl-k{font-size:13px;font-weight:700}.tl-s{font-size:12px;color:var(--muted)}.tl-on .tl-s{color:var(--blue-d);font-weight:600}
-  .tl-none{color:var(--muted);border:0;background:none;cursor:default}
-  @media(max-width:700px){
-    .tl-head{display:none}
-    .tl-row{grid-template-columns:1fr 1fr;row-gap:8px;padding:12px}
-    .tl-topic{grid-column:1/-1}
-    .tl-one .tl-row{grid-template-columns:1fr}
-    .tl-ex{padding:7px 10px}
-    .tl-th{grid-column:1/-1}
-    .tl-all{padding:9px 4px;margin:-9px -4px}   /* phone: a comfortable tap area */
-  }
-  .hycard .hy-b{padding:9px 16px;font-size:14px;margin:0;white-space:nowrap}
-  @media(max-width:700px){.hycard{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}.hy-btns .hy-b{flex:1 1 0;padding:9px 6px;justify-content:center}}
   .sect-link{color:inherit;text-decoration:none}.sect-link:hover{color:var(--blue)}
   .ecards{display:grid;gap:14px;margin-top:14px}
-  .ecard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-  .einfo{flex:1;min-width:250px}
-  .etitle{font-size:16.5px;font-weight:700}
-  .edesc{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .subjhead .sicon.snum{font-size:23px}
   .sicon.snum{color:#fff;font-weight:800;font-size:19px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
   .ftitle{display:block;text-wrap:balance;letter-spacing:-.005em}
   .fcol{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column}
-  .fcol .fprog{margin-top:auto;padding-top:8px}
   .fdue{color:var(--blue);font-weight:700}[data-theme="dark"] .fdue{color:var(--blue-d)}
   .fmeta{font-size:12.5px;color:var(--muted);margin-top:4px}
-  .fprog{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:600;color:var(--muted)}
-  .fbar{flex:0 0 64px;height:5px;border-radius:3px;background:var(--grey-d);overflow:hidden}.fbar i{display:block;height:100%;background:var(--green);border-radius:3px}
   .echips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  .emeta{font-size:12.5px;color:var(--muted);margin-top:8px}
-  .escore{font-size:12.5px;color:var(--muted);margin-top:4px}.escore b{color:var(--green);font-weight:700}
-  .ebtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  @media(min-width:701px){.ebtns{flex-direction:column;align-items:stretch;width:228px;flex:0 0 228px}.ebtns .btn{justify-content:center;text-align:center}}
-  .ebtns2{display:flex;flex-wrap:wrap;gap:6px}.ebtns2 .esec{flex:1 1 auto;min-width:0;padding:6px 10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .search-area>.search-sec:first-child>h3.sect-h{margin-top:4px}   /* no search bar above (small folder) */
-  @media(max-width:700px){.ebtns{width:100%}.ebtns>.btn{flex:1 1 auto}.ebtns2{flex:1 1 100%}}
   .best{background:var(--green-l);color:var(--green);border:1px solid var(--green-b);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
   .emptybox{text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:16px;padding:38px 20px;color:var(--muted);margin-top:16px}
   .emptybox .big{font-size:40px;margin-bottom:8px}
@@ -306,10 +157,7 @@
   .chip.sec-rose{background:var(--rose-l);color:var(--rose);border-color:var(--rose-b)}
 
   /* quiz */
-  .qhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:6px}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
-  .qnum{font-weight:600;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .qnum .of{font-size:13.5px;color:var(--muted);font-weight:500}
   .qcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-top:14px}
   /* motion: short, only after a tap, and never on the question while you read it (see moveCard) */
   @keyframes fadein{from{opacity:0}}
@@ -367,8 +215,6 @@
   .mini{font-size:11.5px;color:var(--muted)}
 
   /* session launch settings + flag button */
-  .session-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 12px;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:13.5px}
-  .session-bar .sb-label{font-weight:700;color:var(--muted)}
   .mode-pill{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:3px 10px;white-space:nowrap}
   .rev-mini{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
   .rev-mini>summary{display:flex;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;list-style:none;font-size:14px}
@@ -388,10 +234,8 @@
   .sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
   .sw input{accent-color:var(--blue);width:15px;height:15px;cursor:pointer}
   .btn-flag{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;transition:.15s;white-space:nowrap}
-  .btn-flag:hover{border-color:var(--amber);color:var(--amber)}
-  .btn-flag.on{background:var(--amber-l);color:var(--amber);border-color:var(--flag-b)}
-  .btn-flag.guess-tg:hover{border-color:var(--violet);color:var(--violet)}
-  .btn-flag.guess-tg.on{background:var(--violet-l);color:var(--violet);border-color:var(--violet-b)}   /* 🎲 Guessed: violet, so it never reads as the amber flag */
+  .btn-flag:hover{border-color:var(--blue-d);color:var(--blue-d)}
+  .btn-flag.on{background:var(--blue-l);color:var(--blue-d);border-color:var(--blue-d)}
   .guess-in{position:relative;font-family:inherit;line-height:inherit;margin:0;cursor:pointer;background:none;color:var(--muted);border-color:var(--border)}   /* same size as the chip beside it, so saved drawings below don't move */
   .guess-in::after{content:"";position:absolute;inset:-10px -4px}
   .chip.guessc{background:var(--violet-l);color:var(--violet);border-color:var(--violet-b)}
@@ -454,8 +298,6 @@
   .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
   .theme-btn{background:var(--card);border:1.5px solid var(--border);color:var(--muted);border-radius:999px;width:38px;height:38px;font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.15s;font-family:inherit;flex:0 0 auto}
   .theme-btn:hover{border-color:var(--blue);color:var(--blue)}
-  .theme-btn.hero-theme{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
-  .theme-btn.hero-theme:hover{background:rgba(255,255,255,.28);border-color:#fff;color:#fff}
   .search-area{margin-top:16px}
   .search-input{width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);color:var(--ink);font-size:16px;box-shadow:var(--shadow);font-family:inherit;transition:.15s}
   .search-input::placeholder{color:var(--muted);opacity:.85}
@@ -476,17 +318,12 @@
   /* Anki mode */
   .an{color:var(--blue)}.al{color:var(--red)}.ar{color:var(--green)}
   [data-theme="dark"] .an{color:#6ea8ff}[data-theme="dark"] .al{color:#ff7a80}[data-theme="dark"] .ar{color:#4ade80}
-  .chip.anc{background:var(--blue-l);color:var(--blue-d)}.chip.alc{background:var(--red-l);color:var(--red)}.chip.arc{background:var(--green-l);color:var(--green)}
   .acnt{display:inline-flex;gap:10px;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
   .acnt span{padding:1px 2px;border-bottom:3px solid transparent}.acnt span.on{border-bottom-color:currentColor}
-  .ahero{text-align:center;padding:22px}.ahero h2{font-size:22px}
-  .atotals{display:flex;justify-content:center;gap:34px;margin:16px 0 18px}
-  .atotals div{display:flex;flex-direction:column;align-items:center}.atotals b{font-size:28px;font-variant-numeric:tabular-nums}.atotals span{font-size:12.5px;color:var(--muted)}
   .adecks td.an,.adecks td.al,.adecks td.ar{font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
-  .adecks td.z,.atotals b.z{color:var(--muted)!important;font-weight:500}   /* zeros recede */
+  
   .adecks th:nth-child(n+2){text-align:center}
   .adecks tr.aex td:first-child{padding-left:30px;font-size:13.5px}
-  .adecks tr.asub td{border-top:2px solid var(--border)}
   .afold{border:0;background:transparent;color:var(--muted);cursor:pointer;width:26px;height:26px;margin:-4px 4px -4px -6px;border-radius:8px;font-size:14px;vertical-align:middle}
   .afold:hover{background:var(--blue-l);color:var(--blue)}
   .afold-ic{display:inline-block;transition:transform .15s}
@@ -647,7 +484,6 @@
   .ask-row .btn{padding:9px 16px}
   .ask-foot{font-size:11.5px;color:var(--muted);margin-top:8px}
   .ask-off{font-size:13px;margin-bottom:8px}
-  .aflags{display:flex;gap:6px;flex-wrap:wrap}
   /* exam plan · doubtful answers */
   .pl-h{display:flex;align-items:flex-start;gap:12px}.pl-h h3{font-size:18px}.pl-h .pl-d{margin-left:auto;text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}.pl-d b{display:block;font-size:20px;color:var(--ink)}
   .pl-bar{height:8px;border-radius:99px;background:var(--grey-d);overflow:hidden;margin:12px 0 8px}.pl-bar i{display:block;height:100%;background:var(--green)}
@@ -665,7 +501,7 @@
   .hid-main{flex:1;min-width:0}.hid-q{font-size:14px;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .hid-a{font-size:12.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .asession{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}
-  @media(max-width:600px){.atotals{gap:22px}.adecks tr.aex td:first-child{padding-left:16px}.ratebar{gap:6px}.rate-b{padding:10px 2px}
+  @media(max-width:600px){.adecks tr.aex td:first-child{padding-left:16px}.ratebar{gap:6px}.rate-b{padding:10px 2px}
     .adecks th,.adecks td{padding:8px 3px;font-size:13px}.adecks th{font-size:10.5px;letter-spacing:0}
     .adecks td:first-child{padding-left:8px}.adecks .acount{display:none}.adecks .abtn{padding:6px 8px;font-size:12px;min-width:0}
     .ptable.adecks{table-layout:fixed;width:100%}
@@ -779,10 +615,6 @@
 
   /* inline subject card mastery */
   .s-mastery{margin-top:10px;width:100%}
-   .s-mtrack{height:6px;background:var(--grey-d);border-radius:999px;overflow:hidden;margin-bottom:4px}
-  .s-mfill{height:100%;border-radius:999px;transition:width .4s;background:var(--green)}   /* progress is always green; subject colors are for icons */
-  .s-mval{font-size:11.5px;font-weight:700;color:var(--muted);display:block}
-
   /* search auto-hide: a .search-sec (heading + its card grid) hides when it has no visible matches */
   .search-sec{margin-top:16px}
   .search-sec > h3.sect-h{margin:0 0 10px}
@@ -822,7 +654,7 @@
   .prow{display:grid;grid-template-columns:minmax(0,1fr) 64px 56px 56px 88px 112px 52px 52px 48px;align-items:center;gap:0 8px;padding:9px 14px;border-top:1px solid var(--border);font-size:13.5px}
   .prow.phead{border-top:0;font-size:12px;color:var(--muted);font-weight:600;padding-top:10px;padding-bottom:8px}
   .prow .pc{white-space:nowrap;font-variant-numeric:tabular-nums}
-  .prow .pc-0{color:var(--muted)}
+  .prow .pc-0{visibility:hidden}
   .pex{color:var(--ink);text-decoration:none;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pex:hover{color:var(--blue)}
   .pfold{padding:8px 14px 4px;font-size:12px;font-weight:600;color:var(--muted);border-top:1px solid var(--border);background:var(--grey)}
   .pfold+.prow{border-top:0}
@@ -846,7 +678,7 @@
   .pstats{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
   .pstat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 18px;min-width:120px}
   .pstat b{display:block;font-size:22px}.pstat span{font-size:12px;color:var(--muted)}
-  @media(max-width:600px){.pstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pstat{min-width:0;padding:10px 14px}.pstats-sub{margin-top:10px}}
+  @media(max-width:600px){.pstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pstat{min-width:0;padding:10px 14px}}
   .qsearch{margin-top:18px}
   .qs-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:8px}
   .qs-item summary{cursor:pointer;font-weight:600;font-size:14.5px;line-height:1.45}
@@ -854,7 +686,6 @@
   .qs-body{margin-top:10px;font-size:14px}
   .qs-opt{padding:5px 0}.qs-opt.ok{color:var(--green);font-weight:700}
   .muted{color:var(--muted)}
-  .soon-list{display:flex;flex-wrap:wrap;gap:8px}
   .hero-ic{width:1em;height:1em;vertical-align:-.12em;margin-right:.35em;flex:0 0 auto}
   .crumbs .crumb-side{font-size:13px;font-weight:600;margin-right:8px;white-space:nowrap}
   .sync-nag{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:8px 14px;border-radius:10px;background:var(--amber-l);border:1px solid var(--amber-b);font-size:13.5px}
@@ -877,10 +708,7 @@
   .snap-row:last-child{border-bottom:0}
   .snap-row span:first-child{flex:1}
   .snap-row .btn{padding:5px 10px;font-size:12.5px;min-width:0}
-  .sync-chip [data-state="stale"],.sync-chip [data-state="error"]{color:#fff;font-weight:700}
-  .sync-chip:has([data-state="stale"]),.sync-chip:has([data-state="error"]){background:#d2322d;border-color:#fff}
   .sync-state[data-state="stale"]{color:var(--red);font-weight:600}
-  .ss b.sc-hi{color:var(--green)}.ss b.sc-mid{color:#d97706}[data-theme="dark"] .ss b.sc-mid{color:var(--amber)}.ss b.sc-lo{color:var(--red)}
   .gear-btn{text-decoration:none;font-size:17px}
   .hero-tr .theme-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);box-shadow:none}
   .hero-tr .theme-btn:hover{background:rgba(255,255,255,.24)}
@@ -894,13 +722,8 @@
     .hero-top h1{min-width:0;flex:1 1 auto}.hero-tr{gap:6px;flex:0 0 auto}.hero-tr .theme-btn{width:34px;height:34px;font-size:15px}
     .sync-mini{flex:0 0 auto}.sync-mini:has([data-state="stale"]),.sync-mini:has([data-state="error"]){padding:3px 8px}
     .sync-mini:has([data-state="error"])::after,.sync-mini:has([data-state="stale"])::after{content:"!";font-weight:800}}
-  .sync-chip{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:12.5px;color:#fff;opacity:.9;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px}
-  .sync-chip [data-state="error"]{font-weight:700}
   .sync-state[data-state="error"]{color:var(--red);font-weight:600}
   .sync-state[data-state="ok"]{color:var(--green);font-weight:600}
-  .soon-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 11px;border:1px dashed var(--border);border-radius:999px;background:var(--card);color:var(--muted);font-size:13.5px;font-weight:600;text-decoration:none;opacity:.85}
-  .soon-chip:hover{opacity:1;color:var(--ink)}
-  .soon-ic{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 10px}
 
   @media(max-width:600px){
     .qtext{font-size:17px}
@@ -908,27 +731,11 @@
     .brow .blabel{grid-column:1/-1}
     .sitehero h1{font-size:22px}
     .sitehero{padding:22px 18px}
-    .today{gap:8px;margin-top:14px}
-    .tday{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:10px 12px}
-    .tday .tl,.tday .tt,.tday .ts{grid-column:1}
-    .tday .tt{font-size:15.5px;-webkit-line-clamp:1}
-    .tday .ts{font-size:12px}
-    .tday .tbtns{grid-column:2;grid-row:1/4;flex-direction:column;align-items:flex-end;gap:4px;margin:0;padding:0}
-    .tday .btn.hero-cta,.tday .btn.hero-sub{padding:7px 12px;font-size:13px}
-    .tday .tlink{font-size:12px}
-    .hero-links{margin-top:12px}
-    .hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .hstat{min-width:0}
-    .subjhead{flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px}   /* phones: icon beside the name, buttons below */
-    .subjhead .sicon{width:46px;height:46px;font-size:24px;border-radius:14px;align-self:flex-start}
-    .sh-main{flex:1;min-width:0}.sh-acts{width:100%;align-self:stretch}
     .qnav{gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
     .qnav .btn{white-space:nowrap}
     .qnav .btn .mini{display:none}
     .qnav .btn{min-width:0;padding:12px 8px;font-size:14px}
     .kbd{display:none}
-    .resumeitem{padding:8px 0;gap:6px}
-    .resume-btns .btn{padding:7px 12px;font-size:13px;min-width:0}
   }
   /* ---------- pen drawing (INK): ink layer, layout lock, toolbar ---------- */
   :root{--ik-k:#1d2733;--ik-r:#d92d20;--ik-b:#1266d4;--ik-g:#15803d;--ik-y:#ffd43b}
@@ -970,8 +777,7 @@
   .ink-size i{width:18px;height:2.5px;border-radius:2px;background:var(--ink);display:block}
   .ink-size.thick i{height:6px;border-radius:3px}
   .ink-sep{flex:0 0 1px;align-self:stretch;margin:5px 3px;background:var(--border)}
-  .btn-flag.ink-tg.on{background:var(--blue-l);color:var(--blue);border-color:var(--blue)}
-  @media(max-width:600px){.ink-tg-l{display:none}.ink-bar{border-radius:20px}.ink-b{width:34px;height:34px;font-size:16px}.ink-sw{width:26px;height:34px}}
+  @media(max-width:600px){.ink-bar{border-radius:20px}.ink-b{width:34px;height:34px;font-size:16px}.ink-sw{width:26px;height:34px}}
   @media print{.ink-bar{display:none}}
   /* loading screen shown while the question files download (replaced by the app once they're in) */
   .boot{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--muted);font-size:14px}
@@ -980,33 +786,19 @@
   .boot-bar{width:min(240px,70vw);height:6px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:6px}
   .boot-bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s}
   /* exam screen on phones: one slim top bar and one tool row, so the question starts higher up */
-  .qtools{display:flex;gap:10px;align-items:center}
   @media(max-width:600px){
     .topbar .theme-btn{display:none}
     .tbwrap{padding:7px 12px}
     .topbar .tbleft b{-webkit-line-clamp:1;font-size:14px}
-    .qhead{flex-wrap:nowrap;align-items:center;margin-top:0}
-    .qhead .chips{flex-wrap:nowrap;overflow:hidden;min-width:0}
-    .qhead .chip{padding:3px 8px;font-size:11px;white-space:nowrap}
-    .qtools{gap:6px;flex:0 0 auto}
-    .qtools .btn-flag{padding:5px 9px}
-    .bf-l,.qn-w{display:none}
     .qhead+.qcard,.qhead~.qcard{margin-top:10px}
     .qcard{padding:16px}
     .qtext{margin:4px 0 16px}
     body:has(.qhead) .crumbs{margin:0 0 8px}
-    /* small labels under the tool icons, so a phone shows what each one does */
-    .qtools{gap:3px}.qhead{gap:6px}
-    .qhead .chip.flag{display:none}   /* the button already says Marked */
-    .qtools .btn-flag{flex-direction:column;gap:1px;padding:4px 2px;min-width:44px;min-height:44px;justify-content:center;border-radius:12px;font-size:15px;line-height:1.2}
-    .qtools .btn-flag .bf-l,.qtools .btn-flag .ink-tg-l{display:block;font-size:10.5px}
-    .qtools .qnum{font-size:11px;margin-left:2px;white-space:nowrap}
   }
   /* phones: the chat button sits in the bottom bar and under the explanation, never on top of it */
   .ask-nav .ask-dot,.ask-ph .ask-dot{margin-left:3px}
-  @media(min-width:701px){.ask-nav,.ask-ph{display:none!important}}
-  @media(max-width:700px){#askFab{display:none}.qnav{gap:8px}.qnav .btn{padding-left:4px;padding-right:4px}.qnav .ask-nav{flex:0 0 48px;font-size:18px}}
-  @media(max-width:360px){.qnav:has(.ask-nav) .pv-l{display:none}.qnav:has(.ask-nav) #btnPrev{flex:0 0 48px}}
+  @media(min-width:701px){.ask-ph{display:none!important}}
+  @media(max-width:700px){#askFab{display:none}}
   /* question report form */
   .rp-q{font-size:13.5px;color:var(--muted);margin:2px 0 12px;line-height:1.45}
   .rp-reasons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -1043,12 +835,195 @@
   .qs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .qs-head .sect-h{margin-bottom:0}
   .qs-quiz{padding:8px 14px;font-size:13.5px;margin:10px 0}
-  @media(max-width:600px){body.searching .sitehero>p,body.searching .sitehero .tday,body.searching .sitehero .hero-links{display:none}}
+  @media(max-width:600px){body.searching .sitehero>p{display:none}}
   /* accessibility: screen-reader-only text; brighter links on dark backgrounds */
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .set-link{color:var(--blue);font-weight:600;text-decoration:none}.set-link:hover{text-decoration:underline}
   [data-theme="dark"] .foot a,[data-theme="dark"] .afold-all,[data-theme="dark"] .set-link{color:#7fb0f0}
   [data-theme="dark"] .card a:not(.btn):not(.scard):not(.sect-link){color:#7fb0f0}
+
+  /* ===== redesign: shared ===== */
+  .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+  /* ----- end shared ----- */
+
+  /* ===== redesign: navigation ===== */
+  :root{--navh:0px}   /* room the phone bar takes at the bottom; 0 while studying and on wide screens */
+  .mnav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--border)}
+  .mnav div{display:flex;gap:4px;max-width:940px;margin:0 auto;padding:0 16px}
+  .mnav a{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+  .mnav a .ic{width:18px;height:18px}
+  .mnav a[aria-current]{color:var(--blue-d);border-color:var(--blue-d)}
+  .mnav a:focus-visible{outline:3px solid var(--blue-d);outline-offset:-3px}
+  @media(hover:hover){.mnav a:hover{color:var(--blue-d)}}
+  body:has(.qcard:not(.rev)) .mnav,body:has(#boot) .mnav{display:none}   /* nothing but the question while answering */
+  @media print{.mnav{display:none}}
+  @media(min-width:760px){html:not(:has(.qcard:not(.rev))){scroll-padding-top:56px}}
+  @media(max-width:759px){
+    body:not(:has(.qcard:not(.rev))){--navh:calc(57px + env(safe-area-inset-bottom))}
+    .mnav{position:fixed;top:auto;bottom:0;left:0;right:0;border:0;border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+    .mnav div{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0}
+    .mnav a{flex-direction:column;justify-content:center;gap:2px;height:56px;padding:0;font-size:12px;line-height:16px;border-bottom:0;border-top:3px solid transparent}
+    .mnav a .ic{width:22px;height:22px}
+    body:not(:has(.qcard:not(.rev))) .wrap{padding-bottom:calc(60px + var(--navh))}
+    .cs-foot{bottom:var(--navh)}
+    body:not(:has(.qcard:not(.rev))) .undo-bar{bottom:calc(16px + var(--navh))}
+  }
+
+  /* ----- end navigation ----- */
+
+  /* ===== redesign: home ===== */
+  .hero-top{align-items:center}
+  .hero-tr .theme-btn{width:44px;height:44px;background:none;border-color:transparent;color:#fff}
+  .hero-tr{gap:0;margin-right:-8px}.sync-mini{min-width:44px;min-height:44px;margin-right:6px}
+  .task{margin:14px 0}.sitehero .task p{margin:0;font-size:14px;line-height:20px;opacity:1}
+  .task h2{font-size:22px;line-height:28px;margin:2px 0;overflow-wrap:anywhere}
+  .task-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.24);overflow:hidden;margin:10px 0}.task-bar i{display:block;height:100%;background:#fff;border-radius:6px}
+  .go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .go .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 6px;border-radius:12px;font-size:14.5px;white-space:nowrap}
+  .go .hero-cta{grid-column:1/-1;font-size:15px}
+  .go .hero-alt{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600}
+  @media(hover:hover){.go .hero-alt:hover{background:rgba(255,255,255,.24)}}
+  .task-x{grid-column:1/-1;min-height:44px;background:none;border:0;border-radius:12px;color:#fff;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:underline}
+  .task-x.armed{background:rgba(255,255,255,.2);text-decoration:none}
+  .home-h{font-size:17px;line-height:24px;margin:24px 0 8px}
+  .hlist{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .hlist>*+*{border-top:1px solid var(--border)}
+  .hrow{display:flex;align-items:center}
+  .hrow>a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;color:inherit;text-decoration:none}
+  .hrow>a>span{flex:1;min-width:0}.hrow b{display:block;font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+  .hrow small{display:block;font-size:13px;line-height:18px;color:var(--muted)}.hrow .ic{color:var(--muted)}
+  .hrow button,.hlist-foot button{min-height:44px;padding:0 14px;background:none;border:0;color:var(--muted);font-family:inherit;font-weight:600;font-size:13.5px;line-height:1.25;cursor:pointer}
+  .hrow button{flex:0 0 auto;max-width:104px}
+  .hlist-foot{display:flex;justify-content:space-between}.hlist-foot [data-cont-more]{color:var(--blue-d)}
+  .hlist button.armed{color:var(--red)}
+  @media(hover:hover){.hrow>a:hover,.hlist button:hover{background:var(--grey)}}
+  .hlist :is(a,button):focus-visible{outline-offset:-3px}
+  .search-area .sgrid.subs{gap:8px;margin-top:0}
+  .scard.sub{box-shadow:none;border-radius:14px;padding:10px 14px;gap:0 12px;align-items:center;flex-wrap:wrap;min-height:64px}
+  .sub .sicon{width:40px;height:40px;flex-basis:40px;border-radius:11px;font-size:20px}
+  .sub .sname{flex:1;min-width:0}.sub .sname b{font-weight:600;font-size:15px;line-height:1.35}
+  .sub small{display:block;font-size:13px;line-height:18px;color:var(--muted)}.sub .due{color:var(--blue-d);font-weight:700}
+  .sub-bar{flex:0 0 100%;height:4px;margin-top:8px;border-radius:4px;background:var(--grey-d);overflow:hidden}.sub-bar i{display:block;height:100%;background:var(--green)}
+  .sync-nag{padding:4px 14px;row-gap:0}.soon-line{align-items:center}.soon-line span{margin:0}
+  .qs-quiz{min-height:44px}.sem-row{margin-top:24px;scroll-margin-top:60px}.sem-row .seg-b,.sync-nag :is(a,button){min-height:44px}.sync-nag a,.soon-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+  body.searching .home-more{display:none}
+  @media(max-width:600px){.sitehero{padding:16px 18px 18px}.sitehero h1{font-size:20px}.home-sch{display:none}.search-area .sgrid.subs{grid-template-columns:1fr}
+    body.searching :is(.task,.go,.home-wait){display:none}}
+  @media(max-width:374px){.sitehero h1{font-size:18px}.go .btn{font-size:13.5px}.go .ic{width:18px;height:18px}}
+  @media(min-width:760px){.sitehero{display:grid;grid-template-columns:minmax(0,1fr) 290px;column-gap:28px}.hero-top,.home-sch{grid-column:1/-1}.task{margin:18px 0 0}.go{align-self:end}
+    .search-area .sgrid.subs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+  /* ----- end home ----- */
+
+  /* ===== redesign: subjects ===== */
+  .subjhead{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+  .subjhead .sicon{width:52px;height:52px;flex-basis:52px;font-size:26px;border-radius:15px}
+  .subjhead h2{font-size:21px;line-height:1.3;text-wrap:balance}
+  .subjhead .sd,.sh-meta,.s-mval{font-size:13.5px;color:var(--muted)}
+  .sh-main{flex:1;min-width:0}.sh-meta{margin-top:2px}.sh-prog{margin-top:10px}
+  .s-mtrack{height:6px;background:var(--grey-d);border-radius:99px;overflow:hidden;margin-bottom:5px}
+  .s-mfill{height:100%;border-radius:99px;background:var(--green)}   /* progress is always green; subject colors are for icons */
+  .s-mval{display:block}
+  .sh-acts{display:flex;flex-direction:column;gap:8px;flex:0 0 200px}
+  .sh-acts .btn{min-height:44px;white-space:nowrap}.sh-acts .ic,.ebtns .ic{width:18px;height:18px}
+  /* amber = repeated questions, nothing else */
+  .hycard{display:flex;align-items:center;gap:12px 18px;margin-top:12px;padding:14px 20px;border-radius:16px;background:var(--amber-l);border:1px solid var(--rep)}
+  .hy-txt{flex:1;min-width:0;font-size:14px}.hy-txt h3{display:flex;align-items:center;gap:7px;font-size:16px;color:var(--amber)}
+  .hy-txt .ic,.tl-hy .ic{width:16px;height:16px;fill:currentColor}
+  .hy-btns{display:grid;grid-template-columns:repeat(3,minmax(96px,1fr));gap:8px}
+  .hycard .hy-b{min-height:44px;padding:8px 4px;font-size:14px}
+  :root{--rep:#e0b878}[data-theme="dark"]{--rep:rgba(251,191,36,.45)}
+  /* how exams start: one line that opens the settings */
+  /* how exams start: Tutor / Exam and the two shuffles, always in view */
+  .session-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .session-bar .seg-b,#npdSeg .seg-b{min-height:44px;font-size:13.5px}.session-bar .seg-b{padding:0 20px;gap:7px;justify-content:center}.session-bar .seg-b .ic{width:17px;height:17px}
+  .session-bar .sw{min-height:47px;gap:9px;padding:0 16px 0 13px;border:1.5px solid var(--border);border-radius:999px;background:var(--card);font-size:13.5px;white-space:nowrap}
+  .session-bar .sw input{width:18px;height:18px}
+  .session-bar .sw:has(:checked){background:var(--blue-l);border-color:var(--blue-b);color:var(--blue-d)}
+  .session-bar .sw:has(:focus-visible){outline:3px solid var(--blue-d);outline-offset:2px}.session-bar .sw input:focus-visible{outline:0}
+  /* topic list */
+  .tlist{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+  .tl-row{display:grid;grid-template-columns:minmax(0,1fr) 200px 200px;gap:10px;align-items:center;padding:12px 14px}
+  .tl-row+.tl-row{border-top:1px solid var(--border)}
+  .tl-one .tl-row{grid-template-columns:minmax(0,1fr) 260px}
+  .tl-th{display:flex;align-items:center;gap:12px;min-width:0}
+  .tl-num{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+  .tl-name{min-width:0}.tl-name small{display:block;font-size:13px;line-height:20px;color:var(--muted)}
+  .tl-tn{display:block;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}.tl-tn b{font-weight:600}.tl-tn:hover b{color:var(--blue-d)}
+  .tl-due,.fdue{color:var(--blue-d);font-weight:700}
+  .tl-all{position:relative;display:inline-block;padding:10px 8px 14px;margin:-10px -8px -14px;border:0;background:none;font:inherit;line-height:20px;color:var(--blue-d);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}   /* the padding is the tap area; the negative margin keeps the line height */
+  .tl-ex{grid-column:2;display:flex;flex-direction:column;align-items:flex-start;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;text-decoration:none;transition:.15s}
+  .tl-two{grid-column:3}.tl-hy{border-color:var(--rep)}.tl-hy .ic{color:var(--amber)}
+  @media (hover:hover){.tl-ex:hover{border-color:var(--blue-d)}.tl-all:hover{text-decoration:underline}}
+  .tl-k{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.3;font-weight:600}.tl-s{display:block;font-size:12.5px;color:var(--muted)}
+  .tl-on .tl-s{color:var(--blue-d);font-weight:600}
+  :is(.tl-s,.prow,.escore) b.sc-hi{color:var(--green)}:is(.tl-s,.prow,.escore) b.sc-lo{color:var(--red)}
+  /* folder and exam cards */
+  .scard:has(.fcol){padding:14px 16px;box-shadow:none}
+  .fcol .sh-prog{margin-top:auto;padding-top:9px}.fcol .s-mtrack{height:4px}.fcol .s-mval{font-size:12.5px}
+  .ecard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;display:flex;gap:12px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .search-sec>.ecards{gap:10px}
+  .einfo{flex:1;min-width:250px}
+  .edesc{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .etitle{font-size:16px;line-height:1.35;font-weight:650}
+  .emeta,.escore{font-size:13px;color:var(--muted);margin-top:4px}
+  .ebtns{display:flex;gap:8px;flex-direction:column;align-items:stretch;flex:0 0 228px}.ebtns .btn{min-height:44px}.ebtns2{display:flex;flex-wrap:wrap;gap:6px}
+  .ebtns2 .esec{flex:1 1 auto;min-width:0;padding:6px 10px;font-size:13px;white-space:nowrap}
+  /* Anki home, Plan, Progress */
+  .ahero h2{font-size:21px}.ah-big{font-size:26px;line-height:1.3;font-weight:700;margin-top:6px}.ah-big span{font-size:15px;font-weight:500;color:var(--muted)}
+  .ahero .muted{font-size:14px;margin:4px 0 12px}
+  .ah-acts,.pl-b{display:flex;gap:8px;flex-wrap:wrap}.ah-acts .btn,.pl-b .btn{min-height:44px}
+  .adecks .abtn{min-height:44px}.adecks td{padding-top:5px;padding-bottom:5px}.adecks .afold{width:44px;height:44px;margin:-4px 0 -4px -12px}.adecks .adk-l a{display:inline-block;padding:12px 0}
+  .adeck-tools .afold-all{min-height:44px;padding:0 14px;font-size:13px}
+  .pstat{border-radius:12px;text-wrap:balance}.psec .s-mtrack{margin:0 0 10px}.pns>summary,.ah-how>summary{line-height:44px}
+  .pns{border-style:solid;padding:0 14px}.pns-list{margin:0 0 10px}.pns-g a{padding:12px 0}.pex{padding:12px 0;margin:-6px 0}
+  .pl-doubt{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--blue-d)}.pl-doubt .ic{width:17px;height:17px}
+  @media(max-width:700px){
+    .subjhead{flex-wrap:wrap;gap:12px 14px;padding:16px}.subjhead .sicon{width:46px;height:46px;flex-basis:46px;font-size:24px;border-radius:14px;align-self:flex-start}
+    .sh-acts{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr}.sh-acts .btn{padding:6px 8px}
+    .sh-acts>:first-child:nth-last-child(odd){grid-column:1/-1}
+    .hycard{flex-direction:column;align-items:stretch;padding:14px 16px}.hy-btns{grid-template-columns:repeat(3,1fr)}
+    .tl-row{grid-template-columns:1fr 1fr;gap:10px 8px}.tl-one .tl-row{grid-template-columns:1fr}
+    .tl-th{grid-column:1/-1}.tl-ex{grid-column:auto;height:100%}.tl-th+.tl-ex:last-child{grid-column:1/-1}
+    .ebtns{flex:0 0 100%}
+    .ah-acts .btn,.pl-b .btn{flex:1 1 auto}.card .pl-b>.btn:first-child{flex-basis:100%}
+    .session-bar .seg{flex:0 0 100%}.session-bar .seg-b{flex:1}.session-bar .sw{flex:1 1 0;justify-content:center;padding:0 8px;gap:7px;font-size:13px}
+    .adecks .afold{width:30px;margin-left:-8px}.adecks th:nth-child(n+2):nth-child(-n+4){width:34px}.adecks th:nth-child(5){width:68px}
+    .pstat:last-child:nth-child(odd){grid-column:1/-1}
+  }
+  /* ----- end subjects ----- */
+
+  /* ===== redesign: questions ===== */
+  /* above the card: one quiet line and the tools. Nothing here may change the size of anything inside .qcard, because saved drawings are placed on it */
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:6px}
+  .qkind{flex:1 1 180px;min-width:0;font-size:13px;line-height:1.4;color:var(--muted)}
+  .qkind b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .qkind .acnt{margin-right:8px;vertical-align:middle}
+  .qtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .qtools .ic{width:17px;height:17px}
+  #btnFlag.on .ic{fill:currentColor}
+  #btnMore{display:none}#btnMore .ic{stroke-width:3.5}
+  .explain.rx-ok{border-left-color:var(--green)}.explain.rx-no{border-left-color:var(--red)}
+  .qnav .ic{width:18px;height:18px}
+  .qnav .ask-nav{flex:0 1 110px}
+  body:has(#askNav) #askFab{display:none}   /* Ask is in the bottom bar */
+  @media(max-width:600px){
+    .qhead{flex-wrap:nowrap;margin-top:0}
+    .qtools{flex:none;flex-wrap:nowrap;gap:4px}
+    .qtools .btn-flag{flex-direction:column;justify-content:center;gap:1px;padding:4px 2px;min-width:48px;min-height:44px;border-radius:12px;font-size:11px;line-height:1.2}
+    .qtools .q-sub:not(.ink-tg.on){display:none}   /* these wait in the More sheet; Draw comes back while drawing is on */
+    .qtools #btnMore{display:inline-flex}
+    .qnav .btn:not(#btnNext,#btnSummary){flex:0 0 52px}
+    .qnav .lb{display:none}
+  }
+  #moreOverlay{place-items:end center;padding:0}
+  #moreOverlay .modal{max-width:480px;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  #moreOverlay .mclose{width:44px;height:44px}
+  .more-b{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 4px;border:0;border-top:1px solid var(--border);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+  .more-b small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.4}
+  .more-b[aria-pressed="true"]{color:var(--blue-d)}
+
+  /* ----- end questions ----- */
 </style>
 <script>
 try{
@@ -1070,6 +1045,8 @@ try{
   <div class="pbar"><div id="pfill"></div></div>
 </header>
 
+<nav class="mnav" id="mainNav" aria-label="Main"></nav>
+
 <div class="wrap" id="app" role="main"><div class="boot" id="boot" aria-live="polite"><div class="boot-ic" aria-hidden="true">🩺</div><b>Med Reviewer Hub</b><span id="bootMsg">Loading questions…</span><div class="boot-bar"><i id="bootFill"></i></div></div></div>
 
 <div class="overlay" id="navOverlay" hidden>
@@ -1082,6 +1059,14 @@ try{
     </div>
     <div class="navgrid" id="navGrid"></div>
     <div class="navlegend" id="navLegend"></div>
+  </div>
+</div>
+
+<!-- phones: the question tools that don't fit beside the question -->
+<div class="overlay" id="moreOverlay" hidden>
+  <div class="modal">
+    <div class="mhead"><h3>More tools</h3><button class="mclose" id="moreClose" aria-label="Close">✕</button></div>
+    <div id="moreList"></div>
   </div>
 </div>
 
@@ -1707,7 +1692,7 @@ document.addEventListener("keydown",e=>{
 /* ---------- public ---------- */
 function mountOne(card,q){prune();mount(card,q,true);wire();showBar();}
 return {
-  btn(q){return keyOf(q)?`<button class="btn-flag ink-tg${S.on?" on":""}" data-ink-toggle aria-pressed="${S.on}" title="Draw on this question with a stylus, mouse or finger (I)">🖊️<span class="ink-tg-l"> Draw</span></button>`:"";},
+  btn(q){return keyOf(q)?`<button class="btn-flag q-sub ink-tg${S.on?" on":""}" data-ink-toggle aria-pressed="${S.on}" title="Draw on this question with a stylus, mouse or finger (I)">${ic("pen")}Draw</button>`:"";},
   mountExam(){remount=()=>{const c=document.querySelector("#app .qcard:not(.rev)");if(c&&E&&E.items)mountOne(c,E.items[E.cur]);};remount();},
   mountAnki(){remount=()=>{const c=document.querySelector("#app .qcard");if(c&&ANKI.cur)mountOne(c,ANKI.cur.item);};remount();},
   mountReview(wrap){   /* the end-of-exam review list: your ink, read-only */
@@ -3069,6 +3054,8 @@ function catOf(e){const c=e&&e.category;return(c&&CATEGORIES[c]&&(CATEGORIES[c].
       results, review
 ================================================================ */
 const app=document.getElementById("app");
+const ICON={book:'M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14',ban:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M6 18L18 6',home:'M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6',cards:'M4 8h12v12H4zM8 8V4h12v12h-4',plan:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',chart:'M4 20V10M10 20V4M16 20v-7M21 20H3',gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',moon:'M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10z',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5',find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',bolt:'M13 2L5 13h6l-1 9 8-11h-6z',aim:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',next:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',star:'M12 3l2.8 5.8 6.2.9-4.500 4.400 1.100 6.200L12 17.300 6.400 20.300l1.100-6.200L3 9.700l6.200-.9z',flag:'M5 21V4h13l-3 4.500 3 4.500H5',dice:'M4 4h16v16H4zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',more:'M5 12h.01M12 12h.01M19 12h.01',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',ask:'M4 5h16v11H10l-5 4v-4H4z',pen:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',warn:'M12 4L2.500 20h19zM12 10v4M12 17h.01',play:'M7 4l12 8-12 8z',redo:'M4 12a8 8 0 1 0 3-6M4 4v5h5',save:'M6 3h12v18l-6-4-6 4z',sheet:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;   /* line icons for buttons and rows; subjects keep their emoji */
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const letter=i=>String.fromCharCode(65+i);
 const fmt=t=>{const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60;return(h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(s).padStart(2,"0");};
@@ -3088,7 +3075,7 @@ const attSig=d=>d?JSON.stringify([d.cur||0,d.answers,d.flags,d.guess||[],d.elim|
    Keyed by exam id (never by folder), so moving an exam into another folder keeps its place here. */
 const unfinishedList=()=>Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>attStarted(x.att))
   .sort((x,y)=>(y.att.ts||0)-(x.att.ts||0));
-let HOME_REST=[];   /* ids shown in the "Also unfinished" list right now (Clear all clears exactly these) */
+let HOME_REST=[];   /* unfinished exams under "Also waiting" right now (Clear all clears exactly these) */
 const scratchTtl=id=>isScratch(id)&&EXAMS[id]?{ttl:{title:EXAMS[id].title,short:EXAMS[id].short,icon:EXAMS[id].icon}}:{};   /* custom/high-yield blocks are built at runtime — remember their name so a reload keeps it */
 const saveAtt=()=>{if(!E.id)return;try{
   const rec={id:E.id,rev:curRev(E.id),ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,guess:E.guess||[],elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),...scratchTtl(E.id)};
@@ -3164,7 +3151,7 @@ function launchWeak(size,ids,mode,title){
   if(E.id==="weak-drill")E.id=null;                /* force a fresh drill even if one was just finished */
   location.hash="#/exam/weak-drill";
 }
-const weakBtnHTML=sc=>{const n=weakCountIn(sc);return n?`<a class="btn ghost abtn" href="#/weak/${sc}" title="Drill the questions you missed or guessed in here">🔥 Drill weak spots · ${nf(n)}</a>`:"";};
+const weakBtnHTML=sc=>{const n=weakCountIn(sc);return n?`<a class="btn ghost abtn" href="#/weak/${sc}" title="Drill the questions you missed or guessed in here">${ic("redo")}Weak spots · ${nf(n)}</a>`:"";};
 function renderWeakBuild(pre){
   const cnt=weakByExam(),have=Object.keys(cnt);
   const saved=lsGet(WPICK,null)||{};
@@ -3730,7 +3717,7 @@ function startTimer(){
   },250);
 }
 function stopTimer(){if(E.tid){clearInterval(E.tid);E.tid=null;}}
-function hideOverlays(){["navOverlay","confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay","imgLightbox"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});}
+function hideOverlays(){["navOverlay","moreOverlay","confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay","imgLightbox"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});}
 
 /* ---------- THEME ---------- */
 const THEME_KEY="medrev-theme";
@@ -3741,9 +3728,9 @@ function setTheme(t,auto){   /* auto = following the device, so not saved as a c
 }
 function toggleTheme(){setTheme(currentTheme()==="dark"?"light":"dark");syncThemeBtns();}
 function syncThemeBtns(){
-  const icon=currentTheme()==="dark"?"☀️":"🌙";
+  const icon=ic(currentTheme()==="dark"?"sun":"moon");
   const all=[];document.querySelectorAll("#themeBtn,[data-theme-btn]").forEach(b=>all.push(b));
-  all.forEach(b=>b.textContent=icon);
+  all.forEach(b=>b.innerHTML=icon);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-btn]");if(b){toggleTheme();}});
 function themeBtnHTML(cls,style){
@@ -3792,7 +3779,7 @@ function updateProgress(){
 /* ---------- ROUTER ---------- */
 function route(){
   document.body.classList.remove("searching");
-  stopTimer();hideOverlays();app.classList.remove("wide","wide-q","wide-t");ANKI.active=false;INK.leave();
+  stopTimer();hideOverlays();app.classList.remove("wide-q","wide-t");ANKI.active=false;INK.leave();
   if(E.id&&!E.done)saveAtt();
   document.getElementById("topbar").hidden=true;
   const h=location.hash||"#/";
@@ -3846,8 +3833,15 @@ function route(){
   pageHeading();
   window.scrollTo({top:0});
 }
+/* the main navigation: a bar at the bottom on phones, on top of the page on wide screens */
+function syncNav(){
+  const h=location.hash||"#/",at=/^#\/anki/i.test(h)?1:/^#\/plan/i.test(h)?2:/^#\/progress/i.test(h)?3:0;
+  document.getElementById("mainNav").innerHTML=`<div>${[["#/","Home","home"],["#/anki","Anki","cards"],["#/plan","Plan","plan"],["#/progress","Progress","chart"]]
+    .map(([u,t,i],n)=>`<a href="${u}"${n===at?' aria-current="page"':""}>${ic(i)}${t}</a>`).join("")}</div>`;
+}
 /* every page gets one main heading (for screen readers) and a matching tab title */
 function pageHeading(){
+  syncNav();
   const old=document.getElementById("pageH1");if(old)old.remove();
   let t="";
   if(!app.querySelector("h1")){
@@ -4045,17 +4039,13 @@ function openReviewChooser(kind,scope){
 function hyCardHTML(cat){
   const ids=scopeHY(cat),topics=new Set(ids.map(id=>EXAMS[id].category));
   if(ids.length<2||topics.size<2)return "";
-  const now=Date.now();let q=0,nw=0,due=0;
-  for(const id of ids){q+=EXAMS[id].data.length;const sc=deckScan("e-"+id,now);nw+=sc.nw.length;due+=sc.lrn.length+sc.rev.length;}
+  const now=Date.now();let q=0,due=0;
+  for(const id of ids){q+=EXAMS[id].data.length;const sc=deckScan("e-"+id,now);due+=sc.lrn.length+sc.rev.length;}
+  const btn=(m,l,t)=>`<button class="btn ghost hy-b" data-hy="${m}" data-cat="${cat}" title="${t}">${l}</button>`;
   return `<section class="hycard" aria-label="High-yield review">
-    <div class="hy-txt"><h3>⭐ High-Yield Review (All Repeat Questions)</h3>
-      <p>The <b>${nf(q)}</b> questions that came out in 2 or more past exams, from the ${topics.size} topics, mixed together.</p>
-      <p class="hy-anki">Anki: <b class="${due?"hy-due":""}">${nf(due)} due</b> · ${nf(nw)} new</p></div>
-    <div class="hy-btns">
-      <button class="btn ${due?"":"ghost "}hy-b" data-hy="anki" data-cat="${cat}" title="A temporary Anki deck of these questions">🧠 Anki</button>
-      <button class="btn ghost hy-b" data-hy="tutor" data-cat="${cat}" title="All of them, answer shown after each">📖 Tutor</button>
-      <button class="btn ghost hy-b" data-hy="exam" data-cat="${cat}" title="All of them, score at the end">📝 Exam</button>
-    </div></section>`;
+    <div class="hy-txt"><h3>${ic("star")}High-yield review</h3>
+      <p>${nf(q)} questions that came out in 2 or more past exams${due?` · <b>${nf(due)} due</b>`:""}</p></div>
+    <div class="hy-btns">${btn("anki","Anki","A temporary Anki deck of these questions")}${btn("tutor","Tutor","All of them, answer shown after each")}${btn("exam","Exam","All of them, score at the end")}</div></section>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hy]");if(!b)return;
   const sc=scopeKey(b.dataset.cat);if(!sc)return;
@@ -4091,7 +4081,7 @@ function reviewGo(mode){
 function showToast(msg){ /* shared toast used by features 2 & 6 (topbar pill + tbody jump) */
   let h=document.getElementById("toastHost");
   if(!h){h=document.createElement("div");h.id="toastHost";h.setAttribute("role","status");h.setAttribute("aria-live","polite");
-    h.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;transition:opacity .25s,transform .25s";
+    h.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;margin-bottom:var(--navh);transition:opacity .25s,transform .25s";
     document.body.appendChild(h);}
   const t=document.createElement("div");
   t.className="toast-pill";
@@ -4218,7 +4208,7 @@ function lastStudied(ids){
   return t;
 }
 function agoText(t){
-  if(!t)return "";const d=Math.floor((srsDayStart(Date.now())-srsDayStart(t))/DAYMS);
+  const d=Math.floor((srsDayStart(Date.now())-srsDayStart(t))/DAYMS);
   return d<=0?"today":d===1?"yesterday":d<7?d+" days ago":d<30?Math.round(d/7)+" wk ago":new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"});
 }
 /* the exam with the lowest all-time accuracy (at least 10 answers), for "Weakest topic" */
@@ -4230,27 +4220,46 @@ function weakestExam(){
   }
   return best&&best.pct<90?best:null;
 }
-function todayHTML(prog){
-  const now=Date.now(),all=deckCounts("all",now),due=all.l+all.r,newN=all.n===Infinity?"":all.n;
-  const tiles=[],pl=livePlans(now)[0];
-  const tile=(label,title,sub,btn,href,extra)=>`<div class="tday"><span class="tl">${label}</span><b class="tt">${title}</b><span class="ts">${sub}</span>
-    <div class="tbtns"><a class="btn ${tiles.length?"hero-sub":"hero-cta"}" href="${href}">${btn}</a>${extra||""}</div></div>`;   /* only the first tile's button is the solid one */
-  if(pl){const c=deckCounts("p-"+pl.id,now),st=planStats(pl,now),d=c.l+c.r,left=c.n+d;
-    tiles.push(tile(planWhen(st.days),"🗓️ "+esc(pl.n),left?`Today: ${nf(c.n)} new${d?` + ${nf(d)} to review`:""}`:"Today's set is done 🎉",left?"Study today's set":"Open plan",left?"#/anki/p-"+pl.id:"#/plan",left?`<a class="tlink" href="#/plan">Exam plan</a>`:""));}
-  tiles.push(due
-    ?tile("Anki",`${nf(due)} card${due===1?"":"s"} due`,"Ready for review now","Study now","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`)
-    :tile("Anki","Nothing due",newN?`${nf(newN)} new cards when you want them`:"You're all caught up","Learn new cards","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`));
-  if(prog.length){const x=prog[0],ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length;
-    tiles.push(tile("Pick up where you left off",`${ex.icon} ${esc(ex.short||ex.title)}`,`${d?`${d}/${x.att.answers.length} answered`:`left off on Q${attAt(x.att)} of ${x.att.answers.length}`}${x.att.ts?" · "+agoText(x.att.ts):""}`,"Resume","#/exam/"+x.id,
-      `<button class="tlink tlink-b" data-clear="${x.id}" title="Discard this unfinished attempt">Discard</button>`));}
-  const w=weakestExam();
-  if(w)tiles.push(tile("Weakest topic",`${w.e.icon} ${esc(w.e.short||w.e.title)}`,`${w.pct}% correct over ${w.n} answers`,"Review in Anki","#/anki/e-"+w.id));
-  return `<div class="today">${tiles.join("")}</div>`;
+/* the one main task in the blue banner, plus what waits below it. prog: unfinished exams, newest first; dc: card counts per subject */
+function homeTasks(prog,dc){
+  const now=Date.now(),plans=livePlans(now),sum=(o,f)=>Object.values(o).reduce((a,c)=>a+f(c),0),due=c=>c.l+c.r;
+  const dueBy=Object.fromEntries(Object.entries(dc).map(([k,c])=>[k,due(c)])),newN=Math.min(srsNewLeft(now),sum(dc,c=>c.n));
+  const top=()=>Object.entries(dueBy).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>`${SUBJECTS[k].name} ${nf(n)}`).join(" · ");
+  const left=x=>{const d=x.att.answers.filter(a=>a!==null).length;return `${d?`${d} of ${x.att.answers.length} answered`:`Left off on Q${attAt(x.att)} of ${x.att.answers.length}`}${x.att.ts?" · "+syncAgo(x.att.ts):""}`;};
+  const name=x=>esc(EXAMS[x.id].short||EXAMS[x.id].title),cards=n=>`card${n===1?"":"s"} due`;
+  const used=backupKeys().some(k=>/^medrev-(best|att|hist|srs)-/.test(k)),rows=[];
+  let main,rest=prog;
+  const pl=plans.map(p=>({p,c:deckCounts("p-"+p.id,now)})).find(x=>x.c.n+due(x.c));
+  const planNote=plans.length&&!pl?`${esc(plans[0].n)}: today's set is done. ${planWhen(planDays(plans[0],now)).replace(/[^!]$/,"$&.")}`:"";
+  if(pl){
+    const {p,c}=pl,pct=c.total?Math.floor(c.seen/c.total*100):0,sc=deckScan("p-"+p.id,now);
+    main={over:`${esc(p.n)} · ${planWhen(planDays(p,now))}`,title:[c.n?nf(c.n)+" new":"",due(c)?nf(due(c))+" to review":""].filter(Boolean).join(" + "),pct,text:c.seen?`${pct}% of the plan started`:"Not started yet",btn:"Study today's set",href:"#/anki/p-"+p.id};
+    for(const x of [...sc.lrn,...sc.rev])dueBy[EXAMS[x.ref[0]].subject]--;
+    const other=sum(dueBy,n=>n);if(other)rows.push(["cards",`${nf(other)} other ${cards(other)}`,top(),"#/anki"]);
+  }else if(sum(dueBy,n=>n)){
+    const n=sum(dueBy,n=>n);main={over:"Anki",title:`${nf(n)} ${cards(n)}`,text:top(),btn:"Study now",href:"#/anki/all"};
+  }else if(prog.length){
+    const x=prog[0];rest=prog.slice(1);main={over:"Pick up where you left off",title:name(x),text:left(x),btn:"Resume",href:"#/exam/"+x.id,clear:x.id};
+  }else if(used||plans.length){
+    main={over:"Anki",title:"Nothing due",text:newN?(newN===Infinity?"New cards are ready":`${nf(newN)} new card${newN===1?" is":"s are"} ready`)+" if you want them.":"You're all caught up.",btn:newN?"Learn new cards":"Open Anki",href:newN?"#/anki/all":"#/anki"};
+  }else main={over:"Welcome",title:"Start with one topic",text:"Pick any subject below, or try ten of the most repeated questions.",btn:"Choose a subject"};
+  if(planNote)main.text+=`<br>${planNote}`;
+  const weak=weakList().length,w=weak?weakestExam():null;
+  if(weak)rows.push(["redo",`${nf(weak)} weak spot${weak===1?"":"s"}`,w?`Weakest topic: ${esc(w.e.short||w.e.title)}, ${w.pct}% correct`:"Questions you missed, ready to drill","#/weak"]);
+  if(used&&!plans.length)rows.push(["plan","Set your exam date","Splits what's left into a set for each day","#/plan"]);
+  HOME_REST=rest.map(x=>x.id);
+  const row=([i,b,s,href])=>`<div class="hrow"><a href="${href}">${ic(i)}<span><b>${b}</b><small>${s}</small></span>${ic("next")}</a></div>`;
+  const exams=(CONT_ALL?rest:rest.slice(0,2)).map(x=>`<div class="hrow"><a href="#/exam/${x.id}">${ic("play")}<span><b>Resume ${name(x)}</b><small>${left(x)}</small></span></a><button data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Discard ${name(x)}">Discard</button></div>`).join("");
+  const foot=rest.length>1?`<div class="hlist-foot">${rest.length>2?`<button data-cont-more aria-expanded="${CONT_ALL}">${CONT_ALL?"Show less":`Show all ${rest.length} unfinished`}</button>`:"<span></span>"}<button data-clear-all title="Discard every unfinished exam in this list">Clear all ${rest.length}</button></div>`:"";
+  return {hero:`<div class="task"><p>${main.over}</p><h2>${main.title}</h2>${main.pct===undefined?"":`<div class="task-bar" aria-hidden="true"><i style="width:${main.pct}%"></i></div>`}<p>${main.text}</p></div>
+    <div class="go">${main.href?`<a class="btn hero-cta" href="${main.href}">${main.btn}</a>`:`<button class="btn hero-cta" id="pickSub">${main.btn}</button>`}
+      <button class="btn hero-alt" id="quickTen" title="Ten questions: weak spots, due cards, then the most repeated ones">${ic("bolt")}Quick 10</button>
+      <button class="btn hero-alt" onclick="openReviewChooser('custom')">${ic("aim")}Custom review</button>
+      ${main.clear?`<button class="task-x" data-clear="${main.clear}">Discard this attempt</button>`:""}</div>`,
+    wait:exams||rows.length?`<section class="home-wait"><h2 class="home-h">Also waiting</h2><div class="hlist">${exams}${foot}${rows.map(row).join("")}</div></section>`:""};
 }
 function renderHome(){
-  const officialExams=Object.entries(EXAMS).filter(([id,e])=>!isScratch(id)&&!e.mixed);
-  const weakCount=weakList().length;
-  const prog=unfinishedList();   /* most recently worked on first */
+  const dc=Object.fromEntries(Object.keys(SUBJECTS).map(k=>[k,deckCounts("s-"+k)]));
   const hasExams=k=>Object.values(EXAMS).some(e=>e.subject===k&&!e.mixed);
   const subCard=([k,s])=>{
     const exsAll=Object.entries(EXAMS).filter(([,e])=>e.subject===k);
@@ -4259,23 +4268,12 @@ function renderHome(){
     const records=exs.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
     const avgScore=records.length?Math.round(records.reduce((a,b)=>a+b.pct,0)/records.length):0;
     const hay=searchHay(s.name,s.desc,exsAll.map(([id,e])=>[e.title,e.desc,(e.tags||[]).join(" "),id]).flat().join(" "));
-    let metaHTML='';
-    if(n>0){
-      const dc=deckCounts("s-"+k),due=dc.l+dc.r,st=dc.total?dc.seen/dc.total*100:0,pct=st>0&&st<1?1:Math.floor(st),last=lastStudied(exs.map(([id])=>id));
-      const short=t=>{const d=Math.floor((srsDayStart(Date.now())-srsDayStart(t))/DAYMS);
-        return d<=0?"Today":d<7?d+"d ago":d<30?Math.round(d/7)+"w ago":new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"});};
-      metaHTML=`<div class="sstats">
-        <div class="ss ${due?"ss-due":""}"><b class="${due?"":"nil"}">${due}</b><span>due</span></div>
-        <div class="ss"><b class="${records.length?(avgScore>=80?"sc-hi":avgScore>=60?"sc-mid":"sc-lo"):"nil"}">${records.length?avgScore+"%":"—"}</b><span>avg score</span></div>
-        <div class="ss"><b class="${last?"":"nil"}">${last?short(last):"—"}</b><span>studied</span></div>
-      </div>
-      <div class="scount"><span class="${pct?"sc-x":""}">${n} exam${n>1?"s":""} · ${nf(items)} items${pct?" · ":""}</span>${pct?`<b>${pct}% started</b>`:""}</div><div class="sbar" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
-    }else{
-      metaHTML=`<span class="chip skipc">Coming soon</span>`;
-    }
-    return `<a class="scard scard-home" href="#/s/${k}" data-search="${esc(hay)}">
+    const c=dc[k],due=c.l+c.r,last=lastStudied(exs.map(([id])=>id)),pct=c.seen?Math.max(1,Math.floor(c.seen/c.total*100)):0;
+    const meta=[due?`<span class="due">${nf(due)} due</span>`:"",records.length?avgScore+"% avg":"",last?agoText(last):""].filter(Boolean);
+    if(last&&meta.length===1)meta[0]="Studied "+meta[0];
+    return `<a class="scard sub" href="#/s/${k}" data-search="${esc(hay)}">
       <div class="sicon" style="background:${s.color}">${s.icon}</div>
-      <div class="sname"><b>${s.name}</b></div>${metaHTML}</a>`;   /* description kept for search only */
+      <div class="sname"><b>${s.name}</b><small>${meta.length?meta.join(" · "):`${n} exam${n>1?"s":""} · ${nf(items)} items`}</small></div>${pct?`<div class="sub-bar" role="img" aria-label="${pct}% of cards started"><i style="width:${pct}%"></i></div>`:""}</a>`;   /* description kept for search only */
   };
   /* subjects with exams first; empty ones wait at the bottom under "Coming soon" */
   const sem=homeSem(),other=sem===1?2:1,all=Object.entries(SUBJECTS);
@@ -4285,46 +4283,38 @@ function renderHome(){
   const soonHTML=soon.length?`<div class="search-sec soon-sec">
       <p class="soon-line"><span>Coming soon:</span>${soon.map(([k,s])=>`<a class="soon-link" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}">${s.name}</a>`).join("")}</p>
     </div>`:"";
-  const rest=prog.slice(1);   /* the most recent one already sits in the blue "Pick up where you left off" box */
-  HOME_REST=rest.map(x=>x.id);
-  app.classList.toggle("wide",rest.length>0);
+  const tasks=homeTasks(unfinishedList(),dc);   /* most recently worked on first */
   app.innerHTML=`
-  <div class="home-grid ${rest.length?"has-side":""}"><div class="home-main">
   <div class="sitehero">
-    <div class="hero-top"><h1><svg class="hero-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Med Reviewer Hub</h1><div class="hero-tr">${syncCfg()?`<a class="sync-mini" href="#/settings" title="Sync settings">☁️ <span data-sync-status data-state="${syncState()}">${esc(syncStatusText())}</span></a>`:""}<a class="theme-btn gear-btn" href="#/settings" title="Settings & Backup" aria-label="Settings & Backup">⚙️</a>${themeBtnHTML("","")}</div></div>
-    <p>2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027</p>
-    ${todayHTML(prog)}
-    <div class="hero-links">
-      <button class="btn hero-sub" id="quickTen" title="Ten questions: weak spots, due cards, then the most repeated ones">⚡ Quick 10</button>
-      <button class="btn hero-sub" onclick="openReviewChooser('custom')">🎯 Custom review</button>
-      ${weakCount?`<a class="btn hero-sub" href="#/weak">🔥 Weak spots (${weakCount})</a>`:""}
-      ${livePlans(Date.now()).length?"":`<a class="btn hero-sub" href="#/plan">🗓️ Set exam date</a>`}
-      <a class="btn hero-sub" href="#/doubtful">⚠️ Doubtful answers</a>
-      <a class="btn hero-sub" href="#/progress">📈 My progress</a>
-    </div>
+    <div class="hero-top"><h1><svg class="hero-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Med Reviewer Hub</h1><div class="hero-tr">${syncCfg()?`<a class="sync-mini" href="#/settings" title="Sync settings">☁️ <span data-sync-status data-state="${syncState()}">${esc(syncStatusText())}</span></a>`:""}<a class="theme-btn gear-btn" href="#/settings" title="Settings & Backup" aria-label="Settings & Backup">${ic("gear")}</a>${themeBtnHTML("","")}</div></div>
+    <p class="home-sch">2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027</p>
+    ${tasks.hero}
   </div>
   ${dataWarnHTML()}
   ${syncNagHTML()}
-  ${rest.length?`<div class="cont-compact">${continueHTML(rest,"compact")}</div>`:""}
+  ${tasks.wait}
   <div class="search-area">
-    <input type="search" class="search-input" placeholder="Search exams, subjects, or any question text…" aria-label="Search subjects and exams">
-    <div class="sem-row"><h3 class="sect-h">Subjects</h3>
+    <input type="search" class="search-input" placeholder="Search exams or any question…" aria-label="Search exams or any question">
+    <div class="sem-row"><h2 class="sect-h">Subjects</h2>
       <div class="seg" role="group" aria-label="Semester">${[1,2].map(n=>`<button class="seg-b${n===sem?" on":""}" data-sem="${n}" aria-pressed="${n===sem}">${n===1?"1st sem":"2nd sem"}</button>`).join("")}</div></div>
     <div class="search-sec">
-      ${mine?`<div class="sgrid">${mine}</div>`:`<div class="emptybox sem-empty"><div class="big">🌱</div><b>No ${sem===2?"2nd":"1st"} sem subjects yet</b><p style="font-size:13.5px;margin-top:4px">They'll show up here once they're added.</p></div>`}
+      ${mine?`<div class="sgrid subs">${mine}</div>`:`<div class="emptybox sem-empty"><div class="big">🌱</div><b>No ${sem===2?"2nd":"1st"} sem subjects yet</b><p style="font-size:13.5px;margin-top:4px">They'll show up here once they're added.</p></div>`}
     </div>
-    <div class="search-sec sem-other"><h3 class="sect-h">${other===1?"1st":"2nd"} sem</h3><div class="sgrid">${semCards(other)}</div></div>
+    <div class="search-sec sem-other"><h3 class="sect-h">${other===1?"1st":"2nd"} sem</h3><div class="sgrid subs">${semCards(other)}</div></div>
     ${soonHTML}
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 24, 2026</p>
-  </div>${rest.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(rest,"side")}</aside>`:""}</div>`;
+  <section class="home-more"><h2 class="home-h">More tools</h2><div class="hlist">
+    <div class="hrow"><a href="#/doubtful">${ic("warn")}<span><b>Answer keys to check</b><small>Questions whose key is doubtful</small></span>${ic("next")}</a></div>
+    <div class="hrow"><a href="#/settings">${ic("gear")}<span><b>Settings</b><small>Backup, sync, colors and text size</small></span>${ic("next")}</a></div></div></section>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 24, 2026</p>`;
   bindPageSearch();
   bindResumeClear();
   bindSyncNag();
   app.querySelectorAll("[data-sem]").forEach(b=>b.onclick=()=>{const y=scrollY,n=b.dataset.sem;setHomeSem(+n);renderHome();pageHeading();window.scrollTo({top:y});app.querySelector(`[data-sem="${n}"]`).focus({preventScroll:true});});
   document.getElementById("quickTen").onclick=quickTen;
+  const pick=document.getElementById("pickSub");if(pick)pick.onclick=()=>{const row=app.querySelector(".sem-row"),c=app.querySelector(".scard");row.scrollIntoView();if(c)c.focus({preventScroll:true});};
   syncThemeBtns();
 }
 let HOME_SEM=0;   /* the tab tapped on this visit; remembered for next time only if that semester has subjects, and only until CUR_SEM changes */
@@ -4349,33 +4339,14 @@ function quickTen(){
   }
   location.hash="#/exam/"+id;
 }
-let CONT_ALL=false;   /* phone/iPad list: show only the 2 most recent until "Show all" */
-function continueHTML(prog,variant){
-  const side=variant==="side",shown=(side||CONT_ALL)?prog:prog.slice(0,2);
-  const item=x=>{const ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length,ago=x.att.ts?syncAgo(x.att.ts):"";
-    const prg=d?`${d}/${x.att.answers.length} answered`:`left off on Q${attAt(x.att)} of ${x.att.answers.length}`;
-    return side
-      ?`<div class="side-item"><a class="side-title" href="#/exam/${x.id}">${ex.icon} ${esc(ex.short||ex.title)}</a>
-          <div class="side-meta">${prg}${ago?" · "+ago:""}</div>
-          <div class="side-btns"><a class="btn side-resume" href="#/exam/${x.id}">Resume →</a><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button></div></div>`
-      :`<div class="resumeitem"><div><b>${ex.icon} ${esc(ex.short||ex.title)}</b> <span class="chip skipc">${prg}${ago?" · "+ago:""}</span></div>
-          <div class="resume-btns"><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button><a class="btn ghost" href="#/exam/${x.id}">Resume →</a></div></div>`;};
-  return `<div class="resume-sec ${side?"side":""}">
-    <div class="resume-head">
-      <h3 class="sect-h" style="margin:0">⏳ Also unfinished${prog.length>1?` <span class="muted">(${prog.length})</span>`:""}</h3>
-      <button class="btn-flag" data-clear-all title="Discard every unfinished exam in this list">🧹 Clear all</button>
-    </div>
-    <div class="resumebox">${shown.map(item).join("")}
-      ${!side&&prog.length>2?`<button class="cont-more" data-cont-more>${CONT_ALL?"Show less ▲":`Show all ${prog.length} ▼`}</button>`:""}
-    </div></div>`;
-}
+let CONT_ALL=false;   /* "Also waiting" shows the 2 most recent unfinished exams until "Show all" */
 /* "Continue where you left off": discard one or all unfinished attempts (tap once to arm, again to confirm).
    Only the unfinished attempt goes; best scores, history and weak spots stay. With sync on, it clears on every device. */
 function discardAttempt(id){clearAtt(id);if(isScratch(id))delete EXAMS[id];}
 function armTap(btn,label,fn){
   if(btn.dataset.armed==="1"){fn();return;}
-  btn.dataset.armed="1";const old=btn.textContent;btn.textContent=label;btn.classList.add("armed");
-  setTimeout(()=>{if(btn.isConnected){btn.dataset.armed="";btn.textContent=old;btn.classList.remove("armed");}},4000);
+  btn.dataset.armed="1";const old=btn.innerHTML;btn.textContent=label;btn.classList.add("armed");
+  setTimeout(()=>{if(btn.isConnected){btn.dataset.armed="";btn.innerHTML=old;btn.classList.remove("armed");}},4000);
 }
 const NAGK="medrevlocal-syncnag";   /* not synced, not backed up: just this browser */
 function syncNagHTML(){
@@ -4428,7 +4399,7 @@ function bindResumeClear(){
     keepForUndo("Cleared "+(ex?ex.short||ex.title:"attempt"),[ATT(b.dataset.clear)]);
     discardAttempt(b.dataset.clear);renderHome();showUndoBar();}));
   app.querySelectorAll("[data-clear-all]").forEach(all=>all.onclick=()=>armTap(all,"⚠️ Tap again",()=>{
-    /* exactly the exams in this list: not the one in the blue "Pick up where you left off" box,
+    /* exactly the exams in this list: not one that is the main task in the blue banner,
        and including attempts with nothing answered yet ("left off on Q3"), which the old check skipped */
     const ids=HOME_REST.filter(id=>EXAMS[id]&&attStarted(getAtt(id)));
     keepForUndo("Cleared "+ids.length+" unfinished exam"+(ids.length===1?"":"s"),ids.map(ATT));
@@ -4468,8 +4439,8 @@ function renderProgress(){
     const takenHTML=taken.length?`<div class="ptab">${head}${groups(taken).map(([f,l])=>`${f?`<div class="pfold">📁 ${esc(f)}</div>`:""}${l.map(row).join("")}`).join("")}</div>`:"";
     const todoHTML=todo.length?`<details class="pns"><summary>${taken.length?`${todo.length} not started`:`Not started yet · ${todo.length} exam${todo.length===1?"":"s"}`}</summary>
         <div class="pns-list">${groups(todo).map(([f,l])=>`<div class="pns-g">${f?`<span class="pns-f">📁 ${esc(f)}</span>`:""}${l.map(x=>`<a href="#/s/${k}${catOf(x.e)?"/"+x.e.category:""}">${x.e.icon} ${esc(x.e.short||x.e.title)}</a>`).join("")}</div>`).join("")}</div></details>`:"";
-    return [taken.length,`<section class="psec"><h3 class="sect-h psec-h">${sj.icon} ${sj.name}<span class="psec-sum">${taken.length} of ${exs.length} taken${avg!=null?` · ${avg}% avg best`:""}</span></h3>
-      ${takenHTML}${todoHTML}</section>`];
+    return [taken.length,`<section class="psec"><h3 class="sect-h psec-h">${sj.icon} ${sj.name}<span class="psec-sum">${taken.length?`${taken.length} of ${exs.length} taken`:""}${avg!=null?` · ${avg}% avg best`:""}</span></h3>
+      ${taken.length?`<div class="s-mtrack"><div class="s-mfill" style="width:${taken.length/exs.length*100}%"></div></div>`:""}${takenHTML}${todoHTML}</section>`];
   }).filter(Boolean).map((x,i)=>[...x,i]).sort((a,b)=>(b[0]>0)-(a[0]>0)||a[2]-b[2]).map(x=>x[1]).join("");   /* subjects you've studied first */
   const isNew=!attempts&&!tot[1]&&!real.some(([id])=>getBest(id))&&!weak.length;
   if(isNew){   /* nothing studied yet: a short welcome instead of a page of zeros */
@@ -4482,26 +4453,19 @@ function renderProgress(){
   }
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>📊 My Progress</b>${themeBtnHTML("","margin-left:auto")}</div>
-  <div class="pstats">
-    <div class="pstat"><b>${attempts}</b><span>Attempts logged</span></div>
-    <div class="pstat"><b>${tot[1]}</b><span>Questions answered</span></div>
-    <div class="pstat"><b>${acc===null?"—":acc+"%"}</b><span>All-time accuracy</span></div>
-    <div class="pstat"><b>${weak.length}</b><span>Weak spots</span></div>
-  </div>
-  ${(()=>{const n=real.length,items=real.reduce((a,[,e])=>a+e.data.length,0),done=real.filter(([id])=>getBest(id)).length,
+  <div class="pstats">${(()=>{const n=real.length,done=real.filter(([id])=>getBest(id)).length,
      m=n?Math.round(real.reduce((a,[id])=>a+((getBest(id)||{}).pct||0),0)/n):0;
-   return `<div class="pstats pstats-sub">
-    <div class="pstat"><b>${done} <span class="muted" style="font-size:13px;font-weight:600">of ${n}</span></b><span>Exams finished at least once</span></div>
-    <div class="pstat"><b>${m}%</b><span>Overall mastery (best scores, untaken = 0)</span></div>
-  </div>`;})()}
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-    <button class="btn" id="pgWeak" ${weak.length?"":"disabled"}>🔥 Drill my weak spots</button>
-    <button class="btn ghost" id="pgAnki" ${weak.length?"":"disabled"}>🧠 Export weak spots to Anki</button>
-  </div>
+   return [[attempts,nf(attempts),"Attempts logged"],[tot[1],nf(tot[1]),"Questions answered"],[acc,acc+"%","All-time accuracy"],[weak.length,nf(weak.length),"Weak spots"],
+     [done,`${done} <span class="muted" style="font-size:13px;font-weight:600">of ${n}</span>`,"Exams finished"],[m,m+"%","Overall mastery (untaken = 0)"]]
+     .map(([on,v,l])=>on?`<div class="pstat"><b>${v}</b><span>${l}</span></div>`:"").join("");})()}</div>
+  ${weak.length?`<div class="pl-b">
+    <button class="btn" id="pgWeak">${ic("redo")}Drill my weak spots</button>
+    <button class="btn ghost" id="pgAnki">Export weak spots to Anki</button>
+  </div>`:""}
   <p class="muted" style="font-size:12.5px;margin-top:8px">A question joins your weak spots when you answer it wrong, and leaves after you get it right on two different days with no miss in between. History and accuracy start counting from now.</p>
   ${secs||`<div class="emptybox"><div class="big">📭</div><b>Nothing here yet</b><p style="font-size:13.5px;margin-top:4px">Finish an exam and your history shows up here.</p></div>`}`;
-  document.getElementById("pgWeak").onclick=()=>{location.hash="#/weak";};
-  document.getElementById("pgAnki").onclick=()=>exportAnki(weak.map(w=>({q:mkItem(w.src,w.ref,null),ex:EXAMS[w.ref[0]]})).filter(x=>x.ex),"anki-weak-spots");
+  if(weak.length)document.getElementById("pgWeak").onclick=()=>{location.hash="#/weak";};
+  if(weak.length)document.getElementById("pgAnki").onclick=()=>exportAnki(weak.map(w=>({q:mkItem(w.src,w.ref,null),ex:EXAMS[w.ref[0]]})).filter(x=>x.ex),"anki-weak-spots");
   syncThemeBtns();
 }
 
@@ -4701,6 +4665,7 @@ async function restoreBackup(day){
 }
 
 /* ---------- SUBJECT PAGE ---------- */
+const scoreCls=p=>p>=80?"sc-hi":p<60?"sc-lo":"";
 function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
   const lots=e.data.filter(q=>q.t==="LOTS").length,hots=e.data.length-lots;
   const b=getBest(id),att=getAtt(id);
@@ -4712,13 +4677,13 @@ function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
   const hay=searchHay(SUBJECTS[e.subject].name,catTitle,e.title,e.desc,(e.tags||[]).join(" "),id,e.mixed?"MEGA":"");
   return `<div class="ecard" data-search="${esc(hay)}">
     <div class="einfo">
-      <div class="etitle">${e.icon} ${e.title} ${e.mixed?`<span class="chip hot">MEGA</span>`:""}</div>
+      <div class="etitle">${e.icon} ${e.title} ${e.mixed?`<span class="chip sec-blue">MEGA</span>`:""}</div>
       ${e.desc?`<div class="edesc" title="${esc(String(e.desc).replace(/<[^>]+>/g,""))}">${e.desc}</div>`:""}
-      <div class="emeta">${nf(e.data.length)} items · ${nf(lots)} LOTS · ${nf(hots)} HOTS${e.data.some(q=>q.kind==="id")?` · ✏️ Type-the-answer${e.data.some(q=>q.kind==="id"&&q.pics&&q.pics.length)?" with photos":""}`:e.data.some(q=>q.pics)?" · 🖼 Photo questions":""}</div>
-      ${b?`<div class="escore"><b>🏆 Best ${b.pct}%</b> · ${b.attempts} attempt${b.attempts>1?"s":""}${hist.length>=2?` · <span title="Your last ${Math.min(5,hist.length)} scores, oldest first">📈 ${hist.slice(-5).map(h=>h.pct).join(" → ")}%</span>`:""}</div>`:""}
+      <div class="emeta">${[`${nf(e.data.length)} item${e.data.length===1?"":"s"}`,lots?nf(lots)+" LOTS":"",hots?nf(hots)+" HOTS":""].filter(Boolean).join(" · ")}${e.data.some(q=>q.kind==="id")?` · Type the answer${e.data.some(q=>q.kind==="id"&&q.pics&&q.pics.length)?" with photos":""}`:e.data.some(q=>q.pics)?" · Photo questions":""}</div>
+      ${b?`<div class="escore">Best <b class="${scoreCls(b.pct)}">${b.pct}%</b> · ${b.attempts} attempt${b.attempts>1?"s":""}${hist.length>=2?` · <span title="Your last ${Math.min(5,hist.length)} scores, oldest first">${hist.slice(-5).map(h=>h.pct).join(" → ")}%</span>`:""}</div>`:""}
     </div>
     <div class="ebtns">
-      ${inProg?`<a class="btn" href="#/exam/${id}">⏯ Resume ${progN?`(${progN}/${att.answers.length})`:`· Q${attAt(att)}`}</a>`:`<button class="btn" data-new="${id}">${startLabel(l.mode,false)}</button>`}
+      ${inProg?`<a class="btn" href="#/exam/${id}">${ic("play")}Resume ${progN?`(${progN}/${att.answers.length})`:`· Q${attAt(att)}`}</a>`:`<button class="btn" data-new="${id}">${startLabel(l.mode,false)}</button>`}
       ${(()=>{const sec=[];   /* smaller actions under the main one */
         if(inProg)sec.push(`<button class="btn ghost esec" data-new="${id}" data-np="1">${startLabel(l.mode,true)}</button>`);
         if(lastSv)sec.push(`<a class="btn ghost esec" href="#/exam/${id}/review" title="Reopen your last results (${lastSv.last.pct}%) and review">Last result</a>`);
@@ -4727,17 +4692,14 @@ function examCardHTML(id,e){ /* shared .ecard markup for any exam listing */
     </div>
   </div>`;
 }
-/* one row of session settings for all the exams listed on a page (remembered per exam, like before) */
-const startLabel=(mode,again)=>`▶ Start${again?" new":""} · ${mode==="exam"?"Exam":"Tutor"}`;   /* the button says which mode it will open */
+/* session settings for all the exams listed on a page, folded into one line (remembered per exam) */
+const startLabel=(mode,again)=>`${ic("play")}Start${again?" new":""} · ${mode==="exam"?"Exam":"Tutor"}`;   /* the button says which mode it will open */
 function sessionBarHTML(ids){
   if(!ids.length)return "";
   const l=LAUNCH[ids[0]]||dfltLaunch();
-  return `<div class="session-bar" data-ids="${ids.join(",")}">
-    <span class="sb-label">Start exams in</span>
-    <div class="seg">
-      <button class="seg-b ${l.mode==="tutor"?"on":""}" data-mode="tutor" title="See the answer and rationalization after each question">📖 Tutor</button>
-      <button class="seg-b ${l.mode==="exam"?"on":""}" data-mode="exam" title="Answers and rationalizations only at the end">📝 Exam</button>
-    </div>
+  const mode=(m,i,t,tip)=>`<button class="seg-b ${l.mode===m?"on":""}" data-mode="${m}" aria-pressed="${l.mode===m}" title="${tip}">${ic(i)}${t}</button>`;
+  return `<div class="session-bar" role="group" aria-label="How exams start" data-ids="${ids.join(",")}">
+    <div class="seg">${mode("tutor","book","Tutor","See the answer and rationalization after each question")}${mode("exam","sheet","Exam","Answers and rationalizations only at the end")}</div>
     <label class="sw"><input type="checkbox" data-shuf="q" ${l.shuffleQ?"checked":""}> Shuffle questions</label>
     <label class="sw"><input type="checkbox" data-shuf="o" ${l.shuffleO?"checked":""}> Shuffle choices</label>
   </div>`;
@@ -4748,8 +4710,8 @@ function bindStartNew(){
     const setAll=f=>ids.forEach(id=>{const l=LAUNCH[id]||(LAUNCH[id]=dfltLaunch());f(l);saveLaunch(id);});
     bar.querySelectorAll(".seg-b").forEach(b=>b.onclick=()=>{
       setAll(l=>{l.mode=b.dataset.mode;});
-      bar.querySelectorAll(".seg-b").forEach(x=>x.classList.toggle("on",x===b));
-      app.querySelectorAll("[data-new]").forEach(btn=>{if(ids.includes(btn.dataset.new)&&btn.dataset.armed!=="1"&&!btn.dataset.keep)btn.textContent=startLabel(b.dataset.mode,btn.dataset.np==="1");});});
+      bar.querySelectorAll(".seg-b").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});
+      app.querySelectorAll("[data-new]").forEach(btn=>{if(ids.includes(btn.dataset.new)&&btn.dataset.armed!=="1"&&!btn.dataset.keep)btn.innerHTML=startLabel(b.dataset.mode,btn.dataset.np==="1");});});
     bar.querySelectorAll("[data-shuf]").forEach(cb=>cb.onchange=()=>setAll(l=>{if(cb.dataset.shuf==="q")l.shuffleQ=cb.checked;else l.shuffleO=cb.checked;}));
   });
   app.querySelectorAll("[data-new]").forEach(btn=>btn.onclick=()=>{
@@ -4776,17 +4738,13 @@ function folderSummary(id){ /* standard folders: "A, B, C" for up to 3 things in
 /* ---------- topic list: one row per topic folder, with its Exam 1 and Exam 2 side by side ----------
    Two families use it (user, 2026-12-08): a SAMPLEX topic folder holds "-hy" (Exam 1, the repeated
    questions) and/or "-once" (Exam 2, asked once); a LECTURE EXAMS topic folder holds "-prof" (Exam 1,
-   organism profiles) and/or "-full" (Exam 2, the full reviewer). Same layout, different column names
-   and tint - Lecture Exams' Exam 1 is not a high-yield set, so it does not borrow the amber star. */
+   organism profiles) and/or "-full" (Exam 2, the full reviewer). Same layout, different names;
+   only the samplex's Exam 1 is amber with a star, because Lecture Exams' Exam 1 is not a high-yield set. */
 const TOPIC_KINDS=[
-  {cls:"hy",  a:/-hy$/,   b:/-once$/, ha:"Exam 1 · repeated questions", hb:"Exam 2 · asked once",
-   la:"⭐ Exam 1", lb:"📝 Exam 2"},
-  {cls:"prof",a:/-prof$/, b:/-full$/, ha:"Exam 1 · organism profiles",  hb:"Exam 2 · full reviewer",
-   la:"📋 Exam 1", lb:"📚 Exam 2"},
-  {cls:"prof",a:/-id$/,   b:/-rev$/,  ha:"Exam 1 · name, stages, MOT & Tx", hb:"Exam 2 · full reviewer",
-   la:"📋 Exam 1", lb:"📚 Exam 2"},
-  {cls:"gap", a:/-gap$/,  b:null,     ha:"Gap exam · trans topics not in the samplex", hb:"",
-   la:"🎯 Gap Exam", lb:""}   /* Lecture Exams gap exams: one exam per topic (user, 2026-12-13) */
+  {cls:"hy",  a:/-hy$/,   b:/-once$/, la:"Repeated", lb:"Asked once"},
+  {cls:"prof",a:/-prof$/, b:/-full$/, la:"Organism profiles", lb:"Full reviewer"},
+  {cls:"prof",a:/-id$/,   b:/-rev$/,  la:"Name, stages, MOT &amp; Tx", lb:"Full reviewer"},
+  {cls:"gap", a:/-gap$/,  b:null,     la:"Gap exam", lb:""}   /* Lecture Exams gap exams: one exam per topic (user, 2026-12-13) */
 ];
 function topicRows(cat){
   const subs=subCats(cat);if(!subs.length)return null;
@@ -4842,24 +4800,24 @@ function creditBoth(){
     const h=getHist(s.id);h.push({t:Date.now(),pct:s.pct,time,n:s.n,mode:E.mode,via:"both"});lsSet(HISTK(s.id),h.slice(-30));
   }
 }
-function tlBothHTML(id){ /* "Start all ›" in the topic's "N items" line: both exams in one run (user, 2026-12-13) */
+function tlBothHTML(id){ /* "Start all" in the topic's "N items" line: both exams in one run (user, 2026-12-13) */
   if(!id)return "";
   const e=EXAMS[id],att=getAtt(id),b=getBest(id),n=e.data.length,inProg=attStarted(att),done=inProg?att.answers.filter(a=>a!==null).length:0;
   const tip=`Exam 1 + Exam 2 together · ${n} questions · your answers also count toward each exam${!inProg&&b?" · best "+b.pct+"%":""}`;
-  return inProg?` · <a class="tl-all" href="#/exam/${id}" title="${tip}">Resume ${done?done+"/"+n:"Q"+attAt(att)} ›</a>`
-               :` · <button class="tl-all" data-new="${id}" data-keep="1" title="${tip}">Start all ›</button>`;
+  return inProg?` · <a class="tl-all" href="#/exam/${id}" title="${tip}">Resume all ${done?done+"/"+n:"Q"+attAt(att)}</a>`
+               :` · <button class="tl-all" data-new="${id}" data-keep="1" title="${tip}">Start all</button>`;
 }
 function tlExamHTML(id,slot,K){
-  const lab=(slot==="one"?K.la:K.lb).replace(/^\S+/,id&&EXAMS[id].icon?EXAMS[id].icon:"$&");   /* the label shows the exam's own icon, so the table and the exam card always match */
-  const cls=slot==="one"?K.cls:"two";   /* Exam 1 carries the family tint; Exam 2 is plain */
-  if(!id)return `<span class="tl-ex tl-none" title="${esc(lab.replace(/^\S+\s/,""))} has not been built for this topic yet">—</span>`;
+  if(!id)return "";
+  const hy=slot==="one"&&K.cls==="hy",lab=(hy?ic("star"):"")+(slot==="one"?K.la:K.lb),cls=slot==="two"?" tl-two":hy?" tl-hy":"";
   const e=EXAMS[id],att=getAtt(id),b=getBest(id),n=e.data.length;
   const inProg=attStarted(att),done=inProg?att.answers.filter(a=>a!==null).length:0;
-  const st=inProg?(done?`Resume ${done}/${att.answers.length}`:`Resume Q${attAt(att)}`):b?`Best <b class="${b.pct>=80?"sc-hi":b.pct>=60?"sc-mid":"sc-lo"}">${b.pct}%</b>`:"Start";
-  const tip=`${esc(e.title)} · ${n} question${n===1?"":"s"}${e.both?" · your answers also count toward Exam 1 and Exam 2":""}${!inProg&&b?" · tap to retake":""}`;
-  const inner=`<span class="tl-k">${lab}</span><span class="tl-s"><span class="tl-n">${n} Q</span> · ${st}</span>`;
-  return inProg?`<a class="tl-ex tl-${cls} tl-on" href="#/exam/${id}" title="${tip}">${inner}</a>`
-               :`<button class="tl-ex tl-${cls}" data-new="${id}" data-keep="1" title="${tip}">${inner}</button>`;
+  const nq=`${nf(n)} question${n===1?"":"s"}`;
+  const st=inProg?(done?`Resume ${done}/${att.answers.length}`:`${nq} · Resume Q${attAt(att)}`):b?`${nq} · <b class="${scoreCls(b.pct)}">${b.pct}%</b> best`:nq;
+  const tip=`${esc(e.title)} · ${nq}${!inProg&&b?" · tap to retake":""}`;
+  const inner=`<span class="tl-k">${lab}</span><span class="tl-s">${st}</span>`;
+  return inProg?`<a class="tl-ex${cls} tl-on" href="#/exam/${id}" title="${tip}">${inner}</a>`
+               :`<button class="tl-ex${cls}" data-new="${id}" data-keep="1" title="${tip}">${inner}</button>`;
 }
 function topicListHTML(k,cat,tr){
   const {kind:K,rows}=tr;
@@ -4869,30 +4827,41 @@ function topicListHTML(k,cat,tr){
   const both=two&&rows.some(r=>bothOf(r.t));   /* third column: both exams of the topic in one sitting (user, 2026-12-13) */
   return `<div class="search-sec"><h3 class="sect-h">Topics</h3>${sessionBarHTML(ids)}
     <div class="tlist${two?"":" tl-one"}">
-      <div class="tl-row tl-head"><span>Topic</span><span>${K.ha}</span>${two?`<span>${K.hb}</span>`:""}</div>
       ${rows.map(({t,one,two:r2})=>{const c=CATEGORIES[t],m=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/),
           items=[one,r2].filter(Boolean).reduce((a,id)=>a+EXAMS[id].data.length,0),due=[one,r2].filter(Boolean).reduce((a,id)=>a+srsDueTotal("e-"+id),0);
         const go=`href="#/s/${k}/${t}" title="Open this topic: its description, Anki mode and custom review"`;
         return `<div class="tl-row"><div class="tl-th">
-            <a class="tl-num" ${go} tabindex="-1" style="background:${c.color||SUBJECTS[k].color}">${m?m[1]:c.icon}</a>
-            <span class="tl-name"><a class="tl-tn" ${go}><b>${esc(m?m[2]:c.title)}</b></a><small>${nf(items)} items${both?tlBothHTML(bothOf(t)):""}${due?` · <span class="tl-due">${nf(due)} due in Anki</span>`:""}</small></span>
+            <a class="tl-num" ${go} tabindex="-1" style="background:${SUBJECTS[k].color}">${m?m[1]:c.icon}</a>
+            <span class="tl-name"><a class="tl-tn" ${go}><b>${esc(m?m[2]:c.title)}</b></a><small>${nf(items)} items${due?` · <span class="tl-due">${nf(due)} due</span>`:""}${both?tlBothHTML(bothOf(t)):""}</small></span>
           </div>${tlExamHTML(one,"one",K)}${two?tlExamHTML(r2,"two",K):""}</div>`;}).join("")}
     </div></div>`;
+}
+/* progress bar and line for a page header or a folder card (c = deckCounts, real = its exams); nothing at all before the first card */
+function progHTML(c,real,short){
+  const rec=real.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null),n=real.length;
+  if(!c.seen&&!rec.length)return "";
+  const pct=Math.round(c.seen/c.total*100)||(c.seen?"<1":0),avg=rec.length?Math.round(rec.reduce((a,b)=>a+b.pct,0)/rec.length):0;
+  const line=short?[c.seen?`${pct}% started`:"",rec.length?`${rec.length}/${n} done · ${avg}% avg`:""]
+    :[c.seen?`${pct}% of cards started`:"",rec.length?`${rec.length} of ${n} exam${n===1?"":"s"} done`:""];
+  return `<div class="sh-prog">${c.seen?`<div class="s-mtrack"><div class="s-mfill" style="width:${Math.max(1,c.seen/c.total*100)}%"></div></div>`:""}<span class="s-mval">${line.filter(Boolean).join(" · ")}</span></div>`;
+}
+function headActsHTML(scope,c,n){ /* Anki, Custom review and weak spots of a subject or folder */
+  const due=c.l+c.r;
+  return `<div class="sh-acts"><a class="btn ${due?"":"ghost "}abtn" href="#/anki/${scope.anki}" title="Spaced-repetition review of everything in here">${ic("cards")}Anki${due?` · ${nf(due)} due`:c.n?` · ${nf(c.n)} new`:""}</a>
+      ${n>1?`<button class="btn ghost abtn" onclick="openReviewChooser('custom','${scope.id}')" title="Mix the exams you pick, in Anki, Tutor or Exam mode">${ic("aim")}Custom review</button>`:""}${weakBtnHTML(scope.id)}</div>`;
 }
 function catCardHTML(k,id,c){ /* folder card · counts include the exams in its sub-folders */
   const s=SUBJECTS[k];
   const cex=catExams(id).filter(([,e])=>e.subject===k&&!e.mixed);
   const n=cex.length,it=cex.reduce((a,[,e])=>a+e.data.length,0),nsub=subCats(id).length;
+  const dc=deckCounts("f-"+id);
   const hay=searchHay(s.name,c.title,c.desc,...subCats(id).map(x=>CATEGORIES[x].title+" "+CATEGORIES[x].desc),cex.map(([eid,e])=>[e.title,e.desc,(e.tags||[]).join(" "),eid]).flat().join(" "));
   const num=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/);   /* numbered topic folders: the number goes in the tile, the title is just the name */
   return `<a class="scard" href="#/s/${k}/${id}" data-search="${esc(hay)}">
-      <div class="sicon${num?" snum":""}" style="background:${c.color||s.color}">${num?num[1]:c.icon}</div>
+      <div class="sicon${num?" snum":""}" style="background:${s.color}">${num?num[1]:c.icon}</div>
       <div class="fcol"><b class="ftitle">${num?esc(num[2]):c.title}</b>
-      <div class="fmeta">${n?`${n} exam${n>1?"s":""} · ${nf(it)} items`:"Empty"}${n?(()=>{const d=srsDueTotal("f-"+id);return d?` · <span class="fdue">${nf(d)} due</span>`:"";})():""}</div>
-      ${n?(()=>{const rec=cex.map(([eid])=>getBest(eid)).filter(b=>b&&b.pct!=null);   /* progress instead of a description: the name already says the topic */
-        if(!rec.length)return `<div class="fprog"><span class="fbar"><i style="width:0"></i></span>0/${n} done</div>`;   /* "Not started" contradicted the due count */
-        const avg=Math.round(rec.reduce((a,b)=>a+b.pct,0)/rec.length);
-        return `<div class="fprog"><span class="fbar"><i style="width:${Math.round(rec.length/n*100)}%"></i></span>${rec.length}/${n} done · ${avg}%</div>`;})():""}</div>
+      <div class="fmeta">${n?`${n} exam${n>1?"s":""} · ${nf(it)} items${dc.l+dc.r?` · <span class="fdue">${nf(dc.l+dc.r)} due</span>`:""}`:"Empty"}</div>
+      ${progHTML(dc,cex,true)}</div>
     </a>`;
 }
 
@@ -4903,9 +4872,7 @@ function renderSubject(k){
   const items=real.reduce((a,[,e])=>a+e.data.length,0);
   const cats=Object.entries(CATEGORIES).filter(([id,c])=>c.subject===k&&!c.parent&&(c.fixed||subCats(id).length||catSize(id)!==1));   /* a folder holding one exam is skipped (its exam shows here directly); empty folders show as "Empty"; sub-folders show inside their parent */
   const uncat=exs.filter(([,e])=>!catOf(e));
-  const records=real.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
-  const avgScore=records.length?Math.round(records.reduce((a,b)=>a+b.pct,0)/records.length):0;
-  const subjectMasteryPct=real.length>0?Math.round(records.reduce((a,b)=>a+b.pct,0)/real.length):0;
+  const dc=deckCounts("s-"+k);
   const catCards=cats.map(([id,c])=>catCardHTML(k,id,c)).join("");
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>${s.name}</b>${themeBtnHTML("","margin-left:auto")}</div>
@@ -4913,14 +4880,9 @@ function renderSubject(k){
     <div class="sicon" style="background:${s.color}">${s.icon}</div>
     <div class="sh-main"><h2>${s.name}</h2>
       ${exs.length?`<div class="sh-meta">${real.length} exam${real.length>1?"s":""} · ${nf(items)} items</div>
-      <div class="sh-prog">
-        <div class="s-mtrack"><div class="s-mfill" style="width:${subjectMasteryPct}%"></div></div>
-        <span class="s-mval">${records.length>0?`🏆 ${avgScore}% avg score · ${records.length}/${real.length} completed`:`⚪ 0% · 0/${real.length} completed`}</span>
-      </div>`:""}
+      ${progHTML(dc,real)}`:""}
     </div>
-    ${real.length?(()=>{const c=deckCounts("s-"+k);return `<div class="sh-acts">
-      <a class="btn ${c.l+c.r?"":"ghost "}abtn" href="#/anki/s-${k}">🧠 Anki mode · ${nf(c.l+c.r)} due · ${c.n===Infinity?"∞":nf(c.n)} new</a>
-      <button class="btn ghost abtn" onclick="openReviewChooser('custom','${k}')" title="Mix the exams you pick, in Anki, Tutor or Exam mode">🎯 Custom review</button>${weakBtnHTML(k)}</div>`;})():""}
+    ${real.length?headActsHTML({id:k,anki:"s-"+k},dc,2):""}
   </div>
   <div class="search-area">
     <div class="search-sec">${cats.length?`<h3 class="sect-h">Folders</h3><div class="sgrid">${catCards}</div>`:""}</div>
@@ -4946,9 +4908,7 @@ function renderCategory(k,catKey){
   const subs=subCats(catKey).filter(id=>CATEGORIES[id].subject===k);
   const all=catExams(catKey).filter(([,e])=>e.subject===k&&!e.mixed);   /* this folder + its sub-folders */
   const items=all.reduce((a,[,e])=>a+e.data.length,0);
-  const catRecords=all.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
-  const catAvg=catRecords.length?Math.round(catRecords.reduce((a,b)=>a+b.pct,0)/catRecords.length):0;
-  const catMasteryPct=all.length>0?Math.round(catRecords.reduce((a,b)=>a+b.pct,0)/all.length):0;
+  const dc=deckCounts("f-"+catKey);
   const chain=[];for(let p=c.parent;p&&CATEGORIES[p];p=CATEGORIES[p].parent)chain.unshift(p);
   const crumbs=chain.map(p=>`<a href="#/s/${k}/${p}">${CATEGORIES[p].title}</a> <span>›</span> `).join("");
   const num=String(c.title).match(/^(\d+(?:\.\d+)?[a-z]?) · (.+)$/);   /* numbered topic folder: number in the tile, like its card */
@@ -4956,17 +4916,12 @@ function renderCategory(k,catKey){
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <a href="#/s/${k}">${s.name}</a> <span>›</span> ${crumbs}<b>${c.title}</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="subjhead">
-    <div class="sicon${num?" snum":""}" style="background:${c.color||s.color}">${num?num[1]:c.icon}</div>
+    <div class="sicon${num?" snum":""}" style="background:${s.color}">${num?num[1]:c.icon}</div>
     <div class="sh-main"><h2>${num?esc(num[2]):c.title}</h2>${c.desc?`<div class="sd">${c.desc}</div>`:""}
       ${all.length||subs.length?`<div class="sh-meta">${["",all.length?`${all.length} exam${all.length>1?"s":""}`:"",all.length?`${nf(items)} items`:""].filter(Boolean).join(" · ")}</div>`:""}
-      ${all.length?`
-      <div class="sh-prog" data-cat-prog>
-        <div class="s-mtrack"><div class="s-mfill" style="width:${catMasteryPct}%"></div></div>
-        <span class="s-mval">${catRecords.length>0?`🏆 ${catAvg}% avg score · ${catRecords.length}/${all.length} completed`:`⚪ 0% · 0/${all.length} completed`}</span>
-      </div>`:""}
+      ${progHTML(dc,all)}
     </div>
-    ${all.length?(()=>{const d=deckCounts("f-"+catKey);return `<div class="sh-acts"><a class="btn ${d.l+d.r?"":"ghost "}abtn" href="#/anki/f-${catKey}" title="Spaced-repetition review of everything in this folder">🧠 Anki mode · ${nf(d.l+d.r)} due · ${d.n===Infinity?"∞":nf(d.n)} new</a>
-      ${all.length>1?`<button class="btn ghost abtn" onclick="openReviewChooser('custom','${catKey}')" title="Mix the exams you pick, in Anki, Tutor or Exam mode">🎯 Custom review</button>`:""}${weakBtnHTML(catKey)}</div>`;})():""}
+    ${all.length?headActsHTML({id:catKey,anki:"f-"+catKey},dc,all.length):""}
   </div>
   ${hyCardHTML(catKey)}
   <div class="search-area">
@@ -5200,13 +5155,13 @@ document.addEventListener("toggle",()=>rxTblAll(),true);   /* tables inside a fo
 function explainHTML(q){ /* 💡 rationalization box (tutor review) */
   const ok=E.answers[E.cur]===q.a,gs=!!(E.guess&&E.guess[E.cur]);
   const right=`<span class="chip lot">✓ Correct!</span> <button class="chip guess-in ${gs?"guessc":""}" id="btnGuessIn" aria-pressed="${gs}" title="Your score stays the same, but this question comes back sooner.">🎲 I guessed${gs?" ✓":""}</button>`;
-  if(q.kind==="id")return `<div class="explain" id="explainBox">
+  if(q.kind==="id")return `<div class="explain ${rxEdge(ok)}" id="explainBox">
     <div style="margin-bottom:6px">${ok?right:`<span class="chip wrongc">✗ Incorrect</span>`}${idClue(E.cur)?` <span class="chip skipc">💡 clue used</span>`:""}</div>
     ${idAnswerLine(q,E.cur)}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>
     <div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${idPicsAfter(q)}
     ${askBoxHTML(q,E.answers[E.cur],idTyped(E.cur))}
   </div>`;
-  return `<div class="explain" id="explainBox">
+  return `<div class="explain ${rxEdge(ok)}" id="explainBox">
     <div style="margin-bottom:6px">${ok?right:`<span class="chip wrongc">✗ Incorrect — correct answer: ${letter(q.a)}</span>`}</div>
     ${imgHTML(q)}
     <div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>
@@ -5214,6 +5169,9 @@ function explainHTML(q){ /* 💡 rationalization box (tutor review) */
   </div>`;
 }
 
+const kindName=q=>q.t==="LOTS"?"Recall":"Application";
+const askedTxt=q=>askedN(q)>1?` · asked in ${askedN(q)} exams`:"";   /* only after answering: it hints at what is high-yield */
+const rxEdge=ok=>ok?"rx-ok":"rx-no";
 let RX_AT="";
 function renderExam(){
   const fe=document.activeElement,at=E.id+"|"+E.cur;
@@ -5236,26 +5194,22 @@ function renderExam(){
   const answeredQ=E.answers[E.cur]!==null;
   const a=E.answers.filter(x=>x!==null).length;
   const flagged=E.flags[E.cur]===true,guessed=!!(E.guess&&E.guess[E.cur]);
+  const src=(ex.mixed||isScratch(E.id))&&q._r&&q._r[0]!==E.id?EXAMS[q._r[0]]:null;   /* which exam it came from, in mixed sets */
   document.getElementById("tbTitle").textContent=ex.icon+" "+ex.short;
   document.getElementById("topbar").classList.toggle("is-tutor",E.mode==="tutor");document.title=(ex.short||ex.title)+" · Med Reviewer Hub";
   {const mp=document.getElementById("tbMode");if(mp){mp.textContent=E.mode==="exam"?"Exam mode":"Tutor mode";mp.title=E.shuffleO?"Choices are shuffled":"";mp.hidden=false;}}
   const media=q.kind==="id"?idPicsTop(q):(q.pics?idPicsHTML(q):"");
   setSplitPage(!!media);app.classList.toggle("wide-t",E.items.some(x=>x.tbl));
   app.innerHTML=`
-  <div class="crumbs"><a href="${back.href}">← ${back.label}</a><button class="fin-here" id="btnFinish"${a?"":" disabled"}>🏁 Finish here</button></div>
+  <div class="crumbs"><a href="${back.href}">← ${back.label}</a><button class="fin-here" id="btnFinish"${a?"":" disabled"}>Finish here</button></div>
   <div class="qhead">
-    <div class="chips">
-      ${(()=>{const src=q._r&&EXAMS[q._r[0]];return (ex.mixed||isScratch(E.id))&&src&&q._r[0]!==E.id?`<span class="chip ${src.cls||"sec-blue"}">${src.icon} ${ex.both?(q._r[0]===ex.both[0]?"Exam 1":"Exam 2"):esc(src.short||src.title)}</span>`:"";})()}
-      <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>
-      ${answeredQ&&E.mode!=="tutor"?`<span class="chip sec-blue" title="Answered">✓<span class="bf-l"> Answered</span></span>`:""}   <!-- tutor: the choices and the banner below already say right/wrong -->
-      ${flagged?`<span class="chip flag">🚩 Flagged</span>`:""}
-    </div>
+    <div class="qkind"><b>Item ${E.cur+1} of ${n}</b> · ${kindName(q)}${src?" · "+(ex.both?(q._r[0]===ex.both[0]?"Exam 1":"Exam 2"):esc(src.short||src.title)):""}${E.mode==="tutor"&&answeredQ?askedTxt(q):""}</div>
     <div class="qtools">
       ${INK.btn(q)}
-      <button class="btn-flag" id="btnReport" title="Report a problem with this question" aria-label="Report a problem with this question">🛠<span class="bf-l"> Report</span></button>
-      <button class="btn-flag guess-tg ${guessed?"on":""}" id="btnGuess" aria-pressed="${guessed}" title="Not sure? Mark it as a guess (G). Your score stays the same, but a correct guess still comes back in your weak spots, missed review and Anki.">🎲<span class="bf-l"> Guessed</span></button>
-      <button class="btn-flag ${flagged?"on":""}" id="btnFlag" aria-label="${flagged?"Marked for review":"Mark for review"}">${flagged?"🚩<span class=\"bf-l\"> Marked</span>":"🏳️<span class=\"bf-l\"> Mark</span>"}</button>
-      <div class="qnum"><span class="qn-w">Item </span>${E.cur+1} <span class="of">of ${n}</span></div>
+      <button class="btn-flag q-sub" id="btnReport" title="Report a problem with this question">${ic("warn")}Report</button>
+      <button class="btn-flag${answeredQ?" q-sub":""}${guessed?" on":""}" id="btnGuess" aria-pressed="${guessed}" title="Not sure? Mark it as a guess (G). Your score stays the same, but a correct guess still comes back in your weak spots, missed review and Anki.">${ic("dice")}Guessed</button>
+      <button class="btn-flag${flagged?" on":""}" id="btnFlag" aria-label="${flagged?"Marked for review":"Mark for review"}" title="Mark for review (F)">${ic("flag")}${flagged?"Marked":"Mark"}</button>
+      ${moreBtn}
     </div>
   </div>
   <div class="qcard">
@@ -5265,12 +5219,12 @@ function renderExam(){
     ((E.mode==="tutor"&&answeredQ)?explainHTML(q):""))}
   </div>
   <div class="qnav">
-    <button class="btn ghost" id="btnPrev" aria-label="Previous" ${E.cur===0?"disabled":""}>←<span class="pv-l"> Previous</span></button>
-    <button class="btn ghost" id="btnNav">☰ Navigator <span class="mini">(${a}/${n})</span></button>
-    ${E.mode==="tutor"&&answeredQ&&q._r?`<button class="btn ghost ask-nav" id="askNav" title="Ask the AI tutor about this question" aria-label="Ask the AI tutor about this question">💬<span class="ask-dot" hidden></span></button>`:""}
+    <button class="btn ghost" id="btnPrev" aria-label="Previous question" ${E.cur===0?"disabled":""}>${ic("prev")}<span class="lb">Previous</span></button>
+    <button class="btn ghost" id="btnNav" aria-label="Question navigator">${ic("grid")}<span class="lb">Navigator <span class="mini">(${a}/${n})</span></span></button>
+    ${E.mode==="tutor"&&answeredQ&&q._r?`<button class="btn ghost ask-nav" id="askNav" title="Ask the AI tutor about this question" aria-label="Ask the AI tutor about this question">${ic("ask")}<span class="lb">Ask</span><span class="ask-dot" hidden></span></button>`:""}
     ${E.cur===n-1
-      ?`<button class="btn warn" id="btnSummary" ${E.mode==="tutor"&&!answeredQ?"disabled":""} title="${E.mode==="tutor"&&!answeredQ?"Answer this question to unlock the summary":""}">🏁 View Summary →</button>`
-      :`<button class="btn" id="btnNext">Next →</button>`}
+      ?`<button class="btn" id="btnSummary" ${E.mode==="tutor"&&!answeredQ?"disabled":""} title="${E.mode==="tutor"&&!answeredQ?"Answer this question to unlock the summary":""}">View summary${ic("next")}</button>`
+      :`<button class="btn" id="btnNext">Next${ic("next")}</button>`}
   </div>
   ${q.kind==="id"?`<p class="kbd">Type, then <kbd>Enter</kbd> to ${E.mode==="tutor"?"check":"save"}${q.after||!(q.pics&&q.pics.length)?"":" · click a photo to enlarge"} · with the clue open, <kbd>1</kbd>–<kbd>4</kbd> pick · <kbd>←</kbd> <kbd>→</kbd> move</p>`:`<p class="kbd"><kbd>1</kbd>–<kbd>4</kbd> ${E.mode==="tutor"?"answer":"select"} · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>Enter</kbd> next · <kbd>F</kbd> flag · <kbd>G</kbd> guessed · <kbd>X</kbd> cross-out mode · right-click crosses out a choice${E.mode==="tutor"?"":" · answers stay editable until the summary"}</p>`}`;
   if(q.kind==="id"){
@@ -5407,11 +5361,27 @@ document.getElementById("navOverlay").addEventListener("click",e=>{
 function closeOverlay(o){
   if(!o)return;o.hidden=true;
   if(o.id==="importOverlay")PENDING_IMPORT=null;
+  if(o.id==="moreOverlay")document.getElementById("btnMore")?.focus({preventScroll:true});
 }
-["confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay"].forEach(id=>{
+document.getElementById("moreClose").onclick=()=>closeOverlay(document.getElementById("moreOverlay"));
+["moreOverlay","confirmOverlay","resetOverlay","importOverlay","customBlockOverlay","rmOverlay"].forEach(id=>{
   const o=document.getElementById(id);
   if(o)o.addEventListener("click",e=>{if(e.target===o)closeOverlay(o);});
 });
+
+/* phones: the sheet lists whatever tools the row above the card has hidden, and a tap presses the real button */
+const moreBtn=`<button class="btn-flag" id="btnMore" aria-haspopup="dialog" onclick="openMore()">${ic("more")}More</button>`;
+function openMore(){
+  const ov=document.getElementById("moreOverlay"),list=document.getElementById("moreList");list.innerHTML="";
+  app.querySelectorAll(".qtools .q-sub").forEach(b=>{
+    if(b.getClientRects().length||(b.id==="btnGuess"&&E.mode==="tutor"))return;   /* Tutor: "I guessed" is beside a right answer, and a wrong one comes back anyway */
+    const m=document.createElement("button"),on=b.getAttribute("aria-pressed");m.className="more-b";if(on)m.setAttribute("aria-pressed",on);
+    m.innerHTML=b.querySelector(".ic").outerHTML+`<span>${esc(b.textContent.trim())}${on==="true"?" ✓":""}<small>${esc(b.title.replace(/ \(.\)/g,""))}</small></span>`;
+    m.onclick=()=>{closeOverlay(ov);b.click();};
+    list.append(m);
+  });
+  ov.hidden=false;list.querySelector("button")?.focus();
+}
 
 /* feature-2 · reset-progress modal wiring (close / cancel / yes) */
 (function(){
@@ -5547,7 +5517,7 @@ function reviewCard(i){
       if(oi===q.a){cls+=" correct";mk="✓";}else if(oi===a){cls+=" wrong";mk="✗";}
       return `<div class="${cls}" style="cursor:default"><span class="ol">${letter(oi)}</span><span class="ot">${esc(o)}</span>${mk?`<span class="om ${oi===a&&oi!==q.a?"omx":""}">${mk}</span>`:""}</div>`;}).join("")}
     </div>`}
-    <div class="explain">${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${q.kind==="id"?idPicsAfter(q):""}${askBoxHTML(q,a,q.kind==="id"?idTyped(i):null,true)}</div>
+    <div class="explain${a==null?"":" "+rxEdge(a===q.a)}">${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${q.kind==="id"?idPicsAfter(q):""}${askBoxHTML(q,a,q.kind==="id"?idTyped(i):null,true)}</div>
     <div style="margin-top:10px;text-align:right"><button class="btn-flag" data-report="${i}" title="Report a problem with this question">🛠 Report this question</button></div>
   </div>`;
 }
@@ -5893,19 +5863,19 @@ function renderPlans(){
   const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-PH",{weekday:"short",month:"short",day:"numeric"});
   const card=p=>{const st=planStats(p,now),l=st.left,c=deckCounts("p-"+p.id,now),due=c.l+c.r,must=l[0]+l[1],pct=st.sc.total?Math.round(st.sc.seen/st.sc.total*100):0;
     const row=(t,n,done)=>`<li><b>${t}:</b> ${n?`${nf(n)} not started`:done}</li>`,has=[0,1,2].map(k=>p.ex.some(id=>EXAMS[id]&&examRank(id)===k));
-    return `<div class="card" style="margin-top:14px"><div class="pl-h"><div><h3>🗓️ ${esc(p.n)}</h3><p class="muted" style="font-size:13.5px">${p.ex.length} exam${p.ex.length===1?"":"s"} · ${nf(st.sc.total)} questions</p></div>
+    return `<div class="card"><div class="pl-h"><div><h3>${esc(p.n)}</h3><p class="muted" style="font-size:13.5px">${p.ex.length} exam${p.ex.length===1?"":"s"} · ${nf(st.sc.total)} questions</p></div>
         <div class="pl-d"><b>${planWhen(st.days).replace("Exam in ","")}</b>${fmt(p.d)}</div></div>
       <div class="pl-bar" role="img" aria-label="${pct}% of questions started"><i style="width:${pct}%"></i></div>
-      <p style="font-size:14px"><b>Today:</b> ${nf(c.n)} new${st.today.done?` (${st.today.done} done)`:""} · ${nf(due)} to review</p>
+      <p style="font-size:14px"><b>Today:</b> ${[c.n?`${nf(c.n)} new`:"",st.today.done?`${nf(st.today.done)} new done`:"",due?`${nf(due)} to review`:""].filter(Boolean).join(" · ")||"nothing left"}</p>
       <ul class="pl-l">${has[0]?row("Exam 1 (repeated)",l[0],"all started ✓"):""}${has[1]?row("Lecture exams",l[1],"all started ✓"):""}${has[2]?row("Exam 2 (asked once)",l[2],"all started ✓"):""}</ul>
       ${must&&l[2]?`<p class="muted" style="font-size:13px;margin-top:8px">Exam 2 starts once the ones above it are done. You can also add more on any day you have time.</p>`:""}
-      ${st.doubt?`<p style="font-size:13.5px;margin-top:10px"><a href="#/doubtful/p-${p.id}" style="color:var(--blue-d);font-weight:600">⚠️ ${st.doubt} doubtful answer${st.doubt===1?"":"s"} to check in these exams</a></p>`:""}
+      ${st.doubt?`<p><a class="pl-doubt" href="#/doubtful/p-${p.id}">${ic("warn")}${st.doubt} doubtful answer${st.doubt===1?"":"s"} to check in these exams</a></p>`:""}
       <div class="pl-b"><a class="btn" href="#/anki/p-${p.id}">${c.n+due?"Study today's set":"Open deck"}</a><a class="btn ghost" href="#/plan/${p.id}">Edit</a><button class="btn ghost" data-pldel="${p.id}">Delete</button></div></div>`;};
   app.innerHTML=`<div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>🗓️ Exam plan</b>${themeBtnHTML("","margin-left:auto")}</div>
-    <div class="card"><h2 style="font-size:20px">🗓️ Exam plan</h2>
+    ${live.map(card).join("")}
+    <div class="card" style="margin-top:14px"><h2 style="font-size:18px">${live.length?"Another exam?":"Exam plan"}</h2>
       <p class="muted" style="font-size:14px;margin-top:4px">Set your exam date and topics. The site spreads the questions over the days you have left: Exam 1 first, most repeated on top, then Exam 2 if time allows. New questions finish a few days early, so the last days are for review.</p>
       <div class="pl-b"><a class="btn${live.length?" ghost":""}" href="#/plan/new">+ Add an exam</a></div></div>
-    ${live.map(card).join("")}
     ${past.length?`<div class="card" style="margin-top:14px"><h3 style="font-size:16px">Finished</h3>${past.map(p=>`<div class="hid-row"><div class="hid-main"><b>${esc(p.n)}</b> <span class="muted">${fmt(p.d)}</span></div><a class="btn ghost abtn" href="#/plan/${p.id}">New date</a><button class="btn ghost abtn" data-pldel="${p.id}">Delete</button></div>`).join("")}</div>`:""}`;
   app.querySelectorAll("[data-pldel]").forEach(b=>b.onclick=()=>armTap(b,"Tap again to delete",()=>{const p=getPlan(b.dataset.pldel);if(p)savePlan({id:p.id,del:1});showToast("Plan deleted. Your study progress is kept.");renderPlans();}));
   syncThemeBtns();
@@ -6006,8 +5976,8 @@ function renderAnkiHome(){
   const open=ankiOpenSubs();
   const row=(deck,label,cls,extra,after)=>{const c=deckCounts(deck,now),has=c.n+c.l+c.r>0;
     return `<tr class="${cls}" ${extra||""}><td><div class="adk">${cls==="asub"?`<button class="afold" data-fold="${deck.slice(2)}" aria-expanded="${open.has(deck.slice(2))}" title="Show or hide this subject's topics"><span class="afold-ic">▸</span></button>`:""}<span class="adk-l"><a href="#/anki/${deck}">${label}</a>${after||""}${c.leech?` <span class="chip wrongc" title="Cards you've forgotten ${SRS_P.leech}+ times">🩸 ${c.leech}</span>`:""}</span></div></td>
-      <td class="an${c.n?"":" z"}">${c.n===Infinity?"∞":nf(c.n)}</td><td class="al${c.l?"":" z"}">${nf(c.l)}</td><td class="ar${c.r?"":" z"}">${nf(c.r)}</td>
-      <td><a class="btn ${has?"":"ghost"} abtn" href="#/anki/${deck}">${has?"Study":"Open"}</a></td></tr>`;};   /* solid = cards left · white = deck finished */
+      <td class="an">${c.n?nf(c.n):""}</td><td class="al">${c.l?nf(c.l):""}</td><td class="ar">${c.r?nf(c.r):""}</td>
+      <td><a class="btn ghost abtn" href="#/anki/${deck}">${has?"Study":"Open"}</a></td></tr>`;};
   const rows=subs.map(([k,s])=>{const ex=deckExams("s-"+k);
     return row("s-"+k,`<b>${s.icon} ${esc(s.name)}</b>`,"asub","",` <span class="acount">${ex.length} topic${ex.length===1?"":"s"}</span>`)+
       ex.map(([id,e])=>row("e-"+id,`${e.icon} ${esc(e.short||e.title)}`,"aex",`data-sub="${k}" ${open.has(k)?"":"hidden"}`)).join("");}).join("");
@@ -6017,20 +5987,17 @@ function renderAnkiHome(){
   app.innerHTML=`
   <div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>🧠 Anki Mode</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="card ahero">
-    <h2>🧠 Anki Mode</h2>
-    <p class="muted" style="font-size:14px;margin-top:4px">Spaced repetition: answer, rate how it felt, and each question comes back right before you'd forget it. ${nf(all.seen)} of ${nf(all.total)} cards started.</p>
-    <div class="atotals">
-      <div><b class="an${all.n?"":" z"}">${all.n===Infinity?"∞":nf(all.n)}</b><span>New</span></div>
-      <div><b class="al${all.l?"":" z"}">${nf(all.l)}</b><span>Learning</span></div>
-      <div><b class="ar${all.r?"":" z"}">${nf(all.r)}</b><span>To review</span></div>
-    </div>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <a class="btn" style="font-size:16px;padding:13px 26px" href="#/anki/all">▶ Study all${all.l+all.r?` · ${nf(all.l+all.r)} due`:""}</a>
-      <a class="btn ghost" style="font-size:16px;padding:13px 22px" href="#/anki/build" title="Pick exams to study together as one temporary deck">🎯 Custom study</a>
+    <h2>Anki</h2>
+    <p class="ah-big">${all.l+all.r?`${nf(all.l+all.r)} due${all.n?` <span>· ${nf(all.n)} new</span>`:""}`:all.n?`${nf(all.n)} new`:"All done for today"}</p>
+    ${all.seen?`<div class="sh-prog"><div class="s-mtrack"><div class="s-mfill" style="width:${Math.max(1,all.seen/all.total*100)}%"></div></div></div>`:""}
+    <p class="muted">${all.seen?`${nf(all.seen)} of ${nf(all.total)} cards started. `:""}Answer, rate how it felt, and each question comes back right before you'd forget it.</p>
+    <div class="ah-acts">
+      <a class="btn" href="#/anki/all">${ic("play")}Study all</a>
+      <a class="btn ghost" href="#/anki/build" title="Pick exams to study together as one temporary deck">${ic("aim")}Custom study</a>
     </div>
   </div>
   ${cu?`<div class="card cs-cur">
-    <div><b>🎯 Custom study</b> <span class="muted" style="font-size:13px">· ${Object.keys(cu.ex).length} exam${Object.keys(cu.ex).length===1?"":"s"} · ${nf(cuc.n+cuc.l+cuc.r)} card${cuc.n+cuc.l+cuc.r===1?"":"s"} left</span>
+    <div><b>Custom study</b> <span class="muted" style="font-size:13px">· ${Object.keys(cu.ex).length} exam${Object.keys(cu.ex).length===1?"":"s"} · ${nf(cuc.n+cuc.l+cuc.r)} card${cuc.n+cuc.l+cuc.r===1?"":"s"} left</span>
       <div style="margin-top:6px">${cntHTML(cuc)}</div></div>
     <div class="cs-cur-b"><a class="btn abtn" href="#/anki/c">Continue</a><button class="btn ghost abtn" id="csDiscard" title="Remove this temporary deck. Progress you made stays saved.">Discard</button></div>
   </div>`:""}
@@ -6045,7 +6012,7 @@ function renderAnkiHome(){
     </div>
     ${all.susp||all.bur?`<p style="font-size:13.5px;margin-top:12px">${all.susp?`⏸ <b>${all.susp}</b> suspended`:""}${all.susp&&all.bur?" · ":""}${all.bur?`⏭ <b>${all.bur}</b> buried until tomorrow`:""} <a class="btn ghost abtn" href="#/anki/hidden">Manage</a></p>`:""}
     ${wk?`<p style="font-size:13.5px;margin-top:12px">🔥 <b>${wk}</b> weak spot${wk===1?"":"s"} (questions you keep missing) are part of these decks. <a class="btn ghost abtn" href="#/weak">Drill weak spots</a></p>`:""}
-    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;font-size:14.5px">How Anki mode works</summary>
+    <details class="ah-how"><summary style="cursor:pointer;font-weight:700;font-size:14.5px">How Anki mode works</summary>
       <ul class="ul" style="font-size:13.5px;margin-top:8px">
         <li><b>Answer first</b> (tap a choice, or type it for picture items), then rate. A wrong answer always counts as <b>Again</b>. If you got it right, pick <b>Hard</b>, <b>Good</b> or <b>Easy</b>. Each button shows when you'll see the card next.</li>
         <li><b class="an">New</b> = never studied · <b class="al">Learning</b> = being learned, comes back in 1–10 minutes · <b class="ar">Due</b> = review scheduled for today.</li>
@@ -6152,7 +6119,7 @@ function ankiRateBar(){
 function renderAnkiCard(){
   const cur=ANKI.cur,q=cur.item,ex=EXAMS[cur.ref[0]]||{},c=cur.c,now=Date.now();
   const counts=deckCounts(ANKI.deck,now),answered=ANKI.ans!==null,ok=answered&&ANKI.ans===q.a;
-  const state=!c?["🆕 New card","an"]:c.s===2?["🔁 Review","ar"]:c.s===3?["🩹 Relearning","al"]:["📘 Learning","al"];
+  const state=!c?"New card":c.s===2?"Review":c.s===3?"Relearning":"Learning";
   const isId=q.kind==="id";
   let body;
   if(isId){
@@ -6171,23 +6138,24 @@ function renderAnkiCard(){
   app.innerHTML=`
   ${ankiCrumbs()}
   <div class="qhead">
-    <div class="chips">
-      ${ANKI.deck.indexOf("e-")===0?"":`<span class="chip ${ex.cls||"sec-blue"}">${ex.icon||""} ${esc(ex.short||"")}</span>`}   <!-- which exam: only needed when the deck mixes exams -->
-      <span class="chip ${state[1]}c">${state[0]}</span>
-      <span class="chip ${q.t==="LOTS"?"lot":"hot"}">${q.t==="LOTS"?"🧠 LOTS":"🔥 HOTS"}</span>
-      ${c&&(c.l||0)>=SRS_P.leech?`<span class="chip wrongc" title="Forgotten ${c.l} times">🩸 Forgotten ${c.l}×</span>`:""}
+    <div class="qkind">${cntHTML(counts,cur.kind)}<span>${state} · ${kindName(q)}${ANKI.deck.indexOf("e-")===0||!ex.short?"":" · "+esc(ex.short)}${c&&(c.l||0)>=SRS_P.leech?` · forgotten ${c.l}×`:""}${answered?askedTxt(q):""}</span></div>   <!-- which exam: only needed when the deck mixes exams -->
+    <div class="qtools">
+      ${ANKI.undo?`<button class="btn-flag" id="aUndo" title="Undo the last action (Z)">${ic("redo")}Undo</button>`:""}
+      ${INK.btn(q)}
+      <button class="btn-flag q-sub" id="aReport" title="Something wrong with this card? Opens a report I can fix">${ic("warn")}Report</button>
+      <button class="btn-flag q-sub" id="aBury" title="Hide this card until tomorrow. Its schedule doesn't change. (−)">${ic("moon")}Bury</button>
+      <button class="btn-flag q-sub" id="aSusp" title="Hide this card until you unsuspend it on the Anki Mode page (@)">${ic("ban")}Suspend</button>
+      ${moreBtn}
     </div>
-    ${cntHTML(counts,cur.kind)}
   </div>
   <div class="qcard">
-    ${qSplit(media,body+(answered?`<div class="explain" id="explainBox">
+    ${qSplit(media,body+(answered?`<div class="explain ${rxEdge(ok)}" id="explainBox">
       <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect${isId?"":` — correct answer: ${letter(q.a)}`}</span>`}${isId&&ANKI.clue?` <span class="chip skipc">💡 clue used</span>`:""}</div>
       ${yours}${imgHTML(q)}<div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${isId?idPicsAfter(q):""}${askBoxHTML(q,ANKI.ans,isId?ANKI.typed:null)}</div>
       ${ankiRateBar()}`:""))}
   </div>
   <div class="asession">
     <span>📚 ${ANKI.done} studied${ANKI.done?` · ${Math.round(ANKI.right/ANKI.done*100)}% right`:""} · ⏱ ${mins} min</span>
-    <span class="aflags">${INK.btn(q)}${ANKI.undo?`<button class="btn-flag" id="aUndo" title="Undo the last action (Z)">↶ Undo</button>`:""}<button class="btn-flag" id="aReport" title="Something wrong with this card? Opens a report I can fix">🛠 Report</button><button class="btn-flag" id="aBury" title="Hide this card until tomorrow. Its schedule doesn't change. (−)">⏭ Bury</button><button class="btn-flag" id="aSusp" title="Hide this card until you unsuspend it on the Anki Mode page (@)">⏸ Suspend</button></span>
   </div>
   ${answered?"":`<p class="kbd">${isId?`<kbd>Enter</kbd> check · `:""}<kbd>1</kbd>–<kbd>4</kbd> answer · then <kbd>1</kbd>–<kbd>4</kbd> rate · <kbd>Z</kbd> undo · <kbd>−</kbd> bury · <kbd>@</kbd> suspend</p>`}`;
   app.querySelectorAll("[data-ai]").forEach(b=>{
