@@ -184,6 +184,7 @@ def fix_subscripts(s):
 def extra_flags(q, rat_text):
     """stems/rationales that need a judgement call"""
     f = []
+    if re.match(r'\s*same\b[^:;?]{3,60}[:;]', q, re.I): f.append('stem opens with "Same … case": students see no earlier question, reword it')
     if re.search(r'\bMATCHING\b|\bMatch the\b|\bmatch each\b', q, re.I):
         f.append('matching-type stem: rewrite it as a single question ("Which … causes …?") and check the choices')
     if re.search(r'\b(this|the given|the above|the same|previous) (case|patient|scenario)\b', q, re.I) \
@@ -318,8 +319,8 @@ _UNSEEN = [(re.compile(rx, re.I), why) for rx, why in (
      rf'|\b(?:refer to|based on|see|in|from|on|using|identify) (?:the|this) (?:(?!clinical)\w+ ){{0,3}}{_PIC}\b(?! of\b)'
      rf'|\bbelow is an? {_PIC}\b|\b(?:is|are) shown below\b|\b(?:show\w* \w+|based on) the forest plot\b|\bplot for numbers\b|\b(?:agent|fiber|drug) [A-H]\b.* (?:most|more|than|versus|last|longest|fastest)\b|\b(?:data|information) given\b|\bgiven (?:\w+ )?{_SCAN}\b', 'mentions a picture, but the question has none'),
     (r'\bsamplex\b', 'names a case that is not given'),
-    (rf'^\s*same\b[^:;?]{{3,60}}[:;]|\b(?:the above|above|previous|preceding|the same) {_WHO}\b(?! group)|\b{_WHO} above\b(?! (?:\d|the age))', 'leans on another question'),
-    (r'\bmatching[- ]type\b|^\s*match (?:the|each|column)\b|\bcolumn [AB12]\b', 'leftover matching-type item'))]
+    (rf'^\s*same {_WHO}\b|\b(?:the above|above|previous|preceding|the same) {_WHO}\b(?! group)|\b{_WHO} above\b(?! (?:\d|the age))', 'leans on another question'),
+    (r'^\s*(?:matching[- ]type\b[^.:]*[.:]?\s*)?(?:match\b[^.:]*[.:]?)?\s*$|\bcolumn [AB12]\b', 'leftover matching-type item'))]
 _LOST_CASE = re.compile(r'(?:which|what|how|why)\b(?:(?!patient|person|\ban? ).)*\b(?:his|her|him|he|she)\b.*|(?:which|what)(?: \w+){1,3} (?:will|would|should) you (?:give|do|prescribe|request|order)\?'
                         r'|(?:which|what)\b(?:(?!patient|person|\ban? ).)* at this (?:time|point)\?', re.I)
 

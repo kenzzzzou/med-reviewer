@@ -358,9 +358,9 @@ class SameQuestion(unittest.TestCase):
         rows = self.load(u, {'B28-1': {'q_full': 'A man has a worm. Which worm is it?', 'also_q': [['Other junk?', 'Other?']]}, 'B28-2': {'q_only': 'Which worm does it have?'}})
         self.assertEqual({r[1] for r in rows}, {'A man has a worm. Which worm is it?', 'A dog has a worm. Which worm does it have?'}); self.assertIn('Other?', rows[0][4]); self.assertNotIn('junk', rows[0][4])
     def test_question_without_its_picture_or_case_blocks(self):
-        for q in ('In the Shift 03 samplex case, what did he have?', 'The auscultogram is as shown. Which is true?', 'Same giardiasis case: Where does it live?', 'Which of these will improve his survival?'):
+        for q in ('In the Shift 03 samplex case, what did he have?', 'The auscultogram is as shown. Which is true?', 'Same case: Where does it live?', 'MATCHING TYPE: Match each drug with its mechanism.', 'Which of these will improve his survival?'):
             self.assertTrue(TF.missing_context(q, C, False), q)
-        for q in ('Chest x-ray showed a mass in the right lung. What is it?', 'Which diagnosis best fits this clinical picture?', 'Investigators match cases and controls on age. What remains?'):
+        for q in ('Chest x-ray showed a mass in the right lung. What is it?', 'Which diagnosis best fits this clinical picture?', 'Investigators match cases and controls on age. What remains?', 'Same giardiasis case: Where does the parasite excyst?', 'MATCHING TYPE: Match each drug with its mechanism. It blocks sodium channels.'):
             self.assertEqual(TF.missing_context(q, C, False), '', q)
         self.assertEqual(TF.missing_context('The tracing is shown below.', C, True), '')
         q = unit(['B27-1'], 'The tracing is shown below. Which worm?'); self.load([q], ok=False); self.assertIn('students cannot answer', self.out)
