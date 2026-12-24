@@ -60,7 +60,7 @@ sys.path.insert(0, HERE)
 import textfix as TF
 import house_style as HS
 a = sys.argv[1:]
-D = json.load(open(a[0])); items = D['items']; plan = json.load(open(a[1])); repo = a[2]; out = a[3]
+items = json.load(open(a[0]))['items']; plan = json.load(open(a[1])); repo = a[2]; out = a[3]
 # fixes: the ones stored with the site for this exam group (earlier loads), then --fixes on top
 stored = os.path.join(repo, 'samplex-fixes', plan['group']['id'] + '.json')
 fixes = json.load(open(stored)) if os.path.exists(stored) else {}
@@ -473,7 +473,8 @@ for r in LIVE:
 QUESTION, RATIONALE = {'stem', 'choices', 'row', 'q_full', 'q_only'}, {'row', 'rat', 'sections', 'note', 'rx', 'also_rx', 'also_q'}
 CHANGED = []                      # (question, old answer, new answer)
 
-result = {**({'gate': D['meta']['gate']} if 'gate' in D.get('meta', {}) else {}), 'banks': {}, 'report': {}, 'flags': [], 'variant_checks': [], 'fixes': fixes}
+result = {'banks': {}, 'report': {}, 'flags': [], 'variant_checks': [], 'fixes': fixes}
+result['gate'] = json.load(open(a[0]))['meta'].get('gate')      # what load_bank.py found; emit.py asks for it
 for t in plan['topics']:
     nn = t['num']
     tit = [i for i in items if i['topic'] == t.get('pdf_num', nn)]
