@@ -320,6 +320,7 @@ class SameQuestion(unittest.TestCase):
     def test_reused_tag_does_not_hide_a_new_question(self):
         self.again(self.tf(['B27-1'], 'Zinc is a trace element of the skin.'), first=self.tf(['B27-1'], 'Malaria is spread by mosquitoes.'), ok=False)
         self.assertIn('another question under the tag B27-1', self.out); self.assertIn('Malaria', self.out); self.assertIn('Zinc', self.out)
+        rows = self.load([self.tf(['B27-1'], 'Zinc is a trace element of the skin.')], {'B27-1': {'for': 'Zinc is a trace element of the skin.'}}); self.assertEqual(len(rows), 1)      # confirmed by hand
     def test_answer_changes_are_listed(self):
         ch = ['1 > 2', '1 < 2', '1 = 2']; rows = self.again(unit(['B27-1'], 'Compare the two worms', ch, 'B'), first=unit(['B27-1'], 'Compare the two worms', ch))
         self.assertEqual(self.key(rows, 'Compare the two worms'), '1 < 2'); self.assertIn('ANSWER CHANGES (1)', self.out); self.assertIn('1 > 2 -> 1 < 2', self.out)

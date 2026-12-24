@@ -107,10 +107,9 @@ def same_choices(it, e, row):
 def fits(it, tag, e):
     """was the stored fix `e` of this tag written for this question?"""
     qs = asks(it, tag, e.get('stem')); qs.append(f"{it.get('case') or ''} {it['q']}"); rows = ROWS.get(tag, [])
-    given = [NEW[t]['for'] for t in it['src'] if NEW.get(t, {}).get('for')]
-    if any(TF.same_wording(f, q) for f in given for q in qs): it['_sure'] = True; return True
+    if it.get('_sure'): return True
     no = lambda r: clash(it['q'], [v for _, v in it['choices']], dict(it['choices']).get(it['ans'], it['ans']), r)
-    if e.get('for') and any(TF.same_wording(f, q) for f in (e['for'], TF.with_pairs(e['for'], e.get('stem'))) for q in qs): return not any(map(no, rows))
+    if e.get('for') and any(TF.same_wording(f, q) for f in (e['for'], TF.with_pairs(e['for'], e.get('stem')), (e.get('row') or ['', ''])[1]) for q in qs): return not any(map(no, rows))
     rows = rows or [e['row']] * bool(e.get('row'))
     if e.get('for'): return bool(rows) and all(same_choices(it, e, r) for r in rows)
     return bool(rows) and all(any(TF.same_wording(x, q) for x in says(r, tag) for q in qs) and not no(r) or same_choices(it, e, r) for r in rows)
@@ -126,6 +125,7 @@ def resolve_fix(it):
     if not keys and not mine: return {}
     first, fx, new = it['src'][0], {}, {}
     for k in reversed(mine): new.update(NEW[k])
+    it['_sure'] = any(TF.same_wording(NEW[k]['for'], q) for k in mine if NEW[k].get('for') for q in asks(it, k) + [f"{it.get('case') or ''} {it['q']}"])      # confirmed by hand
     bad = [k for k in keys if set(fixes[k]) - set(new) - {*PAIRED.values(), 'for', 'why'} and not fits(it, k, fixes[k])]
     for k in bad:
         e = fixes[k]; was = e.get('for') or (ROWS.get(k) or [e.get('row') or ['', '(no question on the site has this tag)']])[0][1]
