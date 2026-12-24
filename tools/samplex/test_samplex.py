@@ -2,7 +2,7 @@
 
 Loads small made-up banks into a throwaway copy of the site and checks what must never go wrong again: corrections
 lost on an update, medical terms rewritten as choice letters, conflicting facts dropped as repeats."""
-import json, os, re, shutil, subprocess, sys, tempfile, unittest
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); S = os.path.join(HERE, 'site')
 sys.dont_write_bytecode = True
 sys.path[:0] = [S, os.path.join(HERE, 'pool')]
@@ -17,6 +17,9 @@ def unit(tags, stem, ch=C, ans='A', **k):
             'choices': ch, 'ans': ans, 'anstext': text, 'qtype': 'mcq', 'flags': [], 'note': None,
             'star': {'answer': text, 'html': '', 'reason': 'Because the <b>key fact</b> says so.', 'written': True},
             'body': [{'k': 'bul', 'html': 'A <b>plain</b> fact.', 'lvl': 0}], 'takeaway': None, 'also': [], **k}
+
+
+def bank_digest(units): return hashlib.sha256(json.dumps(units, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
 class Letters(unittest.TestCase):
@@ -143,9 +146,14 @@ class Site(unittest.TestCase):
         if ok: self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         else: self.assertNotEqual(r.returncode, 0, r.stdout)
         return r.stdout + r.stderr
+    def stamps(self, units):
+        """what receipt.py leaves in a bank that passed every check (a bank without it is refused)"""
+        return {'receipt': {'ok': True, 'read': len(units), 'pooled': len(units), 'units': len(units), 'papers': []},
+                'checks': {'verify': {'ok': True, 'problems': 0, 'accepted': ''}, 'trans': {'status': 'ok', 'why': '', 'counts': {}}, 'digest': bank_digest(units)}}
     def load(self, units, fixes=None, num='77', ok=True, count=None, images=None):
         bank = {'format': 'pooled-bank-site/1', 'title': 'PARASITOLOGY', 'subtitle': 'X', 'units': units, 'images': images or {},
                 'topics': [{'key': 1, 'num': num, 'num_confirmed': True, 'name': 'Testing', 'count': count or len(units)}]}
+        bank.update(self.stamps(units))
         p = lambda f: f'{self.d}/{f}'
         json.dump(bank, open(p('b.json'), 'w')); json.dump(fixes or {}, open(p('fixes.json'), 'w'))
         self.run_('load_bank.py', p('b.json'), p('items.json'), ok=count is None)
