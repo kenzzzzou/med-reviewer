@@ -11,7 +11,7 @@ Two layouts are read:
     its own ★ line, bullets, tables and diagrams. "Same as under TAG above" references are replaced by a copy of
     that table/diagram, because on the site every question stands alone.
   * the older layout (short rationale paragraphs) → parse_v1.py.
-Ends with PARSE OK or PARSE NEEDS ATTENTION.
+Ends with PARSE OK or PARSE NEEDS ATTENTION. A PDF carries no check results: emit.py will ask for --unchecked "reason".
 """
 import json, re, sys, os, collections
 
@@ -122,4 +122,5 @@ if __name__ == '__main__':
         meta, items, expected = parse_v1.parse(pdf, dump)
     meta['expected'] = {t: {'name': n, 'count': c} for t, (n, c) in expected.items()}
     json.dump({'meta': meta, 'items': items}, open(out, 'w'), indent=1, ensure_ascii=False)
+    print('NOT CHECKED: a PDF carries no receipt. Load its .site.json if there is one; otherwise emit.py needs --unchecked "reason"')
     report(meta, items, expected, v2)

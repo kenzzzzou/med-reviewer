@@ -448,6 +448,8 @@
   "0": "infection|\\bssi\\b|antibiotic|antimicrob|abscess|peritonitis|wound class|clean.contaminated|wound healing|collagen|keloid|fluid deficit|electrolyte|sodium|potassium|hyperkal|hypokal|calcium|hyponatr|hypernatr|osmolal|total body water|\\btbw\\b|maintenance fluid|metabolic support|cytokine|starvation|nutrition|parenteral|harris|damp|pamp|necrotizing|cellulitis|gangren|fasting|insulin resistance|zinc|neutrophils? in wound|ehler|marfan|scar|dehiscence|prophyla"
  },
  "cite_patterns": [],
+ "_verify_accepted_comment": "False alarms of verify.py: {\"the line exactly as printed after the ✗\": \"why it is a false alarm\"}. Read the row first. receipt.py fails on every problem not listed here with a reason.",
+ "verify_accepted": {},
  "top_min": 6,
  "hide_variant_similarity": 0.75,
  "bullet_near_copy": 0.85,

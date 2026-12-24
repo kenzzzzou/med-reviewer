@@ -13,13 +13,15 @@
    ★ line, and (mixed sources / manual route) its Why not the others and Takeaway.
 4. PDF checks: page count, page fill, topic bookmarks, leftover text (headers,
    hyphenation splits).
+The result is recorded in <work>/verify.json for this exact build; receipt.py asks for it. Fix every ✗. For one that is
+really a false alarm, copy its line into config "verify_accepted": {"the line after the ✗": "why it is a false alarm"}.
 Ends with 20 sample dropped bullets — read them; if one carried a real fact, tighten the
 rule in build.py (key_facts / variant_extras) and rebuild.
 """
 import re, html, json, subprocess, random, collections
 from difflib import SequenceMatcher
 import pypdf
-from common import load_config, wpath, load_json, plain, squash, table_text, load_structure, structure_needs, signs, has_fact, trans_note
+from common import load_config, wpath, load_json, dump_json, bank_stamp, plain, squash, table_text, load_structure, structure_needs, signs, has_fact, trans_note
 
 cfg = load_config()
 items = {i['id']: i for i in load_json(wpath(cfg, 'items.json'))}
@@ -224,5 +226,6 @@ for u in units:
     if s: check((s['stem'], s['choices'], s['anstext'], s['n'], sorted(s['tags'])) == (c['stem'], c['ch'], c['anstext'], u['n'], sorted(u['members'])), f"{u['uid']}: site data file differs from the bank")
 print(f'site data file: {len(SU)} units compared with the bank')
 print('\nRESULT:', 'ALL CHECKS PASSED' if not fails else f'{len(fails)} PROBLEMS')
-for f in fails[:40]: print('  ✗', f)
+for f in fails: print('  ✗', f)
+dump_json({'stamp': bank_stamp(cfg, site), 'problems': fails}, wpath(cfg, 'verify.json'))
 raise SystemExit(1 if fails else 0)

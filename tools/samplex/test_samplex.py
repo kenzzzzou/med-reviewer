@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.pat
 sys.dont_write_bytecode = True
 sys.path[:0] = [S, os.path.join(HERE, 'pool')]
 import textfix as TF, house_style as HS
-from common import split_why, signs, has_fact, exact_repeat, same_papers, squash
+from common import split_why, signs, has_fact, exact_repeat, same_papers, squash, bank_stamp, verify_state
 import receipt, corrections, trans_check, site_receipt, second_read
 
 C = ['Alpha worm', 'Beta worm', 'Gamma worm', 'Delta worm']
@@ -287,6 +287,69 @@ class Site(unittest.TestCase):
              'nochoices': False, 'qimgs': [], 'star': None, 'bullets': [], 'tables': [], 'diags': []}
         h = self.load([unit(['B28-1', 'B27-2'], 'Which worm?', also=[v])])[0][4]
         self.assertIn('⚠ Other?', h); self.assertIn('key written for this bank', h)
+
+
+class Gate(unittest.TestCase):
+    """no bank reaches the site unless its checks were run on exactly these questions, or a reason was given"""
+    setUp, tearDown, run_, stamps, load, emit = Site.setUp, Site.tearDown, Site.run_, Site.stamps, Site.load, Site.emit
+    def bank(self, **k):
+        us = [unit(['B28-9', 'B27-1'], 'Which worm?')]
+        b = {'format': 'pooled-bank-site/1', 'title': 'P', 'subtitle': 'X', 'units': us, 'images': {}, 'topics': [{'key': 1, 'num': '77', 'num_confirmed': True, 'name': 'Testing', 'count': 1}], **self.stamps(us), **k}
+        json.dump(b, open(self.d + '/b.json', 'w')); return b
+    def try_load(self, *a, ok=False):
+        open(self.d + '/items.json', 'w').write('{"items": "of the last load"}')
+        t = self.run_('load_bank.py', self.d + '/b.json', self.d + '/items.json', *a, ok=ok)
+        self.assertIn('LOAD OK' if ok else 'LOAD NEEDS ATTENTION', t); self.assertEqual(os.path.exists(self.d + '/items.json'), ok)      # a refused bank leaves nothing
+        return t
+    def gate(self): return json.load(open(self.d + '/items.json'))['meta']['gate']
+    def pool_step(self, script, ok=True):
+        r = subprocess.run([sys.executable, '-B', f'{HERE}/pool/{script}', self.d + '/config.json'], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0 if ok else 1, r.stdout + r.stderr); return r.stdout + r.stderr
+    def test_verify_result_missing_stale_failed_accepted(self):
+        rec = {'stamp': 's', 'problems': ['B28-9: badge']}; st = lambda r=rec, stamp='s', ok={}: verify_state(r, stamp, ok)
+        self.assertIn('has not been verified', st(None)[1][0]); self.assertIn('verify.py again', st(stamp='t')[1][0]); self.assertEqual(st()[1], ['verify.py: B28-9: badge'])
+        self.assertEqual(st(ok={'B28-9: badge': ' '})[0], {'ok': False, 'problems': 1, 'accepted': ''})
+        self.assertEqual(st(ok={'B28-9: badge': 'read it'})[:2], ({'ok': True, 'problems': 1, 'accepted': 'read it'}, []))
+        self.assertEqual(len(st({**rec, 'problems': ['B28-9: badge', 'new']}, ok={'B28-9: badge': 'read it'})[1]), 1)      # a reason never covers another problem
+    def test_trans_result(self):
+        us = [{'uid': 'B1-1', 'topic': 1, 'n': 2, 'anstext': 'LV'}, {'uid': 'B1-2', 'topic': 2, 'n': 1, 'anstext': 'RA'}]; cfg = {'trans': {'1': ['t.pdf']}}
+        v = {'B1-1': {'key': 'LV', 'verdict': 'supports', 'where': 't.pdf p.1', 'quote': 'it is the left ventricle'}}; text = {'t.pdf p.1': squash('It is the left ventricle.')}
+        st = lambda c=cfg, u=us, v=v: trans_check.result(c, u, v, text)[0]
+        self.assertEqual(st(), {'status': 'ok', 'why': '', 'counts': {'supports': 1}}); self.assertEqual(st(v={})['status'], 'problems')
+        self.assertEqual(st({})['status'], 'not done'); self.assertIn('no "trans"', st({})['why'])
+        two = [us[0], {**us[1], 'n': 2}]; self.assertEqual(st(u=two)['status'], 'not done'); self.assertIn('no trans for 2; 1 questions', st(u=two)['why'])
+        self.assertIn('judge it again', trans_check.result(cfg, [{**us[0], 'anstext': 'RV'}], v, text)[1][0]); self.assertEqual(st(u=[*us, {**us[0], 'uid': 'B1-3'}])['status'], 'problems')      # key or units changed since
+    def test_receipt_stamps_what_load_accepts(self):
+        os.makedirs(self.d + '/work'); b = self.bank(); del b['receipt'], b['checks']; path = self.d + '/bank.site.json'; w = lambda n, x: json.dump(x, open(f'{self.d}/work/{n}', 'w'))
+        its = [{**Safeguards.it(self, t, n), 'id': f'{t}-{n}'} for t, n in (('B28', 9), ('B27', 1))]
+        json.dump({'work_dir': 'work', 'out_pdf': 'bank.pdf', 'sets': [{'key': t, 'tag': t} for t in ('B28', 'B27')], 'known_gaps': {'B28': list(range(1, 9))}}, open(self.d + '/config.json', 'w'))
+        w('items.json', its); w('units.json', [{'uid': 'B28-9', 'members': ['B28-9', 'B27-1'], 'n': 2, 'topic': 1}]); w('read_log.json', [{**i, 'pdf': 'x.pdf', 'page': 1, 'fate': 'pooled'} for i in its])
+        json.dump(b, open(path, 'w')); open(self.d + '/bank.pdf', 'wb').write(b'build 1'); self.assertIn('has not been verified', self.pool_step('receipt.py', ok=False))
+        cfg = {'work_dir': self.d + '/work', 'out_pdf': self.d + '/bank.pdf'}; w('verify.json', {'stamp': bank_stamp(cfg, b), 'problems': []})
+        self.assertIn('TRANS CHECK NOT DONE', self.pool_step('receipt.py')); self.pool_step('receipt.py')      # its own stamp does not make verify stale
+        shutil.copy(path, self.d + '/b.json'); self.assertIn('TRANS CHECK: NOT DONE', self.try_load(ok=True)); self.assertEqual(self.gate(), {'ok': True, 'why': [], 'unchecked': ''})
+        open(self.d + '/bank.pdf', 'wb').write(b'build 2'); self.assertIn('verify.py again', self.pool_step('receipt.py', ok=False))
+        shutil.copy(path, self.d + '/b.json'); self.assertIn('its receipt has problems', self.try_load())
+    def test_load_refuses_unchecked_banks(self):
+        s = self.bank(); self.try_load(ok=True); v, t = s['checks']['verify'], s['checks']['trans']
+        self.bank(receipt={**s['receipt'], 'ok': False}); self.assertIn('run receipt.py', self.try_load())
+        self.bank(checks={**s['checks'], 'verify': {**v, 'ok': False}}); self.assertIn('run verify.py', self.try_load())
+        self.bank(checks={**s['checks'], 'trans': {**t, 'status': 'problems', 'why': '2 to settle'}}); self.assertIn('2 to settle', self.try_load())
+        self.bank(units=[unit(['B28-9', 'B27-1'], 'Which worm?', ans='B')]); self.assertIn('changed after the receipt', self.try_load())
+        self.bank(receipt=None, checks=None); self.assertIn('no receipt', self.try_load())
+        self.assertIn('needs the reason', self.run_('load_bank.py', self.d + '/b.json', self.d + '/items.json', '--unchecked', ' ', ok=False))
+        self.assertIn('LOAD OK, UNCHECKED: older bank', self.try_load('--unchecked', 'older bank', ok=True)); g = self.gate(); self.assertEqual((g['ok'], g['unchecked'], len(g['why'])), (False, 'older bank', 1))
+        self.bank(receipt=None, topics=[{'key': 1, 'num': '77', 'name': 'T', 'count': 5}]); self.assertIn('holds 1', self.try_load('--unchecked', 'older bank'))
+    def test_emit_writes_nothing_without_the_gate(self):
+        self.load([unit(['B27-1'], 'Which worm?')]); self.assertTrue(self.b['gate']['ok'])
+        site = lambda: {f: open(os.path.join(r, f), 'rb').read() for r, _, fs in os.walk(self.site) for f in fs}
+        put = lambda g: json.dump({**{k: v for k, v in self.b.items() if k != 'gate'}, **g}, open(self.d + '/banks.json', 'w')); before = site()
+        a = (f'{self.d}/plan.json', f'{self.d}/banks.json', self.site)
+        for g, says in (({}, 'parse_bank.py'), ({'gate': None}, 'parse_bank.py'), ({'gate': {'ok': False, 'why': ['run verify.py'], 'unchecked': ''}}, 'run verify.py')):
+            put(g); self.assertIn(says, self.emit(ok=False)); self.assertEqual(site(), before)
+        self.assertIn('needs the reason', self.run_('emit.py', *a, '--unchecked', '--date', '2026-12-07', ok=False)); self.assertEqual(site(), before)
+        self.assertIn('let through: PDF only', self.run_('emit.py', *a, '--unchecked', 'PDF only')); self.assertNotEqual(site(), before)
+        put({'gate': {'ok': False, 'why': ['x'], 'unchecked': 'older bank'}}); self.assertIn('let through: older bank', self.emit())
 
 
 if __name__ == '__main__': unittest.main(warnings='ignore')
