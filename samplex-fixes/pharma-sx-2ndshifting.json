@@ -3697,7 +3697,8 @@
     "MATCHING TYPE: Intermediate-acting steroid",
     "Which of the following is an intermediate-acting steroid?"
    ]
-  ]
+  ],
+  "for": "MATCHING TYPE: Intermediate-acting steroid"
  },
  "B25-42": {
   "rx": "<div class=\"rx-warn\">⚠ The source key listed “Short-to medium-acting steroid”. Prednisone is <b>intermediate-acting</b> (12–36 h), like prednisolone and methylprednisolone.</div><p class=\"rx-star\">★ <b>Long-acting steroid</b> — <b>Dexamethasone</b> is a <b>long-acting</b> glucocorticoid (biologic half-life <b>36–72 h</b>), like betamethasone.</p><p class=\"rx-why\"><b>Why not the others:</b> <b>Short-to medium-acting steroid</b> matches “Cortisone”. <b>Intermediate-acting steroid</b> matches “Prednisone”.</p><div class=\"rx-tbl\"><table><thead><tr><th>Agent</th><th>Anti-inflammatory</th><th>Salt-retaining</th><th>Equiv. dose (mg)</th><th>Duration</th></tr></thead><tbody><tr><td><b>Hydrocortisone (cortisol)</b></td><td>1</td><td>1</td><td>20</td><td>Short (8–12 h)</td></tr><tr><td><b>Prednisone</b></td><td>4</td><td>0.3</td><td>5</td><td>Intermediate (12–36 h)</td></tr><tr><td><b>Prednisolone</b></td><td>5</td><td>0.3</td><td>5</td><td>Intermediate</td></tr><tr><td><b>Methylprednisolone</b></td><td>5</td><td>0.25</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Triamcinolone</b></td><td>5</td><td>0</td><td>4</td><td>Intermediate</td></tr><tr><td><b>Betamethasone</b></td><td>25–40</td><td>0</td><td>0.6</td><td>Long (36–72 h)</td></tr><tr><td><b>Dexamethasone</b></td><td>30</td><td>0</td><td>0.75</td><td>Long (36–72 h)</td></tr><tr><td><b>Fludrocortisone</b></td><td>10</td><td><b>250</b></td><td>2</td><td>Mineralocorticoid</td></tr></tbody></table></div>",
