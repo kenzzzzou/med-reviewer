@@ -4992,12 +4992,20 @@ const examBack=e=>{ /* back-link from an exam → its category (or plain subject
 };
 
 /* ---------- IMAGE IDENTIFICATION ITEMS (practicals): type the answer, or open a 4-choice clue ---------- */
-const idNorm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").replace(/^(the|a|an) /,"").trim();
+const idNorm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’]/g,"").replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/[^a-z0-9]+/g," ").replace(/^(the|a|an) /,"").trim();
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,j)=>j);
   for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+const idSquash=s=>s.replace(/ /g,(m,i)=>/\d/.test(s[i-1])&&/\d/.test(s[i+1])&&!/^000\b/.test(s.slice(i+1))?" ":"");   /* spaces out, but "2 5" (2–5, 2.5) never becomes 25; "100 000" does become 100000 */
+const ID_NUM=["one","two","three","four","five","six","seven","eight","nine","ten"];
+const idNums=s=>(idSquash(s.replace(/[a-z]+/g,w=>ID_NUM.includes(w)?ID_NUM.indexOf(w)+1:w)).match(/\d+/g)||[]).join(" ");
+function idDist(t,v){ /* typos between a typed answer and a variant; a different number is never a typo */
+  const n=idNums(t),m=idNums(v);if(n!==m&&(n&&m||/\d/.test(t+v)))return 99;   /* "eigth" for "eight" and "one marrow" for "bone marrow" are still typos */
+  if(/^[a-z] /.test(v)&&t[0]!==v[0])return 99;                          /* "c stage" must really start with "c" */
+  return Math.min(lev(t,v),lev(idSquash(t),idSquash(v)));
+}
 function idVariants(list){ /* normalized answers + "T. solium"-style abbreviations of two-word names */
   const out=new Set();
-  for(const raw of list){const v=idNorm(raw);if(!v)continue;out.add(v);out.add(v.replace(/ /g,""));
+  for(const raw of list){const v=idNorm(raw);if(!v)continue;out.add(v);if(idNums(v)&&!/\d/.test(v))continue;out.add(idSquash(v));   /* "two weeks" gets no short forms: "ten weeks" would fit them */
     const w=v.split(" ");if(w.length>=2&&w[0].length>=4&&/^[a-z]+$/.test(w[0]))out.add(w[0][0]+" "+w.slice(1).join(" "));}
   return [...out];
 }
@@ -5009,7 +5017,7 @@ function idBestWin(tk,variants){ /* closest match of any variant to a run of the
     for(let w=Math.max(1,n-1);w<=n+1;w++)for(let i=0;i+w<=tk.length;i++){
       const win=tk.slice(i,i+w);
       if(vt[0].length===1&&win[0]!==vt[0])continue;   /* "e coli" must really start with "e" */
-      const ws=win.join(" "),d=Math.min(lev(ws,v),lev(ws.replace(/ /g,""),v.replace(/ /g,"")));
+      const d=idDist(win.join(" "),v);
       if(d<best.d)best={d,len:v.length};
     }
   }
@@ -5029,10 +5037,9 @@ function idGrade(q,text){ /* → {ok, exact[, parts]} · a typed answer is right
   }
   const acc=idVariants([q.o[q.a],...(q.acc||[])]);
   const bad=idVariants([...q.o.filter((_,i)=>i!==q.a),...(q.rej||[])]).filter(b=>acc.indexOf(b)<0);
-  const dist=v=>Math.min(lev(t,v),lev(t.replace(/ /g,""),v.replace(/ /g,"")));
-  let best=99;for(const v of acc)best=Math.min(best,dist(v));
+  let best=99;for(const v of acc)best=Math.min(best,idDist(t,v));
   if(best===0)return {ok:true,exact:true};
-  let bestBad=99;for(const v of bad)bestBad=Math.min(bestBad,dist(v));
+  let bestBad=99;for(const v of bad)bestBad=Math.min(bestBad,idDist(t,v));
   const ok=best<=idTol(t.length)&&best<bestBad;
   return {ok,exact:false};
 }
