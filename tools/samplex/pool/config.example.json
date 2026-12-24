@@ -143,6 +143,8 @@
     ]
   ],
   "topic_overrides": {},
+  "_verify_accepted_comment": "False alarms of verify.py: {\"the line exactly as printed after the ✗\": \"why it is a false alarm\"}. Read the row first. receipt.py fails on every problem not listed here with a reason.",
+  "verify_accepted": {},
   "top_min": 4,
   "hide_variant_similarity": 0.75,
   "bullet_near_copy": 0.85,

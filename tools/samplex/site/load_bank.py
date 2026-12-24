@@ -3,7 +3,11 @@ into the items.json that plan.py and build_banks.py read. It replaces parse_bank
 nothing is read back from the PDF's page layout, so there are no split sentences, glyph maps, warnings stuck in
 tables or letters to rewrite in why-nots.
 
-    python3 -I load_bank.py BANK.site.json OUT/items.json
+    python3 -I load_bank.py BANK.site.json OUT/items.json [--unchecked "reason"]
+
+Must end in LOAD OK. A bank is refused, and no items.json is left, unless receipt.py passed on exactly these questions.
+--unchecked lets a bank without those results through (an older one) and records the reason; it never excuses a bank
+whose own data is wrong (counts, a key without a choice).
 
 What it does on top of copying the fields:
   * topics carry the user's lecture numbers from the bank (config "num"), so plan.py needs no --numbers;
@@ -16,11 +20,38 @@ What it does on top of copying the fields:
 Letters inside other text (bullets, paragraphs) are left to build_banks.py's usual rewrite.
 """
 import base64, html, json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '..', 'pool'), HERE]      # in the skill, common.py lies beside this script
+from common import bank_gate, unchecked
 
 FORMAT = 'pooled-bank-site/1'
-src, out = sys.argv[1], sys.argv[2]
+(src, out), REASON = unchecked(sys.argv[1:])
+if os.path.exists(out):
+    if os.path.exists(src) and os.path.samefile(src, out): sys.exit('the bank and items.json are the same file')
+    os.remove(out)      # a refused bank must not leave the last load's items behind
 D = json.load(open(src))
 if D.get('format') != FORMAT: sys.exit(f'{src}: not a {FORMAT} file (format {D.get("format")!r})')
+
+def vis(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+L = 'ABCDEFGH'
+TOPIC = {t['key']: t for t in D['topics']}
+bad = [f"topic {t['num']}: the file says {t['count']} items, it holds {sum(u['topic'] == t['key'] for u in D['units'])}"
+       for t in D['topics'] if t['count'] != sum(u['topic'] == t['key'] for u in D['units'])]
+for u in D['units']:
+    if u['topic'] not in TOPIC: bad.append(f"{u['uid']}: topic {u['topic']} is not in the file's list of topics")
+    if not u['stem'].strip(): bad.append(f"{u['uid']}: no question text")
+    if u['ans'] in ('TRUE', 'FALSE') or not u['choices']: continue           # items with no choices: build_banks.py asks about them
+    i = L.find(u['ans']) if len(u['ans'] or '') == 1 else -1
+    if not 0 <= i < len(u['choices']): bad.append(f"{u['uid']}: key {u['ans']!r} has no choice")
+    elif vis(u['choices'][i]) != vis(u['anstext']): bad.append(f"{u['uid']}: key {u['ans']} is “{u['choices'][i]}” but the answer text says “{u['anstext']}”")
+why = bank_gate(D); GATE = {'ok': not why, 'why': why, 'unchecked': REASON if why else ''}
+for x in bad + why: print('  ✗', x)
+K = D.get('checks') or {}; T = K.get('trans') or {}
+if (K.get('verify') or {}).get('accepted'): print(f"verify.py: false alarms accepted: {K['verify']['accepted']}")
+if T.get('status') == 'ok': print('TRANS CHECK: ok ' + ', '.join(f'{n} {k}' for k, n in T.get('counts', {}).items()))
+else: print(f"TRANS CHECK: {(T.get('status') or 'not recorded').upper()}. {T.get('why', '')} Tell the user")
+if bad or why and not REASON:
+    print('LOAD NEEDS ATTENTION — ' + ('fix the bank and build it again' if bad else 'run what is named above, then load again (a bank from before these checks: --unchecked "reason")')); sys.exit(1)
+
 outdir = os.path.dirname(os.path.abspath(out)); imgdir = os.path.join(outdir, 'imgs'); os.makedirs(imgdir, exist_ok=True)
 IMG = {}
 for k, uri in D['images'].items():
@@ -36,10 +67,7 @@ def tidy(h):
 
     return h
 
-def vis(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
 def strip_end(s): return re.sub(r'[\s.]+$', '', s)
-L = 'ABCDEFGH'
-TOPIC = {t['key']: t for t in D['topics']}
 
 def table_block(rows):
     nc = max(len(r) for r in rows)
@@ -172,19 +200,10 @@ def deep(x):
     if isinstance(x, dict): return {k: (deep(v) if k in ('h', 'items', 'rows', 'q', 'a', 'case', 'blocks', 'also', 'rat') else v) for k, v in x.items()}
     return x
 items = [deep(i) for i in items]
+meta['gate'] = GATE
 json.dump({'meta': meta, 'items': items}, open(out, 'w'), indent=1, ensure_ascii=False)
 print(f"{len(items)} items in {len(D['topics'])} topics ({', '.join(t['num'] for t in D['topics'])}"
       f"{'' if meta['numbers_from_bank'] else ' — NOT confirmed lecture numbers: ask the user, then use --numbers'}) · "
       f"why-nots named by choice text {stats['why_named']}, left for the letter rewrite {stats['why_raw']} · "
       f"★ reasons moved from the first bullet {stats['star_reason_moved']}, written {stats['star_reason_written']} · {len(IMG)} images")
-bad = [f"topic {t['num']}: the file says {t['count']} items, it holds {sum(u['topic'] == t['key'] for u in D['units'])}"
-       for t in D['topics'] if t['count'] != sum(u['topic'] == t['key'] for u in D['units'])]
-for u in D['units']:
-    if not u['stem'].strip(): bad.append(f"{u['uid']}: no question text")
-    if u['ans'] in ('TRUE', 'FALSE') or not u['choices']: continue           # items with no choices: build_banks.py asks about them
-    i = L.find(u['ans']) if len(u['ans'] or '') == 1 else -1
-    if not 0 <= i < len(u['choices']): bad.append(f"{u['uid']}: key {u['ans']!r} has no choice")
-    elif vis(u['choices'][i]) != vis(u['anstext']): bad.append(f"{u['uid']}: key {u['ans']} is “{u['choices'][i]}” but the answer text says “{u['anstext']}”")
-for x in bad: print('  ✗', x)
-print('LOAD NEEDS ATTENTION — fix the bank and build it again' if bad else 'LOAD OK')
-sys.exit(1 if bad else 0)
+print(f'LOAD OK, UNCHECKED: {REASON}' if why else 'LOAD OK')

@@ -408,6 +408,7 @@ OLD = registry('--banks', ','.join(dict.fromkeys(existing_consts + in_group)) or
 LIVE = [r for b in OLD.values() for r in b]
 
 result = {'banks': {}, 'report': {}, 'flags': [], 'variant_checks': [], 'fixes': fixes}
+result['gate'] = json.load(open(a[0]))['meta'].get('gate')      # what load_bank.py found; emit.py asks for it
 for t in plan['topics']:
     nn = t['num']
     tit = [i for i in items if i['topic'] == t.get('pdf_num', nn)]

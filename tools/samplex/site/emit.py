@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Write the built banks into the site and register folders/exams. Run only after the user confirmed the plan.
 
-Usage: python3 -I emit.py plan.json banks.json REPO [--date 2026-12-07]
+Usage: python3 -I emit.py plan.json banks.json REPO [--date 2026-12-07] [--unchecked "reason"]
+
+Nothing is written unless load_bank.py found the bank's receipt and checks in order, or a reason was given there or here
+with --unchecked. Banks read from the PDF (parse_bank.py) have no such results, so they always need the reason.
 
 * data file (public/data/<file>): an existing const's array is replaced in place (from "const NAME=[" to the
   first line "];" after it); new consts are appended at the end under a header comment. A new data file gets
@@ -14,11 +17,18 @@ Usage: python3 -I emit.py plan.json banks.json REPO [--date 2026-12-07]
   and stores the fixes used at samplex-fixes/<group id>.json (repo root, not deployed) for the next update.
 """
 import json, re, sys, os, datetime
-a = sys.argv[1:]
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '..', 'pool'), HERE]      # in the skill, common.py lies beside this script
+from common import unchecked
+a, reason = unchecked(sys.argv[1:])
 plan = json.load(open(a[0])); built = json.load(open(a[1])); repo = a[2]
 today = datetime.date.fromisoformat(a[a.index('--date') + 1]) if '--date' in a else datetime.date.today()
 banks = built['banks']
 if built.get('blocked'): sys.exit('banks.json has BLOCKING problems (see build_banks.py) — nothing written:\n  ' + '\n  '.join(built['blocked']))
+gate = built.get('gate') or {'why': ['banks.json has no check results: it comes from an older load (run load_bank.py and build_banks.py again) or from the PDF alone (parse_bank.py)']}
+reason = reason or str(gate.get('unchecked') or '').strip()
+if gate.get('ok') is not True:
+    if not reason: sys.exit('This bank was not checked — nothing written:\n  ' + '\n  '.join(gate.get('why') or ['no reason recorded']) + '\nRun what is named, load and build again; or, if the user agrees, add --unchecked "reason"')
+    print(f'UNCHECKED BANK, let through: {reason}')
 for t in plan['topics']:
     for k in ('folder_desc', 'desc_hy', 'desc_once', 'tags', 'short', 'title'):
         if t.get(k) == 'TODO' or (k != 'tags' and not t.get(k) and t['status'] == 'new'):

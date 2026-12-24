@@ -3,7 +3,7 @@
 Every script takes the path of config.json as its only argument. Paths inside the
 config are relative to the folder that holds config.json.
 """
-import json, os, re, sys, html
+import glob, hashlib, json, os, re, sys, html
 from difflib import SequenceMatcher
 
 def load_config(argv=None):
@@ -30,6 +30,46 @@ def load_json(path, default=None):
 
 def dump_json(obj, path):
     json.dump(obj, open(path, 'w'), indent=1, ensure_ascii=False)
+
+# ---- check results: verify.py and receipt.py record them, load_bank.py and emit.py refuse a bank without them
+def digest(units):
+    return hashlib.sha256(json.dumps(units, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+def bank_stamp(cfg, site):
+    """one value for everything verify.py compares: another build, or a work file edited since, gives another one"""
+    h = hashlib.sha256(digest({k: v for k, v in (site or {}).items() if k not in ('receipt', 'checks')}).encode())      # receipt.py adds those two
+    for f in [cfg['out_pdf'], *(wpath(cfg, n) for n in ('bank.html', 'items.json', 'units.json', 'notes.json', 'trans_check.json')), *sorted(glob.glob(wpath(cfg, 'structure_*.json')))]:
+        if os.path.exists(f): h.update(open(f, 'rb').read())
+    return h.hexdigest()
+
+def verify_state(rec, stamp, accepted):
+    """(checks["verify"], problems, false alarms accepted [(line, reason)]). rec = what verify.py recorded; accepted = config
+    "verify_accepted" {"the problem exactly as verify.py prints it": "why it is a false alarm"}: a new problem is never covered"""
+    none = {'ok': False, 'problems': 0, 'accepted': ''}
+    if not rec: return none, ['run verify.py: this bank has not been verified'], []
+    if rec['stamp'] != stamp: return none, ['run verify.py again: the bank was built again, or its work files changed, after it ran'], []
+    fine = [(p, str(accepted.get(p) or '').strip()) for p in rec['problems']]
+    bad = [f'verify.py: {p}' for p, r in fine if not r]; fine = [(p, r) for p, r in fine if r]
+    return {'ok': not bad, 'problems': len(rec['problems']), 'accepted': '; '.join(dict.fromkeys(r for _, r in fine))}, bad, fine
+
+def bank_gate(D):
+    """why this .site.json may not go on the site; [] when receipt.py, the last step of the pool, found all in order"""
+    R, K = D.get('receipt'), D.get('checks')
+    if not R: return ['this bank has no receipt: run verify.py, then receipt.py']
+    why = [] if R.get('ok') is True else ['its receipt has problems: run receipt.py, settle what it names, and run it again']
+    if not K: return why + ['nothing shows that verify.py and trans_check.py were run: run verify.py, then receipt.py']
+    v, t = K.get('verify') or {}, K.get('trans') or {}
+    if v.get('ok') is not True: why.append(f'verify.py is missing, out of date or has open problems ({v.get("problems", 0)} found): run verify.py, then receipt.py')
+    if t.get('status') not in ('ok', 'not done'): why.append(f'the trans check is not settled ({t.get("why") or "no result"}): run trans_check.py --check, then build.py, verify.py and receipt.py')
+    if K.get('digest') != digest(D['units']): why.append('the questions were changed after the receipt: run build.py, verify.py and receipt.py again')
+    return why
+
+def unchecked(argv):
+    """(the other arguments, the reason after --unchecked or '')"""
+    if '--unchecked' not in argv: return argv, ''
+    i = argv.index('--unchecked'); why = argv[i + 1].strip() if i + 1 < len(argv) else ''
+    if not why or why.startswith('--'): sys.exit('--unchecked needs the reason in quotes: --unchecked "older bank, made before the checks"')
+    return argv[:i] + argv[i + 2:], why
 
 def same_question(a, b):
     """Two printings of one stem? Typing differences pass; another question does not."""
