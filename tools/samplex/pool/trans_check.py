@@ -60,7 +60,7 @@ def result(cfg, units, V, text):
     return {'status': 'problems' if bad else 'not done' if why else 'ok', 'why': f'{len(bad)} to settle' if bad else why, 'counts': dict(c)}, bad
 
 def read_trans(cfg):
-    return {t: [(os.path.basename(f), pages(f if os.path.isabs(f) else os.path.join(cfg['_base'], f))) for f in fs] for t, fs in cfg.get('trans', {}).items() if fs}
+    return {t: [(os.path.basename(f), pages(f if os.path.isabs(f) else os.path.join(cfg['_base'], f))) for f in ([fs] if isinstance(fs, str) else fs)] for t, fs in cfg.get('trans', {}).items() if fs}
 
 def page_text(docs): return {f'{f} p.{n}': squash(p) for fs in docs.values() for f, pp in fs for n, p in enumerate(pp, 1)}
 

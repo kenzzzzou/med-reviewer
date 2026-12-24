@@ -35,6 +35,8 @@ fails = []
 STAR, WHY, TAKE = load_structure(cfg, load_json(wpath(cfg, 'notes.json'), {}))
 def check(ok, msg):
     if not ok: fails.append(msg)
+def miss(*x):      # each one by name: a reason in "verify_accepted" must not cover another question later
+    fails.append(' '.join(map(str, x))); print('  ', fails[-1])
 
 # ---- 1. second extraction (typed three-column samplexes only)
 TYPED = cfg.get('typed_three_column', 'sections' not in cfg and 'list_sources' not in cfg)
@@ -103,30 +105,28 @@ gp = 0
 for k, i in (items.items() if TYPED else []):
     if not i.get('group_ids'): continue
     g = gchk.get(k)
-    if not g: gp += 1; print('  group MISSING ★ line in pdftotext', k); continue
-    if g['nlet'] != g['n'] or g['ans'] != i['ans']: gp += 1; print('  group KEY', k, 'pdftotext', g['ans'], f"({g['nlet']} letters for {g['n']} items)", 'items', i['ans']); continue
+    if not g: gp += 1; miss('group MISSING ★ line in pdftotext', k); continue
+    if g['nlet'] != g['n'] or g['ans'] != i['ans']: gp += 1; miss('group KEY', k, 'pdftotext', g['ans'], f"({g['nlet']} letters for {g['n']} items)", 'items', i['ans']); continue
     ct = i['ch']['ABCDE'.index(i['ans'])] if i['ans'] in list('ABCDE') and len(i['ch']) > 'ABCDE'.index(i['ans']) else ''
     a2 = re.sub(r'\W', '', g['text']).lower(); b2 = re.sub(r'\W', '', ct).lower()
-    if a2 and not (a2[:12] in b2 or b2[:12] in a2 or a2 == i['ans'].lower()): gp += 1; print('  group ★ TEXT', k, '|', g['text'], '| keyed choice:', ct)
+    if a2 and not (a2[:12] in b2 or b2[:12] in a2 or a2 == i['ans'].lower()): gp += 1; miss('group ★ TEXT', k, '|', g['text'], '| keyed choice:', ct)
 ng = sum(1 for i in items.values() if i.get('group_ids'))
 print(f'1b. grouped rows: {ng - gp}/{ng} members agree with the pdftotext ★ line and stacked keys')
-check(gp == 0, f'{gp} grouped-row disagreements')
 for k, i in (items.items() if TYPED else []):
     if i.get('group_ids'): continue
     r = rec.get(k); i = {**i, **i.get('printed', {})}      # corrected on the site: compare what the samplex printed
-    if not r: p1 += 1; print('  pass1 MISSING in pdftotext', k); continue
+    if not r: p1 += 1; miss('pass1 MISSING in pdftotext', k); continue
     if i['ch'] == ['True', 'False'] and r['ans'] in ('T', 'F'): r['ans'] = 'AB'['TF'.index(r['ans'])]
-    if r['ans'] != i['ans']: p1 += 1; print('  pass1 KEY', k, 'pdftotext', r['ans'], 'items', i['ans'])
+    if r['ans'] != i['ans']: p1 += 1; miss('pass1 KEY', k, 'pdftotext', r['ans'], 'items', i['ans'])
     for n, (a, b) in enumerate(zip(r['ch'], i['ch'])):
         a2 = re.sub(r'\W', '', a)[:14].lower(); b2 = re.sub(r'\W', '', b)[:14].lower()
-        if not b2.startswith(a2[:min(len(a2), len(b2))]): p1 += 1; print('  pass1 CHOICE', k, 'ABCDE'[n], '|', a, '|', b)
+        if not b2.startswith(a2[:min(len(a2), len(b2))]): p1 += 1; miss('pass1 CHOICE', k, 'ABCDE'[n], '|', a, '|', b)
 read_ids = {r['id'] for r in load_json(wpath(cfg, 'read_log.json'), [])} or set(items)
 if TYPED:       # and the other way round: a question pdftotext sees that extract.py never read
     for k in rec:
         t, n = k.rsplit('-', 1)      # a wrapped line can start with a number ("… age 50. He"): only numbers the paper can have
-        if k not in read_ids and rec[k]['k'] > 1 and int(n) <= 1 + max([int(x.rsplit('-', 1)[1]) for x in read_ids if x.rsplit('-', 1)[0] == t] or [0]): p1 += 1; print('  pass1 NOT READ by extract.py:', k)
+        if k not in read_ids and rec[k]['k'] > 1 and int(n) <= 1 + max([int(x.rsplit('-', 1)[1]) for x in read_ids if x.rsplit('-', 1)[0] == t] or [0]): p1 += 1; miss('pass1 NOT READ by extract.py:', k)
 print(f'1. second extraction: {len(items) - ng - p1}/{len(items) - ng} single items agree on key and choices' if TYPED else '1. second extraction: skipped (not a typed three-column samplex) — compare keys by hand against the source')
-check(p1 == 0, f'{p1} second-extraction disagreements')
 
 # ---- 2. ★ line vs key
 flags = []
@@ -193,8 +193,8 @@ print(f'   tables: {len(src_tables)} in source, {len(src_tables) - len(miss_t)} 
       f'({len(bank_tables)} distinct printed, {H.count("▦ Table")} same-as references)')
 print(f'   bullets: {bul_total} in source, {bul_shown} shown verbatim in their row, {bul_total - bul_shown} dropped as redundant')
 print(f'   diagrams: {len(src_d)} in source, {len(d_texts)} distinct, {len(d_texts) - len(miss_d)} rendered, {refs} same-as references')
-check(not miss_t, f'tables not found in the bank: {miss_t[:10]}')
-check(not miss_d, f'diagrams not rendered: {miss_d[:5]}')
+check(not miss_t, f'tables not found in the bank: {miss_t}')
+check(not miss_d, f'diagrams not rendered: {miss_d}')
 
 # ---- 4. PDF checks
 r = pypdf.PdfReader(cfg['out_pdf'])
