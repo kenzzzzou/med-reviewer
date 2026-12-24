@@ -301,7 +301,8 @@ class SameQuestion(unittest.TestCase):
         return self.load([q], fixes, **k)
     def test_wording(self):
         for a, b in (('Drug of choice for focal seizures in adults?', 'Drug of choice for absence seizures in adults?'), ('It is Gram positive (T/F)', 'It is Gram negative (T/F)'),
-                     ('A 75-year-old man with stage 4 lung cancer who smoked for 40 years. How is his age classified?', 'A 75-year-old man with stage 4 lung cancer who smoked for 40 years. How is his stage classified?')):
+                     ('A 75-year-old man with stage 4 lung cancer who smoked for 40 years. How is his age classified?', 'A 75-year-old man with stage 4 lung cancer who smoked for 40 years. How is his stage classified?'),
+                     ('Drug of choice for status epilepticus?', 'Drug of choice for status epilepticus in a pregnant patient?')):
             self.assertFalse(TF.same_wording(a, b), (a, b))
         for a, b in (('Which gas is CO₂ in the exhaled air?\u200b', 'Which gas is CO2 in the exhalled air?'), ('CASE 2 (for numbers 81–82): It makes a potent exotoxin', 'It makes a potent exotoxin (T/F)')):
             self.assertTrue(TF.same_wording(a, b), (a, b))
@@ -312,6 +313,21 @@ class SameQuestion(unittest.TestCase):
         self.assertIn(self.HIV, self.out); self.assertIn('{"S3P1-2": {"for": "' + self.FIT, self.out); self.emit(ok=False)
         self.assertIn('muscle wasting', self.load([q], {'S3P1-2': {'for': self.FIT}})[0][4])                 # confirmed by hand
         self.assertEqual(self.b['fixes']['S3P1-2']['for'], self.FIT)
+    def test_short_question_is_compared_with_its_case(self):
+        q = lambda case: unit(['B27-1'], 'What is the most likely diagnosis?', case=case)
+        self.again({**q('A farmer passes a long flat worm.'), 'ans': 'B', 'anstext': 'Beta worm'}, first=q('A child wheezes after exercise.'), stored={'B27-1': {'rx': '<p>polished</p>'}}, ok=False); self.assertIn('passes a long flat worm', self.out)
+    def test_confirming_one_tag_does_not_confirm_another(self):
+        self.load([unit(['B27-1'], self.HIV), unit(['B26-4'], 'Name the vector of malaria in the tropics?', self.DRUGS)], {'B27-1': {'rx': '<p>one</p>'}, 'B26-4': {'note': 'Two.'}}); self.emit()
+        self.load([unit(['B28-9', 'B27-1', 'B26-4'], self.FIT, ['P', 'Q', 'R', 'S'])], {'B27-1': {'for': self.FIT}}, ok=False)
+        self.assertIn('stored fix B26-4', self.out); self.assertNotIn('stored fix B27-1', self.out)
+    def test_stored_fix_without_a_question_on_the_site_blocks(self):
+        self.load([unit(['B27-1'], 'Which worm?')]); self.emit()
+        os.makedirs(self.site + '/samplex-fixes', exist_ok=True); json.dump({'B28-5': {'rx': '<p>lost</p>'}}, open(f'{self.site}/samplex-fixes/{self.plan["group"]["id"]}.json', 'w'))
+        self.load([unit(['B28-5'], self.HIV)], ok=False); self.assertIn('no question on the site has this tag', self.out)
+    def test_fix_given_now_changes_only_what_it_names(self):
+        q = unit(['B27-1'], self.HIV); self.again(q, first=q)
+        f = f'{self.site}/public/data/{self.plan["data_file"]}'; s = open(f, encoding='utf-8').read(); open(f, 'w', encoding='utf-8').write(s.replace(self.HIV, self.HIV.replace('the patient', 'a man with HIV')))
+        r = self.load([q], {'B27-1': {'choices': {'D': 'Epsilon worm'}}})[0]; self.assertIn('a man with HIV', r[1]); self.assertEqual(r[2][3], 'Epsilon worm')
     def test_fix_follows_the_version_with_its_tag(self):
         v = {'tag': 'B27-1', 'stem': self.HIV, 'case': '', 'ans': 'B', 'anstext': 'Beta worm', 'same': False, 'warn': False, 'flags': [],
              'nochoices': False, 'qimgs': [], 'star': None, 'bullets': [], 'tables': [], 'diags': []}
@@ -348,6 +364,9 @@ class SameQuestion(unittest.TestCase):
         self.load([q], {'B27-1': {'shown_ok': ''}}, ok=False); self.load([q], {'B27-1': {'shown_ok': 'the choices describe it'}}); self.emit()
         f = next(f'{self.site}/samplex-fixes/{x}' for x in os.listdir(self.site + '/samplex-fixes')); os.remove(f)
         self.load([unit(['B28-2'], 'New one?')], num='77'); self.assertIn('B27-1 (kept from the site', self.out)          # an old row never holds up an update
+    def test_star_line_with_a_reason_is_kept(self):
+        star = lambda h: [{'k': 'star', 'h': '★ ' + h}]
+        self.assertTrue(TF.only_repeats_answer(star('<b>Beta worm.</b>'), 'Beta worm')); self.assertFalse(TF.only_repeats_answer(star('<b>Beta worm</b> — its eggs survive for years in soil'), 'Beta worm'))
     def test_gate_is_passed_on(self):
         self.load([unit(['B27-1'], 'Which worm?')]); f = self.d + '/items.json'; D = json.load(open(f)); gate = {'ok': False, 'why': ['no receipt'], 'unchecked': 'trial'}
         D['meta']['gate'] = gate; json.dump(D, open(f, 'w')); self.run_('build_banks.py', f, self.d + '/plan.json', self.site, self.d + '/banks.json')

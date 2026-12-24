@@ -17,7 +17,7 @@ SPELL = {'AOTA': 'All of the above', 'NOTA': 'None of the above'}
 
 def wordings(u, fx):
     """the bank's question as it can read on the site: with its case, with the stem fixes, as one of its versions"""
-    qs = [u['stem'], f"{TF.plain_stem(u.get('case') or '')} {u['stem']}"]
+    qs = TF.stems(TF.plain_stem(u.get('case') or ''), u['stem'])
     return [TF.with_pairs(q, p) for q in qs + [v['stem'] for v in u.get('also', [])] for p in ((), fx.get('stem'))]
 
 def compare(D, plan, banks, fixes):
@@ -47,7 +47,7 @@ def compare(D, plan, banks, fixes):
         at = {'TRUE': 0, 'FALSE': 1}.get(u['ans'], 'ABCDEFGH'.find(u['ans'] or '?'))
         want = ch[at] if 0 <= at < len(ch) else u['anstext']
         same = norm(r[2][r[3]]) == norm(want) and sorted(map(norm, r[2])) == sorted(map(norm, ch)) and len(ch) > 2 and not HS.is_rule(r)
-        if not any(TF.same_wording(r[1], q) for q in qs[:4]):
+        if not any(TF.same_wording(r[1], q) for q in qs[:len(qs) - 2 * len(u.get('also', []))]):
             seen = mine or same or any(TF.same_wording(r[1], q) for q in qs)
             (why if seen else bad).append(f'{uid}: {"worded differently" if seen else "ANOTHER QUESTION is there"}: site “{r[1]}” / bank “{u["stem"]}”')
             if not seen: continue

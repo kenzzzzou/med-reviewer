@@ -270,7 +270,7 @@ def only_repeats_answer(blocks, answer):
     if len(blocks) != 1 or blocks[0]['k'] != 'star': return False
     norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
     s, a = norm(_txt(blocks[0]['h']).lstrip('★ ')), norm(answer or '')
-    return bool(s) and (s == a or (a and (s in a or a in s)) or len(s) < 4)
+    return bool(s) and (s == a or (a and (s in a or a in s and len(s) - len(a) < 15)) or len(s) < 4)      # longer: it gives a reason
 
 
 # ---------- is it the same question? (tags are reused, and wording is cleaned up on the way to the site)
@@ -287,12 +287,17 @@ def same_wording(a, b):
     """same_question(), but a swapped word, number or "not" is another question, and so is another question about one long case"""
     a, b = plain_stem(a), plain_stem(b); x, y = squash(a), squash(b)
     if not x or not y: return False
-    if x == y or min(len(x), len(y)) > 20 and (x in y or y in x): return True
+    if x == y or min(len(x), len(y)) > 15 and (x.endswith(y) or y.endswith(x)): return True      # a case or instruction before it
     tail = lambda s: re.split(r'(?<=[.!?:;])\s+', s)[-1]
     d = diff_words(a, b); mine = {w for w in d if re.search(r'(?<![a-z])' + re.escape(w) + r'(?![a-z])', a.lower())}
     typo = lambda w, other: difflib.get_close_matches(w, other, 1, .8)
     return (same_question(a, b) and same_question(tail(a), tail(b)) and signs(a.lower()) == signs(b.lower())
             and all(typo(w, d - mine) for w in mine) and all(typo(w, mine) for w in d - mine))
+
+
+def stems(case, q):
+    """the question with its case, and alone unless it says too little by itself ("What is the diagnosis?")"""
+    return [f'{case} {q}'.strip()] + [q] * (not case or len(squash(q)) > 40)
 
 
 def with_pairs(q, pairs):
@@ -313,7 +318,7 @@ _UNSEEN = [(re.compile(rx, re.I), why) for rx, why in (
      rf'|\b(?:refer to|based on|see|in|from|on|using|identify) (?:the|this) (?:(?!clinical)\w+ ){{0,3}}{_PIC}\b(?! of\b)'
      rf'|\bbelow is an? {_PIC}\b|\b(?:is|are) shown below\b|\b(?:show\w* \w+|based on) the forest plot\b|\bplot for numbers\b|\b(?:agent|fiber|drug) [A-H]\b.* (?:most|more|than|versus|last|longest|fastest)\b|\b(?:data|information) given\b|\bgiven (?:\w+ )?{_SCAN}\b', 'mentions a picture, but the question has none'),
     (r'\bsamplex\b', 'names a case that is not given'),
-    (rf'^\s*same\b[^:;?]{{3,60}}[:;]|\b(?:the above|above|previous|preceding|the same) {_WHO}\b(?! group)|\b{_WHO} above\b', 'leans on another question'),
+    (rf'^\s*same\b[^:;?]{{3,60}}[:;]|\b(?:the above|above|previous|preceding|the same) {_WHO}\b(?! group)|\b{_WHO} above\b(?! (?:\d|the age))', 'leans on another question'),
     (r'\bmatching[- ]type\b|^\s*match (?:the|each|column)\b|\bcolumn [AB12]\b', 'leftover matching-type item'))]
 _LOST_CASE = re.compile(r'(?:which|what|how|why)\b(?:(?!patient|person|\ban? ).)*\b(?:his|her|him|he|she)\b.*|(?:which|what)(?: \w+){1,3} (?:will|would|should) you (?:give|do|prescribe|request|order)\?'
                         r'|(?:which|what)\b(?:(?!patient|person|\ban? ).)* at this (?:time|point)\?', re.I)

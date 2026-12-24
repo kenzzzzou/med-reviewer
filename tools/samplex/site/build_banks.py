@@ -89,7 +89,7 @@ nans = lambda row: akey(row[2][row[3]])
 def akey(c): return re.sub(r'[^a-z0-9<>=≤≥+↑↓]', '', TF.lock_choices([SPELL.get(str(c).strip(), str(c))])[0][0].lower()) or str(c).strip()      # "1 > 2" is not "1 < 2"
 def asks(it, tag, pairs=()):
     """how this bank words the question: its stem and the version that carries the tag, with and without the stem fixes"""
-    qs = [it['q']] + [v['q'] for v in it['also'] if v['tag'] == tag]
+    qs = TF.stems(it.get('case') or '', it['q']) + [v['q'] for v in it['also'] if v['tag'] == tag]
     return qs + [TF.with_pairs(q, pairs) for q in qs if pairs]
 def says(row, tag):
     """how the site words it: its question and, under "Also asked as", the version that carries the tag"""
@@ -106,11 +106,11 @@ def same_choices(it, e, row):
     return key == nans(row) or (akey(e['ans_text']) == nans(row) if e.get('ans_text') else bool(e.get('ans'))) or key not in site
 def fits(it, tag, e):
     """was the stored fix `e` of this tag written for this question?"""
-    qs = asks(it, tag, e.get('stem')); qs.append(f"{it.get('case') or ''} {it['q']}"); rows = ROWS.get(tag, [])
-    if it.get('_sure'): return True
+    qs = asks(it, tag, e.get('stem')); rows = ROWS.get(tag, [])
+    if tag in it['_sure']: return True
     no = lambda r: clash(it['q'], [v for _, v in it['choices']], dict(it['choices']).get(it['ans'], it['ans']), r)
     if e.get('for') and any(TF.same_wording(f, q) for f in (e['for'], TF.with_pairs(e['for'], e.get('stem')), (e.get('row') or ['', ''])[1]) for q in qs): return not any(map(no, rows))
-    rows = rows or [e['row']] * bool(e.get('row'))
+    rows = rows or [r for r in [e.get('row')] if r]
     if e.get('for'): return bool(rows) and all(same_choices(it, e, r) for r in rows)
     return bool(rows) and all(any(TF.same_wording(x, q) for x in says(r, tag) for q in qs) and not no(r) or same_choices(it, e, r) for r in rows)
 def settle(tag, new): return (f'Same question: put {json.dumps({tag: {"for": new}}, ensure_ascii=False)} in fixes.json. Another question: this tag is used twice — '
@@ -125,7 +125,7 @@ def resolve_fix(it):
     if not keys and not mine: return {}
     first, fx, new = it['src'][0], {}, {}
     for k in reversed(mine): new.update(NEW[k])
-    it['_sure'] = any(TF.same_wording(NEW[k]['for'], q) for k in mine if NEW[k].get('for') for q in asks(it, k) + [f"{it.get('case') or ''} {it['q']}"])      # confirmed by hand
+    it['_sure'] = {k for k in mine if NEW[k].get('for') and any(TF.same_wording(NEW[k]['for'], q) for q in asks(it, k) + [it['q']])}      # confirmed by hand
     bad = [k for k in keys if set(fixes[k]) - set(new) - {*PAIRED.values(), 'for', 'why'} and not fits(it, k, fixes[k])]
     for k in bad:
         e = fixes[k]; was = e.get('for') or (ROWS.get(k) or [e.get('row') or ['', '(no question on the site has this tag)']])[0][1]
@@ -149,7 +149,7 @@ def resolve_fix(it):
     for k in mine: used_new.add(k)
     if set(keys) & STORED and 'ans' not in new: old_letter.add(first)
     fx = lay_over(fx, new); used_fix[first] += 1
-    if fx: fx['for'] = it['q'] if len(TF.squash(it['q'])) > 40 or not it.get('case') else f"{it['case']} {it['q']}"
+    if fx: fx['for'] = TF.stems(it.get('case') or '', it['q'])[-1]
     if first not in bad: fixes[first] = fx
     it['_fix'] = set(keys)
     return fx
@@ -444,9 +444,9 @@ def nset(row): return sorted(akey(c) for c in row[2])
 def same_row(it, r, old):
     """is the site's row `old` the question of this item, built as `r`? A shared tag alone does not show it"""
     tags = set(it['src']) & set(old_tags(old))
-    if it.get('_sure') or it.get('_fix', set()) & tags: return True
+    if (it.get('_sure', set()) | it.get('_fix', set())) & tags: return True
     if any(TF.same_wording(x, q) for t in tags for x in says(old, t) for q in asks(it, t) + [r[1]]) and not clash(r[1], r[2], r[2][r[3]], old): return True
-    return len(r[2]) > 2 and not HS.is_rule(r) and nset(r) == nset(old) and nans(r) == nans(old)
+    return len(r[2]) > 2 and not HS.is_rule(r) and nset(r) == nset(old) and nans(r) == nans(old) or same_choices(it, fixes.get(it['src'][0], {}), old)
 def other_star(row):
     """the choice the ★ line names when it is not the keyed one"""
     m = re.search(r'<p class="rx-star">\s*★?\s*<b>(.*?)</b>', HS.split(row[4])[0], re.S); ch = [n_(c) for c in row[2]]
@@ -525,8 +525,9 @@ for t in plan['topics']:
                     if given & RATIONALE: keep[4] = r[4]
                     if given & QUESTION:                     # a fix given now is meant for the site, also when the answer stays
                         x = {**(orow[6] if len(orow) > 6 else {}), **(r[6] if len(r) > 6 else {})}
-                        keep = r[:4] + [keep[4]] + ([r[5] if len(r) > 5 else orow[5] if len(orow) > 5 else '', x] if x else orow[5:6])
-                        if r[1] != orow[1].rstrip('\u200b') and not x.get('k'): rep['reworded by a fix (progress resets)'] += 1; detail['replaced'].append(r[1][:90])
+                        ask, pick = (r if given & s else orow for s in (QUESTION - {'choices'}, {'choices', 'row'}))      # only what the fix names
+                        keep = [r[0], ask[1], *pick[2:4], keep[4]] + ([r[5] if len(r) > 5 else orow[5] if len(orow) > 5 else '', x] if x else orow[5:6])
+                        if ask[1].rstrip('\u200b') != orow[1].rstrip('\u200b') and not x.get('k'): rep['reworded by a fix (progress resets)'] += 1; detail['replaced'].append(r[1][:90])
                     if okind != kind:
                         rep['moved to Exam 1' if kind == 'hy' else 'moved to Exam 2'] += 1
                         detail['moved'].append(orow[1][:90])
