@@ -388,6 +388,8 @@
   .btn-flag.on{background:var(--amber-l);color:var(--amber);border-color:var(--flag-b)}
   .btn-flag.guess-tg:hover{border-color:var(--violet);color:var(--violet)}
   .btn-flag.guess-tg.on{background:var(--violet-l);color:var(--violet);border-color:var(--violet-b)}   /* 🎲 Guessed: violet, so it never reads as the amber flag */
+  .guess-in{position:relative;font-family:inherit;line-height:inherit;margin:0;cursor:pointer;background:none;color:var(--muted);border-color:var(--border)}   /* same size as the chip beside it, so saved drawings below don't move */
+  .guess-in::after{content:"";position:absolute;inset:-10px -4px}
   .chip.guessc{background:var(--violet-l);color:var(--violet);border-color:var(--violet-b)}
 
   /* modals */
@@ -3177,7 +3179,7 @@ function renderWeakBuild(pre){
   <div class="crumbs"><a href="${back.h}">← ${esc(String(back.t).replace(/^(\d+(?:\.\d+)?[a-z]?) · /,"$1 "))}</a> <span>›</span> <b>🔥 Drill weak spots</b>${themeBtnHTML("","margin-left:auto")}</div>
   <div class="card">
     <h2 style="font-size:20px">🔥 Drill weak spots</h2>
-    <p class="muted" style="font-size:13.5px;margin-top:4px">Pick which subjects, folders or topics to drill. Weak spots are questions you missed or marked 🎲 Guessed; each one leaves after you get it right twice in a row. Most-missed come first.</p>
+    <p class="muted" style="font-size:13.5px;margin-top:4px">Pick which subjects, folders or topics to drill. Weak spots are questions you missed or marked 🎲 Guessed; each one leaves after you get it right on two different days with no miss in between. Most-missed come first.</p>
     <div class="settings-row" style="border:0;margin:12px 0 0;padding:0">
       <span class="slab" style="min-width:68px">Questions</span>
       <div class="seg" id="wkSize">${[[10,"10"],[25,"25"],[50,"50"],[0,"All"]].map(([n,l])=>`<button class="seg-b ${WK.n===n?"on":""}" data-wkn="${n}">${l}</button>`).join("")}</div>
@@ -4484,7 +4486,7 @@ function renderProgress(){
     <button class="btn" id="pgWeak" ${weak.length?"":"disabled"}>🔥 Drill my weak spots</button>
     <button class="btn ghost" id="pgAnki" ${weak.length?"":"disabled"}>🧠 Export weak spots to Anki</button>
   </div>
-  <p class="muted" style="font-size:12.5px;margin-top:8px">A question joins your weak spots when you answer it wrong, and leaves after you get it right twice in a row. History and accuracy start counting from now.</p>
+  <p class="muted" style="font-size:12.5px;margin-top:8px">A question joins your weak spots when you answer it wrong, and leaves after you get it right on two different days with no miss in between. History and accuracy start counting from now.</p>
   ${secs||`<div class="emptybox"><div class="big">📭</div><b>Nothing here yet</b><p style="font-size:13.5px;margin-top:4px">Finish an exam and your history shows up here.</p></div>`}`;
   document.getElementById("pgWeak").onclick=()=>{location.hash="#/weak";};
   document.getElementById("pgAnki").onclick=()=>exportAnki(weak.map(w=>({q:mkItem(w.src,w.ref,null),ex:EXAMS[w.ref[0]]})).filter(x=>x.ex),"anki-weak-spots");
@@ -5177,15 +5179,16 @@ function exHTML(q){ /* explanation, with the "Also asked as" versions folded awa
 }
 document.addEventListener("toggle",()=>rxTblAll(),true);   /* tables inside a fold are measured when it opens */
 function explainHTML(q){ /* 💡 rationalization box (tutor review) */
-  const ok=E.answers[E.cur]===q.a;
+  const ok=E.answers[E.cur]===q.a,gs=!!(E.guess&&E.guess[E.cur]);
+  const right=`<span class="chip lot">✓ Correct!</span> <button class="chip guess-in ${gs?"guessc":""}" id="btnGuessIn" aria-pressed="${gs}" title="Your score stays the same, but this question comes back sooner.">🎲 I guessed${gs?" ✓":""}</button>`;
   if(q.kind==="id")return `<div class="explain" id="explainBox">
-    <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect</span>`}${idClue(E.cur)?` <span class="chip skipc">💡 clue used</span>`:""}</div>
+    <div style="margin-bottom:6px">${ok?right:`<span class="chip wrongc">✗ Incorrect</span>`}${idClue(E.cur)?` <span class="chip skipc">💡 clue used</span>`:""}</div>
     ${idAnswerLine(q,E.cur)}<div class="idkey">Answer: <b>${esc(q.o[q.a])}</b></div>
     <div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>${idPicsAfter(q)}
     ${askBoxHTML(q,E.answers[E.cur],idTyped(E.cur))}
   </div>`;
   return `<div class="explain" id="explainBox">
-    <div style="margin-bottom:6px">${ok?`<span class="chip lot">✓ Correct!</span>`:`<span class="chip wrongc">✗ Incorrect — correct answer: ${letter(q.a)}</span>`}</div>
+    <div style="margin-bottom:6px">${ok?right:`<span class="chip wrongc">✗ Incorrect — correct answer: ${letter(q.a)}</span>`}</div>
     ${imgHTML(q)}
     <div class="ex-h">💡 Rationalization</div><div class="ex-body">${exHTML(q)}</div>
     ${askBoxHTML(q,E.answers[E.cur],null)}
@@ -5268,6 +5271,7 @@ function renderExam(){
   document.getElementById("btnFlag").onclick=toggleFlag;
   const an=document.getElementById("askNav");if(an)an.onclick=()=>openAsk(ASKP.main,true);
   document.getElementById("btnGuess").onclick=toggleGuess;
+  const gi=document.getElementById("btnGuessIn");if(gi)gi.onclick=toggleGuess;
   document.getElementById("btnReport").onclick=()=>reportQuestion(E.cur);
   const bp=document.getElementById("btnPrev");if(bp)bp.onclick=()=>{E.cur--;saveAtt();renderExam();window.scrollTo({top:0});};
   const bn=document.getElementById("btnNext");if(bn)bn.onclick=()=>{E.cur++;saveAtt();renderExam();window.scrollTo({top:0});};
@@ -5600,10 +5604,10 @@ function srsSchedule(c0,g,now,preview){ /* g: 1 Again · 2 Hard · 3 Good · 4 E
   c.e=Math.round(c.e*100)/100;
   return c;
 }
-function fitExam(ref,c0,c,now){   /* a card in an exam plan, when rated, comes back before the exam: spread over the last part of the days left (cards rated before the plan was made move at their next review) */
+function fitExam(ref,c0,c,now){   /* a card in an exam plan, when rated, comes back before the exam: spread over the last part of the days left, except in the last 3 days, so the reviews don't all land on the day before (cards rated before the plan was made move at their next review) */
   if(!c||c.s!==2)return c;
   const p=livePlans(now).find(x=>x.ex.includes(ref[0]));if(!p)return c;
-  const last=planDays(p,now)-1;if(last<1||c.d<=srsDayAt(now,last))return c;
+  const last=planDays(p,now)-1;if(last<3||c.d<=srsDayAt(now,last))return c;
   const lo=Math.max(1,Math.ceil(last*0.6)),n=lo+parseInt(qHash(cardKeyOf(ref)),36)%(last-lo+1);
   return {...c,d:srsDayAt(now,n),i:Math.max((c0&&c0.i)||0,n)};   /* the interval doesn't grow on an early review */
 }
@@ -5619,8 +5623,8 @@ function srsFromExam(items,answers,guess){ /* a finished exam also counts as a r
     const id=q._r[0];if(!EXAMS[id]||isScratch(id))return;
     const all=byEx[id]||(byEx[id]=getSrs(id)),c=srsFind(all,q._r)[1],ok=a===q.a;
     if(!ok)srsSet(all,q._r,srsSchedule(c,1,now));                                     /* missed → relearn it soon */
-    else if(guess&&guess[i]){                                                         /* 🎲 right but guessed → Hard, and never later than it was already due */
-      const h=fitExam(q._r,c,srsSchedule(c,2,now),now);if(c&&c.s&&c.d>now&&c.d<h.d)h.d=c.d;srsSet(all,q._r,h);}
+    else if(guess&&guess[i]){                                                         /* 🎲 right but guessed → Hard (a review card: half its old interval), and never later than it was already due */
+      let h=srsSchedule(c,2,now);if(c&&c.s===2){h.i=Math.max(1,Math.round((c.i||1)/2));h.d=srsDayAt(now,h.i);h=fitExam(q._r,null,h,now);}if(c&&c.s&&c.d>now&&c.d<h.d)h.d=c.d;srsSet(all,q._r,h);}
     else if(!c||!c.s)srsSet(all,q._r,srsSchedule(srsSchedule(c,3,now),3,now));     /* first time, right → review tomorrow */
     else if((c.s===2&&c.d<end)||(c.s!==2&&c.d<=now))srsSet(all,q._r,fitExam(q._r,c,srsSchedule(c,3,now),now));   /* right and due → Good */
   });
@@ -5805,7 +5809,7 @@ function renderCustomBuild(pre){
 /* ---------- exam plan: a date + the exams it covers → how many new cards to do each day ----------
    Exam 1 (repeated) and lecture exams are the must-do part; Exam 2 (asked once) starts only when those are done,
    or when you tap "keep going". Deck name: "p-<plan id>". Saved as {id:{id,n,d:"YYYY-MM-DD",ex:[exam ids],u, nd,nn,g,more}}:
-   nd = the study day the counters belong to · nn = new cards done · g = that day's goal · more = extra asked for. */
+   r = days before the exam kept free of new cards · nd = the study day the counters belong to · nn = new cards done · g = that day's goal · more = extra asked for. */
 const PLANK="medrev-plan",CHECKK="medrev-checked";
 const lsMap=k=>{const v=lsGet(k,{});return(v&&typeof v==="object"&&!Array.isArray(v))?v:{}};
 const isPlan=deck=>/^p-/.test(String(deck||""));
@@ -5816,10 +5820,12 @@ const planWhen=n=>n>1?`Exam in ${n} days`:n===1?"Exam tomorrow":n===0?"Exam toda
 const livePlans=now=>Object.values(lsMap(PLANK)).filter(p=>p&&!p.del&&Array.isArray(p.ex)&&planDays(p,now)>=0).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 const examRank=id=>/-hy$/.test(id)?0:/-once$/.test(id)?2:1;   /* Exam 1 · lecture exams · Exam 2 */
 const askedN=q=>{if(q._n===undefined){const m=/Asked in (\d+) sets?/.exec(q.e||"");q._n=m?+m[1]:0;}return q._n;};
+const planReserve=(p,days)=>p.r!==undefined?p.r:Math.max(0,Math.min(3,Math.floor(days/7)));   /* last days kept free of new cards; saved as p.r, so it doesn't shrink as the exam gets closer */
 function planToday(p,nw,now){   /* → {goal,done,more,left} for new cards */
   const same=p.nd===srsDayStart(now),done=same?(p.nn||0):0,more=same?(p.more||0):0;
-  const must=nw.filter(x=>examRank(x.ref[0])<2).length,days=planDays(p,now);
-  const goal=same&&p.g!==undefined?p.g:days<1?0:Math.ceil(((must||nw.length)+done)/days);
+  const core=(p.ex||[]).some(id=>examRank(id)<2),must=core?nw.filter(x=>examRank(x.ref[0])<2).length:nw.length;   /* a plan with only Exam 2: that is the must-do part */
+  const days=planDays(p,now),r=planReserve(p,days),spread=(n,d)=>Math.ceil((n+done)/d);
+  const goal=same&&p.g!==undefined?p.g:days<1?0:must?spread(must,days>r?days-r:days):days>r?spread(nw.length,days):0;
   return {goal,done,more,left:Math.max(0,goal+more-done)};
 }
 const newLeft=(deck,nw,now)=>{const p=isPlan(deck)?getPlan(deck):null;return p?planToday(p,nw,now).left:srsNewLeft(now);};
@@ -5833,11 +5839,11 @@ function firstNew(nw,deck,now){   /* the next new card: upcoming exam first, the
 }
 function planCount(deck,now){
   const p=getPlan(deck);if(!p)return;
-  const t=planToday(p,deckScan(deck,now).nw,now);savePlan({...p,nd:srsDayStart(now),nn:t.done+1,g:t.goal,more:t.more});
+  const t=planToday(p,deckScan(deck,now).nw,now);savePlan({...p,r:planReserve(p,planDays(p,now)),nd:srsDayStart(now),nn:t.done+1,g:t.goal,more:t.more});
 }
 function planMore(deck,now){
   const p=getPlan(deck);if(!p)return;
-  const t=planToday(p,deckScan(deck,now).nw,now);savePlan({...p,nd:srsDayStart(now),nn:t.done,g:t.goal,more:Math.max(0,t.done-t.goal)+10});
+  const t=planToday(p,deckScan(deck,now).nw,now);savePlan({...p,r:planReserve(p,planDays(p,now)),nd:srsDayStart(now),nn:t.done,g:t.goal,more:Math.max(0,t.done-t.goal)+10});
 }
 function planStats(p,now){
   const sc=deckScan("p-"+p.id,now),n=[0,0,0];sc.nw.forEach(x=>n[examRank(x.ref[0])]++);
@@ -5865,7 +5871,7 @@ function renderPlans(){
       <div class="pl-b"><a class="btn" href="#/anki/p-${p.id}">${c.n+due?"Study today's set":"Open deck"}</a><a class="btn ghost" href="#/plan/${p.id}">Edit</a><button class="btn ghost" data-pldel="${p.id}">Delete</button></div></div>`;};
   app.innerHTML=`<div class="crumbs"><a href="#/">🏠 All Subjects</a> <span>›</span> <b>🗓️ Exam plan</b>${themeBtnHTML("","margin-left:auto")}</div>
     <div class="card"><h2 style="font-size:20px">🗓️ Exam plan</h2>
-      <p class="muted" style="font-size:14px;margin-top:4px">Set your exam date and topics. The site spreads the questions over the days you have left: Exam 1 first, most repeated on top, then Exam 2 if time allows.</p>
+      <p class="muted" style="font-size:14px;margin-top:4px">Set your exam date and topics. The site spreads the questions over the days you have left: Exam 1 first, most repeated on top, then Exam 2 if time allows. New questions finish a few days early, so the last days are for review.</p>
       <div class="pl-b"><a class="btn${live.length?" ghost":""}" href="#/plan/new">+ Add an exam</a></div></div>
     ${live.map(card).join("")}
     ${past.length?`<div class="card" style="margin-top:14px"><h3 style="font-size:16px">Finished</h3>${past.map(p=>`<div class="hid-row"><div class="hid-main"><b>${esc(p.n)}</b> <span class="muted">${fmt(p.d)}</span></div><a class="btn ghost abtn" href="#/plan/${p.id}">New date</a><button class="btn ghost abtn" data-pldel="${p.id}">Delete</button></div>`).join("")}</div>`:""}`;
@@ -5888,7 +5894,7 @@ function renderPlanEdit(id){
   const sum=()=>{let all=0;const left=[],now=Date.now();
     sel.forEach(k=>{if(!cnt[k])return;all+=cnt[k];left.push(...(nw[k]||(nw[k]=deckScan("e-"+k,now).nw)));});
     const b=left.filter(x=>examRank(x.ref[0])===2).length,a=left.length-b,lec=left.some(x=>examRank(x.ref[0])===1);
-    const days=D.value?planDays({d:D.value},now):0,goal=planToday({...(p||{}),d:D.value,g:undefined},left,now).goal;   /* same sum as the plan page */
+    const days=D.value?planDays({d:D.value},now):0,goal=planToday({...(p||{}),d:D.value,ex:[...sel],g:undefined,r:undefined},left,now).goal;   /* same sum as the plan page */
     document.getElementById("plS").innerHTML=!sel.size?`<span class="muted">Tick the topics in this exam</span>`:`<b>${nf(all)} questions</b>${left.length<all?` <span class="muted">· ${left.length?nf(left.length)+" not started":"all started ✓"}</span>`:""}${days>0&&left.length?` <span class="muted">· about ${nf(goal)} new a day${a&&b?` for Exam 1${lec?" and lecture exams":""}; Exam 2 (${nf(b)}) after`:""}</span>`:""}`;};
   wirePickTree(app.querySelector(".cs-tree"),tree,{sel,open,note:k=>`${cnt[k]} Q`,onChange:sum});
   D.oninput=sum;sum();
@@ -5898,7 +5904,7 @@ function renderPlanEdit(id){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(D.value)||planDays({d:D.value},Date.now())<0){showToast("Pick the exam date (today or later).");D.focus();return;}
     if(!sel.size){showToast("Tick at least one topic.");return;}
     const same=p&&p.nd===srsDayStart(Date.now());   /* today's count stays; the goal is worked out again */
-    if(savePlan({id:p?p.id:Date.now().toString(36),n:name,d:D.value,ex:[...sel],...(same?{nd:p.nd,nn:p.nn||0}:{})})){showToast("Plan saved.");location.hash="#/plan";}
+    if(savePlan({id:p?p.id:Date.now().toString(36),n:name,d:D.value,ex:[...sel],r:planReserve({},planDays({d:D.value},Date.now())),...(same?{nd:p.nd,nn:p.nn||0}:{})})){showToast("Plan saved.");location.hash="#/plan";}
   };
   syncThemeBtns();
 }
@@ -6192,7 +6198,10 @@ function noteAnswer(weak,stats,q,ok,guessed){ /* shared by exams and Anki mode: 
   st[1]++;if(ok)st[0]++;
   if(q.t==="LOTS"){st[3]++;if(ok)st[2]++;}else{st[5]++;if(ok)st[4]++;}
   if(!ok||guessed){if(!weak[k]){weak[k]={r:q._r,m:0,s:0};added++;}weak[k].m++;weak[k].s=0;weak[k].t=weak[k].u=Date.now();}   /* 🎲 a lucky guess is still a weak spot (accuracy above still counts it right) */
-  else if(weak[k]){weak[k].s++;weak[k].u=Date.now();if(weak[k].s>=2){delete weak[k];cleared++;}}   /* mastered = 2 correct in a row */
+  else if(weak[k]){   /* mastered = correct on 2 different study days in a row; a repeat on the same day doesn't count */
+    const w=weak[k],now=Date.now(),day=srsDayStart(now);
+    if(!w.s||srsDayStart(w.d||w.u||0)!==day){w.s++;w.d=day;w.u=now;if(w.s>=2){delete weak[k];cleared++;}}
+  }
   return {added,cleared};
 }
 function ankiRate(g){
