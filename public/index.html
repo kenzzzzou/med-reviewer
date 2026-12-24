@@ -58,11 +58,7 @@
   .pals i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.pals [aria-pressed=true]{border-color:var(--blue-d);box-shadow:inset 0 0 0 1px var(--blue-d)}.pals [aria-pressed=true]::after{content:"✓"}
   .sem-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}.sem-row .sect-h{margin:0;font-size:17px}
   .sem-row .seg-b{padding:10px 18px;font-size:14px}body.searching .sem-row,body.searching .sem-empty,body:not(.searching) .sem-other,.sem-other:not(:has(.scard)){display:none}
-  .sbar{height:5px;border-radius:99px;background:var(--grey-d);overflow:hidden;flex:0 0 100%;margin-top:8px}.sbar i{display:block;height:100%;background:var(--green)}
-  .scard-home .scount b{display:inline;font-size:inherit;color:var(--green);font-weight:600}
   .veil{width:100%;min-height:54px}
-  @media(max-width:600px){.sbar{grid-column:1/-1}.hero-links{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.hero-links .btn{padding:11px 4px;min-width:0;font-size:13px;white-space:nowrap}.hero-links .btn:last-child:nth-child(odd){grid-column:1/-1}.sc-x{display:none}}
-  @media(max-width:360px){.hero-links .btn{white-space:normal}.scard-home .sstats .ss:nth-child(2){display:none}}
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
   body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -90,72 +86,23 @@
 
   /* hero + home */
   .sitehero{background:linear-gradient(135deg,var(--h1),var(--h2) 55%,var(--h3));color:#fff;border-radius:20px;padding:26px 26px 24px;box-shadow:var(--shadow)}
-  .hero-links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
   .btn.hero-cta{background:#fff;color:var(--blue-d);box-shadow:0 4px 14px rgba(0,0,0,.16);font-weight:700;padding:10px 18px;border-radius:12px;transition:.15s ease}
   .btn.hero-cta:hover{background:#f1f5fb;color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.22)}
-  [data-theme="dark"] .btn.hero-cta{background:rgba(255,255,255,.95);color:#0b4ea6}
+  [data-theme="dark"] .btn.hero-cta{background:rgba(255,255,255,.95);color:var(--h1)}
   .sitehero h1{font-size:28px}
   .sitehero p{opacity:.92;font-size:14.5px;margin-top:4px}
-  .hstats{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
-  .today{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
-  .tday{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 14px;min-width:0}
-  .tday .tl{font-size:12.5px;opacity:.85}
-  .tday .tt{font-size:18px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .tday .ts{font-size:13px;opacity:.9}
-  .tday .tbtns{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:12px}
-  .tday .btn.hero-cta,.tday .btn.hero-sub{padding:8px 14px;font-size:14px}
-  .tday .tlink{color:#fff;opacity:.9;font-size:13px;font-weight:600}
-  .tday .tlink-b{background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-decoration:underline}
-  .tday .tlink-b.armed{opacity:1;text-decoration:none;background:rgba(255,255,255,.2);border-radius:6px;padding:2px 6px}
-  .btn.hero-sub{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:8px 14px;border-radius:10px;font-size:13.5px}
-  .tday .btn.hero-sub{background:rgba(255,255,255,.02)}
-  .btn.hero-sub:hover,.tday .btn.hero-sub:hover{background:rgba(255,255,255,.24);color:#fff}
-  .sstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
-  .sstats .ss{padding:7px 10px;min-width:0}
-  .sstats .ss+.ss{border-left:1px solid var(--border)}
-  .sstats .ss b{display:block;font-size:16px;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sstats .ss span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap}
-  .sstats .ss-due b{color:var(--blue)}[data-theme="dark"] .sstats .ss-due b{color:var(--blue-d)}
-  .scount{font-size:12.5px;color:var(--muted);margin-top:8px}
   /* ---- home polish: one spacing scale (24 between blocks · 12 heading→content), fewer lines, fewer bolds ---- */
   .search-area{margin-top:24px}
   .search-sec > h3.sect-h{margin:28px 0 12px;font-size:15px;font-weight:650;letter-spacing:-.005em}
   .search-area .search-input{padding-left:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px 50%}
-  .scard-home .sname b{font-weight:650}
-  .scard-home .sstats{border:0;border-radius:0;margin-top:16px;overflow:visible}
-  .scard-home .sstats .ss{padding:0 12px}.scard-home .sstats .ss:first-child{padding-left:0}
-  .scard-home .sstats .ss+.ss{border-left:1px solid var(--border)}
-  .scard-home .sstats .ss b{font-weight:650;font-size:17px}
-  .scard-home .sstats .ss:last-child b{font-weight:500}
-  .scard-home .sstats .ss b.nil{color:var(--muted);font-weight:500}   /* nothing here yet: recede */
-  .scard-home .sstats .ss span{margin-top:1px}
-  .scard-home .scount{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
   .soon-sec{margin-top:24px}
   .soon-line{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 0}
   .soon-line span{margin-right:6px}
   .soon-link{color:var(--ink);font-weight:500;text-decoration:none}.soon-link:hover{color:var(--blue)}
   .soon-link+.soon-link::before{content:"·";color:var(--muted);margin:0 8px;display:inline-block}
   .soon-link[hidden]{display:none}
-  .scard.scard-home{flex-wrap:wrap;align-items:center;row-gap:0}
-  .scard-home .sname{flex:1;min-width:0}
-  @media(max-width:600px){   /* phones: one compact row per subject (icon · name + size · due / avg / studied) */
-    .sgrid:has(.scard-home){gap:10px}
-    .scard.scard-home{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ic nm st" "ic ct st";column-gap:12px;row-gap:1px;padding:12px 14px;align-items:center}
-    .scard-home .sicon{grid-area:ic;width:40px;height:40px;flex-basis:40px;font-size:20px;border-radius:11px}
-    .scard-home .sname{grid-area:nm;align-self:end;font-size:15px}
-    .scard-home .scount{grid-area:ct;align-self:start;margin:0;padding:0;border:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .scard-home .sstats{grid-area:st;display:flex;margin:0}
-    .scard-home .sstats .ss{padding:0 6px;text-align:center}.scard-home .sstats .ss:first-child{padding-left:0}.scard-home .sstats .ss:last-child{padding-right:0}
-    .scard-home .sstats .ss b{font-size:14.5px}.scard-home .sstats .ss span{font-size:10.5px}
-    .scard-home .skipc{grid-area:st}
-  }
-  .scard-home .sstats,.scard-home .scount{flex:0 0 100%}
-  .scard-home .sstats{margin-top:14px}
   .pstats-sub{margin-top:12px}
   .pstats-sub .pstat b{font-size:20px}
-  .hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 16px;text-align:center;min-width:86px}
-  .hstat b{display:block;font-size:20px}
-  .hstat span{font-size:11.5px;opacity:.9}
   .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px;margin-top:14px}
   .scard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:.18s;display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit}
   @media (hover:hover){.scard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(16,24,40,.13);border-color:var(--blue)}}
@@ -164,33 +111,6 @@
   .scard .sd{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
   .smeta{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
   .resumebox{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin:18px 0 14px}
-  .resumeitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
-  .resumeitem:last-child{border-bottom:0}
-  .resume-sec{margin-top:18px}
-  .resume-sec .resumebox{margin:0 0 18px;padding:4px 18px}
-  .cont-more{display:block;width:100%;background:none;border:0;border-top:1px solid var(--border);padding:10px 0;color:var(--blue);font-weight:600;font-size:13.5px;cursor:pointer}
-  .home-side{display:none}
-  .side-item{padding:10px 0;border-bottom:1px solid var(--border)}
-  .side-item:last-child{border-bottom:0}
-  .side-title{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;display:block;line-height:1.35}
-  .side-title:hover{color:var(--blue)}
-  .side-meta{font-size:12px;color:var(--muted);margin-top:2px}
-  .side-btns{display:flex;gap:6px;margin-top:8px}
-  .side-btns .btn{padding:6px 10px;font-size:12.5px;min-width:0}
-  /* wide screens: the page stays centered at its normal width; Continue sits in the empty space on the right */
-  @media(min-width:1320px){
-    .wrap.wide{max-width:none}
-    .home-grid.has-side{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,908px) minmax(230px,1fr);align-items:start}
-    .home-grid.has-side .home-main{grid-column:2;grid-row:1}
-    .home-grid.has-side .home-side{grid-column:3;grid-row:1;display:block;margin-left:18px;width:min(300px,calc(100% - 18px));position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain}
-    .home-grid.has-side .home-side .resume-sec{margin-top:0}
-    .home-grid.has-side .home-side .resumebox{margin:0;padding:4px 14px}
-    .home-grid.has-side .cont-compact{display:none}
-  }
-  .resume-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
-  .resume-btns{display:flex;gap:8px;align-items:center}
-  .resume-x{color:var(--muted);border-color:var(--border)}
-  .btn.ghost.resume-x.armed,.btn-flag[data-clear-all].armed{color:var(--red);border-color:var(--red-b);background:var(--red-l)}
 
   /* subject page */
   .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:4px 0 14px;font-size:13.5px;color:var(--muted)}
@@ -454,8 +374,6 @@
   .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
   .theme-btn{background:var(--card);border:1.5px solid var(--border);color:var(--muted);border-radius:999px;width:38px;height:38px;font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.15s;font-family:inherit;flex:0 0 auto}
   .theme-btn:hover{border-color:var(--blue);color:var(--blue)}
-  .theme-btn.hero-theme{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
-  .theme-btn.hero-theme:hover{background:rgba(255,255,255,.28);border-color:#fff;color:#fff}
   .search-area{margin-top:16px}
   .search-input{width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);color:var(--ink);font-size:16px;box-shadow:var(--shadow);font-family:inherit;transition:.15s}
   .search-input::placeholder{color:var(--muted);opacity:.85}
@@ -854,7 +772,6 @@
   .qs-body{margin-top:10px;font-size:14px}
   .qs-opt{padding:5px 0}.qs-opt.ok{color:var(--green);font-weight:700}
   .muted{color:var(--muted)}
-  .soon-list{display:flex;flex-wrap:wrap;gap:8px}
   .hero-ic{width:1em;height:1em;vertical-align:-.12em;margin-right:.35em;flex:0 0 auto}
   .crumbs .crumb-side{font-size:13px;font-weight:600;margin-right:8px;white-space:nowrap}
   .sync-nag{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:8px 14px;border-radius:10px;background:var(--amber-l);border:1px solid var(--amber-b);font-size:13.5px}
@@ -877,10 +794,7 @@
   .snap-row:last-child{border-bottom:0}
   .snap-row span:first-child{flex:1}
   .snap-row .btn{padding:5px 10px;font-size:12.5px;min-width:0}
-  .sync-chip [data-state="stale"],.sync-chip [data-state="error"]{color:#fff;font-weight:700}
-  .sync-chip:has([data-state="stale"]),.sync-chip:has([data-state="error"]){background:#d2322d;border-color:#fff}
   .sync-state[data-state="stale"]{color:var(--red);font-weight:600}
-  .ss b.sc-hi{color:var(--green)}.ss b.sc-mid{color:#d97706}[data-theme="dark"] .ss b.sc-mid{color:var(--amber)}.ss b.sc-lo{color:var(--red)}
   .gear-btn{text-decoration:none;font-size:17px}
   .hero-tr .theme-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);box-shadow:none}
   .hero-tr .theme-btn:hover{background:rgba(255,255,255,.24)}
@@ -894,13 +808,8 @@
     .hero-top h1{min-width:0;flex:1 1 auto}.hero-tr{gap:6px;flex:0 0 auto}.hero-tr .theme-btn{width:34px;height:34px;font-size:15px}
     .sync-mini{flex:0 0 auto}.sync-mini:has([data-state="stale"]),.sync-mini:has([data-state="error"]){padding:3px 8px}
     .sync-mini:has([data-state="error"])::after,.sync-mini:has([data-state="stale"])::after{content:"!";font-weight:800}}
-  .sync-chip{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:12.5px;color:#fff;opacity:.9;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px}
-  .sync-chip [data-state="error"]{font-weight:700}
   .sync-state[data-state="error"]{color:var(--red);font-weight:600}
   .sync-state[data-state="ok"]{color:var(--green);font-weight:600}
-  .soon-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 11px;border:1px dashed var(--border);border-radius:999px;background:var(--card);color:var(--muted);font-size:13.5px;font-weight:600;text-decoration:none;opacity:.85}
-  .soon-chip:hover{opacity:1;color:var(--ink)}
-  .soon-ic{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 10px}
 
   @media(max-width:600px){
     .qtext{font-size:17px}
@@ -908,17 +817,6 @@
     .brow .blabel{grid-column:1/-1}
     .sitehero h1{font-size:22px}
     .sitehero{padding:22px 18px}
-    .today{gap:8px;margin-top:14px}
-    .tday{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:10px 12px}
-    .tday .tl,.tday .tt,.tday .ts{grid-column:1}
-    .tday .tt{font-size:15.5px;-webkit-line-clamp:1}
-    .tday .ts{font-size:12px}
-    .tday .tbtns{grid-column:2;grid-row:1/4;flex-direction:column;align-items:flex-end;gap:4px;margin:0;padding:0}
-    .tday .btn.hero-cta,.tday .btn.hero-sub{padding:7px 12px;font-size:13px}
-    .tday .tlink{font-size:12px}
-    .hero-links{margin-top:12px}
-    .hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .hstat{min-width:0}
     .subjhead{flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px}   /* phones: icon beside the name, buttons below */
     .subjhead .sicon{width:46px;height:46px;font-size:24px;border-radius:14px;align-self:flex-start}
     .sh-main{flex:1;min-width:0}.sh-acts{width:100%;align-self:stretch}
@@ -927,8 +825,6 @@
     .qnav .btn .mini{display:none}
     .qnav .btn{min-width:0;padding:12px 8px;font-size:14px}
     .kbd{display:none}
-    .resumeitem{padding:8px 0;gap:6px}
-    .resume-btns .btn{padding:7px 12px;font-size:13px;min-width:0}
   }
   /* ---------- pen drawing (INK): ink layer, layout lock, toolbar ---------- */
   :root{--ik-k:#1d2733;--ik-r:#d92d20;--ik-b:#1266d4;--ik-g:#15803d;--ik-y:#ffd43b}
@@ -1043,7 +939,7 @@
   .qs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .qs-head .sect-h{margin-bottom:0}
   .qs-quiz{padding:8px 14px;font-size:13.5px;margin:10px 0}
-  @media(max-width:600px){body.searching .sitehero>p,body.searching .sitehero .tday,body.searching .sitehero .hero-links{display:none}}
+  @media(max-width:600px){body.searching .sitehero>p{display:none}}
   /* accessibility: screen-reader-only text; brighter links on dark backgrounds */
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .set-link{color:var(--blue);font-weight:600;text-decoration:none}.set-link:hover{text-decoration:underline}
@@ -1059,6 +955,46 @@
   /* ----- end navigation ----- */
 
   /* ===== redesign: home ===== */
+  .hero-top{align-items:center}
+  .hero-tr .theme-btn{width:44px;height:44px;background:none;border-color:transparent;color:#fff}
+  .hero-tr{gap:0;margin-right:-8px}.sync-mini{min-width:44px;min-height:44px;margin-right:6px}
+  .task{margin:14px 0}.sitehero .task p{margin:0;font-size:14px;line-height:20px;opacity:1}
+  .task h2{font-size:22px;line-height:28px;margin:2px 0;overflow-wrap:anywhere}
+  .task-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.24);overflow:hidden;margin:10px 0}.task-bar i{display:block;height:100%;background:#fff;border-radius:6px}
+  .go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .go .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 6px;border-radius:12px;font-size:14.5px;white-space:nowrap}
+  .go .hero-cta{grid-column:1/-1;font-size:15px}
+  .go .hero-alt{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600}
+  @media(hover:hover){.go .hero-alt:hover{background:rgba(255,255,255,.24)}}
+  .task-x{grid-column:1/-1;min-height:44px;background:none;border:0;border-radius:12px;color:#fff;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:underline}
+  .task-x.armed{background:rgba(255,255,255,.2);text-decoration:none}
+  .home-h{font-size:17px;line-height:24px;margin:24px 0 8px}
+  .hlist{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .hlist>*+*{border-top:1px solid var(--border)}
+  .hrow{display:flex;align-items:center}
+  .hrow>a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;color:inherit;text-decoration:none}
+  .hrow>a>span{flex:1;min-width:0}.hrow b{display:block;font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+  .hrow small{display:block;font-size:13px;line-height:18px;color:var(--muted)}.hrow .ic{color:var(--muted)}
+  .hrow button,.hlist-foot button{min-height:44px;padding:0 14px;background:none;border:0;color:var(--muted);font-family:inherit;font-weight:600;font-size:13.5px;line-height:1.25;cursor:pointer}
+  .hrow button{flex:0 0 auto;max-width:104px}
+  .hlist-foot{display:flex;justify-content:space-between}.hlist-foot [data-cont-more]{color:var(--blue-d)}
+  .hlist button.armed{color:var(--red)}
+  @media(hover:hover){.hrow>a:hover,.hlist button:hover{background:var(--grey)}}
+  .hlist :is(a,button):focus-visible{outline-offset:-3px}
+  .search-area .sgrid.subs{gap:8px;margin-top:0}
+  .scard.sub{box-shadow:none;border-radius:14px;padding:10px 14px;gap:0 12px;align-items:center;flex-wrap:wrap;min-height:64px}
+  .sub .sicon{width:40px;height:40px;flex-basis:40px;border-radius:11px;font-size:20px}
+  .sub .sname{flex:1;min-width:0}.sub .sname b{font-weight:600;font-size:15px;line-height:1.35}
+  .sub small{display:block;font-size:13px;line-height:18px;color:var(--muted)}.sub .due{color:var(--blue-d);font-weight:700}
+  .sub-bar{flex:0 0 100%;height:4px;margin-top:8px;border-radius:4px;background:var(--grey-d);overflow:hidden}.sub-bar i{display:block;height:100%;background:var(--green)}
+  .sync-nag{padding:4px 14px;row-gap:0}.soon-line{align-items:center}.soon-line span{margin:0}
+  .sem-row{margin-top:24px}.sem-row .seg-b,.sync-nag :is(a,button){min-height:44px}.sync-nag a,.soon-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+  body.searching .home-more{display:none}
+  @media(max-width:600px){.sitehero{padding:16px 18px 18px}.sitehero h1{font-size:20px}.home-sch{display:none}.search-area .sgrid.subs{grid-template-columns:1fr}
+    body.searching :is(.task,.go,.home-wait){display:none}}
+  @media(max-width:374px){.sitehero h1{font-size:18px}.go .btn{font-size:13.5px}.go .ic{width:18px;height:18px}}
+  @media(min-width:760px){.sitehero{display:grid;grid-template-columns:minmax(0,1fr) 290px;column-gap:28px}.hero-top,.home-sch{grid-column:1/-1}.task{margin:18px 0 0}.go{align-self:end}
+    .search-area .sgrid.subs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
   /* ----- end home ----- */
 
@@ -3110,7 +3046,7 @@ const attSig=d=>d?JSON.stringify([d.cur||0,d.answers,d.flags,d.guess||[],d.elim|
    Keyed by exam id (never by folder), so moving an exam into another folder keeps its place here. */
 const unfinishedList=()=>Object.keys(EXAMS).map(id=>({id,att:getAtt(id)})).filter(x=>attStarted(x.att))
   .sort((x,y)=>(y.att.ts||0)-(x.att.ts||0));
-let HOME_REST=[];   /* ids shown in the "Also unfinished" list right now (Clear all clears exactly these) */
+let HOME_REST=[];   /* unfinished exams under "Also waiting" right now (Clear all clears exactly these) */
 const scratchTtl=id=>isScratch(id)&&EXAMS[id]?{ttl:{title:EXAMS[id].title,short:EXAMS[id].short,icon:EXAMS[id].icon}}:{};   /* custom/high-yield blocks are built at runtime — remember their name so a reload keeps it */
 const saveAtt=()=>{if(!E.id)return;try{
   const rec={id:E.id,rev:curRev(E.id),ts:Date.now(),cur:E.cur,answers:E.answers,flags:E.flags,guess:E.guess||[],elim:E.elim,elapsed:E.elapsed,mode:E.mode,shuffleQ:E.shuffleQ,shuffleO:E.shuffleO,isMissedRun:E.isMissedRun,typed:E.typed||{},clue:E.clue||{},items:compactItems(E.items),...scratchTtl(E.id)};
@@ -3763,9 +3699,9 @@ function setTheme(t,auto){   /* auto = following the device, so not saved as a c
 }
 function toggleTheme(){setTheme(currentTheme()==="dark"?"light":"dark");syncThemeBtns();}
 function syncThemeBtns(){
-  const icon=currentTheme()==="dark"?"☀️":"🌙";
+  const icon=ic(currentTheme()==="dark"?"sun":"moon");
   const all=[];document.querySelectorAll("#themeBtn,[data-theme-btn]").forEach(b=>all.push(b));
-  all.forEach(b=>b.textContent=icon);
+  all.forEach(b=>b.innerHTML=icon);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-btn]");if(b){toggleTheme();}});
 function themeBtnHTML(cls,style){
@@ -3814,7 +3750,7 @@ function updateProgress(){
 /* ---------- ROUTER ---------- */
 function route(){
   document.body.classList.remove("searching");
-  stopTimer();hideOverlays();app.classList.remove("wide","wide-q","wide-t");ANKI.active=false;INK.leave();
+  stopTimer();hideOverlays();app.classList.remove("wide-q","wide-t");ANKI.active=false;INK.leave();
   if(E.id&&!E.done)saveAtt();
   document.getElementById("topbar").hidden=true;
   const h=location.hash||"#/";
@@ -4240,7 +4176,7 @@ function lastStudied(ids){
   return t;
 }
 function agoText(t){
-  if(!t)return "";const d=Math.floor((srsDayStart(Date.now())-srsDayStart(t))/DAYMS);
+  const d=Math.floor((srsDayStart(Date.now())-srsDayStart(t))/DAYMS);
   return d<=0?"today":d===1?"yesterday":d<7?d+" days ago":d<30?Math.round(d/7)+" wk ago":new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"});
 }
 /* the exam with the lowest all-time accuracy (at least 10 answers), for "Weakest topic" */
@@ -4252,27 +4188,46 @@ function weakestExam(){
   }
   return best&&best.pct<90?best:null;
 }
-function todayHTML(prog){
-  const now=Date.now(),all=deckCounts("all",now),due=all.l+all.r,newN=all.n===Infinity?"":all.n;
-  const tiles=[],pl=livePlans(now)[0];
-  const tile=(label,title,sub,btn,href,extra)=>`<div class="tday"><span class="tl">${label}</span><b class="tt">${title}</b><span class="ts">${sub}</span>
-    <div class="tbtns"><a class="btn ${tiles.length?"hero-sub":"hero-cta"}" href="${href}">${btn}</a>${extra||""}</div></div>`;   /* only the first tile's button is the solid one */
-  if(pl){const c=deckCounts("p-"+pl.id,now),st=planStats(pl,now),d=c.l+c.r,left=c.n+d;
-    tiles.push(tile(planWhen(st.days),"🗓️ "+esc(pl.n),left?`Today: ${nf(c.n)} new${d?` + ${nf(d)} to review`:""}`:"Today's set is done 🎉",left?"Study today's set":"Open plan",left?"#/anki/p-"+pl.id:"#/plan",left?`<a class="tlink" href="#/plan">Exam plan</a>`:""));}
-  tiles.push(due
-    ?tile("Anki",`${nf(due)} card${due===1?"":"s"} due`,"Ready for review now","Study now","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`)
-    :tile("Anki","Nothing due",newN?`${nf(newN)} new cards when you want them`:"You're all caught up","Learn new cards","#/anki/all",`<a class="tlink" href="#/anki">All decks</a>`));
-  if(prog.length){const x=prog[0],ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length;
-    tiles.push(tile("Pick up where you left off",`${ex.icon} ${esc(ex.short||ex.title)}`,`${d?`${d}/${x.att.answers.length} answered`:`left off on Q${attAt(x.att)} of ${x.att.answers.length}`}${x.att.ts?" · "+agoText(x.att.ts):""}`,"Resume","#/exam/"+x.id,
-      `<button class="tlink tlink-b" data-clear="${x.id}" title="Discard this unfinished attempt">Discard</button>`));}
-  const w=weakestExam();
-  if(w)tiles.push(tile("Weakest topic",`${w.e.icon} ${esc(w.e.short||w.e.title)}`,`${w.pct}% correct over ${w.n} answers`,"Review in Anki","#/anki/e-"+w.id));
-  return `<div class="today">${tiles.join("")}</div>`;
+/* the one main task in the blue banner, plus what waits below it. prog: unfinished exams, newest first; dc: card counts per subject */
+function homeTasks(prog,dc){
+  const now=Date.now(),plans=livePlans(now),sum=(o,f)=>Object.values(o).reduce((a,c)=>a+f(c),0),due=c=>c.l+c.r;
+  const dueBy=Object.fromEntries(Object.entries(dc).map(([k,c])=>[k,due(c)])),newN=Math.min(srsNewLeft(now),sum(dc,c=>c.n));
+  const top=()=>Object.entries(dueBy).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>`${SUBJECTS[k].name} ${nf(n)}`).join(" · ");
+  const left=x=>{const d=x.att.answers.filter(a=>a!==null).length;return `${d?`${d} of ${x.att.answers.length} answered`:`Left off on Q${attAt(x.att)} of ${x.att.answers.length}`}${x.att.ts?" · "+syncAgo(x.att.ts):""}`;};
+  const name=x=>esc(EXAMS[x.id].short||EXAMS[x.id].title),cards=n=>`card${n===1?"":"s"} due`;
+  const used=backupKeys().some(k=>/^medrev-(best|att|hist|srs)-/.test(k)),rows=[];
+  let main,rest=prog;
+  const pl=plans.map(p=>({p,c:deckCounts("p-"+p.id,now)})).find(x=>x.c.n+due(x.c));
+  const planNote=plans.length&&!pl?`${esc(plans[0].n)}: today's set is done. ${planWhen(planDays(plans[0],now)).replace(/[^!]$/,"$&.")}`:"";
+  if(pl){
+    const {p,c}=pl,pct=c.total?Math.floor(c.seen/c.total*100):0,sc=deckScan("p-"+p.id,now);
+    main={over:`${esc(p.n)} · ${planWhen(planDays(p,now))}`,title:[c.n?nf(c.n)+" new":"",due(c)?nf(due(c))+" to review":""].filter(Boolean).join(" + "),pct,text:`${pct}% of the plan started`,btn:"Study today's set",href:"#/anki/p-"+p.id};
+    for(const x of [...sc.lrn,...sc.rev])dueBy[EXAMS[x.ref[0]].subject]--;
+    const other=sum(dueBy,n=>n);if(other)rows.push(["cards",`${nf(other)} other ${cards(other)}`,top(),"#/anki"]);
+  }else if(sum(dueBy,n=>n)){
+    const n=sum(dueBy,n=>n);main={over:"Anki",title:`${nf(n)} ${cards(n)}`,text:top(),btn:"Study now",href:"#/anki/all"};
+  }else if(prog.length){
+    const x=prog[0];rest=prog.slice(1);main={over:"Pick up where you left off",title:name(x),text:left(x),btn:"Resume",href:"#/exam/"+x.id,clear:x.id};
+  }else if(used||plans.length){
+    main={over:"Anki",title:"Nothing due",text:newN?(newN===Infinity?"New cards are ready":`${nf(newN)} new card${newN===1?" is":"s are"} ready`)+" if you want them.":"You're all caught up.",btn:newN?"Learn new cards":"Open Anki",href:newN?"#/anki/all":"#/anki"};
+  }else main={over:"Welcome",title:"Start with one topic",text:"Pick any subject below, or try ten of the most repeated questions.",btn:"Choose a subject"};
+  if(planNote)main.text+=`<br>${planNote}`;
+  const weak=weakList().length,w=weak?weakestExam():null;
+  if(weak)rows.push(["redo",`${nf(weak)} weak spot${weak===1?"":"s"}`,w?`Weakest topic: ${esc(w.e.short||w.e.title)}, ${w.pct}% correct`:"Questions you missed, ready to drill","#/weak"]);
+  if(used&&!plans.length)rows.push(["plan","Set your exam date","Splits what's left into a set for each day","#/plan"]);
+  HOME_REST=rest.map(x=>x.id);
+  const row=([i,b,s,href])=>`<div class="hrow"><a href="${href}">${ic(i)}<span><b>${b}</b><small>${s}</small></span>${ic("next")}</a></div>`;
+  const exams=(CONT_ALL?rest:rest.slice(0,2)).map(x=>`<div class="hrow"><a href="#/exam/${x.id}">${ic("play")}<span><b>Resume ${name(x)}</b><small>${left(x)}</small></span></a><button data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Discard ${name(x)}">Discard</button></div>`).join("");
+  const foot=rest.length>1?`<div class="hlist-foot">${rest.length>2?`<button data-cont-more aria-expanded="${CONT_ALL}">${CONT_ALL?"Show less":`Show all ${rest.length} unfinished`}</button>`:"<span></span>"}<button data-clear-all title="Discard every unfinished exam in this list">Clear all ${rest.length}</button></div>`:"";
+  return {hero:`<div class="task"><p>${main.over}</p><h2>${main.title}</h2>${main.pct===undefined?"":`<div class="task-bar" aria-hidden="true"><i style="width:${main.pct}%"></i></div>`}<p>${main.text}</p></div>
+    <div class="go">${main.href?`<a class="btn hero-cta" href="${main.href}">${main.btn}</a>`:`<button class="btn hero-cta" id="pickSub">${main.btn}</button>`}
+      <button class="btn hero-alt" id="quickTen" title="Ten questions: weak spots, due cards, then the most repeated ones">${ic("bolt")}Quick 10</button>
+      <button class="btn hero-alt" onclick="openReviewChooser('custom')">${ic("aim")}Custom review</button>
+      ${main.clear?`<button class="task-x" data-clear="${main.clear}">Discard this attempt</button>`:""}</div>`,
+    wait:exams||rows.length?`<section class="home-wait"><h2 class="home-h">Also waiting</h2><div class="hlist">${exams}${foot}${rows.map(row).join("")}</div></section>`:""};
 }
 function renderHome(){
-  const officialExams=Object.entries(EXAMS).filter(([id,e])=>!isScratch(id)&&!e.mixed);
-  const weakCount=weakList().length;
-  const prog=unfinishedList();   /* most recently worked on first */
+  const dc=Object.fromEntries(Object.keys(SUBJECTS).map(k=>[k,deckCounts("s-"+k)]));
   const hasExams=k=>Object.values(EXAMS).some(e=>e.subject===k&&!e.mixed);
   const subCard=([k,s])=>{
     const exsAll=Object.entries(EXAMS).filter(([,e])=>e.subject===k);
@@ -4281,23 +4236,12 @@ function renderHome(){
     const records=exs.map(([id])=>getBest(id)).filter(b=>b&&b.pct!=null);
     const avgScore=records.length?Math.round(records.reduce((a,b)=>a+b.pct,0)/records.length):0;
     const hay=searchHay(s.name,s.desc,exsAll.map(([id,e])=>[e.title,e.desc,(e.tags||[]).join(" "),id]).flat().join(" "));
-    let metaHTML='';
-    if(n>0){
-      const dc=deckCounts("s-"+k),due=dc.l+dc.r,st=dc.total?dc.seen/dc.total*100:0,pct=st>0&&st<1?1:Math.floor(st),last=lastStudied(exs.map(([id])=>id));
-      const short=t=>{const d=Math.floor((srsDayStart(Date.now())-srsDayStart(t))/DAYMS);
-        return d<=0?"Today":d<7?d+"d ago":d<30?Math.round(d/7)+"w ago":new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"});};
-      metaHTML=`<div class="sstats">
-        <div class="ss ${due?"ss-due":""}"><b class="${due?"":"nil"}">${due}</b><span>due</span></div>
-        <div class="ss"><b class="${records.length?(avgScore>=80?"sc-hi":avgScore>=60?"sc-mid":"sc-lo"):"nil"}">${records.length?avgScore+"%":"—"}</b><span>avg score</span></div>
-        <div class="ss"><b class="${last?"":"nil"}">${last?short(last):"—"}</b><span>studied</span></div>
-      </div>
-      <div class="scount"><span class="${pct?"sc-x":""}">${n} exam${n>1?"s":""} · ${nf(items)} items${pct?" · ":""}</span>${pct?`<b>${pct}% started</b>`:""}</div><div class="sbar" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
-    }else{
-      metaHTML=`<span class="chip skipc">Coming soon</span>`;
-    }
-    return `<a class="scard scard-home" href="#/s/${k}" data-search="${esc(hay)}">
+    const c=dc[k],due=c.l+c.r,last=lastStudied(exs.map(([id])=>id)),pct=c.seen?Math.max(1,Math.floor(c.seen/c.total*100)):0;
+    const meta=[due?`<span class="due">${nf(due)} due</span>`:"",records.length?avgScore+"% avg":"",last?agoText(last):""].filter(Boolean);
+    if(last&&meta.length===1)meta[0]="Studied "+meta[0];
+    return `<a class="scard sub" href="#/s/${k}" data-search="${esc(hay)}">
       <div class="sicon" style="background:${s.color}">${s.icon}</div>
-      <div class="sname"><b>${s.name}</b></div>${metaHTML}</a>`;   /* description kept for search only */
+      <div class="sname"><b>${s.name}</b><small>${meta.length?meta.join(" · "):`${n} exam${n>1?"s":""} · ${nf(items)} items`}</small></div>${pct?`<div class="sub-bar" role="img" aria-label="${pct}% of cards started"><i style="width:${pct}%"></i></div>`:""}</a>`;   /* description kept for search only */
   };
   /* subjects with exams first; empty ones wait at the bottom under "Coming soon" */
   const sem=homeSem(),other=sem===1?2:1,all=Object.entries(SUBJECTS);
@@ -4307,46 +4251,38 @@ function renderHome(){
   const soonHTML=soon.length?`<div class="search-sec soon-sec">
       <p class="soon-line"><span>Coming soon:</span>${soon.map(([k,s])=>`<a class="soon-link" href="#/s/${k}" data-search="${esc(searchHay(s.name,s.desc))}">${s.name}</a>`).join("")}</p>
     </div>`:"";
-  const rest=prog.slice(1);   /* the most recent one already sits in the blue "Pick up where you left off" box */
-  HOME_REST=rest.map(x=>x.id);
-  app.classList.toggle("wide",rest.length>0);
+  const tasks=homeTasks(unfinishedList(),dc);   /* most recently worked on first */
   app.innerHTML=`
-  <div class="home-grid ${rest.length?"has-side":""}"><div class="home-main">
   <div class="sitehero">
-    <div class="hero-top"><h1><svg class="hero-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Med Reviewer Hub</h1><div class="hero-tr">${syncCfg()?`<a class="sync-mini" href="#/settings" title="Sync settings">☁️ <span data-sync-status data-state="${syncState()}">${esc(syncStatusText())}</span></a>`:""}<a class="theme-btn gear-btn" href="#/settings" title="Settings & Backup" aria-label="Settings & Backup">⚙️</a>${themeBtnHTML("","")}</div></div>
-    <p>2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027</p>
-    ${todayHTML(prog)}
-    <div class="hero-links">
-      <button class="btn hero-sub" id="quickTen" title="Ten questions: weak spots, due cards, then the most repeated ones">⚡ Quick 10</button>
-      <button class="btn hero-sub" onclick="openReviewChooser('custom')">🎯 Custom review</button>
-      ${weakCount?`<a class="btn hero-sub" href="#/weak">🔥 Weak spots (${weakCount})</a>`:""}
-      ${livePlans(Date.now()).length?"":`<a class="btn hero-sub" href="#/plan">🗓️ Set exam date</a>`}
-      <a class="btn hero-sub" href="#/doubtful">⚠️ Doubtful answers</a>
-      <a class="btn hero-sub" href="#/progress">📈 My progress</a>
-    </div>
+    <div class="hero-top"><h1><svg class="hero-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Med Reviewer Hub</h1><div class="hero-tr">${syncCfg()?`<a class="sync-mini" href="#/settings" title="Sync settings">☁️ <span data-sync-status data-state="${syncState()}">${esc(syncStatusText())}</span></a>`:""}<a class="theme-btn gear-btn" href="#/settings" title="Settings & Backup" aria-label="Settings & Backup">${ic("gear")}</a>${themeBtnHTML("","")}</div></div>
+    <p class="home-sch">2nd Year Medicine · University of Santo Tomas · A.Y. 2026–2027</p>
+    ${tasks.hero}
   </div>
   ${dataWarnHTML()}
   ${syncNagHTML()}
-  ${rest.length?`<div class="cont-compact">${continueHTML(rest,"compact")}</div>`:""}
+  ${tasks.wait}
   <div class="search-area">
-    <input type="search" class="search-input" placeholder="Search exams, subjects, or any question text…" aria-label="Search subjects and exams">
-    <div class="sem-row"><h3 class="sect-h">Subjects</h3>
+    <input type="search" class="search-input" placeholder="Search exams or any question…" aria-label="Search exams or any question">
+    <div class="sem-row"><h2 class="sect-h">Subjects</h2>
       <div class="seg" role="group" aria-label="Semester">${[1,2].map(n=>`<button class="seg-b${n===sem?" on":""}" data-sem="${n}" aria-pressed="${n===sem}">${n===1?"1st sem":"2nd sem"}</button>`).join("")}</div></div>
     <div class="search-sec">
-      ${mine?`<div class="sgrid">${mine}</div>`:`<div class="emptybox sem-empty"><div class="big">🌱</div><b>No ${sem===2?"2nd":"1st"} sem subjects yet</b><p style="font-size:13.5px;margin-top:4px">They'll show up here once they're added.</p></div>`}
+      ${mine?`<div class="sgrid subs">${mine}</div>`:`<div class="emptybox sem-empty"><div class="big">🌱</div><b>No ${sem===2?"2nd":"1st"} sem subjects yet</b><p style="font-size:13.5px;margin-top:4px">They'll show up here once they're added.</p></div>`}
     </div>
-    <div class="search-sec sem-other"><h3 class="sect-h">${other===1?"1st":"2nd"} sem</h3><div class="sgrid">${semCards(other)}</div></div>
+    <div class="search-sec sem-other"><h3 class="sect-h">${other===1?"1st":"2nd"} sem</h3><div class="sgrid subs">${semCards(other)}</div></div>
     ${soonHTML}
     <div class="emptybox search-empty" hidden>🔍 No matching subjects or exams — try another keyword.</div>
     <div class="qsearch" hidden></div>
   </div>
-  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 24, 2026</p>
-  </div>${rest.length?`<aside class="home-side" aria-label="Unfinished exams">${continueHTML(rest,"side")}</aside>`:""}</div>`;
+  <section class="home-more"><h2 class="home-h">More tools</h2><div class="hlist">
+    <div class="hrow"><a href="#/doubtful">${ic("warn")}<span><b>Answer keys to check</b><small>Questions whose key is doubtful</small></span>${ic("next")}</a></div>
+    <div class="hrow"><a href="#/settings">${ic("gear")}<span><b>Settings</b><small>Backup, sync, colors and text size</small></span>${ic("next")}</a></div></div></section>
+  <p class="foot">Built as a personal reviewer · progress is saved in this browser${syncCfg()?" and synced to your other devices":""}.<br><a href="#/settings">Settings & Backup</a> · Last updated: Dec 24, 2026</p>`;
   bindPageSearch();
   bindResumeClear();
   bindSyncNag();
   app.querySelectorAll("[data-sem]").forEach(b=>b.onclick=()=>{const y=scrollY,n=b.dataset.sem;setHomeSem(+n);renderHome();pageHeading();window.scrollTo({top:y});app.querySelector(`[data-sem="${n}"]`).focus({preventScroll:true});});
   document.getElementById("quickTen").onclick=quickTen;
+  const pick=document.getElementById("pickSub");if(pick)pick.onclick=()=>{const row=app.querySelector(".sem-row"),c=app.querySelector(".scard");row.scrollIntoView();if(c)c.focus({preventScroll:true});};
   syncThemeBtns();
 }
 let HOME_SEM=0;   /* the tab tapped on this visit; remembered for next time only if that semester has subjects, and only until CUR_SEM changes */
@@ -4371,26 +4307,7 @@ function quickTen(){
   }
   location.hash="#/exam/"+id;
 }
-let CONT_ALL=false;   /* phone/iPad list: show only the 2 most recent until "Show all" */
-function continueHTML(prog,variant){
-  const side=variant==="side",shown=(side||CONT_ALL)?prog:prog.slice(0,2);
-  const item=x=>{const ex=EXAMS[x.id],d=x.att.answers.filter(a=>a!==null).length,ago=x.att.ts?syncAgo(x.att.ts):"";
-    const prg=d?`${d}/${x.att.answers.length} answered`:`left off on Q${attAt(x.att)} of ${x.att.answers.length}`;
-    return side
-      ?`<div class="side-item"><a class="side-title" href="#/exam/${x.id}">${ex.icon} ${esc(ex.short||ex.title)}</a>
-          <div class="side-meta">${prg}${ago?" · "+ago:""}</div>
-          <div class="side-btns"><a class="btn side-resume" href="#/exam/${x.id}">Resume →</a><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button></div></div>`
-      :`<div class="resumeitem"><div><b>${ex.icon} ${esc(ex.short||ex.title)}</b> <span class="chip skipc">${prg}${ago?" · "+ago:""}</span></div>
-          <div class="resume-btns"><button class="btn ghost resume-x" data-clear="${x.id}" title="Discard this unfinished attempt" aria-label="Clear ${esc(ex.title)}">✕ Clear</button><a class="btn ghost" href="#/exam/${x.id}">Resume →</a></div></div>`;};
-  return `<div class="resume-sec ${side?"side":""}">
-    <div class="resume-head">
-      <h3 class="sect-h" style="margin:0">⏳ Also unfinished${prog.length>1?` <span class="muted">(${prog.length})</span>`:""}</h3>
-      <button class="btn-flag" data-clear-all title="Discard every unfinished exam in this list">🧹 Clear all</button>
-    </div>
-    <div class="resumebox">${shown.map(item).join("")}
-      ${!side&&prog.length>2?`<button class="cont-more" data-cont-more>${CONT_ALL?"Show less ▲":`Show all ${prog.length} ▼`}</button>`:""}
-    </div></div>`;
-}
+let CONT_ALL=false;   /* "Also waiting" shows the 2 most recent unfinished exams until "Show all" */
 /* "Continue where you left off": discard one or all unfinished attempts (tap once to arm, again to confirm).
    Only the unfinished attempt goes; best scores, history and weak spots stay. With sync on, it clears on every device. */
 function discardAttempt(id){clearAtt(id);if(isScratch(id))delete EXAMS[id];}
@@ -4450,7 +4367,7 @@ function bindResumeClear(){
     keepForUndo("Cleared "+(ex?ex.short||ex.title:"attempt"),[ATT(b.dataset.clear)]);
     discardAttempt(b.dataset.clear);renderHome();showUndoBar();}));
   app.querySelectorAll("[data-clear-all]").forEach(all=>all.onclick=()=>armTap(all,"⚠️ Tap again",()=>{
-    /* exactly the exams in this list: not the one in the blue "Pick up where you left off" box,
+    /* exactly the exams in this list: not one that is the main task in the blue banner,
        and including attempts with nothing answered yet ("left off on Q3"), which the old check skipped */
     const ids=HOME_REST.filter(id=>EXAMS[id]&&attStarted(getAtt(id)));
     keepForUndo("Cleared "+ids.length+" unfinished exam"+(ids.length===1?"":"s"),ids.map(ATT));
